@@ -1,5 +1,6 @@
-# Repo-wide ignores. Scoped rules may also exist in subdirectories
-# (e.g. Projects/Personal Builds/.gitignore).
+# Repo-wide ignores for the whole portfolio. This is the single
+# .gitignore for the repo -- keep new rules here rather than adding
+# per-project files.
 
 # --- SolidWorks temporary & lock files ---
 ~$*.SLDPRT
@@ -19,6 +20,11 @@ Project Logs*/
 *.PcbDocPreview
 *.Annotation
 *.DsnDb
+*.LOG
+# NOTE: Altium also emits *.Txt report files, but they live inside
+# "Project Logs*/" which is already ignored above. A bare *.Txt rule is
+# NOT used here: core.ignorecase=true on Windows would make it swallow
+# every .txt file in the repo.
 *.PrjPcbStructure
 
 # --- Firmware & C/C++ build outputs ---
@@ -28,6 +34,8 @@ bin/
 obj/
 *.elf
 *.hex
+*.bin
+*.exe
 *.o
 *.d
 
