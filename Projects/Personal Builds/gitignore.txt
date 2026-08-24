@@ -1,0 +1,52 @@
+# Repository `.gitignore` Rules
+
+This document outlines the standard Git exclusion rules used across CAD, ECAD, firmware, and OS environments to prevent local temp files, backup histories, and build artifacts from cluttering the repository.
+
+```gitignore
+# ==========================================
+# SolidWorks Temporary & Lock Files
+# ==========================================
+~$*.SLDPRT
+~$*.SLDASM
+~$*.SLDDRW
+*.swp
+*.swl
+*.err
+*.bak
+*~
+
+# ==========================================
+# Altium Designer Cache & Backup History
+# ==========================================
+History/
+__History/
+Project Logs*/
+*.SchDocPreview
+*.PcbDocPreview
+*.LOG
+*.Txt
+*.Annotation
+*.DsnDb
+
+# ==========================================
+# Firmware & C++ Build Outputs
+# ==========================================
+.pio/
+.vscode/
+.idea/
+build/
+bin/
+obj/
+*.elf
+*.hex
+*.bin
+*.exe
+*.o
+
+# ==========================================
+# Windows & OS System Junk
+# ==========================================
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
