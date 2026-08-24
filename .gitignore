@@ -1,0 +1,45 @@
+# Repo-wide ignores. Scoped rules may also exist in subdirectories
+# (e.g. Projects/Personal Builds/.gitignore).
+
+# --- SolidWorks temporary & lock files ---
+~$*.SLDPRT
+~$*.SLDASM
+~$*.SLDDRW
+*.swp
+*.swl
+*.err
+*.bak
+*~
+
+# --- Altium Designer cache, backups & history ---
+History/
+__History/
+Project Logs*/
+*.SchDocPreview
+*.PcbDocPreview
+*.Annotation
+*.DsnDb
+*.PrjPcbStructure
+
+# --- Firmware & C/C++ build outputs ---
+.pio/
+build/
+bin/
+obj/
+*.elf
+*.hex
+*.o
+*.d
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+
+# --- OS junk ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- OneDrive / office lock files ---
+~$*.xlsx
+~$*.docx
