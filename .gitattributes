@@ -1,2 +1,42 @@
-# Auto detect text files and perform LF normalization
+# Default: let git detect text files and normalize their line endings.
 * text=auto
+
+# Everything below is declared binary explicitly ("binary" == -diff -merge
+# -text), so git never applies line-ending conversion to it. This matters
+# most for formats that are plain ASCII and would otherwise be normalized
+# (STEP, IGES), producing cross-platform byte differences and noisy diffs.
+
+# --- MCAD ---
+*.SLDPRT  binary
+*.SLDASM  binary
+*.SLDDRW  binary
+*.STEP    binary
+*.STP     binary
+*.IGS     binary
+*.IGES    binary
+*.x_t     binary
+*.x_b     binary
+*.stl     binary
+*.3mf     binary
+
+# --- ECAD (Altium) ---
+# Note: .PrjPcb is a plain-text INI file and is deliberately NOT listed.
+*.SchDoc  binary
+*.PcbDoc  binary
+*.SchLib  binary
+*.PcbLib  binary
+*.IntLib  binary
+*.PcbDwf  binary
+
+# --- Documents & media ---
+*.pdf     binary
+*.xlsx    binary
+*.docx    binary
+*.pptx    binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.webp    binary
+*.zip     binary
+*.7z      binary
