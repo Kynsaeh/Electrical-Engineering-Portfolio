@@ -42,9 +42,12 @@ obj/
 # --- Editor / IDE ---
 .vscode/
 .idea/
-# VS Code multi-root workspace files are per-developer layout, not project
-# config -- each person arranges their own folder set.
+# VS Code workspace files are kept out of the repo root so the GitHub
+# landing page stays clean for a front-facing portfolio. The one real
+# workspace lives in "Global Assets/" and IS tracked, so it clones to
+# every machine.
 *.code-workspace
+!/Global Assets/*.code-workspace
 
 # --- OS junk ---
 Thumbs.db
