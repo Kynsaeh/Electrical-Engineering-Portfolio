@@ -12,7 +12,7 @@ board-level bring-up.
 ## Featured — 2007 Porsche 997 EV Conversion
 
 A production internal-combustion 911 converted to battery-electric drive, broken
-into five engineering subsystems. Each is developed as its own documented package
+into six engineering subsystems. Each is developed as its own documented package
 of schematics, CAD, and bill of materials.
 
 | # | Subsystem | Scope | Status |
@@ -22,6 +22,7 @@ of schematics, CAD, and bill of materials.
 | 03 | [VCU & Control Electronics](Projects/Professional%20Projects/2007-Porsche-997-EV-Conversion/03_VCU_and_Control_Electronics) | Vehicle control unit, low-voltage control, firmware | Scaffolded |
 | 04 | [Powertrain & Subframes](Projects/Professional%20Projects/2007-Porsche-997-EV-Conversion/04_Powertrain_and_Subframes) | Motor mounting, subframe adaptation | Scaffolded |
 | 05 | [Cabin HVAC Integration](Projects/Professional%20Projects/2007-Porsche-997-EV-Conversion/05_Cabin_HVAC_Integration) | Cabin heating and A/C without engine waste heat | Scaffolded |
+| 06 | [DC-DC Converter & Charger](Projects/Professional%20Projects/2007-Porsche-997-EV-Conversion/06_DCDC_Converter_and_Charger) | Combined onboard charger and HV-to-12V converter in one unit | Scoping — measurements in progress |
 
 ### Thermal Management System — what's there now
 
@@ -69,7 +70,7 @@ finished work:
 ```
 ├── Projects/
 │   ├── Professional Projects/
-│   │   └── 2007-Porsche-997-EV-Conversion/   # 5 subsystems, see above
+│   │   └── 2007-Porsche-997-EV-Conversion/   # 6 subsystems, see above
 │   ├── Personal Builds/
 │   │   ├── 00-Sandbox/                       # toolchain bring-up
 │   │   ├── 01-Projects/                      # active builds
