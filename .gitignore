@@ -42,6 +42,9 @@ obj/
 # --- Editor / IDE ---
 .vscode/
 .idea/
+# VS Code multi-root workspace files are per-developer layout, not project
+# config -- each person arranges their own folder set.
+*.code-workspace
 
 # --- OS junk ---
 Thumbs.db
