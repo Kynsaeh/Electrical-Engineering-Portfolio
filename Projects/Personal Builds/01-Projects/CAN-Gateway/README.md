@@ -1,75 +1,104 @@
 # CAN Gateway / Translator
 
-An ESP32-based board that reads live CAN bus traffic, decodes specific messages, and re-transmits translated messages to another device or bus. Firmware in C/C++, decode and analysis tooling in Python.
+An ESP32-based module that reads a vehicle's CAN bus, loads the correct decode profile for that car, and re-transmits translated messages to an aftermarket controller. Firmware in C/C++, decode tooling and profile generation in Python.
 
-<!-- HERO PHOTO: board wired to a live bus, serial monitor showing decoded traffic.
+<!-- HERO PHOTO: module wired to a live bus, serial monitor showing decoded traffic.
 Replace with: ![CAN gateway](media/hero.jpg) -->
 
-**Status:** Planned. Depends on ESP32 fundamentals (shared with the seat project's Stage 1–2).
+**Status:** Planned. Depends on ESP32 fundamentals — shared with the seat project's Stage 1–2.
 
 ---
 
 ## Overview
 
-CAN (Controller Area Network) is the backbone bus in every modern vehicle — drive units, battery management, and body controllers all talk over it. In EV conversions, components from different vehicles frequently need to exchange data they weren't designed to share. This project is a configurable gateway: listen on one bus, decode the messages that matter, and emit translated messages a second device understands.
+CAN is the backbone bus in every modern vehicle. In EV conversions, components from different vehicles routinely need to exchange data they were never designed to share — a salvaged drive unit talking to an aftermarket VCU, for example. This module bridges that gap: read the source bus, decode the messages that matter, emit what the target device expects.
 
-**Skills demonstrated:** embedded C/C++ (ESP32 TWAI/CAN peripheral), real-time bus handling, CAN/DBC message decoding, Python data tooling (`python-can`, `cantools`), and applied reverse-engineering of vehicle protocols.
+**Skills demonstrated:** embedded C/C++ (ESP32 TWAI/CAN peripheral), real-time bus handling, CAN/DBC message decoding, protocol reverse-engineering, Python tooling (`python-can`, `cantools`), VIN decoding via the NHTSA vPIC API.
 
-## Scope — Read This First
+## Architecture — Profile Library
 
-"Translate any CAN message to anything else" is a product line, not a project. Translation is written **per message pair**, by hand, after both sides are understood. There is no universal auto-translate. This project is therefore scoped to **one real, specific translation** — chosen from an actual need at the shop — and built in stages that each stand alone as a working tool.
+The device is plug-and-play for the **user**, because the decoding work happens **beforehand**, once per vehicle, and is stored as a reusable profile.
+
+```
+VIN entered / scanned
+   → NHTSA vPIC lookup → make / model / year
+      → matching decode profile (DBC) loaded
+         → live CAN read, decoded to engineering units
+            → re-encoded and transmitted to the target device (e.g. AEM VCU)
+```
+
+**Why it works this way:** a CAN frame carries an ID and eight bytes and nothing that states what those bytes mean. Manufacturer definitions are proprietary and unpublished, so meaning cannot be inferred from the bus — it has to be established once, by hand, per vehicle. Once established, translation is fully deterministic and automatic.
+
+**The profile library is the value.** The hardware is commodity; the accumulated decode profiles are not. Each new vehicle supported is a new profile file, not a firmware rewrite.
+
+## Design Principles
+
+- **Decode lives in config, not code.** Adding a vehicle is a profile drop. Hardcoding message definitions in firmware is what makes gateways unmaintainable.
+- **Deterministic translation only.** A device transmitting onto a live vehicle bus commands real actuators. Every emitted frame comes from a defined mapping — never a guess or an inference.
+- **Public sources first.** OpenDBC and vendor-published DBC files (e.g. Dynam Labs) cover some vehicles already. Hand reverse-engineering is for what isn't published.
+- **One vehicle proves the architecture.** Support starts at one target pair and grows.
 
 ## Build Stages
 
 ### Stage 1 — Listen
 - [ ] ESP32 + CAN transceiver reads live bus traffic
 - [ ] Message IDs and payloads dumped over serial
-- [ ] Bus timing / bitrate confirmed against the target vehicle
+- [ ] Bitrate and termination confirmed against the target vehicle
 
 ### Stage 2 — Interpret
-- [ ] Target messages decoded against a DBC file (`cantools`, or hand-parsed on-device)
-- [ ] Decoded signals (e.g. RPM, temperature, state) printed in engineering units
-- [ ] Dynam Labs public DBC files used as reference definitions
+- [ ] Target messages decoded against a DBC (`cantools` on the Python side)
+- [ ] Decoded signals printed in engineering units
+- [ ] Public DBC sources used where available
 
-### Stage 3 — Translate (gateway)
-- [ ] Read message A on bus in, transmit message B on bus out
-- [ ] One specific, real translation implemented end to end
+### Stage 3 — Reverse-engineer what isn't published
+- [ ] Bench procedure: actuate a known input, capture, correlate changing bytes
+- [ ] Candidate signal confirmed by prediction against a known value
+- [ ] Findings documented per message in `docs/` and written into a profile
+
+### Stage 4 — Translate
+- [ ] Read source message, transmit target message (first pair: Tesla drive unit → AEM VCU)
 - [ ] Timing and bus load verified — no dropped frames under live traffic
 
-### Stage 4 — Configurable
-- [ ] Translation rules moved out of hardcoded firmware into a config the Python side generates
-- [ ] Second translation added to prove the pattern generalizes
+### Stage 5 — Profile system
+- [ ] Profiles loaded from config rather than compiled in
+- [ ] VIN → vPIC → profile selection implemented
+- [ ] Second vehicle or second target added as a file, proving the pattern generalizes
+
+### Stage 6 — Product form
+- [ ] Custom PCB in KiCad — ESP32 module, transceivers, connectors, enclosure
+- [ ] Field-flashable profiles
 
 ## Hardware
 
 | Item | Part | Notes |
 |------|------|-------|
 | MCU | ESP32 dev board | Built-in CAN controller (Espressif TWAI peripheral) |
-| Transceiver | SN65HVD230 breakout ×1–2 | One per bus; two for a true gateway (bus in / bus out) |
-| CAN source | Shop vehicles or bench drive unit | Something real to listen to |
+| Transceiver | SN65HVD230 breakout ×1–2 | One per bus; two for source-in / target-out |
 | Termination | 120Ω resistors | CAN requires proper bus termination |
+| CAN source | Shop vehicles or bench drive unit | Something real to listen to |
 
-Approx. hardware cost: ~$10 plus the ESP32 already in hand.
+Approx. hardware cost: ~$10 plus the ESP32 already in hand. Custom PCB at Stage 6.
 
 ## Repository Layout
 
 ```
 ├── firmware/     # ESP32 CAN firmware (PlatformIO, C/C++)
-├── tools/        # Python decode/analysis (python-can, cantools)
-├── dbc/          # CAN database files used for decoding
+├── tools/        # Python decode/analysis, VIN lookup, profile generation
+├── profiles/     # Per-vehicle decode profiles (DBC)
+├── hardware/     # KiCad PCB design (Stage 6)
 ├── media/        # Bus captures, wiring photos
-└── docs/         # Reverse-engineering notes per message
+└── docs/         # Reverse-engineering notes, per message
 ```
 
 ## Why This Project Matters
 
-CAN is the most frequently listed bus skill in automotive and EV engineering postings. A working gateway demonstrates the full stack: real-time embedded firmware, protocol decoding, and the Python tooling used in validation and calibration work. It maps directly onto the retrofit problems solved in professional EV conversion.
+CAN is the most frequently listed bus skill in automotive and EV engineering postings. This project demonstrates the full stack: real-time embedded firmware, protocol reverse-engineering, Python tooling, and a maintainable architecture that separates data from code. It addresses a real problem in professional EV conversion work — making salvaged OEM components talk to aftermarket controllers.
 
 ## Build Log
 
 | Date | Stage | Notes |
 |------|-------|-------|
-| 2026-08 | 0 | Scoped. Awaiting ESP32 fundamentals from the seat project |
+| 2026-08 | 0 | Scoped. Profile-library architecture defined. Awaiting ESP32 fundamentals |
 
 ## Lessons & Revisions
 
