@@ -6,7 +6,7 @@ supply). One enclosure, one coolant path, one mounting location — replacing wh
 would otherwise be two separate boxes.
 
 <!-- HERO PHOTO: unit test-fitted in the front bay.
-Replace with: ![DC-DC / charger](00-Diagrams/hero.jpg) -->
+Replace with: ![DC-DC / charger](docs/hero.jpg) -->
 
 **Status:** Scoping — vehicle-side measurements in progress. No unit selected yet.
 
@@ -110,7 +110,7 @@ sourced from a datasheet.*
 - [ ] HV distribution, fusing, and contactor coordination drawn
 - [ ] LV control, enable, and interlock wiring drawn
 - [ ] AC input and charge-port wiring drawn
-- [ ] Schematics in `schematics/`, system diagrams in `00-Diagrams/`
+- [ ] Schematics in `schematics/`
 
 ### Stage 5 — Mechanical integration
 - [ ] Mounting bracket modeled against measured envelope
@@ -126,11 +126,9 @@ sourced from a datasheet.*
 ## Directory Layout
 
 ```
-├── 00-Diagrams/           # System-level drawings, power flow, hero photos
-├── 01-Bill of Materials/  # Costed parts list
-├── cad/                   # Mounting brackets, test-fit models, STEP exports
-├── docs/                  # Field measurements, datasheets, calculations
-└── schematics/            # HV, LV control, and AC input schematics
+├── cad/           # Mounting brackets, test-fit models, STEP exports
+├── docs/          # Field measurements, datasheets, photos, calculations
+└── schematics/    # HV, LV control, and AC input schematics
 ```
 
 ## Build Log

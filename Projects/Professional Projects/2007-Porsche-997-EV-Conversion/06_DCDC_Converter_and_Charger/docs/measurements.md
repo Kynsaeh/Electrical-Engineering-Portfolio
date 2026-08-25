@@ -1,3 +1,6 @@
+| File | Shows |
+|------|-------|
+| `01 Charger Location.pdf` | Candidate mounting location for the combined unit |
 # Field Measurements — DC-DC Converter & Charger Bay
 
 Vehicle-side measurements taken to bound the envelope available for the combined
@@ -48,7 +51,7 @@ Existing structure the unit can bolt to, before fabricating anything new.
 |-------|----------|-------------------|---------------|
 | | | | |
 
-Bolt pattern sketch or photo reference: *see `../00-Diagrams/`*
+Bolt pattern sketch or photo reference: *see this folder*
 
 ## Access & Service
 
@@ -88,12 +91,11 @@ Bolt pattern sketch or photo reference: *see `../00-Diagrams/`*
 
 ## Photos
 
-Filed in [`../00-Diagrams/`](../00-Diagrams/). Reference them here by filename as
-they are taken.
+Filed in this folder. Reference them here by filename as they are taken.
 
 | File | Shows |
 |------|-------|
-| | |
+| `01 Charger Location.pdf` | Candidate mounting location for the combined unit |
 
 ## Open Items
 
