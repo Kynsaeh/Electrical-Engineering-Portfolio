@@ -57,3 +57,10 @@ Desktop.ini
 # --- OneDrive / office lock files ---
 ~$*.xlsx
 ~$*.docx
+
+# --- Oversized CAD parts (temporary) ---
+# These two parts are ~380 MB each, above GitHub's 100 MB per-file limit,
+# so any push containing them is rejected. Ignored until they are shrunk
+# or moved to Git LFS. Delete these two lines when that is done.
+/Projects/Professional Projects/2007-Porsche-997-EV-Conversion/06_DCDC_Converter_and_Charger/cad/Charger Enclosure/Charger Enclosure Bottom Plate.SLDPRT
+/Projects/Professional Projects/2007-Porsche-997-EV-Conversion/06_DCDC_Converter_and_Charger/cad/Charger Enclosure/Charger Enclosure Top Plate.SLDPRT
