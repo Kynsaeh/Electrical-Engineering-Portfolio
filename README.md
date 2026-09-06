@@ -21,9 +21,8 @@ board-level bring-up.
 │   │   ├── 02-Resources/                     # datasheets, part libraries, reusable code
 │   │   ├── 03-Templates/                     # blank starting points for new projects
 │   │   └── 04-Archive/                       # retired work
-│   └── Academic Work/                        # university coursework
-├── Global Assets/                            # parts, standards, and templates shared by every project
-└── Certifications/                           # certificates as PDFs, listed below
+│   └── Academic Work/                        # course certificates
+└── Global Assets/                            # parts, standards, and templates shared by every project
 ```
 
 **Projects/** is split first by context — professional, personal, and
@@ -50,20 +49,20 @@ is the reliable guide to what is actually finished.
 
 ## Certifications
 
-Certificates are stored in [`Certifications/`](Certifications). Coursera
+Certificates are stored in [`Projects/Academic Work/Certifications/`](Projects/Academic%20Work/Certifications). Coursera
 entries are individual course certificates, not full professional
 certificates. NFPA 70E is a training certificate of completion, valid through
 September 2029.
 
 | Certification | Issuer | Completed |
 |---------------|--------|-----------|
-| [NFPA 70E 2024: Standard for Electrical Safety in the Workplace](Certifications/NFPA%2070E%202024.pdf) | 360training OSHAcampus | Sep 2026 |
-| [Systems Engineering](Certifications/Mathworks/Systems%20Engineering%20Certificate.pdf) | MathWorks, via Coursera | Apr 2026 |
-| [Foundations of Cybersecurity](Certifications/Google%20Cybersecurity/Foundations%20of%20Cybersecurity.pdf) | Google, via Coursera | Apr 2026 |
-| [Play It Safe: Manage Security Risks](Certifications/Google%20Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 |
-| [Claude Code in Action](Certifications/Anthropic/Claude%20Code%20in%20Action.pdf) | Anthropic Education | May 2026 |
-| [Introduction to Agent Skills](Certifications/Anthropic/Introduction%20to%20Agent%20Skills.pdf) | Anthropic Education | May 2026 |
-| [Introduction to Subagents](Certifications/Anthropic/Introduction%20to%20Subagents.pdf) | Anthropic Education | — |
-| [AI Fluency for Students](Certifications/Anthropic/AI%20Fluency%20for%20Students.pdf) | Anthropic Education | — |
+| [NFPA 70E 2024: Standard for Electrical Safety in the Workplace](Projects/Academic%20Work/Certifications/NFPA%2070E%202024.pdf) | 360training OSHAcampus | Sep 2026 |
+| [Systems Engineering](Projects/Academic%20Work/Certifications/Mathworks/Systems%20Engineering%20Certificate.pdf) | MathWorks, via Coursera | Apr 2026 |
+| [Foundations of Cybersecurity](Projects/Academic%20Work/Certifications/Google%20Cybersecurity/Foundations%20of%20Cybersecurity.pdf) | Google, via Coursera | Apr 2026 |
+| [Play It Safe: Manage Security Risks](Projects/Academic%20Work/Certifications/Google%20Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 |
+| [Claude Code in Action](Projects/Academic%20Work/Certifications/Anthropic/Claude%20Code%20in%20Action.pdf) | Anthropic Education | May 2026 |
+| [Introduction to Agent Skills](Projects/Academic%20Work/Certifications/Anthropic/Introduction%20to%20Agent%20Skills.pdf) | Anthropic Education | May 2026 |
+| [Introduction to Subagents](Projects/Academic%20Work/Certifications/Anthropic/Introduction%20to%20Subagents.pdf) | Anthropic Education | — |
+| [AI Fluency for Students](Projects/Academic%20Work/Certifications/Anthropic/AI%20Fluency%20for%20Students.pdf) | Anthropic Education | — |
 
 <!-- TODO: add name, contact, and LinkedIn/resume links here -->
