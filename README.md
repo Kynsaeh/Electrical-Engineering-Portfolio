@@ -61,7 +61,7 @@ certificates.
 | [Play It Safe: Manage Security Risks](Projects/Academic%20Work/Certifications/Google%20Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 |
 | [Claude Code in Action](Projects/Academic%20Work/Certifications/Anthropic/Claude%20Code%20in%20Action.pdf) | Anthropic Education | May 2026 |
 | [Introduction to Agent Skills](Projects/Academic%20Work/Certifications/Anthropic/Introduction%20to%20Agent%20Skills.pdf) | Anthropic Education | May 2026 |
-| [Introduction to Subagents](Projects/Academic%20Work/Certifications/Anthropic/Introduction%20to%20Subagents.pdf) | Anthropic Education | — |
-| [AI Fluency for Students](Projects/Academic%20Work/Certifications/Anthropic/AI%20Fluency%20for%20Students.pdf) | Anthropic Education | — |
+| [Introduction to Subagents](Projects/Academic%20Work/Certifications/Anthropic/Introduction%20to%20Subagents.pdf) | Anthropic Education | May 2026 |
+| [AI Fluency for Students](Projects/Academic%20Work/Certifications/Anthropic/AI%20Fluency%20for%20Students.pdf) | Anthropic Education | Apr 2026 |
 
 <!-- TODO: add name, contact, and LinkedIn/resume links here -->
