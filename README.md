@@ -65,6 +65,26 @@ finished work:
 
 ---
 
+## Certifications
+
+Certificates are stored in [`Certifications/`](Certifications). Coursera
+entries are individual course certificates, not full professional
+certificates. NFPA 70E is a training certificate of completion, valid through
+September 2029.
+
+| Certification | Issuer | Completed | Verify |
+|---------------|--------|-----------|--------|
+| [NFPA 70E 2024: Standard for Electrical Safety in the Workplace](Certifications/NFPA%2070E%202024.pdf) | 360training OSHAcampus | Sep 2026 | Cert. #000042913065 |
+| [Systems Engineering](Certifications/Mathworks/Systems%20Engineering%20Certificate.pdf) | MathWorks, via Coursera | Apr 2026 | [coursera.org/verify/J9UCMMGIZV6I](https://coursera.org/verify/J9UCMMGIZV6I) |
+| [Foundations of Cybersecurity](Certifications/Google%20Cybersecurity/Foundations%20of%20Cybersecurity.pdf) | Google, via Coursera | Apr 2026 | [coursera.org/verify/UNZ4R533LOE8](https://coursera.org/verify/UNZ4R533LOE8) |
+| [Play It Safe: Manage Security Risks](Certifications/Google%20Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 | [coursera.org/verify/TC624JQD4BCX](https://coursera.org/verify/TC624JQD4BCX) |
+| Claude Code in Action | Anthropic Education | May 2026 | [verify.skilljar.com/c/jhh6fhrijiag](https://verify.skilljar.com/c/jhh6fhrijiag) |
+| Introduction to Agent Skills | Anthropic Education | May 2026 | — |
+| Introduction to Subagents | Anthropic Education | — | — |
+| AI Fluency for Students | Anthropic Education | — | — |
+
+---
+
 ## Repository Layout
 
 ```
@@ -78,7 +98,8 @@ finished work:
 │   │   ├── 03-Templates/                     # project scaffolds
 │   │   └── 04-Archive/
 │   └── Academic Work/                        # coursework
-└── Global Assets/                            # shared libraries, standards, templates
+├── Global Assets/                            # shared libraries, standards, templates
+└── Certifications/                           # course and training certificates (PDF)
 ```
 
 Each project directory follows a consistent structure — `schematics/`, `cad/`,

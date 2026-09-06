@@ -64,3 +64,6 @@ Desktop.ini
 # or moved to Git LFS. Delete these two lines when that is done.
 /Projects/Professional Projects/2007-Porsche-997-EV-Conversion/06_DCDC_Converter_and_Charger/cad/Charger Enclosure/Charger Enclosure Bottom Plate.SLDPRT
 /Projects/Professional Projects/2007-Porsche-997-EV-Conversion/06_DCDC_Converter_and_Charger/cad/Charger Enclosure/Charger Enclosure Top Plate.SLDPRT
+
+# --- Resume (kept out of the repo by choice; contains contact details) ---
+Resume/
