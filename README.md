@@ -12,24 +12,26 @@ board-level bring-up.
 ## How This Repository Is Organized
 
 ```
-├── Projects/
-│   ├── Professional Projects/
-│   │   └── 2007-Porsche-997-EV-Conversion/   # one program, split into 6 numbered subsystems
-│   ├── Personal Builds/
-│   │   ├── 00-Sandbox/                       # tool setup and first-time exercises
-│   │   ├── 01-Projects/                      # personal builds, finished and in progress
-│   │   ├── 02-Resources/                     # datasheets, part libraries, reusable code
-│   │   ├── 03-Templates/                     # blank starting points for new projects
-│   │   └── 04-Archive/                       # retired work
-│   └── Academic Work/                        # course certificates
-└── Global Assets/                            # parts, standards, and templates shared by every project
+└── Projects/
+    ├── Professional Projects/
+    │   └── 2007-Porsche-997-EV-Conversion/   # one program, split into 6 numbered subsystems
+    ├── Personal Builds/
+    │   ├── 00-Sandbox/                       # tool setup and first-time exercises
+    │   ├── 01-Projects/                      # personal builds, finished and in progress
+    │   ├── 02-Resources/                     # datasheets, part libraries, reusable code
+    │   ├── 03-Templates/                     # blank starting points for new projects
+    │   └── 04-Archive/                       # retired work
+    ├── Academic Work/                        # course certificates
+    └── Global Assets/                        # parts, standards, and templates shared by every project
 ```
 
 **Projects/** is split first by context — professional, personal, and
-academic — and then by project. Numbered prefixes fix the reading order: the
-professional program's subsystems run `01` through `06`, and the personal
-folders run from `00-Sandbox` (practice) through `04-Archive` (retired), so
-scratch work never sits beside finished builds.
+academic — and then by project. `Global Assets/` sits beside the three contexts
+and holds parts, standards, and templates that any project can draw on.
+Numbered prefixes fix the reading order: the professional program's subsystems
+run `01` through `06`, and the personal folders run from `00-Sandbox`
+(practice) through `04-Archive` (retired), so scratch work never sits beside
+finished builds.
 
 **Every project folder has its own `README.md`** explaining what the project is,
 what has been built so far, and what is still planned. Inside, files are sorted

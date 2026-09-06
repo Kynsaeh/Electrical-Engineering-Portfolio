@@ -44,10 +44,10 @@ obj/
 .idea/
 # VS Code workspace files are kept out of the repo root so the GitHub
 # landing page stays clean for a front-facing portfolio. The one real
-# workspace lives in "Global Assets/" and IS tracked, so it clones to
+# workspace lives in "Projects/Global Assets/" and IS tracked, so it clones to
 # every machine.
 *.code-workspace
-!/Global Assets/*.code-workspace
+!/Projects/Global Assets/*.code-workspace
 
 # --- OS junk ---
 Thumbs.db
