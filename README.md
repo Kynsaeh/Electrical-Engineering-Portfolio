@@ -51,8 +51,7 @@ is the reliable guide to what is actually finished.
 
 Certificates are stored in [`Projects/Academic Work/Certifications/`](Projects/Academic%20Work/Certifications). Coursera
 entries are individual course certificates, not full professional
-certificates. NFPA 70E is a training certificate of completion, valid through
-September 2029.
+certificates.
 
 | Certification | Issuer | Completed |
 |---------------|--------|-----------|
