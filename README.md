@@ -78,10 +78,10 @@ September 2029.
 | [Systems Engineering](Certifications/Mathworks/Systems%20Engineering%20Certificate.pdf) | MathWorks, via Coursera | Apr 2026 | [coursera.org/verify/J9UCMMGIZV6I](https://coursera.org/verify/J9UCMMGIZV6I) |
 | [Foundations of Cybersecurity](Certifications/Google%20Cybersecurity/Foundations%20of%20Cybersecurity.pdf) | Google, via Coursera | Apr 2026 | [coursera.org/verify/UNZ4R533LOE8](https://coursera.org/verify/UNZ4R533LOE8) |
 | [Play It Safe: Manage Security Risks](Certifications/Google%20Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 | [coursera.org/verify/TC624JQD4BCX](https://coursera.org/verify/TC624JQD4BCX) |
-| Claude Code in Action | Anthropic Education | May 2026 | [verify.skilljar.com/c/jhh6fhrijiag](https://verify.skilljar.com/c/jhh6fhrijiag) |
-| Introduction to Agent Skills | Anthropic Education | May 2026 | — |
-| Introduction to Subagents | Anthropic Education | — | — |
-| AI Fluency for Students | Anthropic Education | — | — |
+| [Claude Code in Action](Certifications/Anthropic/Claude%20Code%20in%20Action.pdf) | Anthropic Education | May 2026 | [verify.skilljar.com/c/jhh6fhrijiag](https://verify.skilljar.com/c/jhh6fhrijiag) |
+| [Introduction to Agent Skills](Certifications/Anthropic/Introduction%20to%20Agent%20Skills.pdf) | Anthropic Education | May 2026 | — |
+| [Introduction to Subagents](Certifications/Anthropic/Introduction%20to%20Subagents.pdf) | Anthropic Education | — | — |
+| [AI Fluency for Students](Certifications/Anthropic/AI%20Fluency%20for%20Students.pdf) | Anthropic Education | — | — |
 
 ---
 
