@@ -53,7 +53,7 @@ VIN entered / scanned
 ### Stage 3 — Reverse-engineer what isn't published
 - [ ] Bench procedure: actuate a known input, capture, correlate changing bytes
 - [ ] Candidate signal confirmed by prediction against a known value
-- [ ] Findings documented per message in `DOCS/` and written into a profile
+- [ ] Findings documented per message in `Docs/` and written into a profile
 
 ### Stage 4 — Translate
 - [ ] Read source message, transmit target message (first pair: Tesla drive unit → AEM VCU)

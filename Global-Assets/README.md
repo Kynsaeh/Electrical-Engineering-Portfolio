@@ -19,7 +19,7 @@ number in the filename when adding a part.
 
 | File | Part | Used by |
 |------|------|---------|
-| `91920A046_Female Threaded Hex Standoff.SLDPRT` | McMaster 91920A046, female-threaded hex standoff | [06 — DC-DC Converter & Charger](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/06-DCDC-Converter-and-Charger), Charger Enclosure assembly. Datasheet filed in that subsystem's `DOCS/`. |
+| `91920A046_Female Threaded Hex Standoff.SLDPRT` | McMaster 91920A046, female-threaded hex standoff | [06 — DC-DC Converter & Charger](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/06-DCDC-Converter-and-Charger), Charger Enclosure assembly. Datasheet filed in that subsystem's `Docs/`. |
 | `91020A430_Click-Lock Shank Push-In Rivets.SLDPRT` | McMaster 91020A430, click-lock shank push-in rivet | Not yet recorded. Add the assembly here when one references it. |
 
 **Path note.** SolidWorks resolves referenced parts by absolute path. The
