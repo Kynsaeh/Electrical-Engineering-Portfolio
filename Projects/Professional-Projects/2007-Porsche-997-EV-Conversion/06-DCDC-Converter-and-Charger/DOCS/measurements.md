@@ -87,7 +87,7 @@ Bolt pattern sketch or photo reference: *see this folder*
 |------|---------|
 | Airflow through the bay | |
 | Nearby heat sources | |
-| Distance to existing [02](../../02_Thermal_Management_System) coolant runs | |
+| Distance to existing [02](../../02-Thermal-Management-System) coolant runs | |
 
 ## Photos
 

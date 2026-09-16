@@ -31,10 +31,10 @@ unit rather than two removes a set of HV joints, a coolant branch, and a mount.
 
 | Interface | Subsystem |
 |-----------|-----------|
-| HV input / charge output, contactor and fuse coordination | [01 — High Voltage Battery Pack](../01_High_Voltage_Battery_Pack) |
-| Coolant loop branch, flow and heat rejection budget | [02 — Thermal Management System](../02_Thermal_Management_System) |
-| CAN control, enable/inhibit, charge session state, fault handling | [03 — VCU & Control Electronics](../03_VCU_and_Control_Electronics) |
-| Physical mounting, load path into structure | [04 — Powertrain & Subframes](../04_Powertrain_and_Subframes) |
+| HV input / charge output, contactor and fuse coordination | [01 — High Voltage Battery Pack](../01-High-Voltage-Battery-Pack) |
+| Coolant loop branch, flow and heat rejection budget | [02 — Thermal Management System](../02-Thermal-Management-System) |
+| CAN control, enable/inhibit, charge session state, fault handling | [03 — VCU & Control Electronics](../03-VCU-and-Control-Electronics) |
+| Physical mounting, load path into structure | [04 — Powertrain & Subframes](../04-Powertrain-and-Subframes) |
 
 ## Design Questions To Resolve
 
@@ -43,7 +43,7 @@ Recorded here so the reasoning is traceable, not just the outcome.
 - **Location.** Front bay is the working assumption — the 997's front compartment
   is freed by the conversion and is close to both the charge port and the 12V
   battery. Measurements in progress; see [`DOCS/measurements.md`](DOCS/measurements.md).
-- **Cooling.** Liquid-cooled units tie into the [02](../02_Thermal_Management_System)
+- **Cooling.** Liquid-cooled units tie into the [02](../02-Thermal-Management-System)
   loop and add heat load to an already-budgeted circuit. Air-cooled removes that
   coupling but constrains placement to somewhere with real airflow.
 - **Charge rate vs. supply.** Available AC service sets the practical ceiling.
@@ -51,7 +51,7 @@ Recorded here so the reasoning is traceable, not just the outcome.
   charge-port hardware.
 - **DC-DC continuous rating.** Must cover the sustained 12V load with the
   headroom the conversion adds — the electric water pump and both cooling fans
-  from [02](../02_Thermal_Management_System) are new continuous 12V loads the
+  from [02](../02-Thermal-Management-System) are new continuous 12V loads the
   factory car did not have.
 - **Isolation and interlock.** HVIL participation, isolation monitoring, and how
   the unit reports faults to the VCU.
@@ -98,7 +98,7 @@ sourced from a datasheet.*
 - [ ] Sustained 12V load tallied across the converted vehicle
 - [ ] DC-DC rating selected with headroom
 - [ ] Charge rate selected against available AC service
-- [ ] Heat rejection added to the [02](../02_Thermal_Management_System) loop budget
+- [ ] Heat rejection added to the [02](../02-Thermal-Management-System) loop budget
 
 ### Stage 3 — Unit selection
 - [ ] Candidates compared against envelope, rating, cooling, and control interface
@@ -113,7 +113,7 @@ sourced from a datasheet.*
 
 ### Stage 5 — Mechanical integration
 - [ ] Mounting bracket modeled against measured envelope
-- [ ] Coolant routing resolved with [02](../02_Thermal_Management_System)
+- [ ] Coolant routing resolved with [02](../02-Thermal-Management-System)
 - [ ] CAD and STEP exports in `CAD/`
 
 ### Stage 6 — Commissioning

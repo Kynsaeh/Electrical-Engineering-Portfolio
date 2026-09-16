@@ -43,10 +43,10 @@ obj/
 .vscode/
 .idea/
 # VS Code workspace files are ignored everywhere except the one real
-# workspace in "Global Assets/", which IS tracked so it clones to every
+# workspace in "Global-Assets/", which IS tracked so it clones to every
 # machine.
 *.code-workspace
-!/Global Assets/*.code-workspace
+!/Global-Assets/*.code-workspace
 
 # --- OS junk ---
 Thumbs.db
