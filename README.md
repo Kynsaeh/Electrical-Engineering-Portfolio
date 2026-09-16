@@ -42,8 +42,8 @@ by type so the same kind of file is always in the same place:
 | Folder | What it contains |
 |--------|------------------|
 | `Schematics/` | Electrical drawings (Altium Designer) |
-| `CAD/` | 3D mechanical models (SolidWorks, exported to STEP) |
-| `DOCS/` | Notes, calculations, and bills of materials |
+| `Cad/` | 3D mechanical models (SolidWorks, exported to STEP) |
+| `Docs/` | Notes, calculations, and bills of materials |
 | `Firmware/` or `src/` | Microcontroller and software source code |
 
 Folders are created ahead of the work they will hold, so a project's `README.md`
@@ -51,8 +51,10 @@ is the reliable guide to what is actually finished.
 
 **Folder naming.** Every folder name uses hyphens between words and never a
 space or underscore: `Personal-Builds`, `Hose-Clips`, `01-High-Voltage-Battery-Pack`.
-`CAD` and `DOCS` are always uppercase; every other folder starts with a
-capital letter. The only exceptions are folders a tool dictates: `src` (PlatformIO),
+Each word starts with a capital letter and continues in lowercase, so `Cad` and
+`Docs`, never `CAD` or `DOCS`. A real acronym inside a longer name keeps its
+capitals, as in `CAN-Gateway` or `05-Cabin-HVAC-Integration`. The only other
+exceptions are folders a tool dictates: `src` (PlatformIO),
 which stays lowercase.
 These rules apply to folders only; file names keep whatever the authoring tool
 or the part number gives them.

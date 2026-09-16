@@ -5,7 +5,7 @@ AC grid input down to the HV pack (charging), and HV pack down to 12V (accessory
 supply). One enclosure, one coolant path, one mounting location — replacing what
 would otherwise be two separate boxes.
 
-![Charger unit test-fitted in the front bay](DOCS/Charger%20Test%20Fit%20-%20Front%20Bay.jpg)
+![Charger unit test-fitted in the front bay](Docs/Charger%20Test%20Fit%20-%20Front%20Bay.jpg)
 
 **Status:** Scoping — vehicle-side measurements in progress. No unit selected yet.
 
@@ -42,7 +42,7 @@ Recorded here so the reasoning is traceable, not just the outcome.
 
 - **Location.** Front bay is the working assumption — the 997's front compartment
   is freed by the conversion and is close to both the charge port and the 12V
-  battery. Measurements in progress; see [`DOCS/measurements.md`](DOCS/measurements.md).
+  battery. Measurements in progress; see [`Docs/measurements.md`](Docs/measurements.md).
 - **Cooling.** Liquid-cooled units tie into the [02](../02-Thermal-Management-System)
   loop and add heat load to an already-budgeted circuit. Air-cooled removes that
   coupling but constrains placement to somewhere with real airflow.
@@ -92,7 +92,7 @@ sourced from a datasheet.*
 - [ ] Candidate mounting bay measured and photographed
 - [ ] Clearances, existing structure, and obstructions recorded
 - [ ] Charge port location and cable routing scoped
-- [ ] Recorded in [`DOCS/measurements.md`](DOCS/measurements.md)
+- [ ] Recorded in [`Docs/measurements.md`](Docs/measurements.md)
 
 ### Stage 2 — Load and thermal budget
 - [ ] Sustained 12V load tallied across the converted vehicle
@@ -102,7 +102,7 @@ sourced from a datasheet.*
 
 ### Stage 3 — Unit selection
 - [ ] Candidates compared against envelope, rating, cooling, and control interface
-- [ ] Unit selected; datasheet filed in `DOCS/`
+- [ ] Unit selected; datasheet filed in `Docs/`
 - [ ] Specification table above completed
 
 ### Stage 4 — Electrical design
@@ -114,7 +114,7 @@ sourced from a datasheet.*
 ### Stage 5 — Mechanical integration
 - [ ] Mounting bracket modeled against measured envelope
 - [ ] Coolant routing resolved with [02](../02-Thermal-Management-System)
-- [ ] CAD and STEP exports in `CAD/`
+- [ ] CAD and STEP exports in `Cad/`
 
 ### Stage 6 — Commissioning
 - [ ] Isolation and continuity verified before energizing
@@ -125,8 +125,8 @@ sourced from a datasheet.*
 ## Directory Layout
 
 ```
-├── CAD/           # Mounting brackets, test-fit models, STEP exports
-├── DOCS/          # Field measurements, datasheets, photos, calculations
+├── Cad/           # Mounting brackets, test-fit models, STEP exports
+├── Docs/          # Field measurements, datasheets, photos, calculations
 └── Schematics/    # HV, LV control, and AC input schematics
 ```
 
