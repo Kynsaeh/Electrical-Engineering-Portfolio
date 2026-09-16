@@ -13,21 +13,21 @@ board-level bring-up.
 
 ```
 ├── Certifications/                           # earned course and training certificates
-├── Global Assets/                            # parts, standards, and templates shared by every project
+├── Global-Assets/                            # parts, standards, and templates shared by every project
 └── Projects/
-    ├── Professional Projects/
+    ├── Professional-Projects/
     │   └── 2007-Porsche-997-EV-Conversion/   # one program, split into 6 numbered subsystems
-    ├── Personal Builds/
+    ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and first-time exercises
     │   ├── 01-Projects/                      # personal builds, finished and in progress
     │   ├── 02-Resources/                     # datasheets, part libraries, reusable code
     │   ├── 03-Templates/                     # blank starting points for new projects
     │   └── 04-Archive/                       # retired work
-    └── Academic Work/                        # CSWA practice parts
+    └── Academic-Work/                        # CSWP practice parts
 ```
 
 **Projects/** is split first by context — professional, personal, and
-academic — and then by project. `Global Assets/` and `Certifications/` sit beside `Projects/` at the
+academic — and then by project. `Global-Assets/` and `Certifications/` sit beside `Projects/` at the
 repository root: the first holds parts, standards, and templates that any project can
 draw on.
 Numbered prefixes fix the reading order: the professional program's subsystems
@@ -49,6 +49,14 @@ by type so the same kind of file is always in the same place:
 Folders are created ahead of the work they will hold, so a project's `README.md`
 is the reliable guide to what is actually finished.
 
+**Folder naming.** Every folder name uses hyphens between words and never a
+space or underscore: `Personal-Builds`, `Hose-Clips`, `01-High-Voltage-Battery-Pack`.
+`CAD` and `DOCS` are always uppercase; every other folder starts with a
+capital letter. The only exceptions are folders a tool dictates: `src` (PlatformIO),
+which stays lowercase.
+These rules apply to folders only; file names keep whatever the authoring tool
+or the part number gives them.
+
 ---
 
 ## Certifications
@@ -61,8 +69,8 @@ certificates.
 |---------------|--------|-----------|
 | [NFPA 70E 2024: Standard for Electrical Safety in the Workplace](Certifications/NFPA%2070E%202024.pdf) | 360training OSHAcampus | Sep 2026 |
 | [Systems Engineering](Certifications/Mathworks/Systems%20Engineering%20Certificate.pdf) | MathWorks, via Coursera | Apr 2026 |
-| [Foundations of Cybersecurity](Certifications/Google%20Cybersecurity/Foundations%20of%20Cybersecurity.pdf) | Google, via Coursera | Apr 2026 |
-| [Play It Safe: Manage Security Risks](Certifications/Google%20Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 |
+| [Foundations of Cybersecurity](Certifications/Google-Cybersecurity/Foundations%20of%20Cybersecurity.pdf) | Google, via Coursera | Apr 2026 |
+| [Play It Safe: Manage Security Risks](Certifications/Google-Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 |
 | [Claude Code in Action](Certifications/Anthropic/Claude%20Code%20in%20Action.pdf) | Anthropic Education | May 2026 |
 | [Introduction to Agent Skills](Certifications/Anthropic/Introduction%20to%20Agent%20Skills.pdf) | Anthropic Education | May 2026 |
 | [Introduction to Subagents](Certifications/Anthropic/Introduction%20to%20Subagents.pdf) | Anthropic Education | May 2026 |

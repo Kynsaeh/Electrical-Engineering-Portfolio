@@ -19,11 +19,11 @@ number in the filename when adding a part.
 
 | File | Part | Used by |
 |------|------|---------|
-| `91920A046_Female Threaded Hex Standoff.SLDPRT` | McMaster 91920A046, female-threaded hex standoff | [06 — DC-DC Converter & Charger](../Projects/Professional%20Projects/2007-Porsche-997-EV-Conversion/06_DCDC_Converter_and_Charger), Charger Enclosure assembly. Datasheet filed in that subsystem's `DOCS/`. |
+| `91920A046_Female Threaded Hex Standoff.SLDPRT` | McMaster 91920A046, female-threaded hex standoff | [06 — DC-DC Converter & Charger](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/06-DCDC-Converter-and-Charger), Charger Enclosure assembly. Datasheet filed in that subsystem's `DOCS/`. |
 | `91020A430_Click-Lock Shank Push-In Rivets.SLDPRT` | McMaster 91020A430, click-lock shank push-in rivet | Not yet recorded. Add the assembly here when one references it. |
 
 **Path note.** SolidWorks resolves referenced parts by absolute path. The
-library used to live under `Projects\Global Assets\Libraries`; it now lives at
+library used to live under `Projects\Global-Assets\Libraries`; it now lives at
 the repo root. If an assembly reports a missing standoff or rivet, browse to
 this folder when prompted and resave the assembly so the reference updates.
 
@@ -36,7 +36,7 @@ references, and the folder conventions in the root README.
 
 Empty. Blank starting points for new work. Project-scaffolding templates
 currently sit in
-[`Projects/Personal Builds/03-Templates`](../Projects/Personal%20Builds/03-Templates).
+[`Projects/Personal-Builds/03-Templates`](../Projects/Personal-Builds/03-Templates).
 
 ## Portfolio.code-workspace
 
