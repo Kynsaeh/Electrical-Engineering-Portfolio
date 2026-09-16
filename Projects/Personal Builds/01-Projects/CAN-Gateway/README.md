@@ -3,7 +3,7 @@
 An ESP32-based module that reads a vehicle's CAN bus, loads the correct decode profile for that car, and re-transmits translated messages to an aftermarket controller. Firmware in C/C++, decode tooling and profile generation in Python.
 
 <!-- HERO PHOTO: module wired to a live bus, serial monitor showing decoded traffic.
-Replace with: ![CAN gateway](media/hero.jpg) -->
+Replace with: ![CAN gateway](Media/hero.jpg) -->
 
 **Status:** Planned. Depends on ESP32 fundamentals — shared with the seat project's Stage 1–2.
 
@@ -53,7 +53,7 @@ VIN entered / scanned
 ### Stage 3 — Reverse-engineer what isn't published
 - [ ] Bench procedure: actuate a known input, capture, correlate changing bytes
 - [ ] Candidate signal confirmed by prediction against a known value
-- [ ] Findings documented per message in `docs/` and written into a profile
+- [ ] Findings documented per message in `DOCS/` and written into a profile
 
 ### Stage 4 — Translate
 - [ ] Read source message, transmit target message (first pair: Tesla drive unit → AEM VCU)

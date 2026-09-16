@@ -41,10 +41,10 @@ by type so the same kind of file is always in the same place:
 
 | Folder | What it contains |
 |--------|------------------|
-| `schematics/` | Electrical drawings (Altium Designer) |
-| `cad/` | 3D mechanical models (SolidWorks, exported to STEP) |
-| `docs/` | Notes, calculations, and bills of materials |
-| `firmware/` or `src/` | Microcontroller and software source code |
+| `Schematics/` | Electrical drawings (Altium Designer) |
+| `CAD/` | 3D mechanical models (SolidWorks, exported to STEP) |
+| `DOCS/` | Notes, calculations, and bills of materials |
+| `Firmware/` or `src/` | Microcontroller and software source code |
 
 Folders are created ahead of the work they will hold, so a project's `README.md`
 is the reliable guide to what is actually finished.
