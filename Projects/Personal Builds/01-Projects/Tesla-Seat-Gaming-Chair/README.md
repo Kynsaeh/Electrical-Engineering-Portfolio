@@ -3,7 +3,7 @@
 Converting a salvaged Tesla seat into a standalone powered gaming chair — custom base fabrication, 12V power integration, and ESP32-based recline control with firmware written in C/C++.
 
 <!-- HERO PHOTO: finished chair, or current build state. Replace this comment with:
-![Tesla seat gaming chair](media/hero.jpg) -->
+![Tesla seat gaming chair](Media/hero.jpg) -->
 
 **Status:** In progress — Stage 1 (toolchain bring-up). Build log below tracks progress.
 
@@ -33,7 +33,7 @@ Tesla seats contain multiple 12V DC motors (recline, slide, height, lumbar), nor
 | Motor driver | BTS7960 43A H-bridge module | Seat motors draw 10–20A+, stall currents higher |
 | Power | 12V supply, fused | Fuse sized to motor stall current |
 | Controls | 2× momentary buttons | Recline forward / back |
-| Base | Custom fabricated | Design documented in `design/` |
+| Base | Custom fabricated | Design documented in `Design/` |
 
 ## Safety Design
 
