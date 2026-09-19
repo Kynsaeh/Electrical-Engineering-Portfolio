@@ -1,0 +1,95 @@
+Connector,Cavity,Net (ICD RevA),Class,Direction (VCU view),Wire No,Far end - component · pin,Wire at pin (mm2),AWG,Twist,Colour (proposed),Contact PN,Outer column (1.25 mm2 OK),Fuse,Segment,Schedule gauge (Rev AB),Notes
+J1,1,AC_COMP_PWM,PWM,OUT,S-51,A/C compressor · Sumitomo 6189-1083 pin 3 (PWM),0.5,20,,Violet / White,3-1447221-4,yes,—,SEG-C,0.5,"400 Hz, 0 % = 2000 rpm."
+J1,2,SPARE_PWM2,SPARE,,,,,,,,cavity plug,,,,,
+J1,3,SPARE_PWM3,SPARE,,,,,,,,cavity plug,,,,,
+J1,4,SPARE_PWM4,SPARE,,,,,,,,cavity plug,,,,,
+J1,5,SPARE_PWM5,SPARE,,,,,,,,cavity plug,,,,,
+J1,6,SPARE_PWM6,SPARE,,,,,,,,cavity plug,,,,,
+J1,7,SPARE_PWM7,SPARE,,,,,,,,cavity plug,,,,,
+J1,8,J1772_PP,PILOT,IN,S-26,J1772 inlet · PP,0.5,20,,Tan,3-1447221-4,,—,SEG-C,0.5,Proximity pilot. No lock motor; latch is the unplug protection.
+J1,9,J1772_CP,PILOT,IN,S-27,J1772 inlet · CP,0.5,20,,Tan,3-1447221-4,yes,—,SEG-C,0.5,"Control pilot, 1 kHz PWM."
+J1,10,SPARE_AGND,SPARE,,,,,,,,cavity plug,yes,,,,
+J1,11,SPARE_AGND,SPARE,,,,,,,,cavity plug,,,,,
+J1,12,SPARE_SENT1,SPARE,,,,,,,,cavity plug,,,,,
+J1,13,SPARE_SENT2,SPARE,,,,,,,,cavity plug,,,,,
+J1,14,GND_PWR,GND,GND,G-10,Chassis single point (Z4),0.75,18,,Black,3-1447221-3,,—,Z2,1.0,"Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_PWR pair with J1-15."
+J1,15,GND_PWR,GND,GND,G-10,Chassis single point (Z4),0.75,18,,Black,3-1447221-3,,—,Z2,1.0,"Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_PWR pair with J1-14."
+J1,16,SPARE_5V_B_150MA,SPARE,,,,,,,,cavity plug,,,,,
+J1,17,SPARE_12V_OUT,SPARE,,,,,,,,cavity plug,yes,,,,
+J1,18,SPARE_DINL1,SPARE,,,,,,,,cavity plug,yes,,,,DINL1 (switch-to-ground input). Home for S-24 IMD fault latch if GFM OUT1 pulls to ground - O2.
+J1,19,SPARE_DINL2,SPARE,,,,,,,,cavity plug,,,,,
+J1,20,SPARE_DINL3,SPARE,,,,,,,,cavity plug,,,,,
+J1,21,SPARE_DINL4,SPARE,,,,,,,,cavity plug,,,,,
+J1,22,K5_TAP,DIN,IN,S-44b,K5 DCNHR40PF12 · coil side of the PTC thermostat (tap),0.5,20,,Blue,3-1447221-4,,—,SEG-C,0.5,DIN-H 1. Observation only; thermostat is already in series with the K5 coil. Candidate to free for S-24 - see O2.
+J1,23,BMS_EMG,DIN,IN,S-49,Sonal BMS master (leader) · EMG output,0.5,20,,Blue,3-1447221-4,,—,SEG-A,0.5,"DIN-H 2. Leader only. Fail-safe: energised = healthy, drops on fault or loss of power."
+J1,24,PARK_SW,DIN,IN,S-54,Park button contact (OEM cruise stalk),0.5,20,,Blue,3-1447221-4,,—,Z2,0.5,"DIN-H 3. Own wire, deliberately off the gear ladder."
+J1,25,EPB_ENGAGED_FB,DIN,IN,S-31,E-Stopp module · Indicator,0.5,20,,Blue,3-1447221-4,yes,—,Z2,0.5,DIN-H 4. Parking-brake engaged feedback.
+J1,26,SPARE_DINH5,SPARE,,,,,,,,cavity plug,yes,,,,DINH5 (switch-to-12 V input). Home for S-24 IMD fault latch if GFM OUT1 sources 12 V - O2.
+J1,27,KL15_WAKE,KL15,IN,S-01,Ignition switch KL15 via fuse box FB-3,0.5,20,,Red / White,3-1447221-4,,5 A,Z2,0.5,Wake-up.
+J1,28,APPS_5V_A,REF,OUT,S-42,Accelerator pedal · Supply,0.5,20,,White,3-1447221-4,,—,Z2,0.5,+5 V A feeds BOTH pedal tracks (Dynam QSG p.11 reference wiring). 5V_B not needed - O4 closed.
+J1,29,SPARE_5V_B,SPARE,,,,,,,,cavity plug,,,,,+5VDC B. Not needed: Dynam feeds both pedal tracks from 5V A (O4 closed).
+J1,30,HVIL_OUT,HVIL,LOOP,S-60,CD-LWK02 charger · Molex 4C,0.5,20,,Pink,3-1447221-4,,—,SEG-B,0.5,HVIL out.
+J1,31,HVIL_RTN,HVIL,LOOP,S-61,CD-LWK02 charger · Molex 4D,0.5,20,,Pink,3-1447221-4,,—,SEG-B,0.5,HVIL return.
+J1,32,SPARE_5V_A_150MA,SPARE,,,,,,,,cavity plug,,,,,
+J1,33,GND_LOGIC,GND,GND,G-10,Chassis single point (Z4),0.75,18,,Black,3-1447221-3,,—,Z2,1.0,"Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LOGIC."
+J1,34,VCU_LOGIC_12V,PWR,PWR IN,L-10,Fuse box FB-1 (KL30),1.0,18-17,,Red,3-1447221-3,yes,5 A,Z2,1.0,"Schedule Rev AB says 1.0 mm2 - this cavity takes 1.25 mm2 max (TE note 3). Crimp 1.0 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. Permanent, so an EVSE plug-in can wake the car."
+J2,1,ETH_RX_N,ETH,BUS,E-01,Panel-mount RJ-45 · pin 1 (white/orange),0.5,20,,white/orange,3-1447221-4,yes,—,Z2,0.5,"Ethernet RX-. Not in schedule Rev AB - proposed wire number, see O12."
+J2,2,ETH_RX_P,ETH,BUS,E-02,Panel-mount RJ-45 · pin 2 (orange),0.5,20,,orange,3-1447221-4,,—,Z2,0.5,Ethernet RX+. See O12.
+J2,3,ETH_TX_N,ETH,BUS,E-03,Panel-mount RJ-45 · pin 3 (white/green),0.5,20,,white/green,3-1447221-4,,—,Z2,0.5,Ethernet TX-. See O12.
+J2,4,ETH_TX_P,ETH,BUS,E-04,Panel-mount RJ-45 · pin 6 (green),0.5,20,,green,3-1447221-4,,—,Z2,0.5,Ethernet TX+. See O12.
+J2,5,SPARE_BMS_IM,SPARE,,,,,,,,cavity plug,,,,,
+J2,6,SPARE_BMS_IP,SPARE,,,,,,,,cavity plug,,,,,
+J2,7,SPARE_AOUT1,SPARE,,,,,,,,cavity plug,,,,,
+J2,8,SPARE_AOUT2,SPARE,,,,,,,,cavity plug,,,,,
+J2,9,SPARE_AGND,SPARE,,,,,,,,cavity plug,yes,,,,Analog ground spare - recommended home for S-53 stalk sensor ground (O1).
+J2,10,SPARE_TEMP1,SPARE,,,,,,,,cavity plug,yes,,,,
+J2,11,SPARE_TEMP2,SPARE,,,,,,,,cavity plug,,,,,
+J2,12,SPARE_TEMP3,SPARE,,,,,,,,cavity plug,,,,,
+J2,13,GEARSEL_LADDER,AIN,IN,S-52,OEM cruise stalk · ladder signal,0.5,20,,Brown,3-1447221-4,,—,Z2,0.5,"R / N / D as three resistances (Q43, SH-21). Dynam QSG p.5 lists J2-13 as Analog Temperature 4, a thermistor input read in degrees C - see O10; J2-20..23 (Ain3-6) are the spare voltage inputs."
+J2,14,AC_LPCO,DIN,IN,S-46,SW4001C trinary switch · LPCO,0.5,20,,Blue,3-1447221-4,,—,SEG-C,0.5,DIN-L 5. Thresholds open - Q19. Switch return not yet assigned - see O5.
+J2,15,AC_HPCO,DIN,IN,S-46,SW4001C trinary switch · HPCO,0.5,20,,Blue,3-1447221-4,,—,SEG-C,0.5,DIN-L 6. See O5.
+J2,16,AC_FAN_REQ,DIN,IN,S-47,SW4001C trinary switch · fan contact,0.5,20,,Blue,3-1447221-4,,—,SEG-C,0.5,DIN-L 7. Doubles as compressor health check. See O5.
+J2,17,HVAC_BLOWER_ON,DIN,IN,S-45,OEM HVAC harness · blower on,0.5,20,,Blue,3-1447221-4,yes,—,Z2,0.5,DIN-L 8. Interlocks K5 - never heat without airflow.
+J2,18,APPS_TRACK1,AIN,IN,S-40,Accelerator pedal · Track 1,0.5,20,,Brown,3-1447221-4,yes,—,Z2,0.5,
+J2,19,APPS_TRACK2,AIN,IN,S-41,Accelerator pedal · Track 2,0.5,20,,Brown,3-1447221-4,,—,Z2,0.5,
+J2,20,SPARE_AIN3,SPARE,,,,,,,,cavity plug,,,,,"Ain3, voltage input - candidate for the gear ladder S-52 if J2-13 does not suit (O10)."
+J2,21,SPARE_AIN4,SPARE,,,,,,,,cavity plug,,,,,
+J2,22,SPARE_AIN5,SPARE,,,,,,,,cavity plug,,,,,
+J2,23,SPARE_AIN6,SPARE,,,,,,,,cavity plug,,,,,
+J2,24,DNC_AIN7,NC,,,,,,,,cavity plug,,,,,DO NOT CONNECT (per ICD). Leave empty.
+J2,25,SPARE_AIN8,SPARE,,,,,,,,cavity plug,yes,,,,
+J2,26,SPARE_DINL9,SPARE,,,,,,,,cavity plug,yes,,,,
+J2,27,SPARE_DINL10,SPARE,,,,,,,,cavity plug,,,,,
+J2,28,AGND,AGND,GND,S-43,Accelerator pedal · Return,0.5,20,,Black / White,3-1447221-4,,—,Z2,0.5,Schedule also lands S-53 (stalk sensor ground) here - one cavity cannot take two crimps. See O1.
+J2,29,CAN1_H,CANH,BUS,C-01a,Tesla LDU · AMPSEAL pin 4 (CAN H),0.5,20,twisted pair,Yellow,3-1447221-4,,—,SEG-B,0.5 TP,"CAN1. Twisted with J2-30. Bus continues LDU 19/20 -> FDU 2/1 (reversed), 120 R at the FDU plug. The VCU+ end of every bus is terminated internally (QSG p.5) - one 120 R at the far end only."
+J2,30,CAN1_L,CANL,BUS,C-01a,Tesla LDU · AMPSEAL pin 5 (CAN L),0.5,20,twisted pair,Green,3-1447221-4,,—,SEG-B,0.5 TP,CAN1.
+J2,31,CAN2_H,CANH,BUS,C-02,Sonal BMS master (leader) · CAN H,0.5,20,twisted pair,Yellow,3-1447221-4,,—,SEG-A,0.5 TP,"CAN2. Also carries charger (C-04), IVT-S (C-06), IMD (C-07). BMS pins pending Q32."
+J2,32,CAN2_L,CANL,BUS,C-02,Sonal BMS master (leader) · CAN L,0.5,20,twisted pair,Green,3-1447221-4,,—,SEG-A,0.5 TP,CAN2.
+J2,33,CAN3_H,CANH,BUS,C-05,Instrument cluster · CAN H,0.5,20,twisted pair,Yellow,3-1447221-4,,—,Z2,0.5 TP,CAN3. 120 R at the binnacle.
+J2,34,CAN3_L,CANL,BUS,C-05,Instrument cluster · CAN L,0.5,20,twisted pair,Green,3-1447221-4,yes,—,Z2,0.5 TP,CAN3.
+J3,1,GND_LS,GND,GND,G-11,Chassis single point (Z4),1.25,16,,Black,3-1447221-3,yes,—,Z2,2.5 x3,"Schedule Rev AB says 2.5 x3 mm2 - this cavity takes 1.25 mm2 max (TE note 3). Crimp 1.25 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LS, one of three."
+J3,2,K3_COIL,HS,OUT (HS),S-10,K3 pre-charge relay · coil +,0.5,20,,Violet,3-1447221-4,,via L-11,SEG-A,0.5,HS 1.
+J3,3,K1_COIL,HS,OUT (HS),S-11,K1 GV200MA-1 · X1 (red),0.5,20,,Violet,3-1447221-4,,via L-11,SEG-A,0.5,"HS 2. 0.13 A hold, 3.6 A for 75 ms - above the 1.5 A per-output rating, see O11."
+J3,4,K2_COIL,HS,OUT (HS),S-12,K2 GV200MA-1 · X1 (red),0.5,20,,Violet,3-1447221-4,,via L-11,SEG-A,0.5,HS 3. K4 is commanded with this one. Same 3.6 A inrush - see O11.
+J3,5,LDU_KL15,HS,OUT (HS),L-13,Tesla LDU · AMPSEAL pin 1 (KL15_PWR),0.75,18,,Violet,3-1447221-3,,via L-11,SEG-B,1.0,"Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. HS 4. Switched 12 V - the VCU wakes the LDU."
+J3,6,VCU_HS_12V,PWR,PWR IN,L-11,Fuse box FB-2 (KL30),0.75,18,,Red,3-1447221-3,,15 A,Z2,2.5 x2,"Schedule Rev AB says 2.5 x2 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. VCU_HS_12V, one of two. Feeds every HS output."
+J3,7,VCU_HS_12V,PWR,PWR IN,L-11,Fuse box FB-2 (KL30),1.25,16,,Red,3-1447221-3,yes,15 A,Z2,2.5 x2,"Schedule Rev AB says 2.5 x2 mm2 - this cavity takes 1.25 mm2 max (TE note 3). Crimp 1.25 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. VCU_HS_12V, two of two."
+J3,8,GND_LS,GND,GND,G-11,Chassis single point (Z4),1.25,16,,Black,3-1447221-3,yes,—,Z2,2.5 x3,"Schedule Rev AB says 2.5 x3 mm2 - this cavity takes 1.25 mm2 max (TE note 3). Crimp 1.25 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LS, two of three."
+J3,9,GND_LS,GND,GND,G-11,Chassis single point (Z4),0.75,18,,Black,3-1447221-3,,—,Z2,2.5 x3,"Schedule Rev AB says 2.5 x3 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LS, three of three."
+J3,10,NC,NC,,,,,,,,cavity plug,,,,,No connection - leave empty.
+J3,11,FDU_KL15,HS,OUT (HS),L-15,Tesla FDU · MX150 pin 10 (KL15_PWR),0.75,18,,Violet,3-1447221-3,,via L-11,SEG-C,1.0,"Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. HS 5. Switched 12 V - the VCU wakes the FDU."
+J3,12,RLY_K10_RAD_FAN,HS,OUT (HS),S-16,Fuse box relay K10 · coil,0.5,20,,Violet,3-1447221-4,,—,Z2,0.5,HS 6. Radiator fan. Coil returns to ground in the box.
+J3,13,RLY_K11_COND_FAN,HS,OUT (HS),S-17,Fuse box relay K11 · coil,0.5,20,,Violet,3-1447221-4,yes,—,Z2,0.5,HS 7. Condenser fan.
+J3,14,K5_COIL_LS,LS,OUT (LS),S-14,K5 DCNHR40PF12 · A2 (-) via PTC thermostat,0.5,20,,Grey,3-1447221-4,yes,—,SEG-A,0.5,LS 1. Thermostat in series with the coil.
+J3,15,K6_COIL_LS,LS,OUT (LS),S-15,K6 DCNHR40PF12 · A2 (-),0.5,20,,Grey,3-1447221-4,,—,SEG-A,0.5,LS 2.
+J3,16,AC_COMP_STB,LS,OUT (LS),S-50,A/C compressor · Sumitomo 6189-1083 pin 2 (STB),0.5,20,,Grey,3-1447221-4,,—,SEG-C,0.5,LS 3. LOW = run.
+J3,17,RLY_K12_VAC_PUMP,LS,OUT (LS),S-18,Fuse box relay K12 · coil,0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,"LS 4. Vacuum pump. Coil fed +12 V in the box, VCU sinks it."
+J3,18,RLY_K13_PUMP1,LS,OUT (LS),S-19,Fuse box relay K13 · coil,0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,LS 5. Coolant pump 1 (LDU loop).
+J3,19,K4_COIL,HS,OUT (HS),S-13,K4 DCNHR40PF12 · A1 (+),0.5,20,,Violet,3-1447221-4,yes,via L-11,SEG-A,0.5,"HS 8. Closes with K2, not K1 - SH-12."
+J3,20,RLY_K14_PUMP2,LS,OUT (LS),S-20,Fuse box relay K14 · coil,0.5,20,,Grey,3-1447221-4,yes,—,Z2,0.5,LS 6. Coolant pump 2 (FDU loop).
+J3,21,RLY_K15_PUMP3,LS,OUT (LS),S-21,Fuse box relay K15 · coil,0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,LS 7. Coolant pump 3 (battery loop).
+J3,22,SPARE_LS8,SPARE,,,,,,,,cavity plug,,,,,
+J3,23,SPARE_LS9,SPARE,,,,,,,,cavity plug,,,,,
+J3,24,EPB_SWITCH_CMD,LS,OUT (LS),S-30,E-Stopp module · switch input,0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,LS 10. Parallels the billet button.
+J3,25,RLY_K18_BMS_IMD,LS,OUT (LS),S-28,Fuse box relay K18 · coil,0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,LS 11. BMS + IMD switched supply.
+J3,26,SPARE_LS12,SPARE,,,,,,,,cavity plug,yes,,,,

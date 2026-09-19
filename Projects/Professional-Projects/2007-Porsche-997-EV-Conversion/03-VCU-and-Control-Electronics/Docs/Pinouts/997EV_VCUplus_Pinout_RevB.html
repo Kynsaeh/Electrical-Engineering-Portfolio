@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VCU+ Harness Pin-out</title></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f5f7;--panel:#ffffff;--ink:#141a21;--muted:#5b6672;--line:#d3d9df;--accent:#1f4e9c;--accent-ink:#ffffff;--flag:#b3261e;--flag-bg:#fbeae8;--band:#e8edf2;--mono:"IBM Plex Mono",Consolas,monospace;--sans:"IBM Plex Sans",system-ui,Segoe UI,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--panel:#171d23;--ink:#e6ebef;--muted:#9aa6b1;--line:#2b343d;--accent:#7fb0ff;--accent-ink:#0f1418;--flag:#ff8a80;--flag-bg:#3a1f1d;--band:#1f272f}}
+:root[data-theme="dark"]{--bg:#0f1418;--panel:#171d23;--ink:#e6ebef;--muted:#9aa6b1;--line:#2b343d;--accent:#7fb0ff;--accent-ink:#0f1418;--flag:#ff8a80;--flag-bg:#3a1f1d;--band:#1f272f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px;margin:0;letter-spacing:-.01em}
+h3{font-size:15px;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);margin-bottom:22px}
+.meta b{color:var(--ink);font-weight:600}
+.conn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 16px;margin:18px 0;break-inside:avoid-page}
+.conn header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:4px}
+.conn header .pn{font-family:var(--mono);color:var(--muted)}
+.conn .role{color:var(--muted);margin:0 0 10px}
+.cavmap{width:100%;max-width:900px;height:auto;display:block;margin:6px auto 4px;color:var(--ink)}
+.mapnote{font-size:12px;color:var(--muted);text-align:center;margin:0 0 12px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:var(--band);font-weight:600;white-space:nowrap;position:sticky;top:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+td.m{font-family:var(--mono);white-space:nowrap}
+tr.empty td{color:var(--muted)}
+tr.nc td{color:var(--muted);font-style:italic}
+td.note{min-width:220px}
+.big::after{content:"\25CF";color:var(--accent);margin-left:4px;font-size:9px;vertical-align:middle}
+.flag{color:var(--flag);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:8px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%;border:1px solid var(--ink);display:inline-block}
+.open{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 16px 10px;break-inside:avoid-page}
+.open ol{padding-left:0;list-style:none;margin:0}
+.open li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.open li:last-child{border-bottom:0}
+.open .id{font-family:var(--mono);font-weight:700;color:var(--flag)}
+.open b{display:block;margin-bottom:2px}
+.parts td.m{white-space:normal}
+.small{font-size:12px;color:var(--muted)}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;color:#000;font-size:11px}
+  .wrap{max-width:none;padding:0}
+  .conn,.open{border:0;padding:0;page-break-after:always;break-after:page}
+  .cavmap{max-width:720px}
+  th{position:static}
+  table{font-size:10px}
+}
+</style>
+<div class="wrap">
+<h1>VCU+ Harness Pin-out — Rev B</h1>
+<p class="sub">Porsche 997 EV · TE Superseal 1.0 plugs J1 / J2 / J3 · one row per cavity, what goes in it and where the other end lands.</p>
+<div class="meta">
+<span><b>Net names</b> ICD Rev A (RapidHarness export, 2026-09-17)</span>
+<span><b>Wires, fuses, far ends</b> Wire Schedule Rev AB (2026-09-18)</span>
+<span><b>Cavity layout &amp; wire limits</b> TE dwg 2-1437285-3 rev P</span>
+<span><b>Pin functions, ratings, plugs</b> Dynam VCU+ Quick Start Guide (2026-04-16), Plugin Manual (2026-09-12)</span>
+<span><b>Contacts</b> te.com, 2026-09-18</span>
+<span><b>Sheet</b> 2026-09-18</span>
+</div>
+<p class="small">Maps are drawn as numbered on the TE drawing, latch at top, looking at the wire-entry face is <em>not</em> stated by TE — confirm the moulded numbers before inserting the first contact (O7). Cavity labels on the maps are wire numbers; print those on the wire at both ends. *Colours for signal wires are a Rev B proposal (the schedule leaves them blank); power red, ground black and HV orange are from the schedule.</p>
+<div class="legend"><span><i style="background:#d7332b"></i>PWR — Red</span><span><i style="background:#d7332b"></i>KL15 — Red / White</span><span><i style="background:#2b2b2b"></i>GND — Black</span><span><i style="background:#6b6b6b"></i>AGND — Black / White</span><span><i style="background:#7a3fb5"></i>HS — Violet</span><span><i style="background:#8d949c"></i>LS — Grey</span><span><i style="background:#2a63c9"></i>DIN — Blue</span><span><i style="background:#8a5a2b"></i>AIN — Brown</span><span><i style="background:#e9e9e9"></i>REF — White</span><span><i style="background:#e8c21c"></i>CANH — Yellow</span><span><i style="background:#2f9e44"></i>CANL — Green</span><span><i style="background:#e26aa5"></i>HVIL — Pink</span><span><i style="background:#c9a66b"></i>PILOT — Tan</span><span><i style="background:#a37bd1"></i>PWM — Violet / White</span><span><i style="background:#3aa6a0"></i>ETH — per T568B</span><span><i style="background:none;border-width:3px"></i>thick ring = outer column, accepts 1.25 mm²</span><span><i style="background:url(#hatch);background:repeating-linear-gradient(45deg,#999 0 1px,transparent 1px 4px)"></i>NC / DNC</span></div>
+<section class="conn">
+<header><h2>J1</h2><span class="pn">TE 4-1437290-1 · Superseal 1.0 · 34-way · 4-row · key 2 · socket contacts</span><span class="small">15 of 34 cavities wired</span></header>
+<p class="role">Logic supply, digital inputs, pilots, HVIL, pedal reference</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 818 360" class="cavmap" role="img" aria-label="J1 cavity map, view as numbered on TE drawing 2-1437285-3, latch at top"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#999" stroke-width="2"/></pattern></defs><rect x="8" y="30" width="802" height="322" rx="14" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="379" y="18" width="60" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="409" y="13" text-anchor="middle" font-size="9" fill="currentColor" letter-spacing="1">LATCH</text><circle cx="57" cy="63" r="17" fill="#a37bd1" stroke="currentColor" stroke-width="3.2"/><text x="57" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><text x="57" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-51</text><circle cx="145" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="145" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">2</text><circle cx="233" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="233" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">3</text><circle cx="321" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="321" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">4</text><circle cx="409" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="409" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">5</text><circle cx="497" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="497" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">6</text><circle cx="585" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="585" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">7</text><circle cx="673" cy="63" r="17" fill="#c9a66b" stroke="currentColor" stroke-width="1.2"/><text x="673" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">8</text><text x="673" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-26</text><circle cx="761" cy="63" r="17" fill="#c9a66b" stroke="currentColor" stroke-width="3.2"/><text x="761" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">9</text><text x="761" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-27</text><circle cx="101" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="101" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">10</text><circle cx="189" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="189" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">11</text><circle cx="277" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="277" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">12</text><circle cx="365" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="365" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">13</text><circle cx="453" cy="145" r="17" fill="#2b2b2b" stroke="currentColor" stroke-width="1.2"/><text x="453" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">14</text><text x="453" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">G-10</text><circle cx="541" cy="145" r="17" fill="#2b2b2b" stroke="currentColor" stroke-width="1.2"/><text x="541" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">15</text><text x="541" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">G-10</text><circle cx="629" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="629" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">16</text><circle cx="717" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="717" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">17</text><circle cx="101" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="101" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">18</text><circle cx="189" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="189" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">19</text><circle cx="277" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="277" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">20</text><circle cx="365" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="365" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">21</text><circle cx="453" cy="227" r="17" fill="#2a63c9" stroke="currentColor" stroke-width="1.2"/><text x="453" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">22</text><text x="453" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-44b</text><circle cx="541" cy="227" r="17" fill="#2a63c9" stroke="currentColor" stroke-width="1.2"/><text x="541" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">23</text><text x="541" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-49</text><circle cx="629" cy="227" r="17" fill="#2a63c9" stroke="currentColor" stroke-width="1.2"/><text x="629" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">24</text><text x="629" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-54</text><circle cx="717" cy="227" r="17" fill="#2a63c9" stroke="currentColor" stroke-width="3.2"/><text x="717" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">25</text><text x="717" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-31</text><circle cx="57" cy="309" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="57" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">26</text><circle cx="145" cy="309" r="17" fill="#d7332b" stroke="currentColor" stroke-width="1.2"/><text x="145" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">27</text><text x="145" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-01</text><circle cx="233" cy="309" r="17" fill="#e9e9e9" stroke="currentColor" stroke-width="1.2"/><text x="233" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">28</text><text x="233" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-42</text><circle cx="321" cy="309" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="321" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">29</text><circle cx="409" cy="309" r="17" fill="#e26aa5" stroke="currentColor" stroke-width="1.2"/><text x="409" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">30</text><text x="409" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-60</text><circle cx="497" cy="309" r="17" fill="#e26aa5" stroke="currentColor" stroke-width="1.2"/><text x="497" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">31</text><text x="497" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-61</text><circle cx="585" cy="309" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="585" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">32</text><circle cx="673" cy="309" r="17" fill="#2b2b2b" stroke="currentColor" stroke-width="1.2"/><text x="673" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">33</text><text x="673" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">G-10</text><circle cx="761" cy="309" r="17" fill="#d7332b" stroke="currentColor" stroke-width="3.2"/><text x="761" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">34</text><text x="761" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">L-10</text></svg>
+<p class="mapnote">Cavity numbers per TE drawing sheet 3. Thick ring = outer column (1.25 mm² / insulation 2.0–2.2 mm OK); all others 0.5–0.85 mm², insulation 1.6–1.9 mm.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Cav</th><th>Net (ICD)</th><th>Wire</th><th>Dir</th><th>Far end — component · pin</th><th>Wire at pin</th><th>Colour*</th><th>Contact</th><th>Fuse</th><th>Notes</th></tr></thead>
+<tbody><tr class="">
+<td class="n big">1</td>
+<td class="m">AC_COMP_PWM</td>
+<td class="m">S-51</td>
+<td>OUT</td>
+<td>A/C compressor · Sumitomo 6189-1083 pin 3 (PWM)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Violet / White</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">400 Hz, 0 % = 2000 rpm.</td>
+</tr>
+<tr class="empty">
+<td class="n">2</td>
+<td class="m">SPARE_PWM2</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">3</td>
+<td class="m">SPARE_PWM3</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">4</td>
+<td class="m">SPARE_PWM4</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">5</td>
+<td class="m">SPARE_PWM5</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">6</td>
+<td class="m">SPARE_PWM6</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">7</td>
+<td class="m">SPARE_PWM7</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="">
+<td class="n">8</td>
+<td class="m">J1772_PP</td>
+<td class="m">S-26</td>
+<td>IN</td>
+<td>J1772 inlet · PP</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Tan</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">Proximity pilot. No lock motor; latch is the unplug protection.</td>
+</tr>
+<tr class="">
+<td class="n big">9</td>
+<td class="m">J1772_CP</td>
+<td class="m">S-27</td>
+<td>IN</td>
+<td>J1772 inlet · CP</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Tan</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">Control pilot, 1 kHz PWM.</td>
+</tr>
+<tr class="empty">
+<td class="n big">10</td>
+<td class="m">SPARE_AGND</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">11</td>
+<td class="m">SPARE_AGND</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">12</td>
+<td class="m">SPARE_SENT1</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">13</td>
+<td class="m">SPARE_SENT2</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="">
+<td class="n">14</td>
+<td class="m">GND_PWR</td>
+<td class="m">G-10</td>
+<td>GND</td>
+<td>Chassis single point (Z4)</td>
+<td class="m">0.75 mm² · 18 AWG</td>
+<td>Black</td>
+<td class="m">3-1447221-3</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_PWR pair with J1-15.</td>
+</tr>
+<tr class="">
+<td class="n">15</td>
+<td class="m">GND_PWR</td>
+<td class="m">G-10</td>
+<td>GND</td>
+<td>Chassis single point (Z4)</td>
+<td class="m">0.75 mm² · 18 AWG</td>
+<td>Black</td>
+<td class="m">3-1447221-3</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_PWR pair with J1-14.</td>
+</tr>
+<tr class="empty">
+<td class="n">16</td>
+<td class="m">SPARE_5V_B_150MA</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n big">17</td>
+<td class="m">SPARE_12V_OUT</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n big">18</td>
+<td class="m">SPARE_DINL1</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note">DINL1 (switch-to-ground input). Home for S-24 IMD fault latch if GFM OUT1 pulls to ground - O2.</td>
+</tr>
+<tr class="empty">
+<td class="n">19</td>
+<td class="m">SPARE_DINL2</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">20</td>
+<td class="m">SPARE_DINL3</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">21</td>
+<td class="m">SPARE_DINL4</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="">
+<td class="n">22</td>
+<td class="m">K5_TAP</td>
+<td class="m">S-44b</td>
+<td>IN</td>
+<td>K5 DCNHR40PF12 · coil side of the PTC thermostat (tap)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Blue</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">DIN-H 1. Observation only; thermostat is already in series with the K5 coil. Candidate to free for S-24 - see O2.</td>
+</tr>
+<tr class="">
+<td class="n">23</td>
+<td class="m">BMS_EMG</td>
+<td class="m">S-49</td>
+<td>IN</td>
+<td>Sonal BMS master (leader) · EMG output</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Blue</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">DIN-H 2. Leader only. Fail-safe: energised = healthy, drops on fault or loss of power.</td>
+</tr>
+<tr class="">
+<td class="n">24</td>
+<td class="m">PARK_SW</td>
+<td class="m">S-54</td>
+<td>IN</td>
+<td>Park button contact (OEM cruise stalk)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Blue</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">DIN-H 3. Own wire, deliberately off the gear ladder.</td>
+</tr>
+<tr class="">
+<td class="n big">25</td>
+<td class="m">EPB_ENGAGED_FB</td>
+<td class="m">S-31</td>
+<td>IN</td>
+<td>E-Stopp module · Indicator</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Blue</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">DIN-H 4. Parking-brake engaged feedback.</td>
+</tr>
+<tr class="empty">
+<td class="n big">26</td>
+<td class="m">SPARE_DINH5</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note">DINH5 (switch-to-12 V input). Home for S-24 IMD fault latch if GFM OUT1 sources 12 V - O2.</td>
+</tr>
+<tr class="">
+<td class="n">27</td>
+<td class="m">KL15_WAKE</td>
+<td class="m">S-01</td>
+<td>IN</td>
+<td>Ignition switch KL15 via fuse box FB-3</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Red / White</td>
+<td class="m">3-1447221-4</td>
+<td class="m">5 A</td>
+<td class="note">Wake-up.</td>
+</tr>
+<tr class="">
+<td class="n">28</td>
+<td class="m">APPS_5V_A</td>
+<td class="m">S-42</td>
+<td>OUT</td>
+<td>Accelerator pedal · Supply</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>White</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">+5 V A feeds BOTH pedal tracks (Dynam QSG p.11 reference wiring). 5V_B not needed - O4 closed.</td>
+</tr>
+<tr class="empty">
+<td class="n">29</td>
+<td class="m">SPARE_5V_B</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note">+5VDC B. Not needed: Dynam feeds both pedal tracks from 5V A (O4 closed).</td>
+</tr>
+<tr class="">
+<td class="n">30</td>
+<td class="m">HVIL_OUT</td>
+<td class="m">S-60</td>
+<td>LOOP</td>
+<td>CD-LWK02 charger · Molex 4C</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Pink</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">HVIL out.</td>
+</tr>
+<tr class="">
+<td class="n">31</td>
+<td class="m">HVIL_RTN</td>
+<td class="m">S-61</td>
+<td>LOOP</td>
+<td>CD-LWK02 charger · Molex 4D</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Pink</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">HVIL return.</td>
+</tr>
+<tr class="empty">
+<td class="n">32</td>
+<td class="m">SPARE_5V_A_150MA</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="">
+<td class="n">33</td>
+<td class="m">GND_LOGIC</td>
+<td class="m">G-10</td>
+<td>GND</td>
+<td>Chassis single point (Z4)</td>
+<td class="m">0.75 mm² · 18 AWG</td>
+<td>Black</td>
+<td class="m">3-1447221-3</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LOGIC.</td>
+</tr>
+<tr class="">
+<td class="n big">34</td>
+<td class="m">VCU_LOGIC_12V</td>
+<td class="m">L-10</td>
+<td>PWR IN</td>
+<td>Fuse box FB-1 (KL30)</td>
+<td class="m">1.0 mm² · 18-17 AWG</td>
+<td>Red</td>
+<td class="m">3-1447221-3</td>
+<td class="m">5 A</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 1.0 mm2 - this cavity takes 1.25 mm2 max (TE note 3). Crimp 1.0 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. Permanent, so an EVSE plug-in can wake the car.</td>
+</tr></tbody></table></div>
+</section>
+<section class="conn">
+<header><h2>J2</h2><span class="pn">TE 4-1437290-0 · Superseal 1.0 · 34-way · 4-row · key 1 · socket contacts</span><span class="small">18 of 34 cavities wired</span></header>
+<p class="role">Analog inputs, CAN 1 / 2 / 3 (terminated inside the VCU+), Ethernet for calibration</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 818 360" class="cavmap" role="img" aria-label="J2 cavity map, view as numbered on TE drawing 2-1437285-3, latch at top"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#999" stroke-width="2"/></pattern></defs><rect x="8" y="30" width="802" height="322" rx="14" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="379" y="18" width="60" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="409" y="13" text-anchor="middle" font-size="9" fill="currentColor" letter-spacing="1">LATCH</text><circle cx="57" cy="63" r="17" fill="#3aa6a0" stroke="currentColor" stroke-width="3.2"/><text x="57" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><text x="57" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">E-01</text><circle cx="145" cy="63" r="17" fill="#3aa6a0" stroke="currentColor" stroke-width="1.2"/><text x="145" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text><text x="145" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">E-02</text><circle cx="233" cy="63" r="17" fill="#3aa6a0" stroke="currentColor" stroke-width="1.2"/><text x="233" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text><text x="233" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">E-03</text><circle cx="321" cy="63" r="17" fill="#3aa6a0" stroke="currentColor" stroke-width="1.2"/><text x="321" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text><text x="321" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">E-04</text><circle cx="409" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="409" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">5</text><circle cx="497" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="497" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">6</text><circle cx="585" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="585" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">7</text><circle cx="673" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="673" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">8</text><circle cx="761" cy="63" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="761" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">9</text><circle cx="101" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="101" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">10</text><circle cx="189" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="189" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">11</text><circle cx="277" cy="145" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="277" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">12</text><circle cx="365" cy="145" r="17" fill="#8a5a2b" stroke="currentColor" stroke-width="1.2"/><text x="365" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">13</text><text x="365" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-52</text><circle cx="453" cy="145" r="17" fill="#2a63c9" stroke="currentColor" stroke-width="1.2"/><text x="453" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">14</text><text x="453" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-46</text><circle cx="541" cy="145" r="17" fill="#2a63c9" stroke="currentColor" stroke-width="1.2"/><text x="541" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">15</text><text x="541" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-46</text><circle cx="629" cy="145" r="17" fill="#2a63c9" stroke="currentColor" stroke-width="1.2"/><text x="629" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">16</text><text x="629" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-47</text><circle cx="717" cy="145" r="17" fill="#2a63c9" stroke="currentColor" stroke-width="3.2"/><text x="717" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">17</text><text x="717" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-45</text><circle cx="101" cy="227" r="17" fill="#8a5a2b" stroke="currentColor" stroke-width="3.2"/><text x="101" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">18</text><text x="101" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-40</text><circle cx="189" cy="227" r="17" fill="#8a5a2b" stroke="currentColor" stroke-width="1.2"/><text x="189" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">19</text><text x="189" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-41</text><circle cx="277" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="277" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">20</text><circle cx="365" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="365" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">21</text><circle cx="453" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="453" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">22</text><circle cx="541" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="541" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">23</text><circle cx="629" cy="227" r="17" fill="url(#hatch)" stroke="currentColor" stroke-width="1.2"/><text x="629" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">24</text><text x="629" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">DNC</text><circle cx="717" cy="227" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="717" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">25</text><circle cx="57" cy="309" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="57" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">26</text><circle cx="145" cy="309" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="145" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">27</text><circle cx="233" cy="309" r="17" fill="#6b6b6b" stroke="currentColor" stroke-width="1.2"/><text x="233" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">28</text><text x="233" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-43</text><circle cx="321" cy="309" r="17" fill="#e8c21c" stroke="currentColor" stroke-width="1.2"/><text x="321" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">29</text><text x="321" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">C-01a</text><circle cx="409" cy="309" r="17" fill="#2f9e44" stroke="currentColor" stroke-width="1.2"/><text x="409" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">30</text><text x="409" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">C-01a</text><circle cx="497" cy="309" r="17" fill="#e8c21c" stroke="currentColor" stroke-width="1.2"/><text x="497" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">31</text><text x="497" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">C-02</text><circle cx="585" cy="309" r="17" fill="#2f9e44" stroke="currentColor" stroke-width="1.2"/><text x="585" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">32</text><text x="585" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">C-02</text><circle cx="673" cy="309" r="17" fill="#e8c21c" stroke="currentColor" stroke-width="1.2"/><text x="673" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">33</text><text x="673" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">C-05</text><circle cx="761" cy="309" r="17" fill="#2f9e44" stroke="currentColor" stroke-width="3.2"/><text x="761" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">34</text><text x="761" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">C-05</text></svg>
+<p class="mapnote">Cavity numbers per TE drawing sheet 3. Thick ring = outer column (1.25 mm² / insulation 2.0–2.2 mm OK); all others 0.5–0.85 mm², insulation 1.6–1.9 mm.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Cav</th><th>Net (ICD)</th><th>Wire</th><th>Dir</th><th>Far end — component · pin</th><th>Wire at pin</th><th>Colour*</th><th>Contact</th><th>Fuse</th><th>Notes</th></tr></thead>
+<tbody><tr class="">
+<td class="n big">1</td>
+<td class="m">ETH_RX_N</td>
+<td class="m">E-01</td>
+<td>BUS</td>
+<td>Panel-mount RJ-45 · pin 1 (white/orange)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>white/orange</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Ethernet RX-. Not in schedule Rev AB - proposed wire number, see O12.</td>
+</tr>
+<tr class="">
+<td class="n">2</td>
+<td class="m">ETH_RX_P</td>
+<td class="m">E-02</td>
+<td>BUS</td>
+<td>Panel-mount RJ-45 · pin 2 (orange)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>orange</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Ethernet RX+. See O12.</td>
+</tr>
+<tr class="">
+<td class="n">3</td>
+<td class="m">ETH_TX_N</td>
+<td class="m">E-03</td>
+<td>BUS</td>
+<td>Panel-mount RJ-45 · pin 3 (white/green)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>white/green</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Ethernet TX-. See O12.</td>
+</tr>
+<tr class="">
+<td class="n">4</td>
+<td class="m">ETH_TX_P</td>
+<td class="m">E-04</td>
+<td>BUS</td>
+<td>Panel-mount RJ-45 · pin 6 (green)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>green</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Ethernet TX+. See O12.</td>
+</tr>
+<tr class="empty">
+<td class="n">5</td>
+<td class="m">SPARE_BMS_IM</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">6</td>
+<td class="m">SPARE_BMS_IP</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">7</td>
+<td class="m">SPARE_AOUT1</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">8</td>
+<td class="m">SPARE_AOUT2</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n big">9</td>
+<td class="m">SPARE_AGND</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note">Analog ground spare - recommended home for S-53 stalk sensor ground (O1).</td>
+</tr>
+<tr class="empty">
+<td class="n big">10</td>
+<td class="m">SPARE_TEMP1</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">11</td>
+<td class="m">SPARE_TEMP2</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">12</td>
+<td class="m">SPARE_TEMP3</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="">
+<td class="n">13</td>
+<td class="m">GEARSEL_LADDER</td>
+<td class="m">S-52</td>
+<td>IN</td>
+<td>OEM cruise stalk · ladder signal</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Brown</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>R / N / D as three resistances (Q43, SH-21). Dynam QSG p.5 lists J2-13 as Analog Temperature 4, a thermistor input read in degrees C - see O10; J2-20..23 (Ain3-6) are the spare voltage inputs.</td>
+</tr>
+<tr class="">
+<td class="n">14</td>
+<td class="m">AC_LPCO</td>
+<td class="m">S-46</td>
+<td>IN</td>
+<td>SW4001C trinary switch · LPCO</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Blue</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">DIN-L 5. Thresholds open - Q19. Switch return not yet assigned - see O5.</td>
+</tr>
+<tr class="">
+<td class="n">15</td>
+<td class="m">AC_HPCO</td>
+<td class="m">S-46</td>
+<td>IN</td>
+<td>SW4001C trinary switch · HPCO</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Blue</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">DIN-L 6. See O5.</td>
+</tr>
+<tr class="">
+<td class="n">16</td>
+<td class="m">AC_FAN_REQ</td>
+<td class="m">S-47</td>
+<td>IN</td>
+<td>SW4001C trinary switch · fan contact</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Blue</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">DIN-L 7. Doubles as compressor health check. See O5.</td>
+</tr>
+<tr class="">
+<td class="n big">17</td>
+<td class="m">HVAC_BLOWER_ON</td>
+<td class="m">S-45</td>
+<td>IN</td>
+<td>OEM HVAC harness · blower on</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Blue</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">DIN-L 8. Interlocks K5 - never heat without airflow.</td>
+</tr>
+<tr class="">
+<td class="n big">18</td>
+<td class="m">APPS_TRACK1</td>
+<td class="m">S-40</td>
+<td>IN</td>
+<td>Accelerator pedal · Track 1</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Brown</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note"></td>
+</tr>
+<tr class="">
+<td class="n">19</td>
+<td class="m">APPS_TRACK2</td>
+<td class="m">S-41</td>
+<td>IN</td>
+<td>Accelerator pedal · Track 2</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Brown</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">20</td>
+<td class="m">SPARE_AIN3</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"><span class="flag">⚑ </span>Ain3, voltage input - candidate for the gear ladder S-52 if J2-13 does not suit (O10).</td>
+</tr>
+<tr class="empty">
+<td class="n">21</td>
+<td class="m">SPARE_AIN4</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">22</td>
+<td class="m">SPARE_AIN5</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">23</td>
+<td class="m">SPARE_AIN6</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="nc">
+<td class="n">24</td>
+<td class="m">DNC_AIN7</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m"></td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note">DO NOT CONNECT (per ICD). Leave empty.</td>
+</tr>
+<tr class="empty">
+<td class="n big">25</td>
+<td class="m">SPARE_AIN8</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n big">26</td>
+<td class="m">SPARE_DINL9</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">27</td>
+<td class="m">SPARE_DINL10</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="">
+<td class="n">28</td>
+<td class="m">AGND</td>
+<td class="m">S-43</td>
+<td>GND</td>
+<td>Accelerator pedal · Return</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Black / White</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Schedule also lands S-53 (stalk sensor ground) here - one cavity cannot take two crimps. See O1.</td>
+</tr>
+<tr class="">
+<td class="n">29</td>
+<td class="m">CAN1_H</td>
+<td class="m">C-01a</td>
+<td>BUS</td>
+<td>Tesla LDU · AMPSEAL pin 4 (CAN H)</td>
+<td class="m">0.5 mm² · 20 AWG · TP</td>
+<td>Yellow</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">CAN1. Twisted with J2-30. Bus continues LDU 19/20 -&gt; FDU 2/1 (reversed), 120 R at the FDU plug. The VCU+ end of every bus is terminated internally (QSG p.5) - one 120 R at the far end only.</td>
+</tr>
+<tr class="">
+<td class="n">30</td>
+<td class="m">CAN1_L</td>
+<td class="m">C-01a</td>
+<td>BUS</td>
+<td>Tesla LDU · AMPSEAL pin 5 (CAN L)</td>
+<td class="m">0.5 mm² · 20 AWG · TP</td>
+<td>Green</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">CAN1.</td>
+</tr>
+<tr class="">
+<td class="n">31</td>
+<td class="m">CAN2_H</td>
+<td class="m">C-02</td>
+<td>BUS</td>
+<td>Sonal BMS master (leader) · CAN H</td>
+<td class="m">0.5 mm² · 20 AWG · TP</td>
+<td>Yellow</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">CAN2. Also carries charger (C-04), IVT-S (C-06), IMD (C-07). BMS pins pending Q32.</td>
+</tr>
+<tr class="">
+<td class="n">32</td>
+<td class="m">CAN2_L</td>
+<td class="m">C-02</td>
+<td>BUS</td>
+<td>Sonal BMS master (leader) · CAN L</td>
+<td class="m">0.5 mm² · 20 AWG · TP</td>
+<td>Green</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">CAN2.</td>
+</tr>
+<tr class="">
+<td class="n">33</td>
+<td class="m">CAN3_H</td>
+<td class="m">C-05</td>
+<td>BUS</td>
+<td>Instrument cluster · CAN H</td>
+<td class="m">0.5 mm² · 20 AWG · TP</td>
+<td>Yellow</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">CAN3. 120 R at the binnacle.</td>
+</tr>
+<tr class="">
+<td class="n big">34</td>
+<td class="m">CAN3_L</td>
+<td class="m">C-05</td>
+<td>BUS</td>
+<td>Instrument cluster · CAN L</td>
+<td class="m">0.5 mm² · 20 AWG · TP</td>
+<td>Green</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">CAN3.</td>
+</tr></tbody></table></div>
+</section>
+<section class="conn">
+<header><h2>J3</h2><span class="pn">TE 3-1437290-7 · Superseal 1.0 · 26-way · 4-row · key 1 · socket contacts</span><span class="small">22 of 26 cavities wired</span></header>
+<p class="role">High-side and low-side outputs (1.5 A max each), output supply and returns</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 642 360" class="cavmap" role="img" aria-label="J3 cavity map, view as numbered on TE drawing 2-1437285-3, latch at top"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#999" stroke-width="2"/></pattern></defs><rect x="8" y="30" width="626" height="322" rx="14" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="291" y="18" width="60" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="321" y="13" text-anchor="middle" font-size="9" fill="currentColor" letter-spacing="1">LATCH</text><circle cx="57" cy="63" r="17" fill="#2b2b2b" stroke="currentColor" stroke-width="3.2"/><text x="57" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text><text x="57" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">G-11</text><circle cx="145" cy="63" r="17" fill="#7a3fb5" stroke="currentColor" stroke-width="1.2"/><text x="145" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text><text x="145" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-10</text><circle cx="233" cy="63" r="17" fill="#7a3fb5" stroke="currentColor" stroke-width="1.2"/><text x="233" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text><text x="233" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-11</text><circle cx="321" cy="63" r="17" fill="#7a3fb5" stroke="currentColor" stroke-width="1.2"/><text x="321" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text><text x="321" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-12</text><circle cx="409" cy="63" r="17" fill="#7a3fb5" stroke="currentColor" stroke-width="1.2"/><text x="409" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text><text x="409" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">L-13</text><circle cx="497" cy="63" r="17" fill="#d7332b" stroke="currentColor" stroke-width="1.2"/><text x="497" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">6</text><text x="497" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">L-11</text><circle cx="585" cy="63" r="17" fill="#d7332b" stroke="currentColor" stroke-width="3.2"/><text x="585" y="67.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">7</text><text x="585" y="92" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">L-11</text><circle cx="101" cy="145" r="17" fill="#2b2b2b" stroke="currentColor" stroke-width="3.2"/><text x="101" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">8</text><text x="101" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">G-11</text><circle cx="189" cy="145" r="17" fill="#2b2b2b" stroke="currentColor" stroke-width="1.2"/><text x="189" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">9</text><text x="189" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">G-11</text><circle cx="277" cy="145" r="17" fill="url(#hatch)" stroke="currentColor" stroke-width="1.2"/><text x="277" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">10</text><text x="277" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">NC</text><circle cx="365" cy="145" r="17" fill="#7a3fb5" stroke="currentColor" stroke-width="1.2"/><text x="365" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">11</text><text x="365" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">L-15</text><circle cx="453" cy="145" r="17" fill="#7a3fb5" stroke="currentColor" stroke-width="1.2"/><text x="453" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">12</text><text x="453" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-16</text><circle cx="541" cy="145" r="17" fill="#7a3fb5" stroke="currentColor" stroke-width="3.2"/><text x="541" y="149.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">13</text><text x="541" y="174" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-17</text><circle cx="101" cy="227" r="17" fill="#8d949c" stroke="currentColor" stroke-width="3.2"/><text x="101" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">14</text><text x="101" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-14</text><circle cx="189" cy="227" r="17" fill="#8d949c" stroke="currentColor" stroke-width="1.2"/><text x="189" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">15</text><text x="189" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-15</text><circle cx="277" cy="227" r="17" fill="#8d949c" stroke="currentColor" stroke-width="1.2"/><text x="277" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">16</text><text x="277" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-50</text><circle cx="365" cy="227" r="17" fill="#8d949c" stroke="currentColor" stroke-width="1.2"/><text x="365" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">17</text><text x="365" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-18</text><circle cx="453" cy="227" r="17" fill="#8d949c" stroke="currentColor" stroke-width="1.2"/><text x="453" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">18</text><text x="453" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-19</text><circle cx="541" cy="227" r="17" fill="#7a3fb5" stroke="currentColor" stroke-width="3.2"/><text x="541" y="231.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">19</text><text x="541" y="256" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-13</text><circle cx="57" cy="309" r="17" fill="#8d949c" stroke="currentColor" stroke-width="3.2"/><text x="57" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">20</text><text x="57" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-20</text><circle cx="145" cy="309" r="17" fill="#8d949c" stroke="currentColor" stroke-width="1.2"/><text x="145" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">21</text><text x="145" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-21</text><circle cx="233" cy="309" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="233" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">22</text><circle cx="321" cy="309" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="321" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">23</text><circle cx="409" cy="309" r="17" fill="#8d949c" stroke="currentColor" stroke-width="1.2"/><text x="409" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">24</text><text x="409" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-30</text><circle cx="497" cy="309" r="17" fill="#8d949c" stroke="currentColor" stroke-width="1.2"/><text x="497" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">25</text><text x="497" y="338" text-anchor="middle" font-size="9.5" font-family="var(--mono)" fill="currentColor">S-28</text><circle cx="585" cy="309" r="17" fill="none" stroke="currentColor" stroke-width="3.2"/><text x="585" y="313.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">26</text></svg>
+<p class="mapnote">Cavity numbers per TE drawing sheet 4. Thick ring = outer column (1.25 mm² / insulation 2.0–2.2 mm OK); all others 0.5–0.85 mm², insulation 1.6–1.9 mm.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Cav</th><th>Net (ICD)</th><th>Wire</th><th>Dir</th><th>Far end — component · pin</th><th>Wire at pin</th><th>Colour*</th><th>Contact</th><th>Fuse</th><th>Notes</th></tr></thead>
+<tbody><tr class="">
+<td class="n big">1</td>
+<td class="m">GND_LS</td>
+<td class="m">G-11</td>
+<td>GND</td>
+<td>Chassis single point (Z4)</td>
+<td class="m">1.25 mm² · 16 AWG</td>
+<td>Black</td>
+<td class="m">3-1447221-3</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 2.5 x3 mm2 - this cavity takes 1.25 mm2 max (TE note 3). Crimp 1.25 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LS, one of three.</td>
+</tr>
+<tr class="">
+<td class="n">2</td>
+<td class="m">K3_COIL</td>
+<td class="m">S-10</td>
+<td>OUT (HS)</td>
+<td>K3 pre-charge relay · coil +</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Violet</td>
+<td class="m">3-1447221-4</td>
+<td class="m">via L-11</td>
+<td class="note">HS 1.</td>
+</tr>
+<tr class="">
+<td class="n">3</td>
+<td class="m">K1_COIL</td>
+<td class="m">S-11</td>
+<td>OUT (HS)</td>
+<td>K1 GV200MA-1 · X1 (red)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Violet</td>
+<td class="m">3-1447221-4</td>
+<td class="m">via L-11</td>
+<td class="note"><span class="flag">⚑ </span>HS 2. 0.13 A hold, 3.6 A for 75 ms - above the 1.5 A per-output rating, see O11.</td>
+</tr>
+<tr class="">
+<td class="n">4</td>
+<td class="m">K2_COIL</td>
+<td class="m">S-12</td>
+<td>OUT (HS)</td>
+<td>K2 GV200MA-1 · X1 (red)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Violet</td>
+<td class="m">3-1447221-4</td>
+<td class="m">via L-11</td>
+<td class="note"><span class="flag">⚑ </span>HS 3. K4 is commanded with this one. Same 3.6 A inrush - see O11.</td>
+</tr>
+<tr class="">
+<td class="n">5</td>
+<td class="m">LDU_KL15</td>
+<td class="m">L-13</td>
+<td>OUT (HS)</td>
+<td>Tesla LDU · AMPSEAL pin 1 (KL15_PWR)</td>
+<td class="m">0.75 mm² · 18 AWG</td>
+<td>Violet</td>
+<td class="m">3-1447221-3</td>
+<td class="m">via L-11</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. HS 4. Switched 12 V - the VCU wakes the LDU.</td>
+</tr>
+<tr class="">
+<td class="n">6</td>
+<td class="m">VCU_HS_12V</td>
+<td class="m">L-11</td>
+<td>PWR IN</td>
+<td>Fuse box FB-2 (KL30)</td>
+<td class="m">0.75 mm² · 18 AWG</td>
+<td>Red</td>
+<td class="m">3-1447221-3</td>
+<td class="m">15 A</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 2.5 x2 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. VCU_HS_12V, one of two. Feeds every HS output.</td>
+</tr>
+<tr class="">
+<td class="n big">7</td>
+<td class="m">VCU_HS_12V</td>
+<td class="m">L-11</td>
+<td>PWR IN</td>
+<td>Fuse box FB-2 (KL30)</td>
+<td class="m">1.25 mm² · 16 AWG</td>
+<td>Red</td>
+<td class="m">3-1447221-3</td>
+<td class="m">15 A</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 2.5 x2 mm2 - this cavity takes 1.25 mm2 max (TE note 3). Crimp 1.25 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. VCU_HS_12V, two of two.</td>
+</tr>
+<tr class="">
+<td class="n big">8</td>
+<td class="m">GND_LS</td>
+<td class="m">G-11</td>
+<td>GND</td>
+<td>Chassis single point (Z4)</td>
+<td class="m">1.25 mm² · 16 AWG</td>
+<td>Black</td>
+<td class="m">3-1447221-3</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 2.5 x3 mm2 - this cavity takes 1.25 mm2 max (TE note 3). Crimp 1.25 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LS, two of three.</td>
+</tr>
+<tr class="">
+<td class="n">9</td>
+<td class="m">GND_LS</td>
+<td class="m">G-11</td>
+<td>GND</td>
+<td>Chassis single point (Z4)</td>
+<td class="m">0.75 mm² · 18 AWG</td>
+<td>Black</td>
+<td class="m">3-1447221-3</td>
+<td class="m">—</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 2.5 x3 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LS, three of three.</td>
+</tr>
+<tr class="nc">
+<td class="n">10</td>
+<td class="m">NC</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m"></td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note">No connection - leave empty.</td>
+</tr>
+<tr class="">
+<td class="n">11</td>
+<td class="m">FDU_KL15</td>
+<td class="m">L-15</td>
+<td>OUT (HS)</td>
+<td>Tesla FDU · MX150 pin 10 (KL15_PWR)</td>
+<td class="m">0.75 mm² · 18 AWG</td>
+<td>Violet</td>
+<td class="m">3-1447221-3</td>
+<td class="m">via L-11</td>
+<td class="note"><span class="flag">⚑ </span>Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. HS 5. Switched 12 V - the VCU wakes the FDU.</td>
+</tr>
+<tr class="">
+<td class="n">12</td>
+<td class="m">RLY_K10_RAD_FAN</td>
+<td class="m">S-16</td>
+<td>OUT (HS)</td>
+<td>Fuse box relay K10 · coil</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Violet</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">HS 6. Radiator fan. Coil returns to ground in the box.</td>
+</tr>
+<tr class="">
+<td class="n big">13</td>
+<td class="m">RLY_K11_COND_FAN</td>
+<td class="m">S-17</td>
+<td>OUT (HS)</td>
+<td>Fuse box relay K11 · coil</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Violet</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">HS 7. Condenser fan.</td>
+</tr>
+<tr class="">
+<td class="n big">14</td>
+<td class="m">K5_COIL_LS</td>
+<td class="m">S-14</td>
+<td>OUT (LS)</td>
+<td>K5 DCNHR40PF12 · A2 (-) via PTC thermostat</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 1. Thermostat in series with the coil.</td>
+</tr>
+<tr class="">
+<td class="n">15</td>
+<td class="m">K6_COIL_LS</td>
+<td class="m">S-15</td>
+<td>OUT (LS)</td>
+<td>K6 DCNHR40PF12 · A2 (-)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 2.</td>
+</tr>
+<tr class="">
+<td class="n">16</td>
+<td class="m">AC_COMP_STB</td>
+<td class="m">S-50</td>
+<td>OUT (LS)</td>
+<td>A/C compressor · Sumitomo 6189-1083 pin 2 (STB)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 3. LOW = run.</td>
+</tr>
+<tr class="">
+<td class="n">17</td>
+<td class="m">RLY_K12_VAC_PUMP</td>
+<td class="m">S-18</td>
+<td>OUT (LS)</td>
+<td>Fuse box relay K12 · coil</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 4. Vacuum pump. Coil fed +12 V in the box, VCU sinks it.</td>
+</tr>
+<tr class="">
+<td class="n">18</td>
+<td class="m">RLY_K13_PUMP1</td>
+<td class="m">S-19</td>
+<td>OUT (LS)</td>
+<td>Fuse box relay K13 · coil</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 5. Coolant pump 1 (LDU loop).</td>
+</tr>
+<tr class="">
+<td class="n big">19</td>
+<td class="m">K4_COIL</td>
+<td class="m">S-13</td>
+<td>OUT (HS)</td>
+<td>K4 DCNHR40PF12 · A1 (+)</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Violet</td>
+<td class="m">3-1447221-4</td>
+<td class="m">via L-11</td>
+<td class="note">HS 8. Closes with K2, not K1 - SH-12.</td>
+</tr>
+<tr class="">
+<td class="n big">20</td>
+<td class="m">RLY_K14_PUMP2</td>
+<td class="m">S-20</td>
+<td>OUT (LS)</td>
+<td>Fuse box relay K14 · coil</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 6. Coolant pump 2 (FDU loop).</td>
+</tr>
+<tr class="">
+<td class="n">21</td>
+<td class="m">RLY_K15_PUMP3</td>
+<td class="m">S-21</td>
+<td>OUT (LS)</td>
+<td>Fuse box relay K15 · coil</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 7. Coolant pump 3 (battery loop).</td>
+</tr>
+<tr class="empty">
+<td class="n">22</td>
+<td class="m">SPARE_LS8</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="empty">
+<td class="n">23</td>
+<td class="m">SPARE_LS9</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr>
+<tr class="">
+<td class="n">24</td>
+<td class="m">EPB_SWITCH_CMD</td>
+<td class="m">S-30</td>
+<td>OUT (LS)</td>
+<td>E-Stopp module · switch input</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 10. Parallels the billet button.</td>
+</tr>
+<tr class="">
+<td class="n">25</td>
+<td class="m">RLY_K18_BMS_IMD</td>
+<td class="m">S-28</td>
+<td>OUT (LS)</td>
+<td>Fuse box relay K18 · coil</td>
+<td class="m">0.5 mm² · 20 AWG</td>
+<td>Grey</td>
+<td class="m">3-1447221-4</td>
+<td class="m">—</td>
+<td class="note">LS 11. BMS + IMD switched supply.</td>
+</tr>
+<tr class="empty">
+<td class="n big">26</td>
+<td class="m">SPARE_LS12</td>
+<td class="m"></td>
+<td></td>
+<td></td>
+<td class="m">—</td>
+<td></td>
+<td class="m">cavity plug</td>
+<td class="m"></td>
+<td class="note"></td>
+</tr></tbody></table></div>
+</section>
+
+<h3>Open items — decide before crimping</h3>
+<section class="open"><ol>
+<li><span class="id">O1</span><div><b>J2-28 is double-booked</b>The schedule lands both S-43 (pedal return) and S-53 (cruise-stalk sensor ground) on J2-28. One cavity, one crimp. Recommended: move S-53 to J2-9 (SPARE_AGND); J1-10 / J1-11 are also AGND spares. Alternative: splice the two returns ~150 mm before the plug.</div></li>
+<li><span class="id">O2</span><div><b>IMD fault latch S-24 has no pin - seven inputs are free</b>The schedule assumes only eight digital inputs and proposes freeing J1-22 (K5 tap). The Dynam Quick Start Guide (p.4-5) and Plugin Manual list fifteen: DIN-L 1-10 and DIN-H 1-5. Free: J1-18..21 (DIN-L 1-4), J1-26 (DIN-H 5), J2-26/27 (DIN-L 9/10). The QSG example diagrams switch DIN-L inputs to ground and DIN-H inputs to +12 V. GFM v2 OUT1 is named -IsoFaultLatch (active-low): if it pulls to ground use J1-18 (DIN-L 1); if it sources 12 V use J1-26 (DIN-H 5). Keep the K5 tap on J1-22 either way.</div></li>
+<li><span class="id">O10</span><div><b>Gear ladder on a thermistor input</b>ICD Rev A names J2-13 GEARSEL_LADDER and the schedule lands S-52 there as "analog in". Dynam QSG p.5 lists J2-13 as Analog Temperature 4 - a thermistor input the plugin reads as Temp4 in degrees C, not volts. A resistance ladder can be read through a temperature input, but the plugin sees a temperature, not a voltage. If the plugin logic wants volts, move S-52 to J2-20 (Ain3) and rename the net. Decide with the plugin author before crimping.</div></li>
+<li><span class="id">O11</span><div><b>Contactor coil inrush vs 1.5 A output rating</b>Dynam QSG p.6: maximum 1.5 A per high-side and per low-side output. K1 and K2 (GV200MA-1) draw 3.6 A for 75 ms on pull-in, 0.13 A hold. Dynam's own LDU example drives the contactors straight from HS outputs and requires economised contactors, so the peak is probably tolerated, but confirm with Dynam support (support@dynamlabs.com) or fit pilot relays. Also check K3, K4, K5, K6 coil currents against 1.5 A - K3 is unmeasured per the schedule.</div></li>
+<li><span class="id">O12</span><div><b>Ethernet is required for calibration</b>Dynam QSG p.8-9: an Ethernet link to Bolt is needed for calibration and firmware; wire it to a panel-mount RJ-45 and do not splice individual conductors. The schedule has no Ethernet wires. Rows E-01..E-04 on J2-1..4 are proposed (RJ-45 pins 1/2/3/6 per QSG p.11). CAT5e conductors are 24 AWG, below the 0.5 mm2 contact range - use a stranded patch lead and check the crimp, or a short 0.5 mm2 pigtail to a sealed RJ-45 bulkhead. Add to the schedule.</div></li>
+<li><span class="id">O9</span><div><b>CAN2 may be claimed by the second drive unit</b>The Dynam manual: CAN1 is "typically reserved for the inverter"; CAN2 is "automatically reserved for the secondary inverter when one is configured"; CAN3 is the general-purpose bus. The schedule daisy-chains LDU and FDU on CAN1 and puts BMS, charger, IVT-S and IMD on CAN2. If the FDU is configured as the secondary inverter the VCU will expect it on CAN2 and the BMS traffic collides. Confirm with Dynam how a dual-inverter car should use the buses before the J2-29..34 pairs are cut to length; the cavities do not change, the far ends might.</div></li>
+<li><span class="id">O3</span><div><b>Schedule gauges that do not fit Superseal 1.0</b>TE drawing note 3: 0.5-0.85 mm2 in every cavity, 1.25 mm2 only in the outer columns (J1/J2: 1, 9, 10, 17, 18, 25, 26, 34; J3: 1, 7, 8, 13, 14, 19, 20, 26). Affected: G-10 (1 mm2 on J1-14/15/33), G-11 (2.5 mm2 x3 on J3-1/8/9), L-11 (2.5 mm2 x2 on J3-6/7), L-13 and L-15 (1 mm2 on J3-5/11). The sheet gives the wire that fits each cavity; run the schedule gauge to a splice near the plug. FB-2 (15 A) then protects a 0.75 mm2 lead into J3-6 - accept as a short-lead exception or drop FB-2 to 10 A if the high-side load budget allows.</div></li>
+<li><span class="id">O4</span><div><b>Pedal 5V_B and second return - CLOSED</b>Dynam QSG p.11 reference wiring feeds both pedal +5 V pins from +5VDC A (J1-28) and returns both signal grounds to J2-28. No 5V_B wire needed. Rev A draft note withdrawn.</div></li>
+<li><span class="id">O5</span><div><b>Trinary switch returns</b>S-46 and S-47 are single wires into DIN-L 5/6/7. The SW4001C is two isolated contact pairs; each pair needs a return. Dynam QSG diagrams show DIN-L inputs switched to ground (R/N/D switches on DIN-L 1-3), so the returns are chassis ground. Add the return wires to the schedule.</div></li>
+<li><span class="id">O6</span><div><b>Cavity plugs - CLOSED</b>Dynam QSG p.2: cavity plugs for unused pins are TE 4-1437284-3; contacts TE 3-1447221-4. J1 has 19 empty cavities, J2 has 12, J3 has 4 = 35 plugs. (QSG prints the contact as "AWG 20, 1.5 mm2"; te.com says 0.5 mm2 - the AWG is the reliable figure.)</div></li>
+<li><span class="id">O7</span><div><b>Which face is numbered</b>The TE drawing does not say which physical face its cavity numbers are on. Confirm against the numbers moulded into the housing before inserting the first contact. The mirrored maps in VCUplus_cavity_maps.pdf cover the other case.</div></li>
+<li><span class="id">O8</span><div><b>Far-end items still open in the schedule</b>BMS CAN2 pins (Q32), cruise-stalk ladder values and pinout (Q43 / SH-21), trinary thresholds (Q19), brake-switch routing via the LDU (Q22). None change the VCU+ side.</div></li>
+</ol></section>
+
+<h3>Parts at the VCU end</h3>
+<section class="conn parts"><div class="tblwrap"><table>
+<thead><tr><th>Item</th><th>Part</th><th>Use</th><th>Qty (wired cavities)</th></tr></thead>
+<tbody>
+<tr><td>Housing J1</td><td class="m">TE 4-1437290-1</td><td>34-way, key 2</td><td>1</td></tr>
+<tr><td>Housing J2</td><td class="m">TE 4-1437290-0</td><td>34-way, key 1</td><td>1</td></tr>
+<tr><td>Housing J3</td><td class="m">TE 3-1437290-7</td><td>26-way, key 1</td><td>1</td></tr>
+<tr><td>Socket contact, 0.5 mm² (20 AWG)</td><td class="m">TE 3-1447221-4</td><td>Insulation 1.6–1.9 mm, 6 A, gold interface. Every signal wire.</td><td>44</td></tr>
+<tr><td>Socket contact, 0.75–1.25 mm² (18–16 AWG)</td><td class="m">TE 3-1447221-3</td><td>Insulation 1.6–2.2 mm, 15 A, gold interface. Supplies, grounds, drive-unit wake.</td><td>11</td></tr>
+<tr><td>Cavity plug</td><td class="m">TE 4-1437284-3</td><td>Every unused cavity — the housing is mat-sealed. Part number from Dynam QSG p.2.</td><td>39</td></tr>
+</tbody></table></div>
+<p class="small">Dynam's guide specifies 3-1447221-4 as the contact for all pins. Tin-interface variants exist in the same 1447221 family; the two numbers above are the gold ones verified on te.com. Output ratings per Dynam: 1.5 A per high-side or low-side output, 250 mA per PWM output, 150 mA on the +5 V references. Buy 10 % spare contacts for crimp rejects. Check the insulation OD of the wire you actually buy against the 1.6–1.9 / 2.0–2.2 mm windows — FLRY-B 0.5 ≈ 1.6 mm, 0.75 ≈ 1.9 mm, 1.0 ≈ 2.1 mm, 1.5 ≈ 2.4 mm (too big).</p></section>
+
+<h3>Putting it into RapidHarness</h3>
+<section class="conn"><ol style="margin:0;padding-left:20px">
+<li><b>Device VCU+.</b> Physical interface: three connectors J1, J2, J3 with the TE part numbers above. Electrical interface: <em>Import ICD</em> with <code>997EV_VCUplus_ICD_RevA.csv</code> (Endpoint,Signal) — that is what the Rev A draft already did.</li>
+<li><b>Devices at the far ends.</b> LDU (TE AMPSEAL 776164-1, ICD <code>997EV_LDU_ICD_RevA.csv</code>), FDU (Molex MX150 33472-2001, ICD <code>997EV_FDU_ICD_RevA.csv</code>), fuse box, contactors, pedal, charger, etc. Matching signal names become nets in a System.</li>
+<li><b>Harness connections.</b> The support pages list no spreadsheet import for connections, so add each wire with <em>Connections → Create New Connection</em>, From = VCU+ Jx.n, To = far end, Conductor = Wire, and put the wire number (S-51 …) and net in <em>Connection Notes</em>. This sheet is the entry list, one row per crimp, in cavity order.</li>
+<li><b>Twisted pairs.</b> Use <em>Twisted with</em> for the three CAN pairs (J2-29/30, 31/32, 33/34).</li>
+<li><b>Export.</b> <em>Export Production Data</em> gives the wiring table back for cut lists; the schedule's Measured (mm) column still has to be filled from the car.</li>
+</ol></section>
+</div>
+</body></html>
