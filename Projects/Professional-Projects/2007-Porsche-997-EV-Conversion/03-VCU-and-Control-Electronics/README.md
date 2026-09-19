@@ -3,9 +3,9 @@
 The vehicle control unit (VCU) and the low-voltage electronics around it: the
 Dynam Labs VCU+, its connector pinouts, and the plate it mounts on.
 
-**Status:** VCU+ pinout documented to Rev B with connector cavity maps. Mounting
-plate modeled, test-fit piece printed, and flat pattern exported for laser
-cutting. Firmware and schematics not started.
+**Status:** VCU+ interface control document at Rev A and pinout at Rev B.
+Mounting plate modeled, test-fit piece printed, and flat pattern exported for
+laser cutting. Firmware and schematics not started.
 
 ---
 
@@ -21,11 +21,9 @@ cutting. Firmware and schematics not started.
 │       ├── Bambu-Files/Vaccum Pump Piece.3mf  # Bambu Studio slice of VCU Plate.STEP (file name kept as saved by the slicer)
 │       └── xTool-Files/VCU-xTool.xs         # xTool Studio laser-cut project
 ├── Docs/
-│   ├── 997EV_VCUplus_ICD_RevA.csv           # interface control document, Rev A
-│   ├── Dynam_Labs_VCU_Quick_Start_Guide.pdf
-│   ├── Dynam_Labs_VCU_Plugin_Reference_Manual.pdf
-│   ├── Connector-Face-Views/                # TE 1437290-series connector face drawings
-│   └── Pinouts/                             # Rev B pinout sheet (csv/html/pdf), cavity maps, and the scripts that generate them
+│   ├── 997EV_VCUplus_ICD_RevA.csv           # interface control document, Rev A (pin to signal name)
+│   ├── 997EV_VCUplus_Pinout_RevB.csv        # full pinout sheet, Rev B
+│   └── Vendor-Docs/                         # Dynam Labs VCU+ quick start guide and plugin reference manual
 ├── Firmware/      # (empty)
 └── Schematics/    # (empty)
 ```
@@ -41,4 +39,4 @@ dictates.
 |------|-------|
 | 2026-09-16 | VCU plate modeled and sliced for a test print |
 | 2026-09-17 | Plate revised; DXF flat pattern and xTool project created |
-| 2026-09-18 | VCU+ pinout Rev B and connector cavity maps generated |
+| 2026-09-18 | VCU+ pinout Rev B completed |
