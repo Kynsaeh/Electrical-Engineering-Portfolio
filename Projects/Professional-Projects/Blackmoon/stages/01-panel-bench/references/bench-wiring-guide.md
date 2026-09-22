@@ -1,12 +1,14 @@
 # Stage 1 bench build — faceplate buttons and LEDs on the relay board
 
-What this covers: getting the board on the bench, powering it, and wiring the four PRND buttons, four gear LEDs and the fault LED so the stage 1 sketch can be exercised. No CAN, no relays, no 12 V anywhere on the bench.
+What this covers: getting the board on the bench, powering it, and wiring the four PRND buttons and four gear LEDs so the stage 1 sketch can be exercised. No CAN, no relays, no 12 V anywhere on the bench.
 
 Read first: `shared/hardware/board-header-pinout.md` (which socket position is which GPIO) and `shared/hardware/pin-map.md` (the harness table).
 
+**Rebuilding the bench?** `bench-breadboard-v2.md` replaces sections 3 to 5 below with a layout that puts a resistor position in every LED channel (the prewired LEDs are a mixed batch, some with a sealed inline resistor and some without), measures every LED, and lands the stranded LED leads on screw terminals so they stop working loose. The firmware walk-through in sections 4 and 5 still applies.
+
 ## 1. Get to know the board (5 minutes, unpowered)
 
-Find these on the board:
+Find these on the board (numbered photo: `shared/hardware/ESP32-S3-Relay-6CH-board-callouts.png`, legend alongside it):
 
 - **USB-C**: bench power and the serial console. Native USB, so the port only appears once the firmware is running with USB CDC On Boot.
 - **DC terminal (2-pin screw, VIN/GND)**: 7–36 V in. Leave it empty on the bench; USB is enough.
@@ -21,7 +23,7 @@ Find these on the board:
 ## 2. Power and flash before wiring anything
 
 1. Plug in USB-C. The board's power LED comes on. Relay LEDs stay dark.
-2. Flash `output/blackmoon_shifter_stage1_v0_1/` per `setup/firmware-build.md`.
+2. Flash `output/blackmoon_shifter_stage1_v0_5/` per `setup/firmware-build.md`.
 3. Open the serial monitor at 115200. Confirm the banner says `blackmoon_shifter_stage1` and `SIMULATED VCU. BENCH FIXTURE`. The RGB should be magenta within about a second.
 4. Type `?`. Expect `truth: gear P`, `frames` counting up, `fresh`.
 
@@ -40,7 +42,7 @@ Do this with one LED from the same batch. They will all be within a milliamp of 
 
 ## 4. Wire the LEDs
 
-All five cathodes (black leads) join on one return wire to **header GND, position 18**. Anodes (red leads) go to their GPIO. If test 5 said a resistor is needed, it goes between the header pin and the anode.
+All four cathodes (black leads) join on one return wire to **header GND, position 18**. Anodes (red leads) go to their GPIO. If test 5 said a resistor is needed, it goes between the header pin and the anode.
 
 | LED | Anode to header pos | GPIO |
 | --- | --- | --- |
@@ -48,15 +50,15 @@ All five cathodes (black leads) join on one return wire to **header GND, positio
 | R | 35 | 10 |
 | N | 19 | 11 |
 | D | 20 | 12 |
-| Fault | 4 | 13 |
-| all five cathodes | 18 | GND |
+| all four cathodes | 18 | GND |
 
 Verify as you go, one LED at a time, from the serial monitor:
 
-- After boot the sim is in P, so **P should be solid** and the fault LED off.
+- After boot the sim is in P, so **P should be solid** and the other three dark.
 - `R`, `N`, `D`, `P` (capital) force the sim gear. The matching LED goes solid, the old one goes out.
-- `s` clears Start_Safe. **Fault LED slow-blinks.** `s` again clears it.
-- `t` kills the sim truth. After 3 s **all four gear LEDs pulse dimly together, fault goes solid, RGB goes red.** `t` again recovers it.
+- `s` clears Start_Safe. **RGB goes amber**, panel unchanged. `s` again clears it.
+- `t` kills the sim truth. After 3 s **all four gear LEDs pulse dimly together, RGB goes red.** `t` again recovers it.
+- `r` then `4`. D fast-blinks for 1.5 s, then **all four flash hard together for 2 s (hazards)** and the confirmed gear comes back solid.
 
 If an LED is dark when it should be lit, it is almost always reversed. Red lead is the anode.
 
@@ -76,13 +78,14 @@ The firmware enables the internal pull-up, so no external resistor is required f
 
 Verify, watching both the panel and the serial log:
 
-- Tap **N**. One chirp. N fast-blinks for about 400 ms (sim latency), then goes solid. Log shows `sent` then `CONFIRMED`.
+- Tap **N**. N blinks the instant it is pressed; after 150 ms held alone, one chirp and the request goes out; N keeps blinking for about 400 ms (sim latency), then goes solid. Log shows `sent` then `CONFIRMED`.
 - Tap **D**. Same.
-- Tap **R** briefly. Nothing happens. Hold **R** for 600 ms. One chirp, R blinks, then solid. Reverse is meant to be harder.
+- Tap **R**. Same as N and D: one chirp, R blinks, then solid. R used to need a 600 ms hold; see `shared/decisions/2026-09-22-reverse-hold-same-as-other-gears.md`.
+- Tap any gear very briefly (under 150 ms). Its LED flickers, no chirp, log says `released ... before the 150 ms hold: nothing sent`.
 - Tap the gear you are already in. Log says `already confirmed, ignored`, no chirp.
-- Press two buttons at once. Nothing happens.
-- Type `r`, then tap **D**. One chirp, D fast-blinks, then after 1.5 s: two chirps, fault LED fast-blinks for 2 s, previous gear stays solid. Log shows `EXPIRED`.
-- Type `s` (Start_Safe off), tap **D**. Two chirps immediately, fault fast-blinks, nothing sent. Tap **N**: still allowed (only D and R are gated).
+- Press two buttons at once. Nothing happens. Log says `more than one button down: press cancelled`.
+- Type `r`, then tap **D**. One chirp, D fast-blinks, then after 1.5 s: two chirps, all four flash hard for 2 s (hazards), then the previous gear is solid again. Log shows `EXPIRED`.
+- Type `s` (Start_Safe off), tap **D**. Two chirps immediately, all four flash hard for 2 s, nothing sent. Tap **N**: still allowed (only D and R are gated).
 - Type `t`, wait 3 s, tap anything. Two chirps, `NOT SENT, truth stale`.
 
 Every row of `shared/hardware/led-behavior.md` should now have been seen by eye. Tick them off in `output/panel-checklist-<date>.md`.

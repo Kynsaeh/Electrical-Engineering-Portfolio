@@ -28,7 +28,7 @@ Things a human has to answer before the firmware can. Mark answers with a date a
 
 - [ ] Actual prewired LED current on 3.3 V. **?** Bench test 5.
 - [ ] Bus load. **?** Bench test 4.
-- [ ] Do the blink rates and 600 ms reverse hold feel right behind the real faceplate? **?**
+- [x] Do the blink rates and reverse hold feel right behind the real faceplate? Answered 2026-09-22: 150 ms fast blink kept; reverse hold removed, R uses the same 150 ms press hold as the other gears (`shared/decisions/2026-09-22-reverse-hold-same-as-other-gears.md`).
 
 ## Dash (separate project, same bus)
 
