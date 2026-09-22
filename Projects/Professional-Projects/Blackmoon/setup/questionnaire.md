@@ -1,0 +1,36 @@
+# Open questions
+
+Things a human has to answer before the firmware can. Mark answers with a date and who answered. Anything marked **?** in the rest of this project points here.
+
+## Decide the architecture
+
+- [ ] Does the VCU hold gear when the relay board loses power? **?** Bench test 2. Decides relays vs. keypad emulation.
+- [ ] Does `Drive_Mode_State` report Park and Neutral distinctly? **?** Bench test 1.
+
+## Ask Tony (AEMCal)
+
+- [ ] Which VCU pins are assigned to `PrkSw` / `RevSw` / `NtrlSw` / `DrvSw` via `*_InputSelect`? **?**
+- [ ] Is `IgnSwSource` set to discrete switch, not keypad? **?**
+- [ ] Drive tire diameter and gear ratio values (they set vehicle speed and the shift gates `SpdLoThr` / `SpdZeroThr`). **?**
+- [ ] If keypad fallback is needed: K1–K4 function mapping in the VCU config. **?**
+
+## Park brake
+
+- [ ] Does the park brake controller have its own speed interlock? **?** If not, consider moving it off the gear relays' reset domain.
+- [ ] What exactly does CH5's COM feed? **?**
+
+## Vehicle wiring
+
+- [ ] Is brake sensed by pressure (analog) or switches (digital)? **?** Affects how many VCU digital inputs stay free.
+- [x] Is the ESP32 module octal-PSRAM (N8R8 etc.)? **No.** Schematic shows ESP32-S3-WROOM-1U (N8 per Waveshare/ESPHome listings) and routes GPIO 35–37 to the header, so they are free. Module is the -1U variant: external antenna via IPEX, needed before WiFi/OTA in stage 3. (2026-09-22, from `shared/hardware/ESP32-S3-Relay-6CH-schematic.pdf`)
+
+## Bench
+
+- [ ] Actual prewired LED current on 3.3 V. **?** Bench test 5.
+- [ ] Bus load. **?** Bench test 4.
+- [ ] Do the blink rates and 600 ms reverse hold feel right behind the real faceplate? **?**
+
+## Dash (separate project, same bus)
+
+- [ ] Which Raspberry Pi to buy. **?**
+- [ ] Does the VCU275 support dual Mini BMS Masters? **?** Ask AEM.

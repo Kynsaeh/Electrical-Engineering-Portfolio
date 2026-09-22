@@ -1,0 +1,60 @@
+AEM EV Wiring Integration Guide
+System Configuration: VCU275 | CD-7 Dash | CCU 6.6kW | Mini Master | (12) Satellites | 96s Pack
+------------------------------
+1. CAN Bus Network (Communication)
+Use twisted-pair wiring for all CAN connections. Ensure 120Ω termination resistors are present at the two physical ends of the bus.
+
+| Origin Component | Pin / Label | Destination Component | Pin / Label |
+|---|---|---|---|
+| VCU275 | CAN1 High | CD-7 Dash | Pin 1 (AEMnet+) |
+| VCU275 | CAN1 Low | CD-7 Dash | Pin 2 (AEMnet-) |
+| VCU275 | CAN2 High | BMS Mini Master | CAN High |
+| VCU275 | CAN2 Low | BMS Mini Master | CAN Low |
+| VCU275 | CAN3 High | CCU 6.6kW | CAN High |
+| VCU275 | CAN3 Low | CCU 6.6kW | CAN Low |
+
+------------------------------
+2. BMS isoSPI Chain (Cell Data)
+Each link below requires a twisted-pair cable. This chain allows the Master to read all 12 Satellites.
+
+| Origin Module | Output Pins (IPO/IMO) | Destination Module | Input Pins (IPI/IMI) |
+|---|---|---|---|
+| BMS Mini Master | Out (+) / Out (-) | Satellite #1 | In (+) / In (-) |
+| Satellite #1 | Out (+) / Out (-) | Satellite #2 | In (+) / In (-) |
+| Satellite #2 | Out (+) / Out (-) | Satellite #3 | In (+) / In (-) |
+| Satellite #3 | Out (+) / Out (-) | Satellite #4 | In (+) / In (-) |
+| Satellite #4 | Out (+) / Out (-) | Satellite #5 | In (+) / In (-) |
+| Satellite #5 | Out (+) / Out (-) | Satellite #6 | In (+) / In (-) |
+| Satellite #6 | Out (+) / Out (-) | Satellite #7 | In (+) / In (-) |
+| Satellite #7 | Out (+) / Out (-) | Satellite #8 | In (+) / In (-) |
+| Satellite #8 | Out (+) / Out (-) | Satellite #9 | In (+) / In (-) |
+| Satellite #9 | Out (+) / Out (-) | Satellite #10 | In (+) / In (-) |
+| Satellite #10 | Out (+) / Out (-) | Satellite #11 | In (+) / In (-) |
+| Satellite #11 | Out (+) / Out (-) | Satellite #12 | In (+) / In (-) |
+| Satellite #12 | NC (No Connection) | --- | --- |
+
+------------------------------
+3. Power, Wake, & J1772 Charging
+The Master requires permanent power to "detect" the charging plug while the vehicle is off.
+
+| Origin Component | Pin / Label | Destination Component | Pin / Label |
+|---|---|---|---|
+| Battery (12V+) | Constant 12V | BMS Mini Master | Pin 25 (Perm Power) |
+| VCU275 | Wake / Ign Out | BMS Mini Master | Pin 22 (Wake) |
+| VCU275 | Wake / Ign Out | CCU 6.6kW | Pin 3C (OBC Wake) |
+| VCU275 | Wake / Ign Out | CCU 6.6kW | Pin 3D (DC-DC Wake) |
+| J1772 Port | Proximity (PP) | BMS Mini Master | Pin 24 (Prox) |
+| J1772 Port | Pilot (CP) | BMS Mini Master | Pin 23 (Pilot) |
+
+------------------------------
+4. CD-7 Dash Power
+
+| Origin Component | Pin / Label | Destination Component | Pin / Label |
+|---|---|---|---|
+| Switched 12V | Ignition 12V | CD-7 Dash | Pin 3 (Power) |
+| Chassis Ground | Ground | CD-7 Dash | Pin 4 (Ground) |
+
+------------------------------
+Note: For your 96s battery, you have 13 total modules available (1 Master + 12 Satellites). To balance the load, wire 7 cells to most modules and 8 cells to others until you reach 96. Unused cell taps on each module must be jumped to the highest used cell tap.
+Would you like a specific cell-tap jumping guide for those unused pins on the 96s configuration?
+
