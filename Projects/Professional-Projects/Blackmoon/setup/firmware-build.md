@@ -1,0 +1,74 @@
+# Black Moon shifter — firmware build
+
+As of 2026-09-22. All three sketches below compile clean with the settings here.
+
+## Toolchain
+
+| Item | Value |
+| --- | --- |
+| Core | arduino-esp32 **3.3.10** (TWAI v2 handle API, `ledcAttachChannel`, `rgbLedWrite`) |
+| Board | *ESP32S3 Dev Module* |
+| USB CDC On Boot | **Enabled** (serial is native USB, not UART0) |
+| FQBN | `esp32:esp32:esp32s3:CDCOnBoot=cdc` |
+| arduino-cli | `C:\Users\jbrad\arduino-cli\arduino-cli.exe` (1.5.2), data in `%LOCALAPPDATA%\Arduino15` |
+
+No external libraries. Everything is in the core.
+
+One-time setup, if `Arduino15` is ever wiped:
+
+```powershell
+$cli = "C:\Users\jbrad\arduino-cli\arduino-cli.exe"
+& $cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+& $cli core update-index
+& $cli core install esp32:esp32@3.3.10
+```
+
+## Compile
+
+`verify-all.ps1` in this folder compiles every stage sketch and stops on the first error. For one sketch:
+
+```powershell
+& "C:\Users\jbrad\arduino-cli\arduino-cli.exe" compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc --warnings more `
+  "Projects\Professional-Projects\Blackmoon\stages\00-sniffer\output\blackmoon_sniffer_v0_1"
+```
+
+Upload (board on native USB, port name from `arduino-cli board list`):
+
+```powershell
+& "C:\Users\jbrad\arduino-cli\arduino-cli.exe" upload -p COM7 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc `
+  "Projects\Professional-Projects\Blackmoon\stages\00-sniffer\output\blackmoon_sniffer_v0_1"
+```
+
+Confirm which firmware is on the board by its boot banner, not the filename. Every sketch prints its name, version, and a stage line that says what it will never do.
+
+## Stages
+
+| Stage | Sketch | Relays | CAN | Adds | Status |
+| --- | --- | --- | --- | --- | --- |
+| 0 | `stages/00-sniffer/output/blackmoon_sniffer_v0_1` | untouched | listen-only | Bus census, `0x2F0A000` decode with change log, DG1–8 from `0x2F0A048`. Answers bench tests 1 and 4. | compiles |
+| 1 | `stages/01-panel-bench/output/blackmoon_shifter_stage1_v0_1` | untouched | none | Buttons, LEDs, buzzer, request/grace/confirm state machine against a **serial-driven simulated VCU**. Bench fixture only. RGB is magenta, never green. | compiles |
+| 2 | `stages/02-can-truth/output/blackmoon_shifter_stage2_v0_1` | untouched | listen-only | Same panel, truth from real CAN3. The stage-1 sim is deleted, not disabled. Button presses are logged as requests and go nowhere. | compiles |
+| 3 | `stages/03-relays-live/` | CH1–5 live | listen-only | Relays hold the VCU gear inputs, OTA. **Not written. Gated on bench test 2** (does the VCU hold gear when the node dies?). | not started |
+
+Rules carried by every sketch: the shifter requests and the VCU decides; a gear LED is solid only when `Drive_Mode_State` confirms it; no `0x2F0A000` for 3 s means unknown (all four pulse), never last-known; TWAI is `LISTEN_ONLY`; gear numbering is VCU native 0=P 1=R 2=N 3=D.
+
+## Serial commands
+
+Sniffer: `b` bus census and load, `g` gear census (P vs N answer), `d` raw bit dump, `c` clear, `p` toggle periodic status, `h` help.
+
+Stage 1: `r` refuse next, `s` toggle Start_Safe, `t` toggle truth alive, `l` cycle latency 100/400/1200, `P R N D` force sim gear, `1 2 3 4` inject request, `b` buzzer, `?` state, `h` help.
+
+Stage 2: `d` raw bit dump, `b` buzzer, `?` state, `h` help.
+
+## Things to check on first hardware run
+
+- Buzzer on GPIO 21 is driven as plain PWM at 2 kHz, 50% duty. If it is an active buzzer it will still sound. If the tone is wrong, change `PWM_FREQ` (it is shared by the LED channels on purpose so no attach re-times another channel).
+- `LED_ON_DUTY` 255 and `LED_PULSE_MAX_DUTY` 80 are guesses until bench test 5 gives the real LED current.
+- `REVERSE_HOLD_MS` 600, `BLINK_FAST_MS` 150, `PULSE_PERIOD_MS` 600: tune by feel on the real faceplate.
+- `GATE_ON_START_SAFE` 1 refuses a D or R press locally when the VCU reports `Start_Safe` = 0. Set to 0 to always forward the request and let the VCU refuse.
+
+## Design notes that are not in the handoff
+
+- LED and buzzer rendering runs in a FreeRTOS task from stage 1 onward, not `loop()`, so adding OTA later cannot freeze a blink into a fake solid.
+- Truth is written only by the CAN task (stage 2) or the sim (stage 1), and read by logic under a spinlock. The state machine above it is byte-for-byte identical between the two stages, which is the point of stage 1.
+- Stage 2 keeps no request-injection command. Requests come from the physical buttons only, so nothing in that file needs deleting before it becomes the base for stage 3.
