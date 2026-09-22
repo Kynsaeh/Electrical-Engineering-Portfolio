@@ -46,7 +46,7 @@ Confirm which firmware is on the board by its boot banner, not the filename. Eve
 | Stage | Sketch | Relays | CAN | Adds | Status |
 | --- | --- | --- | --- | --- | --- |
 | 0 | `stages/00-sniffer/output/blackmoon_sniffer_v0_2` | untouched | listen-only | Bus census, `0x2F0A000` decode with change log, DG1–8 from `0x2F0A048`. Answers bench tests 1 and 4. | compiles |
-| 1 | `stages/01-panel-bench/output/blackmoon_shifter_stage1_v0_5` | untouched | none | Buttons (arm on press, send after 150 ms held alone, second button cancels), four LEDs (no fault LED; fault = all four flash), buzzer, request/grace/confirm state machine against a **serial-driven simulated VCU**. Bench fixture only. RGB is magenta, never green. | compiles |
+| 1 | `stages/01-panel-bench/output/blackmoon_shifter_stage1_v0_6` | untouched | none | Buttons (arm on press, send after 150 ms held alone, second button cancels), four LEDs (no fault LED; fault = all four flash), buzzer, request/grace/confirm state machine against a **serial-driven simulated VCU**, plus a **WiFi test page** (`web_page.h`) that presses gears through the real button path and shows the physical inputs live. Bench fixture only. RGB is magenta, never green. | compiles |
 | 2 | `stages/02-can-truth/output/blackmoon_shifter_stage2_v0_4` | untouched | listen-only | Same panel, truth from real CAN3. The stage-1 sim is deleted, not disabled. Button presses are logged as requests and go nowhere. | compiles |
 | 3 | `stages/03-relays-live/` | CH1–5 live | listen-only | Relays hold the VCU gear inputs, OTA. **Not written. Gated on bench test 2** (does the VCU hold gear when the node dies?). | not started |
 
@@ -56,7 +56,11 @@ Rules carried by every sketch: the shifter requests and the VCU decides; a gear 
 
 Sniffer: `b` bus census and load, `g` gear census (P vs N answer), `d` raw bit dump, `c` clear, `p` toggle periodic status, `h` help.
 
-Stage 1: `r` refuse next, `s` toggle Start_Safe, `t` toggle truth alive, `l` cycle latency 100/400/1200, `P R N D` force sim gear, `1 2 3 4` inject request, `b` buzzer, `?` state, `h` help.
+Stage 1: `r` refuse next, `s` toggle Start_Safe, `t` toggle truth alive, `l` cycle latency 100/400/1200, `P R N D` force sim gear, `1 2 3 4` inject request, `b` buzzer, `?` state, `h` help. The same letters work from the web page.
+
+## Stage 1 WiFi test page
+
+The stage 1 sketch brings up an access point, SSID `BlackMoon-Shifter`, password `blackmoon`, and serves one page at `http://192.168.4.1`. No internet, no external assets. Endpoints: `/` page, `/state` JSON, `/log?since=N` JSON, `/press?g=P&ms=300` (`g=ND` for two gears together), `/cmd?c=r`. A press from the page holds the input "down" for the given time inside `pollButtons()`, so it passes through the same debounce, hold and cancel logic as a real switch and logs as `web button`. The page polls `/state` four times a second. The module is an ESP32-S3-WROOM-1U: **fit the external antenna** or the access point reaches centimetres. The page is a bench fixture like the sim and does not exist in stage 2.
 
 Stage 2: `d` raw bit dump, `b` buzzer, `?` state, `h` help.
 

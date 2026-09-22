@@ -16,6 +16,7 @@ A gear selector for a direct-drive EV. Four buttons request P/R/N/D, relays hold
 | Flash or test the current code | `stages/<stage>/CONTEXT.md`, then that stage's `output/` |
 | Wire the board, buttons, LEDs, relays | `shared/hardware/pin-map.md` |
 | Find a header pin on the physical board | `shared/hardware/board-header-pinout.md` and the three `ESP32-S3-Relay-6CH-*.png` images beside it |
+| Test the panel from a phone without the switches | stage 1 sketch, `web_page.h`; join WiFi `BlackMoon-Shifter`, open `http://192.168.4.1` (see `setup/firmware-build.md`) |
 | Build the stage 1 bench (faceplate on a breadboard) | `stages/01-panel-bench/references/bench-wiring-guide.md`, then `bench-breadboard-v2.md` beside it for the rebuilt layout |
 | Pick up where the last session stopped | `handoffs/` (one dated file per session, newest wins) |
 | Decode the VCU CAN frame | `shared/hardware/can3-decode.md` |
@@ -56,7 +57,7 @@ Blackmoon/
     verify-all.ps1          <- compiles every stage sketch, stops on first error
 ```
 
-Arduino sketches live in `stages/<stage>/output/<sketch_name>/<sketch_name>.ino`. The folder name must match the file name or the Arduino IDE will not open it.
+Arduino sketches live in `stages/<stage>/output/<sketch_name>/<sketch_name>.ino`. The folder name must match the file name or the Arduino IDE will not open it. A sketch folder may carry a header beside the `.ino` (stage 1 has `web_page.h` for the WiFi test page); arduino-cli compiles it in.
 
 ## Working on the code
 
