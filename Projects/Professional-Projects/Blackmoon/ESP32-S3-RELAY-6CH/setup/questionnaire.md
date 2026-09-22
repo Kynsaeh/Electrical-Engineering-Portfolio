@@ -30,6 +30,10 @@ Things a human has to answer before the firmware can. Mark answers with a date a
 - [ ] Bus load. **?** Bench test 4.
 - [x] Do the blink rates and reverse hold feel right behind the real faceplate? Answered 2026-09-22: 150 ms fast blink kept; reverse hold removed, R uses the same 150 ms press hold as the other gears (`shared/decisions/2026-09-22-reverse-hold-same-as-other-gears.md`).
 
+## Stage 2 and 3
+
+- [ ] Should a read-only version of the stage 1 WiFi state page (physical inputs, truth, panel, log, no presses) carry into stage 2 and 3 for in-car diagnosis? Stage 3 adds WiFi for OTA anyway. The press endpoints must never reach relay-driving firmware (rule 5). **?**
+
 ## Dash (separate project, same bus)
 
 - [ ] Which Raspberry Pi to buy. **?**

@@ -90,7 +90,17 @@ Verify, watching both the panel and the serial log:
 
 Every row of `shared/hardware/led-behavior.md` should now have been seen by eye. Tick them off in `output/panel-checklist-<date>.md`.
 
-## 6. Things that bite
+## 6. Testing from a phone (stage 1 v0.6 onward)
+
+Join WiFi `BlackMoon-Shifter` (password `blackmoon`) and open `http://192.168.4.1`. The page is the faceplate: P on the left, R / N / D stacked, with an LED dot on each key that mirrors the real LED (solid, blink, all four blink, all four pulse). Fit the board's external antenna first; the module has no PCB antenna.
+
+- **Hold 300 ms** (default): tapping a key presses that gear through the real button path. Expect the same chirp, blink and log line as the physical switch, with `web button` as the source.
+- **Tap 80 ms**: must send nothing and log `released ... before the 150 ms hold`.
+- **N + D together**: must log `press cancelled`.
+- **Physical switch inputs** tiles read the pins directly. Press a real switch: its tile turns green while held and its count goes up. If the page press works and the tile never changes, the fault is between the header and the switch, not in the firmware.
+- The sim buttons are the serial letters. The log panel shows the same lines as the serial monitor.
+
+## 7. Things that bite
 
 - **Two grounds.** Button return on 28, LED return on 18, joined only inside the board. Sharing one wire is the classic phantom-press generator once PWM is running.
 - **Nothing above 3.3 V near the header.** The 5V and VSYS pins (39, 40) are right next to 3V3 (36, 37). Count twice before landing the meter lead in step 3.
