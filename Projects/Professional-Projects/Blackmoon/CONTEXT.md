@@ -28,6 +28,7 @@ If bench test 2 answers "gear drops when the node dies", Stage 3 is replaced by 
 
 - Rules: `CLAUDE.md`
 - Source documents: `shared/handoff/`
+- Decisions that override the source documents: `shared/decisions/` (one file per decision, dated)
 - Hardware facts (pins, CAN decode, LED patterns, bench tests): `shared/hardware/`
 - Build settings: `_config/build.md`
 - Open questions: `setup/questionnaire.md`

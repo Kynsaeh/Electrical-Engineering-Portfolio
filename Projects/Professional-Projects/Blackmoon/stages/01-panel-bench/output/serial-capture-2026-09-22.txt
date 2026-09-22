@@ -1,0 +1,89 @@
+# Stage 1 v0.1 sim walk-through, 2026-09-22, nothing wired to the header. Board on COM7. Commands sent are marked >>>.
+
+>>> ?
+
+truth:   gear P  Start_Safe 1  frames 345  age 59 ms  fresh
+panel:   confirmed P  requested -  fault off
+pending: - (none)
+sim:     alive 1  Start_Safe 1  gear P  latency 400 ms  refuseNext 0  pending -
+buttons: P=0 R=0 N=0 D=0 
+
+>>> 4
+[req] D from serial: sent (grace 1500 ms)
+[sim] request D accepted, will confirm in 400 ms
+[sim] VCU now in D
+[req] D CONFIRMED by VCU after 465 ms
+>>> ?
+
+truth:   gear D  Start_Safe 1  frames 365  age 89 ms  fresh
+panel:   confirmed D  requested -  fault off
+pending: - (none)
+sim:     alive 1  Start_Safe 1  gear D  latency 400 ms  refuseNext 0  pending -
+buttons: P=0 R=0 N=0 D=0 
+
+>>> 2
+[req] R from serial: sent (grace 1500 ms)
+[sim] request R accepted, will confirm in 400 ms
+[sim] VCU now in R
+[req] R CONFIRMED by VCU after 421 ms
+>>> r
+[sim] next request will be refused
+>>> 3
+[req] N from serial: sent (grace 1500 ms)
+[sim] request N REFUSED (armed by 'r')
+[req] N EXPIRED - VCU did not confirm within 1500 ms (VCU shows R)
+>>> s
+[sim] Start_Safe = 0
+>>> 4
+[req] D from serial: NOT SENT, Start_Safe=0
+>>> s
+[sim] Start_Safe = 1
+>>> l
+[sim] latency = 1200 ms
+>>> 1
+[req] P from serial: sent (grace 1500 ms)
+[sim] request P accepted, will confirm in 1200 ms
+[sim] VCU now in P
+[req] P CONFIRMED by VCU after 1278 ms
+>>> l
+[sim] latency = 100 ms
+>>> l
+[sim] latency = 400 ms
+>>> t
+[sim] truth DEAD (frames stopped)
+[truth] STALE - panel shows unknown
+>>> ?
+
+truth:   gear P  Start_Safe 1  frames 460  age 3972 ms  STALE
+panel:   confirmed -  requested -  fault SOLID (truth stale)
+pending: - (none)
+sim:     alive 0  Start_Safe 1  gear P  latency 400 ms  refuseNext 0  pending -
+buttons: P=0 R=0 N=0 D=0 
+
+>>> 4
+[req] D from serial: NOT SENT, truth stale
+>>> t
+[sim] truth alive
+[truth] fresh
+>>> ?
+
+truth:   gear P  Start_Safe 1  frames 471  age 76 ms  fresh
+panel:   confirmed P  requested -  fault fast (refused/expired)
+pending: - (none)
+sim:     alive 1  Start_Safe 1  gear P  latency 400 ms  refuseNext 0  pending -
+buttons: P=0 R=0 N=0 D=0 
+
+>>> b
+>>> h
+
+Commands (stage 1 sim VCU):
+  r        refuse the next request
+  s        toggle sim Start_Safe
+  t        toggle sim truth alive (off -> stale in 3 s)
+  l        cycle sim latency 100 / 400 / 1200 ms
+  P R N D  force sim VCU gear
+  1 2 3 4  inject P/R/N/D request (no debounce, no Reverse hold)
+  b        buzzer test
+  ?        state
+  h        help
+

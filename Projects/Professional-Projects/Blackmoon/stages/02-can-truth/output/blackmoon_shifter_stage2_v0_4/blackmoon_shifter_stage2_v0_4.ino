@@ -1,5 +1,5 @@
 // =============================================================================
-//  blackmoon_shifter_stage2_v0_1.ino
+//  blackmoon_shifter_stage2_v0_4.ino
 //  Black Moon PRND shifter node — Stage 2: faceplate driven by REAL CAN3 truth.
 //
 //  Board:  Waveshare ESP32-S3-Relay-6CH  (build as "ESP32S3 Dev Module",
@@ -8,11 +8,13 @@
 //          SN65HVD230 on GPIO 15 (TX -> D) / 16 (RX <- R). Remove the 120R.
 //
 //  What it does
-//    * Everything stage 1 did on the faceplate: debounced buttons, Reverse
-//      hold-to-engage, LEDs from a render task, buzzer chirps.
+//    * Everything stage 1 did on the faceplate: arm-on-press buttons (LED
+//      blinks at once, request sent after PRESS_HOLD_MS held alone, a second
+//      button cancels; R the same as the others by decision, see
+//      shared/decisions/2026-09-22-reverse-hold-same-as-other-gears.md), LEDs from a render task, buzzer chirps.
 //    * TWAI in LISTEN_ONLY. Reads 0x2F0A000 (M100) and lights the LED for
 //      the gear the VCU CONFIRMS. Solid means confirmed and nothing else.
-//    * No 0x2F0A000 for 3 s -> all four pulse, fault solid, RGB red.
+//    * No 0x2F0A000 for 3 s -> all four pulse dimly, RGB red.
 //      Stale truth is unknown, never last-known.
 //
 //  What it never does
@@ -37,7 +39,7 @@
 
 // ------------------------------------------------------------------ identity
 #define FW_NAME     "blackmoon_shifter_stage2"
-#define FW_VERSION  "0.1"
+#define FW_VERSION  "0.4"
 #define FW_STAGE    "2 (CAN truth) - RELAYS NOT DRIVEN - CAN LISTEN_ONLY"
 
 // ------------------------------------------------------------------ pins
@@ -49,11 +51,12 @@
 #define PIN_LED_R     10
 #define PIN_LED_N     11
 #define PIN_LED_D     12
-#define PIN_LED_FAULT 13
+// GPIO 13 is spare. The faceplate has four LEDs; a fault is all four flashing.
 #define PIN_CAN_TX    15
 #define PIN_CAN_RX    16
 #define PIN_BUZZER    21
 #define PIN_RGB       38
+
 // Relays CH1..CH6 = GPIO 1, 2, 41, 42, 45, 46. Not referenced in this stage.
 
 // ------------------------------------------------------------------ CAN
@@ -63,11 +66,12 @@
 
 // ------------------------------------------------------------------ behaviour
 #define DEBOUNCE_MS            40
-#define REVERSE_REQUIRES_HOLD  1
-#define REVERSE_HOLD_MS        600
+#define PRESS_HOLD_MS          150     // every gear: held this long, alone, before the request goes out
+#define REVERSE_HOLD_MS        PRESS_HOLD_MS  // was 600. Owner decision 2026-09-22: R behaves like the others.
+                                              // shared/decisions/2026-09-22-reverse-hold-same-as-other-gears.md
 #define GRACE_MS               1500    // requested -> confirmed window
 #define STALE_MS               3000    // no truth for this long = unknown
-#define FAULT_REFUSED_MS       2000    // fault LED fast-blinks this long after a refusal
+#define HAZARD_MS              2000    // all four LEDs flash this long after a refusal
 #define GATE_ON_START_SAFE     1       // 1: D/R press with Start_Safe=0 is refused locally
 #define LOGIC_TICK_MS          5
 #define STATUS_PERIOD_MS       5000
@@ -75,7 +79,6 @@
 
 // ------------------------------------------------------------------ rendering
 #define BLINK_FAST_MS          150     // half-period: 150 on / 150 off
-#define BLINK_SLOW_MS          500
 #define PULSE_PERIOD_MS        600
 #define RENDER_TICK_MS         10
 #define PWM_FREQ               2000    // one frequency for every LEDC channel
@@ -86,11 +89,10 @@
 #define CHIRP_ON_MS            60
 #define CHIRP_GAP_MS           90
 #define LEDC_CH_BUZZER         0       // own timer (ch 0/1 -> timer 0)
-#define LEDC_CH_LED_BASE       2       // LEDs on ch 2..6 (timers 1..3)
+#define LEDC_CH_LED_BASE       2       // LEDs on ch 2..5 (timers 1..2)
 
 // ------------------------------------------------------------------ types
 enum Gear : uint8_t { GEAR_P = 0, GEAR_R = 1, GEAR_N = 2, GEAR_D = 3, GEAR_NONE = 0xFF };
-enum FaultMode : uint8_t { FAULT_OFF = 0, FAULT_SLOW, FAULT_SOLID, FAULT_FAST };
 
 // What the VCU says. Written only by the CAN task.
 struct Truth {
@@ -109,8 +111,10 @@ struct Truth {
 struct Display {
   uint8_t   confirmedGear;   // solid, or GEAR_NONE
   uint8_t   requestedGear;   // fast blink, or GEAR_NONE
-  bool      stale;           // all four pulse
-  FaultMode fault;
+  uint8_t   armedGear;       // fast blink: button held, request not yet sent
+  bool      stale;           // all four pulse dimly (truth unknown)
+  bool      hazard;          // all four flash hard: refused, expired, or not-ready press
+  bool      notReady;        // Start_Safe = 0: RGB amber, D/R requests refused locally
   bool      healthy;         // RGB
 };
 
@@ -121,8 +125,7 @@ struct Button {
   bool     stable;
   uint32_t rawSinceMs;
   uint32_t pressedAtMs;
-  bool     fired;            // request already issued for this press
-  bool     edge;             // stable press edge not yet consumed
+  bool     fired;            // request issued, or press cancelled, for this press
 };
 
 // ------------------------------------------------------------------ globals
@@ -132,10 +135,10 @@ static twai_handle_t  g_can  = nullptr;
 static const uint8_t LED_PINS[4] = { PIN_LED_P, PIN_LED_R, PIN_LED_N, PIN_LED_D };
 
 static Button g_btn[4] = {
-  { PIN_BTN_P, GEAR_P, false, false, 0, 0, false, false },
-  { PIN_BTN_R, GEAR_R, false, false, 0, 0, false, false },
-  { PIN_BTN_N, GEAR_N, false, false, 0, 0, false, false },
-  { PIN_BTN_D, GEAR_D, false, false, 0, 0, false, false },
+  { PIN_BTN_P, GEAR_P, false, false, 0, 0, false },
+  { PIN_BTN_R, GEAR_R, false, false, 0, 0, false },
+  { PIN_BTN_N, GEAR_N, false, false, 0, 0, false },
+  { PIN_BTN_D, GEAR_D, false, false, 0, 0, false },
 };
 
 static Truth    g_truth;
@@ -144,6 +147,7 @@ static Display  g_display;
 static uint8_t  g_pending      = GEAR_NONE;
 static uint32_t g_pendingMs    = 0;
 static uint32_t g_refusedUntil = 0;
+static uint8_t  g_armedGear    = GEAR_NONE;   // sole button down, hold not yet reached
 static volatile uint8_t g_chirpRequest = 0;
 static uint32_t g_lastLogicMs  = 0;
 static uint32_t g_lastStatusMs = 0;
@@ -151,9 +155,19 @@ static bool     g_lastStale    = true;
 static bool     g_printedOnce  = false;
 static Truth    g_lastPrinted;
 
+// ------------------------------------------------------------------ RGB helper
+// Bench finding 2026-09-22: this board's WS2812 takes its bytes in RGB order,
+// not the GRB order the core's rgbLedWrite() assumes. Writing pure red lit the
+// LED green. Swap R and G here so every colour in this file reads as written.
+static void rgbWrite(uint8_t r, uint8_t g, uint8_t b) { rgbLedWrite(PIN_RGB, g, r, b); }
+
 // ------------------------------------------------------------------ names
 static const char *gearName(uint8_t v) {
   switch (v) { case 0: return "P"; case 1: return "R"; case 2: return "N"; case 3: return "D"; default: return "-"; }
+}
+
+static uint32_t holdMsFor(uint8_t gear) {
+  return gear == GEAR_R ? REVERSE_HOLD_MS : PRESS_HOLD_MS;
 }
 static const char *runName(uint8_t v) {
   switch (v) { case 0: return "Standby"; case 1: return "Indirect"; case 2: return "Direct"; default: return "?"; }
@@ -167,11 +181,6 @@ static const char *opName(uint8_t v) {
     case 8: return "PreCharge Fault";  case 9: return "Contactors Open";
     default: return "?";
   }
-}
-static const char *faultName(FaultMode f) {
-  switch (f) { case FAULT_OFF: return "off"; case FAULT_SLOW: return "slow (not shift-ready)";
-               case FAULT_SOLID: return "SOLID (truth stale)"; case FAULT_FAST: return "fast (refused/expired)"; }
-  return "?";
 }
 
 // ------------------------------------------------------------------ CAN
@@ -254,7 +263,6 @@ static void renderTask(void *) {
 
     uint32_t now    = millis();
     bool     fastOn = (now / BLINK_FAST_MS) & 1;
-    bool     slowOn = (now / BLINK_SLOW_MS) & 1;
     uint32_t ph     = now % PULSE_PERIOD_MS;
     uint32_t half   = PULSE_PERIOD_MS / 2;
     uint32_t tri    = ph < half ? ph : (PULSE_PERIOD_MS - ph);
@@ -262,20 +270,13 @@ static void renderTask(void *) {
 
     for (uint8_t g = 0; g < 4; g++) {
       uint32_t duty = 0;
-      if (d.stale)                       duty = pulse;
-      else if (g == d.requestedGear)     duty = fastOn ? LED_ON_DUTY : 0;
+      if (d.hazard)                      duty = fastOn ? LED_ON_DUTY : 0;   // hazards: all four
+      else if (d.stale)                  duty = pulse;
+      else if (g == d.requestedGear)     duty = fastOn ? LED_ON_DUTY : 0;   // sent, awaiting VCU
+      else if (g == d.armedGear)         duty = fastOn ? LED_ON_DUTY : 0;   // held, not yet sent
       else if (g == d.confirmedGear)     duty = LED_ON_DUTY;
       ledcWrite(LED_PINS[g], duty);
     }
-
-    uint32_t f = 0;
-    switch (d.fault) {
-      case FAULT_OFF:   f = 0; break;
-      case FAULT_SLOW:  f = slowOn ? LED_ON_DUTY : 0; break;
-      case FAULT_SOLID: f = LED_ON_DUTY; break;
-      case FAULT_FAST:  f = fastOn ? LED_ON_DUTY : 0; break;
-    }
-    ledcWrite(PIN_LED_FAULT, f);
 
     // buzzer: non-blocking chirp sequencer
     if (chirpsLeft == 0 && g_chirpRequest) {
@@ -294,12 +295,13 @@ static void renderTask(void *) {
       }
     }
 
-    // RGB node health: green = truth fresh, red = stale.
-    int8_t rs = d.healthy ? 1 : 0;
+    // RGB node health: green = truth fresh, amber = fresh but Start_Safe 0, red = stale.
+    int8_t rs = !d.healthy ? 0 : (d.notReady ? 2 : 1);
     if (rs != rgbState) {
       rgbState = rs;
-      if (rs) rgbLedWrite(PIN_RGB, 0, 12, 0);
-      else    rgbLedWrite(PIN_RGB, 12, 0, 0);
+      if      (rs == 1) rgbWrite(0, 12, 0);  // fresh: green
+      else if (rs == 2) rgbWrite(12, 5, 0);   // fresh, not shift-ready: amber
+      else              rgbWrite(12, 0, 0);   // stale: red
     }
 
     vTaskDelay(pdMS_TO_TICKS(RENDER_TICK_MS));
@@ -314,8 +316,13 @@ static void pollButtons(uint32_t now) {
     if (r != b.raw) { b.raw = r; b.rawSinceMs = now; }
     if (r != b.stable && now - b.rawSinceMs >= DEBOUNCE_MS) {
       b.stable = r;
-      if (r) { b.pressedAtMs = now; b.fired = false; b.edge = true; }
-      else   { b.edge = false; }
+      if (r) {
+        b.pressedAtMs = now;
+        b.fired       = false;
+      } else if (!b.fired) {
+        Serial.printf("[btn] %s released after %lu ms, before the %lu ms hold: nothing sent\n",
+                      gearName(b.gear), (unsigned long)(now - b.pressedAtMs), (unsigned long)holdMsFor(b.gear));
+      }
     }
   }
 }
@@ -338,7 +345,7 @@ static void requestGear(uint8_t gear, uint32_t now, const char *source) {
 
   if (truthIsStale(t, now)) {
     Serial.printf("[req] %s from %s: NOT SENT, truth stale\n", gearName(gear), source);
-    g_refusedUntil = now + FAULT_REFUSED_MS;
+    g_refusedUntil = now + HAZARD_MS;
     chirp(2);
     return;
   }
@@ -349,7 +356,7 @@ static void requestGear(uint8_t gear, uint32_t now, const char *source) {
 #if GATE_ON_START_SAFE
   if ((gear == GEAR_D || gear == GEAR_R) && !t.startSafe) {
     Serial.printf("[req] %s from %s: NOT SENT, Start_Safe=0\n", gearName(gear), source);
-    g_refusedUntil = now + FAULT_REFUSED_MS;
+    g_refusedUntil = now + HAZARD_MS;
     chirp(2);
     return;
   }
@@ -361,29 +368,33 @@ static void requestGear(uint8_t gear, uint32_t now, const char *source) {
                 gearName(gear), source, GRACE_MS);
 }
 
+// Arm-on-press. A press is armed (LED blinks) from its debounced edge until
+// either its hold time passes with no other button down (request goes out),
+// a second button joins (press cancelled), or it is released (nothing sent).
 static void handleButtons(uint32_t now) {
   int pressed = 0;
   for (int i = 0; i < 4; i++) if (g_btn[i].stable) pressed++;
+
   if (pressed > 1) {                     // simultaneous presses are ignored
-    for (int i = 0; i < 4; i++) { g_btn[i].fired = true; g_btn[i].edge = false; }
+    bool cancelled = false;
+    for (int i = 0; i < 4; i++) {
+      if (g_btn[i].stable && !g_btn[i].fired) cancelled = true;
+      g_btn[i].fired = true;             // nothing fires until every button is released and re-pressed
+    }
+    if (cancelled) Serial.println("[btn] more than one button down: press cancelled, nothing sent");
+    g_armedGear = GEAR_NONE;
     return;
   }
+
+  g_armedGear = GEAR_NONE;
   for (int i = 0; i < 4; i++) {
     Button &b = g_btn[i];
-#if REVERSE_REQUIRES_HOLD
-    if (b.gear == GEAR_R) {
-      b.edge = false;
-      if (b.stable && !b.fired && now - b.pressedAtMs >= REVERSE_HOLD_MS) {
-        b.fired = true;
-        requestGear(GEAR_R, now, "button (held)");
-      }
-      continue;
-    }
-#endif
-    if (b.edge) {
-      b.edge  = false;
+    if (!b.stable || b.fired) continue;
+    if (now - b.pressedAtMs >= holdMsFor(b.gear)) {
       b.fired = true;
-      requestGear(b.gear, now, "button");
+      requestGear(b.gear, now, b.gear == GEAR_R ? "button (held)" : "button");
+    } else {
+      g_armedGear = b.gear;              // seen, holding, not yet sent
     }
   }
 }
@@ -408,7 +419,7 @@ static void reconcile(uint32_t now) {
       Serial.printf("[req] %s EXPIRED - VCU did not confirm within %d ms (VCU shows %s)\n",
                     gearName(g_pending), GRACE_MS, stale ? "stale" : gearName(t.gear));
       g_pending      = GEAR_NONE;
-      g_refusedUntil = now + FAULT_REFUSED_MS;
+      g_refusedUntil = now + HAZARD_MS;
       chirp(2);
     }
   }
@@ -417,11 +428,12 @@ static void reconcile(uint32_t now) {
   d.stale         = stale;
   d.confirmedGear = (!stale && t.gear <= GEAR_D) ? t.gear : GEAR_NONE;
   d.requestedGear = g_pending;
+  // Holding the gear that is already confirmed must not make its solid LED
+  // blink: blinking means "not confirmed". Stale shows the unknown pulse only.
+  d.armedGear     = (!stale && g_armedGear != d.confirmedGear) ? g_armedGear : GEAR_NONE;
   d.healthy       = !stale;
-  if (stale)                                    d.fault = FAULT_SOLID;
-  else if ((int32_t)(g_refusedUntil - now) > 0) d.fault = FAULT_FAST;
-  else if (!t.startSafe)                        d.fault = FAULT_SLOW;
-  else                                          d.fault = FAULT_OFF;
+  d.hazard        = (int32_t)(g_refusedUntil - now) > 0;
+  d.notReady      = !stale && !t.startSafe;
 
   portENTER_CRITICAL(&g_lock);
   g_display = d;
@@ -487,8 +499,9 @@ static void printState(uint32_t now) {
                 gearName(t.gear), t.driveModeRaw, t.startSafe, t.opState, opName(t.opState),
                 t.runMode, runName(t.runMode), (unsigned long)t.frames,
                 t.lastMs ? (long)(now - t.lastMs) : -1L, d.stale ? "STALE" : "fresh");
-  Serial.printf("panel:   confirmed %s  requested %s  fault %s\n",
-                gearName(d.confirmedGear), gearName(d.requestedGear), faultName(d.fault));
+  Serial.printf("panel:   confirmed %s  requested %s  armed %s  hazard %s  not-ready %d\n",
+                gearName(d.confirmedGear), gearName(d.requestedGear), gearName(d.armedGear),
+                d.hazard ? "FLASHING" : "off", d.notReady);
   Serial.printf("pending: %s%s\n", gearName(g_pending), g_pending != GEAR_NONE ? "" : " (none)");
   Serial.print ("buttons: ");
   for (int i = 0; i < 4; i++) Serial.printf("%s=%d ", gearName(g_btn[i].gear), g_btn[i].stable);
@@ -538,11 +551,11 @@ static void handleSerial(uint32_t now) {
 // ------------------------------------------------------------------ arduino
 void setup() {
   parkTxRecessive();
-  rgbLedWrite(PIN_RGB, 0, 0, 0);
+  rgbWrite(0, 0, 0);
 
   for (int i = 0; i < 4; i++) pinMode(g_btn[i].pin, INPUT_PULLUP);
 
-  // Buzzer gets its own timer; the five LEDs share timers 1..3 at one
+  // Buzzer gets its own timer; the four LEDs share timers 1..2 at one
   // frequency/resolution so no attach can re-time another channel.
   ledcAttachChannel(PIN_BUZZER, PWM_FREQ, PWM_BITS, LEDC_CH_BUZZER);
   ledcWrite(PIN_BUZZER, 0);
@@ -550,16 +563,16 @@ void setup() {
     ledcAttachChannel(LED_PINS[i], PWM_FREQ, PWM_BITS, LEDC_CH_LED_BASE + i);
     ledcWrite(LED_PINS[i], 0);
   }
-  ledcAttachChannel(PIN_LED_FAULT, PWM_FREQ, PWM_BITS, LEDC_CH_LED_BASE + 4);
-  ledcWrite(PIN_LED_FAULT, 0);
 
   memset(&g_truth, 0, sizeof(g_truth));
   g_truth.gear = GEAR_NONE;
   memset(&g_display, 0, sizeof(g_display));
   g_display.confirmedGear = GEAR_NONE;
   g_display.requestedGear = GEAR_NONE;
+  g_display.armedGear     = GEAR_NONE;
   g_display.stale         = true;      // boot to unknown, pulse until the VCU is heard
-  g_display.fault         = FAULT_SOLID;
+  g_display.hazard        = false;
+  g_display.notReady      = false;
   g_display.healthy       = false;
 
   Serial.begin(115200);

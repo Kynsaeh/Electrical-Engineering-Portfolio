@@ -29,14 +29,14 @@ $cli = "C:\Users\jbrad\arduino-cli\arduino-cli.exe"
 
 ```powershell
 & "C:\Users\jbrad\arduino-cli\arduino-cli.exe" compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc --warnings more `
-  "Projects\Professional-Projects\Blackmoon\stages\00-sniffer\output\blackmoon_sniffer_v0_1"
+  "Projects\Professional-Projects\Blackmoon\stages\00-sniffer\output\blackmoon_sniffer_v0_2"
 ```
 
 Upload (board on native USB, port name from `arduino-cli board list`):
 
 ```powershell
 & "C:\Users\jbrad\arduino-cli\arduino-cli.exe" upload -p COM7 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc `
-  "Projects\Professional-Projects\Blackmoon\stages\00-sniffer\output\blackmoon_sniffer_v0_1"
+  "Projects\Professional-Projects\Blackmoon\stages\00-sniffer\output\blackmoon_sniffer_v0_2"
 ```
 
 Confirm which firmware is on the board by its boot banner, not the filename. Every sketch prints its name, version, and a stage line that says what it will never do.
@@ -45,9 +45,9 @@ Confirm which firmware is on the board by its boot banner, not the filename. Eve
 
 | Stage | Sketch | Relays | CAN | Adds | Status |
 | --- | --- | --- | --- | --- | --- |
-| 0 | `stages/00-sniffer/output/blackmoon_sniffer_v0_1` | untouched | listen-only | Bus census, `0x2F0A000` decode with change log, DG1–8 from `0x2F0A048`. Answers bench tests 1 and 4. | compiles |
-| 1 | `stages/01-panel-bench/output/blackmoon_shifter_stage1_v0_1` | untouched | none | Buttons, LEDs, buzzer, request/grace/confirm state machine against a **serial-driven simulated VCU**. Bench fixture only. RGB is magenta, never green. | compiles |
-| 2 | `stages/02-can-truth/output/blackmoon_shifter_stage2_v0_1` | untouched | listen-only | Same panel, truth from real CAN3. The stage-1 sim is deleted, not disabled. Button presses are logged as requests and go nowhere. | compiles |
+| 0 | `stages/00-sniffer/output/blackmoon_sniffer_v0_2` | untouched | listen-only | Bus census, `0x2F0A000` decode with change log, DG1–8 from `0x2F0A048`. Answers bench tests 1 and 4. | compiles |
+| 1 | `stages/01-panel-bench/output/blackmoon_shifter_stage1_v0_5` | untouched | none | Buttons (arm on press, send after 150 ms held alone, second button cancels), four LEDs (no fault LED; fault = all four flash), buzzer, request/grace/confirm state machine against a **serial-driven simulated VCU**. Bench fixture only. RGB is magenta, never green. | compiles |
+| 2 | `stages/02-can-truth/output/blackmoon_shifter_stage2_v0_4` | untouched | listen-only | Same panel, truth from real CAN3. The stage-1 sim is deleted, not disabled. Button presses are logged as requests and go nowhere. | compiles |
 | 3 | `stages/03-relays-live/` | CH1–5 live | listen-only | Relays hold the VCU gear inputs, OTA. **Not written. Gated on bench test 2** (does the VCU hold gear when the node dies?). | not started |
 
 Rules carried by every sketch: the shifter requests and the VCU decides; a gear LED is solid only when `Drive_Mode_State` confirms it; no `0x2F0A000` for 3 s means unknown (all four pulse), never last-known; TWAI is `LISTEN_ONLY`; gear numbering is VCU native 0=P 1=R 2=N 3=D.
@@ -63,8 +63,8 @@ Stage 2: `d` raw bit dump, `b` buzzer, `?` state, `h` help.
 ## Things to check on first hardware run
 
 - Buzzer on GPIO 21 is driven as plain PWM at 2 kHz, 50% duty. If it is an active buzzer it will still sound. If the tone is wrong, change `PWM_FREQ` (it is shared by the LED channels on purpose so no attach re-times another channel).
-- `LED_ON_DUTY` 255 and `LED_PULSE_MAX_DUTY` 80 are guesses until bench test 5 gives the real LED current.
-- `REVERSE_HOLD_MS` 600, `BLINK_FAST_MS` 150, `PULSE_PERIOD_MS` 600: tune by feel on the real faceplate.
+- `LED_ON_DUTY` 255 and `LED_PULSE_MAX_DUTY` 80: bench test 5 gave 12.75 mA direct, so 255 is fine; tune the pulse by eye.
+- `PRESS_HOLD_MS` 150 and `REVERSE_HOLD_MS` 150 (same by decision, see `shared/decisions/2026-09-22-reverse-hold-same-as-other-gears.md`), `BLINK_FAST_MS` 150, `PULSE_PERIOD_MS` 600: chosen by feel on the real faceplate 2026-09-22.
 - `GATE_ON_START_SAFE` 1 refuses a D or R press locally when the VCU reports `Start_Safe` = 0. Set to 0 to always forward the request and let the VCU refuse.
 
 ## Design notes that are not in the handoff

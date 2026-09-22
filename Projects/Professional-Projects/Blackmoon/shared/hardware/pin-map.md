@@ -8,7 +8,7 @@ Source: engineering handoff, 2026-09-22. Physical header positions for every GPI
 | --- | --- | --- |
 | 4, 5, 6, 7 | Buttons P, R, N, D | `INPUT_PULLUP`, active-low. 4–6 proven on this board by Build A's EAS node |
 | 9, 10, 11, 12 | LEDs P, R, N, D | LEDC channels |
-| 13 | Fault LED | LEDC channel |
+| 13 | spare | was the fault LED; the faceplate has four LEDs (2026-09-22) |
 | 15, 16 | CAN TX, RX | to SN65HVD230 D and R pins. Transceiver VCC is 3V3 |
 | 1, 2, 41, 42 | Relay CH1–4 (P, R, N, D) | board-fixed, active-high through PC817 optos |
 | 45 | Relay CH5 (park brake) | board-fixed, strapping pin, output only |
@@ -20,7 +20,7 @@ Source: engineering handoff, 2026-09-22. Physical header positions for every GPI
 
 **Board facts.** Every GPIO is high-impedance at reset, so every relay stays open during boot. Each channel exposes COM, NO, NC on screw terminals, 10 A at 30 VDC. Power 7–36 VDC or USB-C. The onboard buck is 36 V max, so a fuse and TVS go upstream.
 
-## Faceplate harness, 11 conductors
+## Faceplate harness, 10 conductors
 
 | Wire | Board end | Faceplate end |
 | --- | --- | --- |
@@ -33,11 +33,10 @@ Source: engineering handoff, 2026-09-22. Physical header positions for every GPI
 | 7 | GPIO 10 | R LED anode |
 | 8 | GPIO 11 | N LED anode |
 | 9 | GPIO 12 | D LED anode |
-| 10 | GPIO 13 | Fault LED anode |
-| 11 | a different GND pin | all five LED cathodes, commoned at faceplate |
+| 10 | a different GND pin | all four LED cathodes, commoned at faceplate |
 
 - Keep the two grounds separate all the way back, joined only at the board. A shared return lets LED PWM current bounce the button reference and produce phantom presses.
-- Series resistor, if bench test 5 says one is needed, goes at the board end.
+- Series resistor, if bench test 5 says one is needed, goes at the board end. Bench test 5 (2026-09-22): 12.75 mA, none needed.
 - Small series resistor plus clamp on the button lines at the board.
 - Red or amber LEDs only at 3.3 V. Green, blue and white will be dim and inconsistent.
 

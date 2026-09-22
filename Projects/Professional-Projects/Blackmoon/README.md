@@ -11,9 +11,13 @@ A gear selector for a direct-drive EV. Four buttons request P/R/N/D, relays hold
 | Understand the whole project in 10 minutes | `shared/handoff/BlackMoon-Shifter-Engineering-Handoff-2026-09-22.md` |
 | Look up a detail (part numbers, CAN IDs, decisions, why X was rejected) | `shared/handoff/BlackMoon-Project-Reference-2026-09-22.md` |
 | Know what the firmware may and may not do | `CLAUDE.md` |
+| Know why a behaviour differs from the handoff documents | `shared/decisions/` (one dated file per decision) |
 | Know which stage we are on and what gates the next one | `CONTEXT.md` |
 | Flash or test the current code | `stages/<stage>/CONTEXT.md`, then that stage's `output/` |
 | Wire the board, buttons, LEDs, relays | `shared/hardware/pin-map.md` |
+| Find a header pin on the physical board | `shared/hardware/board-header-pinout.md` and the three `ESP32-S3-Relay-6CH-*.png` images beside it |
+| Build the stage 1 bench (faceplate on a breadboard) | `stages/01-panel-bench/references/bench-wiring-guide.md`, then `bench-breadboard-v2.md` beside it for the rebuilt layout |
+| Pick up where the last session stopped | `handoffs/` (one dated file per session, newest wins) |
 | Decode the VCU CAN frame | `shared/hardware/can3-decode.md` |
 | Know what each LED / buzzer pattern means | `shared/hardware/led-behavior.md` |
 | Run or record a bench test | `shared/hardware/bench-tests.md` |
@@ -38,9 +42,11 @@ Blackmoon/
       CONTEXT.md            <- Layer 2: stage contract (inputs, process, outputs, gate, status)
       references/           <- Layer 3: inputs this stage needs
       output/               <- Layer 4: the sketch and test records this stage produces
+  handoffs/                 <- dated session handoffs: bench state, what is done, where to pick up
   shared/                   <- Layer 3: cross-stage reference
     handoff/                <- the two source documents (copies)
-    hardware/               <- pin map, CAN decode, LED behavior, bench tests
+    decisions/              <- dated records of decisions that override the handoff documents
+    hardware/               <- pin map, header pinout + board images, schematic, CAN decode, LED behavior, bench tests
   _config/                  <- build settings and house rules
   setup/
     questionnaire.md        <- open questions a human must answer
@@ -49,4 +55,13 @@ Blackmoon/
 ```
 
 Arduino sketches live in `stages/<stage>/output/<sketch_name>/<sketch_name>.ino`. The folder name must match the file name or the Arduino IDE will not open it.
+
+## Working on the code
+
+- **One current sketch per stage.** Each new version is a complete file in a new folder (`_v0_5` -> `_v0_6`), with the version bumped in the filename and in the `FW_VERSION` banner together. Once a version is committed, the older folder is deleted; git history keeps it. A stage's `CONTEXT.md` names the current folder.
+- **Confirm what is on the board by its boot banner** over serial at 115200, never by the folder you think you flashed.
+- **Stage 1 and stage 2 share the panel logic.** A change to buttons, LEDs, buzzer, or the request state machine is made in both sketches in the same session, so they never drift. Stage 2 is stage 1 with the simulated VCU deleted and CAN truth in its place.
+- **Before changing a behaviour, check `shared/decisions/`.** If a decision covers it, the change is a new decision file, not a silent edit.
+- **Record results, not intentions.** What was verified on hardware goes in the stage `CONTEXT.md` Status block, dated. What could not be verified is listed there too.
+- Compile everything with `setup/verify-all.ps1` before flashing; upload steps are in `setup/firmware-build.md`.
 

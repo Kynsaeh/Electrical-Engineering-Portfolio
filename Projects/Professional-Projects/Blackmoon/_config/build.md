@@ -26,7 +26,7 @@ Sketch folders must match the sketch filename: `output/<name>/<name>.ino`.
 ## API traps in arduino-esp32 3.x
 
 - `ledcAttach(pin, freq, resolution)` replaced `ledcSetup` + `ledcAttachPin`.
-- `rgbLedWrite(pin, r, g, b)` drives the onboard WS2812.
+- `rgbLedWrite(pin, r, g, b)` drives the onboard WS2812. **This board's WS2812 takes RGB byte order, not the GRB the core assumes**: red came out green on the bench (2026-09-22). Every sketch wraps it in `rgbWrite(r, g, b)` which swaps R and G. Use the wrapper.
 - `SET_LOOP_TASK_STACK_SIZE()` goes after the includes, not inside the include block.
 - Types, structs, enums and globals above the first function body, or the auto-prototype pass produces `'SomeType' does not name a type` on an unrelated line.
 

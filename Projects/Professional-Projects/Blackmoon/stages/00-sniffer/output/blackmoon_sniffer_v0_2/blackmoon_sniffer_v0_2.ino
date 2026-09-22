@@ -1,5 +1,5 @@
 // =============================================================================
-//  blackmoon_sniffer_v0_1.ino
+//  blackmoon_sniffer_v0_2.ino
 //  Black Moon PRND shifter node — Stage 0: CAN3 sniffer
 //
 //  Board:  Waveshare ESP32-S3-Relay-6CH  (build as "ESP32S3 Dev Module",
@@ -35,13 +35,14 @@
 
 // ------------------------------------------------------------------ identity
 #define FW_NAME     "blackmoon_sniffer"
-#define FW_VERSION  "0.1"
+#define FW_VERSION  "0.2"
 #define FW_STAGE    "0 (sniffer) - RELAYS NOT DRIVEN - CAN LISTEN_ONLY"
 
 // ------------------------------------------------------------------ pins
 #define PIN_CAN_TX   15
 #define PIN_CAN_RX   16
 #define PIN_RGB      38     // onboard WS2812B, node health
+
 
 // ------------------------------------------------------------------ CAN
 #define CAN_BITRATE          500000UL
@@ -122,6 +123,12 @@ static VcuFields     g_lastPrinted;
 static bool          g_dgPrintedOnce = false;
 static uint8_t       g_dgLastPrinted = 0;
 static int8_t        g_rgbState     = -1;   // 0 never, 1 fresh, 2 stale
+
+// ------------------------------------------------------------------ RGB helper
+// Bench finding 2026-09-22: this board's WS2812 takes its bytes in RGB order,
+// not the GRB order the core's rgbLedWrite() assumes. Writing pure red lit the
+// LED green. Swap R and G here so every colour in this file reads as written.
+static void rgbWrite(uint8_t r, uint8_t g, uint8_t b) { rgbLedWrite(PIN_RGB, g, r, b); }
 
 // ------------------------------------------------------------------ names
 static const char *gearName(uint8_t v) {
@@ -466,9 +473,9 @@ static void updateRgb(uint32_t now) {
   int8_t s = !seen ? 0 : ((now - last > STALE_MS) ? 2 : 1);
   if (s == g_rgbState) return;
   g_rgbState = s;
-  if (s == 0)      rgbLedWrite(PIN_RGB, 0, 0, 12);   // blue: never heard the VCU
-  else if (s == 1) rgbLedWrite(PIN_RGB, 0, 12, 0);   // green: M100 fresh
-  else             rgbLedWrite(PIN_RGB, 12, 0, 0);   // red: M100 stale
+  if (s == 0)      rgbWrite(0, 0, 12);   // blue: never heard the VCU
+  else if (s == 1) rgbWrite(0, 12, 0);   // green: M100 fresh
+  else             rgbWrite(12, 0, 0);   // red: M100 stale
 }
 
 static void handleSerial() {
@@ -490,7 +497,7 @@ static void handleSerial() {
 // ------------------------------------------------------------------ arduino
 void setup() {
   parkTxRecessive();
-  rgbLedWrite(PIN_RGB, 0, 0, 0);
+  rgbWrite(0, 0, 0);
 
   Serial.begin(115200);
   uint32_t t0 = millis();
@@ -505,7 +512,7 @@ void setup() {
 
   if (!canStart()) {
     Serial.println("[CAN] driver install/start FAILED - check pins and core version");
-    rgbLedWrite(PIN_RGB, 12, 0, 12);
+    rgbWrite(12, 0, 12);
     for (;;) delay(1000);
   }
   Serial.println("[CAN] listening");

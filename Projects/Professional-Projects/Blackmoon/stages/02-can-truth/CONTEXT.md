@@ -12,11 +12,11 @@
 1. Start from the Stage 1 sketch. **Delete** the simulated VCU and its serial commands. Bring in the sniffer's TWAI init and `0x2F0A000` decode.
 2. Keep a serial status command (`?`) that prints the last decoded frame and truth age.
 3. Bench with a laptop CAN adapter (PEAK CAN or CANdapter) sending hand-built `0x2F0A000` frames before going near the car. Walk every gear value, `Start_Safe` both ways, then stop transmitting to prove the 3 s stale path.
-4. On the car: cycle the real selector, confirm the LEDs follow it and the fault LED tracks `Start_Safe`. A button press in this stage is logged as a request and nothing else happens.
+4. On the car: cycle the real selector, confirm the LEDs follow it and the RGB goes amber when `Start_Safe` drops. A button press in this stage is logged as a request and nothing else happens.
 5. Record the wheels-up **bench test 2** here, using a relay driven by a bench jumper, not by firmware: assert Drive, confirm `Drive_Mode_State` = 3, cut board power, watch whether the VCU holds Drive. **This result decides whether Stage 3 exists as written.**
 
 ## Outputs
-- `output/blackmoon_shifter_stage2_v0_1/blackmoon_shifter_stage2_v0_1.ino` (exists)
+- `output/blackmoon_shifter_stage2_v0_4/blackmoon_shifter_stage2_v0_4.ino` (exists)
 - `output/can-bench-log-<date>.txt`: adapter frames sent and panel response
 - Bench test 2 recorded in `shared/hardware/bench-tests.md`
 
@@ -29,6 +29,6 @@
 Bench test 2 answers "VCU holds gear". The calibration lead has assigned the VCU `PrkSw/RevSw/NtrlSw/DrvSw` pins. Human sign-off below.
 
 ## Status
-- Sketch: `blackmoon_shifter_stage2_v0_1.ino` compiles clean with arduino-cli (2026-09-22, `setup/verify-all.ps1`). Written ahead of Stage 0 and 1 sign-off, so it must be re-checked against their results before use.
+- Sketch: `blackmoon_shifter_stage2_v0_4.ino` (four-LED hazard scheme, RGB order fix, arm-on-press buttons with 150 ms hold for every gear including R, same panel code as stage 1 v0.5; the v0.3 folder stays until committed) compiles clean with arduino-cli (2026-09-22, `setup/verify-all.ps1`). Written ahead of Stage 0 and 1 sign-off, so it must be re-checked against their results before use.
 - Bench test 2: **?**
 - Signed off by / date: —
