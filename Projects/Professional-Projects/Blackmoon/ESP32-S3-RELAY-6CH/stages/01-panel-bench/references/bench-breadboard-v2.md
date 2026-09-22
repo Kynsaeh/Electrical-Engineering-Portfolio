@@ -42,6 +42,8 @@ One channel per gear, three rows each. Row N takes the GPIO jumper, a resistor (
 
 If you cannot tell from the heat-shrink whether an LED has a resistor, start with the resistor in and let the measurement decide.
 
+**Owner's report, 2026-09-22:** the red (P) and yellow (R) LEDs have the sealed inline resistor; the white (N) and green (D) do not. That is the right combination for a 3.3 V pin: white and green drop about 3 V on their own, so the pin's output resistance limits them to roughly 5 to 15 mA, while red and yellow drop about 2 V and would pull 30 mA or more without a resistor. So on the bench: P and R get a wire link, N and D can stay bare once each is measured under 20 mA. For the car, fit 47 Ω on N and D so their current cannot climb as they warm up. No 150 Ω are needed.
+
 ### Buttons, right half
 
 Tact switches straddle the centre trench. Use two diagonally opposite pins so the switch is in the circuit whichever way it is oriented.
@@ -75,7 +77,7 @@ With the channel built and the top + rail jumpered to header 36:
 
 ## Parts
 
-Half-size breadboard, 4 x 150 Ω, 4 x 47 Ω, 4 x 1 kΩ, 4 x 6 mm tact switches, 8 x two-pin screw terminals (or a strip of male header), solid-core jumper kit, 10 x male-to-male Dupont leads.
+Half-size breadboard, 2 x 47 Ω (car build only, for N and D), 4 x 6 mm tact switches, 8 x two-pin screw terminals (or a strip of male header), solid-core 22 AWG jumper kit, 10 x male-to-male Dupont leads. The 150 Ω and 1 kΩ values are only needed if a future LED batch or the car harness calls for them; the switches themselves need nothing. Walk-in source in Salt Lake City: Standard Supply Electronics, 3424 S Main St, (801) 486-3371, Mon to Fri 8 to 5; call ahead with the list.
 
 ## After the rebuild
 
