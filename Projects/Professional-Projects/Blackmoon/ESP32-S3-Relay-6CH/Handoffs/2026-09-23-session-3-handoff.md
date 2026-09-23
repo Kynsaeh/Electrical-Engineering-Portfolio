@@ -4,15 +4,9 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 
 ## Where things stand
 
-- **Firmware on the board: `blackmoon_shifter_stage1_v0_7`** on COM7, flashed back at the end of this session and confirmed by banner (`[boot] blackmoon_shifter_stage1 v0.7  AP "BlackMoon-Shifter" up`). The board no longer runs the sniffer or the relay exerciser.
+- **Firmware on the board: `blackmoon_relay_exerciser v0.1`** on COM7. Stage 1 v0.7 was flashed back and banner-confirmed after the tests (decision condition 4), then the **owner asked for the exerciser back on the board** and it was re-flashed, banner confirmed, all relays open. **Every relay screw terminal must stay empty while it is there.** Decision condition 4 is overruled by the owner (recorded in the decision file). Flash a stage sketch back before any stage work.
 - **Bench:** unchanged. Four LEDs on IO9/10/11/12, buttons on IO4/5/6/7, SN65HVD230 on IO15/IO16 with its 120 Ω still fitted. Relay screw terminals were empty throughout and still are.
-- **Repo:** `3c43be0` is still the last commit on `main`, **not pushed**. Everything from session 2 (PRD, decision, pointers) plus everything below is **uncommitted**. Commit and push are the owner's call:
-
-```
-git add -A
-git commit -m "Black Moon: relay exerciser v0.1 written, run on the bench, bench test 7, session 2 and 3 handoffs"
-git push origin main
-```
+- **Repo:** sessions 2 and 3 committed as `0971de7` and pushed to `origin/main` on 2026-09-23. The condition 4 override and this wording went in a follow-up commit. Working tree clean at the end of the session.
 
 ## Done this session, in order
 
@@ -22,7 +16,7 @@ git push origin main
 4. **Flashed and run.** Banner confirmed (A1). Boot state all LOW with zero changes (A2, serial side). Serial-driven run: `1`, `2`, `3`, `4`, `x`, `c` all behave; read-back matches written on every channel, so **active-high is proven** (A9, A10, A11). Button-driven run: P, R, N, D from the switches, two-button cancel, same-gear no-op (A3, A4, A5, A6, A8). **Every gear change logged open, 25 to 34 ms all open, close; never two closed.** 92 level changes on USB power, uptime climbing, no banner reprint (A13). Owner heard the clicks.
 5. **Captures saved** in `Tools/Relay-Exerciser/Output/`: `serial-capture-2026-09-23-relays.txt` (button-driven, A14) and `serial-capture-2026-09-23-relays-serial-driven.txt`. Each has a header saying what it covers and a reading.
 6. **Records updated:** bench test 7 in `Shared/Hardware/bench-tests.md` (PASS on the serial evidence, open items listed), `Shared/Hardware/pin-map.md` relay rows marked verified on bench 2026-09-23 and the boot-open fact marked seen, status lines in the PRD, the decision file, `README.md`, root `CONTEXT.md` and `firmware-build.md`.
-7. **Relays released, stage 1 v0.7 flashed back**, banner confirmed. Decision condition 4 met.
+7. **Relays released, stage 1 v0.7 flashed back**, banner confirmed. Then the owner overruled decision condition 4 and the exerciser was flashed back on; the decision file records the override.
 
 ## Open items from bench test 7
 
@@ -36,9 +30,8 @@ If the owner wants these closed, flash the exerciser again (terminals empty), ru
 
 ## Not done, in order
 
-1. **Commit and push** (above).
-2. **Everything owed from the morning handoff, unchanged:** prove the transceiver passes frames with the PEAK CAN or CANdapter and pull the breakout's 120 Ω; stage 0 on the car (bench tests 1 and 4, CAN3 connector pin numbers into `pin-map.md`); bench test 6 readings and swap result; stage 1 v0.7 by eye (confirmed LED dark while another blinks), WiFi page from a phone with the antenna fitted, the owed 35 s capture, panel checklist, sign-off.
-3. Suggested: `code-review` on stage 1 v0.7 versus stage 2 v0.5 before sign-off.
+1. **Everything owed from the morning handoff, unchanged:** prove the transceiver passes frames with the PEAK CAN or CANdapter and pull the breakout's 120 Ω; stage 0 on the car (bench tests 1 and 4, CAN3 connector pin numbers into `pin-map.md`); bench test 6 readings and swap result; stage 1 v0.7 by eye (confirmed LED dark while another blinks), WiFi page from a phone with the antenna fitted, the owed 35 s capture, panel checklist, sign-off.
+2. Suggested: `code-review` on stage 1 v0.7 versus stage 2 v0.5 before sign-off.
 
 ## What this session proved for stage 3, and what it did not
 
@@ -58,7 +51,7 @@ Everything in the two earlier handoffs still applies. Added today:
 
 ## Files touched this session
 
-All uncommitted:
+Committed in `0971de7` plus the follow-up:
 
 - `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_1/blackmoon_relay_exerciser_v0_1.ino` (new)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays.txt` (new)
