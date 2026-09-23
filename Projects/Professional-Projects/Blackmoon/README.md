@@ -1,0 +1,36 @@
+# Blackmoon — Electric Supercar EV Conversion
+
+Electric Supercar's Wingho Concordia II EV conversion, built around an AEM
+VCU275. This folder holds the parts of that program I am responsible for.
+
+**Status:** One subsystem so far, the PRND shifter node. The stage 0 (bus
+sniffer) and stage 1 (panel bench) sketches compile clean; neither has been
+signed off on hardware yet. Stage 3 (relays live) is gated on bench test 2.
+
+---
+
+## Directory Layout
+
+```
+└── ESP32-S3-Relay-6CH/    # PRND shifter node on a Waveshare ESP32-S3-Relay-6CH board
+    ├── README.md          # map of the project and its staged workflow
+    ├── CLAUDE.md          # firmware rules the node must never break
+    ├── CONTEXT.md         # current stage and the gates between stages
+    ├── Stages/            # 00-Sniffer, 01-Panel-Bench, 02-CAN-Truth, 03-Relays-Live
+    ├── Shared/            # handoff documents, decisions, hardware references
+    ├── Handoffs/          # dated session handoffs
+    ├── Config/            # build settings and house rules
+    └── Setup/             # toolchain setup, compile-all script, open questions
+```
+
+The shifter folder does not use the repository's by-type layout (`Cad/`,
+`Docs/`, `Firmware/`). It is organized as numbered workflow stages, each with
+its own `CONTEXT.md` contract, `References/` inputs and `Output/` sketch. Its
+own `README.md` explains that layout. Arduino sketch folders inside `Output/`
+keep the lowercase name of their `.ino` file, which the Arduino IDE requires.
+
+## Build Log
+
+| Date | Notes |
+|------|-------|
+| 2026-09-22 | Shifter node scaffolded. Sniffer v0.2, stage 1 v0.6 and stage 2 v0.4 compile clean. Reverse-hold decision recorded |
