@@ -1,0 +1,96 @@
+blackmoon_relay_exerciser v0.1 on COM7, 2026-09-23. All relay terminals empty, USB-C power only.
+Serial-driven run, no button presses: 1, s, 2, 3, 4, s, x, c (cycle test), s.
+Host-side timestamps (seconds since the port opened). Covers PRD acceptance tests A9, A10, A11 and
+the break-before-make timing for A4/A5. Button-driven capture (A3 to A8) is a separate file.
+
+Reading: every gear change is open -> 25 to 28 ms all open -> close, never two closed. Read-back of
+each GPIO matches the written level, so HIGH = closed is confirmed for CH1 to CH4 (active-high).
+Sixteen level changes, uptime kept climbing, no banner reprint, so no brown-out reset on USB.
+  0.539  [serial] 1
+  0.543  [req] P from serial: close now (nothing was closed)
+  0.543  [relay] P CH1 GPIO1 HIGH (closed)
+  2.041  
+  2.041  relays:  gear  ch   gpio  written  read-back  contact
+  2.041           P     CH1  1     HIGH     HIGH       CLOSED
+  2.041           R     CH2  2     LOW      LOW        open
+  2.041           N     CH3  41    LOW      LOW        open
+  2.041           D     CH4  42    LOW      LOW        open
+  2.041  closed:  P
+  2.041  bbm:     idle
+  2.041  cycle:   idle
+  2.042  leds:    P=solid R=dark N=dark D=dark 
+  2.042  buttons: P=0 R=0 N=0 D=0 
+  2.042  changes: 1 relay level changes since boot
+  2.042  uptime:  79 s
+  2.042  
+  2.847  [serial] 2
+  2.847  [req] R from serial: open P first
+  2.847  [relay] P CH1 GPIO1 LOW (open)
+  2.847  [bbm] all open, R closes in 25 ms
+  2.873  [bbm] gap 28 ms done
+  2.873  [relay] R CH2 GPIO2 HIGH (closed)
+  4.338  [serial] 3
+  4.338  [req] N from serial: open R first
+  4.338  [relay] R CH2 GPIO2 LOW (open)
+  4.338  [bbm] all open, N closes in 25 ms
+  4.379  [bbm] gap 26 ms done
+  4.379  [relay] N CH3 GPIO41 HIGH (closed)
+  5.841  [serial] 4
+  5.841  [req] D from serial: open N first
+  5.841  [relay] N CH3 GPIO41 LOW (open)
+  5.841  [bbm] all open, D closes in 25 ms
+  5.881  [bbm] gap 28 ms done
+  5.881  [relay] D CH4 GPIO42 HIGH (closed)
+  7.369  
+  7.369  relays:  gear  ch   gpio  written  read-back  contact
+  7.369           P     CH1  1     LOW      LOW        open
+  7.369           R     CH2  2     LOW      LOW        open
+  7.369           N     CH3  41    LOW      LOW        open
+  7.369           D     CH4  42    HIGH     HIGH       CLOSED
+  7.369  closed:  D
+  7.369  bbm:     idle
+  7.369  cycle:   idle
+  7.369  leds:    P=dark R=dark N=dark D=solid 
+  7.369  buttons: P=0 R=0 N=0 D=0 
+  7.369  changes: 7 relay level changes since boot
+  7.369  uptime:  84 s
+  7.369  
+  8.198  [serial] x
+  8.198  [req] release D (serial)
+  8.198  [relay] D CH4 GPIO42 LOW (open)
+  9.673  [serial] c
+  9.690  [cycle] start: P R N D release, 1000 ms each
+  9.690  [req] P from cycle: close now (nothing was closed)
+  9.690  [relay] P CH1 GPIO1 HIGH (closed)
+ 10.679  [req] R from cycle: open P first
+ 10.679  [relay] P CH1 GPIO1 LOW (open)
+ 10.679  [bbm] all open, R closes in 25 ms
+ 10.712  [bbm] gap 25 ms done
+ 10.712  [relay] R CH2 GPIO2 HIGH (closed)
+ 11.689  [req] N from cycle: open R first
+ 11.689  [relay] R CH2 GPIO2 LOW (open)
+ 11.689  [bbm] all open, N closes in 25 ms
+ 11.706  [bbm] gap 25 ms done
+ 11.706  [relay] N CH3 GPIO41 HIGH (closed)
+ 12.680  [req] D from cycle: open N first
+ 12.681  [relay] N CH3 GPIO41 LOW (open)
+ 12.681  [bbm] all open, D closes in 25 ms
+ 12.714  [bbm] gap 25 ms done
+ 12.714  [relay] D CH4 GPIO42 HIGH (closed)
+ 13.689  [req] release D (cycle)
+ 13.689  [relay] D CH4 GPIO42 LOW (open)
+ 13.689  [cycle] done
+ 16.182  
+ 16.182  relays:  gear  ch   gpio  written  read-back  contact
+ 16.191           P     CH1  1     LOW      LOW        open
+ 16.191           R     CH2  2     LOW      LOW        open
+ 16.191           N     CH3  41    LOW      LOW        open
+ 16.191           D     CH4  42    LOW      LOW        open
+ 16.191  closed:  - (none)
+ 16.191  bbm:     idle
+ 16.191  cycle:   idle
+ 16.191  leds:    P=dark R=dark N=dark D=dark 
+ 16.191  buttons: P=0 R=0 N=0 D=0 
+ 16.191  changes: 16 relay level changes since boot
+ 16.191  uptime:  93 s
+ 16.191  
