@@ -11,7 +11,7 @@ Read `CONTEXT.md` to find the current stage. Design decisions that override the 
 3. **Stale truth is unknown, not last-known.** No `0x2F0A000` for 3 s means all four LEDs pulse dimly together. Never hold the last gear on a dead bus. There is no separate fault LED: a fault is all four flashing hard together.
 4. **TWAI is `LISTEN_ONLY` in every stage.** Requests go out through relays. The node must be electrically incapable of transmitting on CAN.
 5. **Test and simulation fixtures never reach firmware that drives relays.** The Stage 1 simulated VCU is deleted in Stage 2, not disabled.
-6. **Relays are untouched until Stage 3**, and Stage 3 is not written until bench test 2 has an answer.
+6. **Relays are untouched until Stage 3**, and Stage 3 is not written until bench test 2 has an answer. One exception: the bench-only relay exerciser under `Tools/Relay-Exerciser/` may click CH1–4 with every screw terminal empty. Read `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` before touching it; it does not lift the gate.
 7. **Speed gates fail safe.** Any action gated on speed does nothing when speed is unknown.
 8. **Reverse is requested the same way as the other gears.** Every button arms on press and sends only after the same short hold, held alone. The original design gave R a longer 600 ms hold; the owner removed that on 2026-09-22. Read `Shared/Decisions/2026-09-22-reverse-hold-same-as-other-gears.md` before changing it back.
 9. **VCU gear numbering is 0=P 1=R 2=N 3=D.** Never use Build A's mesh numbering. Never reuse `decodeGearFromM100()`, `AemStatusMsg`, or anything ESP-NOW.

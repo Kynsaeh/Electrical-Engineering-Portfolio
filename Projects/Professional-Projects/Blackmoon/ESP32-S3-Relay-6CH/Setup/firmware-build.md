@@ -1,6 +1,6 @@
 # Black Moon shifter â€” firmware build
 
-As of 2026-09-22. All three sketches below compile clean with the settings here.
+As of 2026-09-23. All four sketches below (three stages and one bench tool) compile clean with the settings here.
 
 ## Toolchain
 
@@ -25,7 +25,7 @@ $cli = "C:\Users\jbrad\arduino-cli\arduino-cli.exe"
 
 ## Compile
 
-`verify-all.ps1` in this folder compiles every stage sketch and stops on the first error. For one sketch:
+`verify-all.ps1` in this folder compiles every stage sketch and the bench tool, and stops on the first error. For one sketch:
 
 ```powershell
 & "C:\Users\jbrad\arduino-cli\arduino-cli.exe" compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc --warnings more `
@@ -50,6 +50,12 @@ Confirm which firmware is on the board by its boot banner, not the filename. Eve
 | 2 | `Stages/02-CAN-Truth/Output/blackmoon_shifter_stage2_v0_5` | untouched | listen-only | Same panel, truth from real CAN3. The stage-1 sim is deleted, not disabled. Button presses are logged as requests and go nowhere. | compiles |
 | 3 | `Stages/03-Relays-Live/` | CH1â€“5 live | listen-only | Relays hold the VCU gear inputs, OTA. **Not written. Gated on bench test 2** (does the VCU hold gear when the node dies?). | not started |
 
+## Bench tools (not stages)
+
+| Tool | Sketch | Relays | CAN | What it is for | Status |
+| --- | --- | --- | --- | --- | --- |
+| Relay exerciser | `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_1` | **CH1-4 clicked, terminals must be empty** | none | Press a gear button, hear the click, see the relay LED and the faceplate LED. Proves relay GPIOs, active-high polarity, 25 ms break-before-make and USB supply before stage 3 meets them on the car. No VCU, no sim, no WiFi. RGB is blue. Spec `Tools/Relay-Exerciser/PRD.md`, governed by `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md`. Flash stage 1 v0.7 back when done. | ran on the bench 2026-09-23, bench test 7 |
+
 Rules carried by every sketch: the shifter requests and the VCU decides; a gear LED is solid only when `Drive_Mode_State` confirms it; no `0x2F0A000` for 3 s means unknown (all four pulse), never last-known; TWAI is `LISTEN_ONLY`; gear numbering is VCU native 0=P 1=R 2=N 3=D.
 
 ## Serial commands
@@ -63,6 +69,8 @@ Stage 1: `r` refuse next, `s` toggle Start_Safe, `t` toggle truth alive, `l` cyc
 The stage 1 sketch brings up an access point, SSID `BlackMoon-Shifter`, password `blackmoon`, and serves one page at `http://192.168.4.1`. No internet, no external assets. Endpoints: `/` page, `/state` JSON, `/log?since=N` JSON, `/press?g=P&ms=300` (`g=ND` for two gears together), `/cmd?c=r`. A press from the page holds the input "down" for the given time inside `pollButtons()`, so it passes through the same debounce, hold and cancel logic as a real switch and logs as `web button`. The page polls `/state` four times a second. The module is an ESP32-S3-WROOM-1U: **fit the external antenna** or the access point reaches centimetres. The page is a bench fixture like the sim and does not exist in stage 2.
 
 Stage 2: `d` raw bit dump, `b` buzzer, `?` state, `h` help.
+
+Relay exerciser: `?` help, `s` status (written and read-back level per relay pin), `x` release all, `1 2 3 4` close CH1-4 through break-before-make, `c` cycle P R N D release at one second each, `b` buzzer.
 
 ## Things to check on first hardware run
 

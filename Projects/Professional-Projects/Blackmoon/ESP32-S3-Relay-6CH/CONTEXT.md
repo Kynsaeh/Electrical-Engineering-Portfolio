@@ -3,6 +3,7 @@
 **Current stage:** `Stages/00-Sniffer` and `Stages/01-Panel-Bench` (both sketches compile clean as of 2026-09-22, neither run on hardware yet)
 **Written ahead:** `Stages/02-CAN-Truth` sketch exists but cannot be signed off until 00 and 01 are
 **Blocked stage:** `Stages/03-Relays-Live`, blocked on bench test 2
+**Bench tool, not a stage:** `Tools/Relay-Exerciser` (PRD and sketch v0.1 written and run on the bench 2026-09-23; results in bench test 7). Clicks CH1–4 with the terminals empty. Does not lift the stage 3 gate; see `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md`.
 
 ## Stage sequence
 
