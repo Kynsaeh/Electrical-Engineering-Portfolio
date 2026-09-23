@@ -4,9 +4,11 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 
 ## Continue here: the owner is mid-test on the relay exerciser
 
-**Board:** `blackmoon_relay_exerciser v0.4` on COM7, banner confirmed, all relays open. v0.4 = v0.3 plus **Park closes CH1 and CH2 together** (owner request, bench demo only). In the car CH1 and CH2 are the VCU Park and Reverse inputs; this map must never reach stage 3. v0.3 = v0.2 plus switch diagnostics in the `[btn]` log. **Every relay screw terminal is empty and must stay empty while this sketch is on the board.** USB-C only.
+**Board:** `blackmoon_relay_exerciser v0.5` on COM7, banner confirmed, all relays open, zero changes since boot. The owner asked for it flashed fresh so they can test the switches on the latest firmware; that is where the session ended. v0.5 = v0.4 plus a diagnostics-only fix (release chatter no longer corrupts the next settle-time log). v0.4 = v0.3 plus **Park closes CH1 and CH2 together** (owner request, bench demo only). In the car CH1 and CH2 are the VCU Park and Reverse inputs; this map must never reach stage 3. v0.3 = v0.2 plus switch diagnostics in the `[btn]` log. **Every relay screw terminal is empty and must stay empty while this sketch is on the board.** USB-C only.
 
-**What the owner was doing:** pressing the four faceplate buttons and watching the relays click. Their concern all evening was that N and D seemed to lag P and R.
+**What the owner was doing:** pressing the four faceplate buttons and watching the relays click. Their concern all evening was that N and D, then R, seemed to lag. Their last instruction was "check for bugs in the program then handoff"; the review was done (below) and the board is fresh on v0.5 for switch testing.
+
+**Bug review of v0.5 (end of session):** relay path, gear mask, break-before-make, release, cycle test, serial commands, LED render and boot order all read clean and match every capture from today. The one defect found was in the switch diagnostics (fixed in v0.5). Nothing outstanding in the code.
 
 **What is established, in order:**
 
@@ -40,7 +42,7 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 
 - `main` pushed to `origin/main` through the v0.3 commit. Working tree clean at the end of the session.
 - Commits today after the morning: `3c43be0` housekeeping, `0971de7` exerciser v0.1 + PRD + decision + bench test 7 + session 2 and 3 handoffs, `5fe4ea6` condition 4 overruled, `fd51d53` exerciser v0.2 (v0.1 folder deleted, in history), then this one (v0.2 capture, handoff rewrite).
-- `Setup/verify-all.ps1` compiles four sketches (three stages plus `Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_4`). All four pass.
+- `Setup/verify-all.ps1` compiles four sketches (three stages plus `Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_5`). All four pass.
 
 ## Done this session, in order
 
@@ -50,7 +52,8 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 4. Owner reported the LED leading the click. Diagnosed as the 150 ms hold. v0.2 written, compiled, flashed, banner-confirmed. PRD Status records that F8 is replaced for this tool.
 5. v0.2 serial run watched by the owner; log identical to v0.1 runs. Capture saved.
 6. v0.3 switch diagnostics written, flashed, 23-press capture: no switch or firmware lag on any gear. A7 closed.
-7. v0.4 Park = CH1+CH2 written, flashed, demo run captured. Bench demo only.
+7. v0.4 Park = CH1+CH2 written, flashed, demo run captured. Bench demo only. Owner confirmed from the button.
+8. Bug review; v0.5 diagnostics fix written, flashed, banner confirmed. Board left on v0.5 for switch testing.
 
 ## Open items from bench test 7
 
@@ -73,11 +76,12 @@ Everything in the two earlier handoffs still applies. Added today:
 - **The Bash tool's heredoc breaks on an apostrophe inside the text** even with a quoted delimiter. It bit twice. Long files go through the Write tool. Short edits through PowerShell `ReadAllText` / `.Replace` / `WriteAllText` with a throw if the anchor is missing.
 - **`Setup/firmware-build.md` has pre-existing double-encoded UTF-8 dashes** (`â€”`, `â€“`). Match on ASCII text when editing it and use plain hyphens in new text. Not fixed.
 - **"Solid" on the exerciser faceplate means coil energized**, never VCU confirmed. Do not carry its render rule, its press-edge button model, or its **Park = CH1+CH2 map** into a stage sketch. The last one would assert Park and Reverse to the VCU at once.
-- **One current sketch per tool**, as for stages: v0.1 folder was `git rm`'d after v0.2 was committed.
+- **One current sketch per tool**, as for stages: each superseded folder was `git rm`'d after its successor was committed.
+- **COM7 "Access is denied" on upload** happened once tonight: another terminal had the port open. The owner closed it. Check for a stray serial monitor before assuming the board is gone.
 
 ## Files touched this session
 
-- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_4/blackmoon_relay_exerciser_v0_4.ino` (current; v0.1 to v0.3 in git history)
+- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_5/blackmoon_relay_exerciser_v0_5.ino` (current; v0.1 to v0.4 in git history)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays.txt` (v0.1, button-driven, A14)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-serial-driven.txt` (v0.1, serial-driven)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-v0_2-serial-driven.txt` (v0.2, serial-driven)
