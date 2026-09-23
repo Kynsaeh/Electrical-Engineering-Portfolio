@@ -1,5 +1,5 @@
 // =============================================================================
-//  blackmoon_relay_exerciser_v0_4.ino
+//  blackmoon_relay_exerciser_v0_5.ino
 //  Black Moon PRND shifter node - RELAY EXERCISER.
 //  *** BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI. ***
 //
@@ -70,6 +70,11 @@
 //  v0.4 (2026-09-23): owner request: Park closes CH1 and CH2 together. Gear
 //  to relay map is now a mask per gear; break-before-make opens every closed
 //  relay before closing the new set. Bench demo only, see the note above.
+//  v0.5 (2026-09-23): bug fix in the switch diagnostics only. Chatter after a
+//  clean release used to set the "first contact" stamp and leave it set, so
+//  the next real press logged a huge settle time and a wrong bounce count.
+//  A low edge after 40 ms or more of high now starts a fresh measurement.
+//  Relay and LED behaviour unchanged.
 // =============================================================================
 
 #include <Arduino.h>
@@ -77,7 +82,7 @@
 
 // ------------------------------------------------------------------ identity
 #define FW_NAME     "blackmoon_relay_exerciser"
-#define FW_VERSION  "0.4"
+#define FW_VERSION  "0.5"
 #define FW_STAGE    "BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI"
 
 // ------------------------------------------------------------------ pins
@@ -397,10 +402,17 @@ static void pollButtons(uint32_t now) {
     Button &b = g_btn[i];
     bool r = digitalRead(b.pin) == LOW;
     if (r != b.raw) {
+      uint32_t prevEdgeMs = b.rawSinceMs;
       b.raw = r; b.rawSinceMs = now;
       if (!b.stable) {                   // not yet a clean press
-        if (r && b.firstLowMs == 0) b.firstLowMs = now;
-        else if (b.firstLowMs)      b.bounces++;
+        if (r) {
+          // A low edge after a quiet high of DEBOUNCE_MS or more is a new
+          // press. A shorter high was chatter inside the same press.
+          if (b.firstLowMs == 0 || now - prevEdgeMs >= DEBOUNCE_MS) { b.firstLowMs = now; b.bounces = 0; }
+          else b.bounces++;
+        } else if (b.firstLowMs) {
+          b.bounces++;
+        }
       }
     }
     if (r != b.stable && now - b.rawSinceMs >= DEBOUNCE_MS) {
