@@ -4,7 +4,7 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 
 ## Continue here: the owner is mid-test on the relay exerciser
 
-**Board:** `blackmoon_relay_exerciser v0.2` on COM7, banner confirmed, all relays open at the end of the session. **Every relay screw terminal is empty and must stay empty while this sketch is on the board.** USB-C only.
+**Board:** `blackmoon_relay_exerciser v0.3` on COM7, banner confirmed. v0.3 = v0.2 plus switch diagnostics in the `[btn]` log (settle time, bounce count, held time). P was left closed at the end of the last window; send `x` first. **Every relay screw terminal is empty and must stay empty while this sketch is on the board.** USB-C only.
 
 **What the owner was doing:** pressing the four faceplate buttons and watching the relays click. Their concern all evening was that N and D seemed to lag P and R.
 
@@ -15,16 +15,16 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 3. All four gears run one code path with one set of constants. Three serial-driven runs (two on v0.1, one on v0.2) and one button-driven run on v0.1 show N and D with the same 25 to 34 ms gap as P and R. Captures are in `Tools/Relay-Exerciser/Output/`.
 4. The owner's presses on v0.2 registered: when the last serial run started, D was already closed and the change count was 11 from their button presses.
 5. If N and D still look late by eye, it is the LEDs: white and green are the bare ones near their forward voltage on 3.3 V (bench test 6). The click is not late. Watch the onboard red relay LED for CH3/CH4, or do the bench test 6 swap (white LED to the P pin).
+6. Owner then reported **R** lagging D and N (relay late, then LED late). v0.3 diagnostics, 23 presses: every gear settled in 40 ms with 0 bounces, relay pin HIGH in the same tick. R is identical to the others up to GPIO 2. Capture `serial-capture-2026-09-23-relays-v0_3-switch-diagnostics.txt`. What is left: the CH2 relay itself (compare its click against CH1 during the `c` cycle, which is machine-timed), or the yellow LED. Not the switch, not the firmware. A7 is closed as a side effect (90 to 115 ms taps closed their relay).
 
 **Not yet recorded from the owner:** the by-eye answers for the v0.2 run. Ask these five, one message, no window: (a) did each click land with its onboard red LED, (b) did the faceplate LED come on with the click, (c) did white and green look dimmer or later than red and yellow, (d) did relay LEDs 5 and 6 stay dark, (e) was the RGB blue throughout. Put the answers in bench test 7.
 
 **Next test steps, in order:**
 
 1. Get the five answers above.
-2. One 20 s window for A7: two fast taps on R. Every tap so far was held past 150 ms on v0.1; on v0.2 the hold no longer exists, so A7 is now "a tap of any length closes the relay". Confirm once and close it.
-3. Meter check while a relay is closed (send `1`, then meter CH1 COM to NO near zero, COM to NC open, CH2 to CH4 open). Record in bench test 7.
-4. If the owner wants the LED question settled: bench test 6 swap test, ten minutes.
-5. When bench work on the relays is finished for the day, flash a stage sketch back (`Stages/01-Panel-Bench/Output/blackmoon_shifter_stage1_v0_7`) and confirm by banner. Decision condition 4 is overruled, so this is a courtesy, not a rule; but nothing gets wired to a relay terminal until the banner shows a stage sketch.
+2. Meter check while a relay is closed (send `1`, then meter CH1 COM to NO near zero, COM to NC open, CH2 to CH4 open). Record in bench test 7.
+3. If the owner wants the LED question settled: bench test 6 swap test, ten minutes. For the R question, run `c` and listen to whether the CH2 click lands one second after CH1 like the others; if it does, the R feel is the yellow LED or perception.
+4. When bench work on the relays is finished for the day, flash a stage sketch back (`Stages/01-Panel-Bench/Output/blackmoon_shifter_stage1_v0_7`) and confirm by banner. Decision condition 4 is overruled, so this is a courtesy, not a rule; but nothing gets wired to a relay terminal until the banner shows a stage sketch.
 
 ## How to drive the board (what worked today)
 
@@ -37,9 +37,9 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 
 ## Where the repo stands
 
-- `main` at `fd51d53` plus this handoff commit, all pushed to `origin/main`. Working tree clean at the end of the session.
+- `main` pushed to `origin/main` through the v0.3 commit. Working tree clean at the end of the session.
 - Commits today after the morning: `3c43be0` housekeeping, `0971de7` exerciser v0.1 + PRD + decision + bench test 7 + session 2 and 3 handoffs, `5fe4ea6` condition 4 overruled, `fd51d53` exerciser v0.2 (v0.1 folder deleted, in history), then this one (v0.2 capture, handoff rewrite).
-- `Setup/verify-all.ps1` compiles four sketches (three stages plus `Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_2`). All four pass.
+- `Setup/verify-all.ps1` compiles four sketches (three stages plus `Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_3`). All four pass.
 
 ## Done this session, in order
 
@@ -48,10 +48,11 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 3. Stage 1 v0.7 flashed back and banner-confirmed per decision condition 4. Owner then overruled condition 4 (recorded in `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md`) and the exerciser went back on.
 4. Owner reported the LED leading the click. Diagnosed as the 150 ms hold. v0.2 written, compiled, flashed, banner-confirmed. PRD Status records that F8 is replaced for this tool.
 5. v0.2 serial run watched by the owner; log identical to v0.1 runs. Capture saved.
+6. v0.3 switch diagnostics written, flashed, 23-press capture: no switch or firmware lag on any gear. A7 closed.
 
 ## Open items from bench test 7
 
-- A7 (now: any tap closes the relay on v0.2), the meter check, and the five by-eye answers above.
+- The meter check and the five by-eye answers above. A7 closed on v0.3.
 
 ## Everything else owed, unchanged from the morning handoff
 
@@ -74,10 +75,11 @@ Everything in the two earlier handoffs still applies. Added today:
 
 ## Files touched this session
 
-- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_2/blackmoon_relay_exerciser_v0_2.ino` (current; v0.1 in git history)
+- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_3/blackmoon_relay_exerciser_v0_3.ino` (current; v0.1 and v0.2 in git history)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays.txt` (v0.1, button-driven, A14)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-serial-driven.txt` (v0.1, serial-driven)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-v0_2-serial-driven.txt` (v0.2, serial-driven)
+- `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-v0_3-switch-diagnostics.txt` (v0.3, 23 button presses with settle and bounce numbers)
 - `Tools/Relay-Exerciser/PRD.md` (Status lines, checkboxes, F8 replaced for the tool)
 - `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` (Status, condition 4 overruled)
 - `Shared/Hardware/bench-tests.md` (test 7), `Shared/Hardware/pin-map.md` (relay rows verified)
