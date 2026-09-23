@@ -1,0 +1,119 @@
+# Relay exerciser v0.6 (Park = CH1+CH3), button presses by the owner, 45 s window opened 2026-09-23 12:49:58, host-side timestamps; status read after the window
+    11 ms  [btn] P down: settled 40 ms after first contact, 0 bounces
+    16 ms  [req] P from button: close CH1+CH3 now (nothing was closed)
+    16 ms  [relay] P CH1 GPIO1 HIGH (closed)
+    16 ms  [relay] P CH3 GPIO41 HIGH (closed)
+    16 ms  [btn] P up after 305 ms held
+    16 ms  [btn] R down: settled 40 ms after first contact, 0 bounces
+    16 ms  
+   569 ms  [relay] P CH1 GPIO1 LOW (open)[btn] P down: settled 40 ms after first contact, 0 bounces
+   569 ms  [req] P from button: open R (CH2) first
+   569 ms  [relay] R CH2 GPIO2 LOW (open)
+   569 ms  [bbm] all open, P (CH1+CH3) closes in 25 ms
+   602 ms  [bbm] gap 25 ms done
+   602 ms  [relay] P CH1 GPIO1 HIGH (closed)
+   602 ms  [relay] P CH3 GPIO41 HIGH (closed)
+   828 ms  [btn] P up after 275 ms held
+  1887 ms  [btn] D down: settled 40 ms after first contact, 0 bounces
+  1887 ms  [req] D from button: open P (CH1+CH3) first
+  1887 ms  [relay] P CH1 GPIO1 LOW (open)
+  1887 ms  [relay] P CH3 GPIO41 LOW (open)
+  1887 ms  [bbm] all open, D (CH4) closes in 25 ms
+  1887 ms  [bbm] gap 25 ms done
+  1887 ms  [relay] D CH4 GPIO42 HIGH (closed)
+  2111 ms  [btn] D up after 235 ms held
+  2301 ms  [btn] R down: settled 40 ms after first contact, 0 bounces
+  2301 ms  [req] R from button: open D (CH4) first
+  2301 ms  [relay] D CH4 GPIO42 LOW (open)
+  2301 ms  [bbm] all open, R (CH2) closes in 25 ms
+  2337 ms  [bbm] gap 25 ms done
+  2337 ms  [relay] R CH2 GPIO2 HIGH (closed)
+  2516 ms  [btn] R up after 220 ms held
+  2516 ms  [btn] N down: settled 40 ms after first contact, 0 bounces
+  2516 ms  [req] N from button: open R (CH2) first
+  2516 ms  [relay] R CH2 GPIO2 LOW (open)
+  2516 ms  [bbm] all open, N (CH3) closes in 25 ms
+  2550 ms  [bbm] gap 25 ms done
+  2550 ms  [relay] N CH3 GPIO41 HIGH (closed)
+  2750 ms  [btn] N up after 230 ms held
+  2809 ms  [btn] P down: settled 40 ms after first contact, 0 bounces
+  2809 ms  [req] P from button: open N (CH3) first
+  2809 ms  [relay] N CH3 GPIO41 LOW (open)
+  2809 ms  [bbm] all open, P (CH1+CH3) closes in 25 ms
+  2844 ms  [bbm] gap 25 ms done
+  2844 ms  [relay] P CH1 GPIO1 HIGH (closed)
+  2844 ms  [relay] P CH3 GPIO41 HIGH (closed)
+  2979 ms  [btn] D down: settled 40 ms after first contact, 0 bounces
+  2979 ms  [btn] more than one button down: ignored, nothing sent
+  3012 ms  [btn] P up after 185 ms held
+  3131 ms  [btn] D up after 140 ms held
+  3131 ms  [btn] R down: settled 40 ms after first contact, 0 bounces
+  3131 ms  [req] R from button: open P (CH1+CH3) first
+  3131 ms  [relay] P CH1 GPIO1 LOW (open)
+  3131 ms  [relay] P CH3 GPIO41 LOW (open)
+  3131 ms  [bbm] all open, R (CH2) closes in 25 ms
+  3178 ms  [bbm] gap 25 ms done
+  3178 ms  [relay] R CH2 GPIO2 HIGH (closed)
+  3332 ms  [btn] R up after 205 ms held
+  4666 ms  [btn] P down: settled 40 ms after first contact, 0 bounces
+  4666 ms  [req] P from button: open R (CH2) first
+  4666 ms  [relay] R CH2 GPIO2 LOW (open)
+  4666 ms  [bbm] all open, P (CH1+CH3) closes in 25 ms
+  4666 ms  [bbm] gap 25 ms done
+  4666 ms  [relay] P CH1 GPIO1 HIGH (closed)
+  4667 ms  [relay] P CH3 GPIO41 HIGH (closed)
+  4844 ms  [btn] P up after 175 ms held
+  6934 ms  [btn] R down: settled 40 ms after first contact, 0 bounces
+  6934 ms  [req] R from button: open P (CH1+CH3) first
+  6934 ms  [relay] P CH1 GPIO1 LOW (open)
+  6934 ms  [relay] P CH3 GPIO41 LOW (open)
+  6934 ms  [bbm] all open, R (CH2) closes in 25 ms
+  6934 ms  [bbm] gap 25 ms done
+  6934 ms  [relay] R CH2 GPIO2 HIGH (closed)
+  7116 ms  [btn] R up after 210 ms held
+  7963 ms  [btn] N down: settled 40 ms after first contact, 0 bounces
+  7963 ms  [req] N from button: open R (CH2) first
+  7963 ms  [relay] R CH2 GPIO2 LOW (open)
+  7963 ms  [bbm] all open, N (CH3) closes in 25 ms
+  7987 ms  [bbm] gap 25 ms done
+  7987 ms  [relay] N CH3 GPIO41 HIGH (closed)
+  8219 ms  [btn] N up after 250 ms held
+  8928 ms  [btn] P down: settled 40 ms after first contact, 0 bounces
+  8928 ms  [req] P from button: open N (CH3) first
+  8928 ms  [relay] N CH3 GPIO41 LOW (open)
+  8928 ms  [bbm] all open, P (CH1+CH3) closes in 25 ms
+  8960 ms  [bbm] gap 25 ms done
+  8960 ms  [relay] P CH1 GPIO1 HIGH (closed)
+  8960 ms  [relay] P CH3 GPIO41 HIGH (closed)
+  9065 ms  [btn] P up after 145 ms held
+  9997 ms  [btn] D down: settled 40 ms after first contact, 0 bounces
+  9997 ms  [req] D from button: open P (CH1+CH3) first
+  9997 ms  [relay] P CH1 GPIO1 LOW (open)
+  9997 ms  [relay] P CH3 GPIO41 LOW (open)
+  9997 ms  [bbm] all open, D (CH4) closes in 25 ms
+ 10022 ms  [bbm] gap 25 ms done
+ 10023 ms  [relay] D CH4 GPIO42 HIGH (closed)
+ 10119 ms  [btn] D up after 100 ms held
+ 10729 ms  [btn] R down: settled 40 ms after first contact, 0 bounces
+ 10729 ms  [req] R from button: open D (CH4) first
+ 10729 ms  [relay] D CH4 GPIO42 LOW (open)
+ 10729 ms  [bbm] all open, R (CH2) closes in 25 ms
+ 10761 ms  [bbm] gap 25 ms done
+ 10761 ms  [relay] R CH2 GPIO2 HIGH (closed)
+ 10884 ms  [btn] R up after 165 ms held
+
+# status after window
+
+relays:  ch   gpio  written  read-back  contact
+         CH1  1     LOW      LOW        open
+         CH2  2     HIGH     HIGH       CLOSED
+         CH3  41    LOW      LOW        open
+         CH4  42    LOW      LOW        open
+closed:  R (CH2)
+bbm:     idle
+cycle:   idle
+leds:    P=dark R=solid N=dark D=dark 
+buttons: P=0 R=0 N=0 D=0 
+changes: 37 relay level changes since boot
+uptime:  216 s
+
