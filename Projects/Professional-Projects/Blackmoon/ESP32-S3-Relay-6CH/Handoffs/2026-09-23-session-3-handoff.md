@@ -2,67 +2,84 @@
 
 For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo state and for what is owed. The morning handoff (`2026-09-23-session-handoff.md`) remains the record of the transceiver and switch work. Read all three, newest wins.
 
-## Where things stand
+## Continue here: the owner is mid-test on the relay exerciser
 
-- **Firmware on the board: `blackmoon_relay_exerciser v0.2`** on COM7 (v0.2 = relay closes on the press edge, no 150 ms hold, owner request; v0.1 folder deleted, in git history). Stage 1 v0.7 was flashed back and banner-confirmed after the tests (decision condition 4), then the **owner asked for the exerciser back on the board** and it was re-flashed, banner confirmed, all relays open. **Every relay screw terminal must stay empty while it is there.** Decision condition 4 is overruled by the owner (recorded in the decision file). Flash a stage sketch back before any stage work.
-- **Bench:** unchanged. Four LEDs on IO9/10/11/12, buttons on IO4/5/6/7, SN65HVD230 on IO15/IO16 with its 120 Ω still fitted. Relay screw terminals were empty throughout and still are.
-- **Repo:** sessions 2 and 3 committed as `0971de7` and pushed to `origin/main` on 2026-09-23. The condition 4 override and this wording went in a follow-up commit. Working tree clean at the end of the session.
+**Board:** `blackmoon_relay_exerciser v0.2` on COM7, banner confirmed, all relays open at the end of the session. **Every relay screw terminal is empty and must stay empty while this sketch is on the board.** USB-C only.
+
+**What the owner was doing:** pressing the four faceplate buttons and watching the relays click. Their concern all evening was that N and D seemed to lag P and R.
+
+**What is established, in order:**
+
+1. v0.1 carried the stage 1 arm-on-press model: the faceplate LED started blinking on the press edge but the relay waited for the 150 ms hold. The owner saw the LED lead the click. That was the "delay". Not wiring.
+2. v0.2 removes the hold: the relay closes on the debounced press edge (40 ms debounce is the only thing between finger and coil). Arm state and blink gone. Two buttons down together still fire nothing. Debounce and the 25 ms break-before-make are unchanged. Tool only; the stage sketches keep the hold.
+3. All four gears run one code path with one set of constants. Three serial-driven runs (two on v0.1, one on v0.2) and one button-driven run on v0.1 show N and D with the same 25 to 34 ms gap as P and R. Captures are in `Tools/Relay-Exerciser/Output/`.
+4. The owner's presses on v0.2 registered: when the last serial run started, D was already closed and the change count was 11 from their button presses.
+5. If N and D still look late by eye, it is the LEDs: white and green are the bare ones near their forward voltage on 3.3 V (bench test 6). The click is not late. Watch the onboard red relay LED for CH3/CH4, or do the bench test 6 swap (white LED to the P pin).
+
+**Not yet recorded from the owner:** the by-eye answers for the v0.2 run. Ask these five, one message, no window: (a) did each click land with its onboard red LED, (b) did the faceplate LED come on with the click, (c) did white and green look dimmer or later than red and yellow, (d) did relay LEDs 5 and 6 stay dark, (e) was the RGB blue throughout. Put the answers in bench test 7.
+
+**Next test steps, in order:**
+
+1. Get the five answers above.
+2. One 20 s window for A7: two fast taps on R. Every tap so far was held past 150 ms on v0.1; on v0.2 the hold no longer exists, so A7 is now "a tap of any length closes the relay". Confirm once and close it.
+3. Meter check while a relay is closed (send `1`, then meter CH1 COM to NO near zero, COM to NC open, CH2 to CH4 open). Record in bench test 7.
+4. If the owner wants the LED question settled: bench test 6 swap test, ten minutes.
+5. When bench work on the relays is finished for the day, flash a stage sketch back (`Stages/01-Panel-Bench/Output/blackmoon_shifter_stage1_v0_7`) and confirm by banner. Decision condition 4 is overruled, so this is a courtesy, not a rule; but nothing gets wired to a relay terminal until the banner shows a stage sketch.
+
+## How to drive the board (what worked today)
+
+- **Capture window:** say "port opens now" and the window length in the message text, tell the owner to count to three, then run the capture. Do not stack a question and a window in the same message. Three of five button windows came back empty when this was not done.
+- **Serial session:** PowerShell `System.IO.Ports.SerialPort "COM7",115200`, `DtrEnable=$false`, `RtsEnable=$false`, then `Open()`. Read with `ReadExisting()` in a loop and stamp lines host-side; the firmware prints no timestamps.
+- **Reset for the banner:** `RtsEnable=$true` for 150 ms then `$false` resets the S3 through USB-Serial/JTAG. Wait 5 s, the banner and help print, then send `s`.
+- **Hands-free sequence** the owner likes to watch: `1` `2` `3` `4` at 2.5 s, `x`, `c` (6.5 s), `b`, `s`. Each `[relay]` line is one click; each `[bbm]` pair is the two-click gear change.
+- **Release before flashing anything else:** send `x`. The sketch holds a relay closed on purpose (no timeout).
+- Commands: `?` help, `s` status (written and read-back level per pin), `x` release, `1`-`4` close P R N D, `c` cycle, `b` chirp.
+
+## Where the repo stands
+
+- `main` at `fd51d53` plus this handoff commit, all pushed to `origin/main`. Working tree clean at the end of the session.
+- Commits today after the morning: `3c43be0` housekeeping, `0971de7` exerciser v0.1 + PRD + decision + bench test 7 + session 2 and 3 handoffs, `5fe4ea6` condition 4 overruled, `fd51d53` exerciser v0.2 (v0.1 folder deleted, in history), then this one (v0.2 capture, handoff rewrite).
+- `Setup/verify-all.ps1` compiles four sketches (three stages plus `Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_2`). All four pass.
 
 ## Done this session, in order
 
-1. **PRD defaults accepted** by the owner (solid while held, serial `1` to `4` kept, no CH5 test). Checkboxes ticked and a dated Status line added in `Tools/Relay-Exerciser/PRD.md`.
-2. **Sketch written:** `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_1/blackmoon_relay_exerciser_v0_1.ino`, to the PRD. Stage 1 v0.7 button, LEDC, render-task and serial scaffolding; sim, state machine, WiFi and `web_page.h` deleted; relay map, non-blocking break-before-make, cycle test and serial commands added. `s` prints both the written level and a `digitalRead` read-back of each relay pin. Compiles clean with `--warnings more`, 322 kB flash, 22 kB RAM.
-3. **`Setup/verify-all.ps1`** now roots at the project folder and compiles four sketches (three stages plus the tool). All four pass. **`Setup/firmware-build.md`** gained a "Bench tools (not stages)" table and a serial command line for the tool.
-4. **Flashed and run.** Banner confirmed (A1). Boot state all LOW with zero changes (A2, serial side). Serial-driven run: `1`, `2`, `3`, `4`, `x`, `c` all behave; read-back matches written on every channel, so **active-high is proven** (A9, A10, A11). Button-driven run: P, R, N, D from the switches, two-button cancel, same-gear no-op (A3, A4, A5, A6, A8). **Every gear change logged open, 25 to 34 ms all open, close; never two closed.** 92 level changes on USB power, uptime climbing, no banner reprint (A13). Owner heard the clicks.
-5. **Captures saved** in `Tools/Relay-Exerciser/Output/`: `serial-capture-2026-09-23-relays.txt` (button-driven, A14) and `serial-capture-2026-09-23-relays-serial-driven.txt`. Each has a header saying what it covers and a reading.
-6. **Records updated:** bench test 7 in `Shared/Hardware/bench-tests.md` (PASS on the serial evidence, open items listed), `Shared/Hardware/pin-map.md` relay rows marked verified on bench 2026-09-23 and the boot-open fact marked seen, status lines in the PRD, the decision file, `README.md`, root `CONTEXT.md` and `firmware-build.md`.
-7. **Relays released, stage 1 v0.7 flashed back**, banner confirmed. Then the owner overruled decision condition 4 and the exerciser was flashed back on; the decision file records the override.
+1. PRD open questions accepted at the defaults; recorded in `Tools/Relay-Exerciser/PRD.md` Status.
+2. Exerciser v0.1 written to the PRD, compiled, flashed, run. Bench test 7 recorded as PASS on the serial evidence: A1-A6, A8-A11, A13. Pins and active-high polarity proven by pin read-back. Break-before-make 25 to 34 ms. 92 changes on USB, no reset. Owner heard the clicks. `Shared/Hardware/pin-map.md` relay rows marked verified.
+3. Stage 1 v0.7 flashed back and banner-confirmed per decision condition 4. Owner then overruled condition 4 (recorded in `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md`) and the exerciser went back on.
+4. Owner reported the LED leading the click. Diagnosed as the 150 ms hold. v0.2 written, compiled, flashed, banner-confirmed. PRD Status records that F8 is replaced for this tool.
+5. v0.2 serial run watched by the owner; log identical to v0.1 runs. Capture saved.
 
 ## Open items from bench test 7
 
-These do not block anything; they are the parts of A1 to A14 that need the owner's meter or eyes and were not reported:
+- A7 (now: any tap closes the relay on v0.2), the meter check, and the five by-eye answers above.
 
-- **A7** early release: every tap in the capture was held past 150 ms, so the "released before the hold" line never appeared. Same button code passed this on stage 1 v0.7 on 2026-09-22.
-- **A3 and A11 meter check:** COM to NO near zero with the relay closed, COM to NC open. The owner was told how; no reading was reported.
-- **A2, A5, A12 by eye:** six relay LEDs and four faceplate LEDs dark at boot with RGB blue and no click; whether white and green looked "delayed" (bench test 6 evidence); CH5 and CH6 LEDs never lit. Owner reported only "1 worked just fine" to the clicks question.
+## Everything else owed, unchanged from the morning handoff
 
-If the owner wants these closed, flash the exerciser again (terminals empty), run one 20 s window for two fast R taps and ask the three eye questions, then flash stage 1 v0.7 back. Ten minutes.
+Prove the transceiver passes frames with the PEAK CAN or CANdapter and pull the breakout's 120 Ω; stage 0 on the car (bench tests 1 and 4, CAN3 connector pin numbers into `pin-map.md`); bench test 6 readings and swap result; stage 1 v0.7 by eye (confirmed LED dark while another blinks), WiFi page from a phone with the antenna fitted, the owed 35 s capture, panel checklist, sign-off. Suggested: `code-review` on stage 1 v0.7 versus stage 2 v0.5 before sign-off.
 
-## Not done, in order
+## What this day proved for stage 3, and what it did not
 
-1. **Everything owed from the morning handoff, unchanged:** prove the transceiver passes frames with the PEAK CAN or CANdapter and pull the breakout's 120 Ω; stage 0 on the car (bench tests 1 and 4, CAN3 connector pin numbers into `pin-map.md`); bench test 6 readings and swap result; stage 1 v0.7 by eye (confirmed LED dark while another blinks), WiFi page from a phone with the antenna fitted, the owed 35 s capture, panel checklist, sign-off.
-2. Suggested: `code-review` on stage 1 v0.7 versus stage 2 v0.5 before sign-off.
+Proved: CH1 to CH4 are GPIO 1, 2, 41, 42; HIGH closes the contact; boot leaves every relay open; a 25 ms all-open gap is audible as two clicks; the USB 5 V rail holds through well over a hundred coil changes; the switches and breadboard work.
 
-## What this session proved for stage 3, and what it did not
-
-Proved: CH1 to CH4 are GPIO 1, 2, 41, 42; HIGH closes the contact; boot leaves every relay open; a 25 ms all-open gap is audible as two clicks; the USB 5 V rail holds through 92 coil changes; the arm-on-press button model feels right against a real click. Stage 3 takes these as facts from `pin-map.md` and bench test 7.
-
-Not proved, and not touched: bench test 2 (does the VCU hold gear when the node dies), the VCU input pin assignments, the park brake feed. **Stage 3 is still gated on bench test 2.** Root `CONTEXT.md` still says so.
+Not proved, and not touched: bench test 2 (does the VCU hold gear when the node dies), the VCU input pin assignments, the park brake feed. **Stage 3 is still gated on bench test 2.** Root `CONTEXT.md` still says so. The exerciser's press-edge button model is not the stage model; stages keep the 150 ms arm-on-press hold from stage 1 v0.7 and rule 8.
 
 ## Things that bite
 
 Everything in the two earlier handoffs still applies. Added today:
 
-- **Empty capture windows again.** Three of five button windows came back empty. What finally worked: say "port opens now" and the window length in the message text, tell the owner to count to three, then run the capture. Do not stack a question and a window in the same message.
-- **The Bash tool's heredoc broke on the sketch** (an apostrophe inside a `//` comment tripped the shell layer even with a quoted delimiter). Long files go through the Write tool. Short edits through PowerShell `ReadAllText` / `.Replace` / `WriteAllText` with a throw if the anchor is missing, which caught one bad anchor today before it wrote anything.
-- **`Setup/firmware-build.md` has pre-existing double-encoded UTF-8 dashes** (they show as `â€”` and `â€“`). Match on ASCII text when editing that file and use plain hyphens in new text. Not fixed.
-- **Serial reset over the port:** `RtsEnable = $true` for 150 ms then `$false` on the `SerialPort` object resets the S3 through USB-Serial/JTAG and gets the banner without replugging.
-- **The exerciser leaves a relay closed on purpose** (no timeout). Send `x` before flashing anything else. Flashing resets the chip and opens it anyway, but say so in the log.
+- **The Bash tool's heredoc breaks on an apostrophe inside the text** even with a quoted delimiter. It bit twice. Long files go through the Write tool. Short edits through PowerShell `ReadAllText` / `.Replace` / `WriteAllText` with a throw if the anchor is missing.
+- **`Setup/firmware-build.md` has pre-existing double-encoded UTF-8 dashes** (`â€”`, `â€“`). Match on ASCII text when editing it and use plain hyphens in new text. Not fixed.
+- **"Solid" on the exerciser faceplate means coil energized**, never VCU confirmed. Do not carry its render rule or its press-edge button model into a stage sketch.
+- **One current sketch per tool**, as for stages: v0.1 folder was `git rm`'d after v0.2 was committed.
 
 ## Files touched this session
 
-Committed in `0971de7` plus the follow-up:
-
-- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_2/blackmoon_relay_exerciser_v0_2.ino` (v0.1 committed in `0971de7`, then replaced by v0.2 in the follow-up)
-- `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays.txt` (new)
-- `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-serial-driven.txt` (new)
-- `Handoffs/2026-09-23-session-3-handoff.md` (this file, new)
-- `Tools/Relay-Exerciser/PRD.md` (Status lines, checkboxes)
-- `Setup/verify-all.ps1` (rooted at project folder, fourth sketch)
-- `Setup/firmware-build.md` (bench tools table, serial line, "as of" line)
-- `Shared/Hardware/bench-tests.md` (test 7 result)
-- `Shared/Hardware/pin-map.md` (relay rows verified, boot-open fact)
-- `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` (Status)
-- `README.md`, `CONTEXT.md` (pointer wording)
-
-Plus the session 2 files still uncommitted: `Handoffs/2026-09-23-session-2-handoff.md`, the decision file, `CLAUDE.md` rule 6 sentence.
+- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_2/blackmoon_relay_exerciser_v0_2.ino` (current; v0.1 in git history)
+- `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays.txt` (v0.1, button-driven, A14)
+- `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-serial-driven.txt` (v0.1, serial-driven)
+- `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-v0_2-serial-driven.txt` (v0.2, serial-driven)
+- `Tools/Relay-Exerciser/PRD.md` (Status lines, checkboxes, F8 replaced for the tool)
+- `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` (Status, condition 4 overruled)
+- `Shared/Hardware/bench-tests.md` (test 7), `Shared/Hardware/pin-map.md` (relay rows verified)
+- `Setup/verify-all.ps1`, `Setup/firmware-build.md`, `README.md`, `CONTEXT.md` (pointers)
+- `Handoffs/2026-09-23-session-3-handoff.md` (this file)
