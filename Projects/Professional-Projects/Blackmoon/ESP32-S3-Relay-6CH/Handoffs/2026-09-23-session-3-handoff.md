@@ -4,7 +4,7 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 
 ## Where things stand
 
-- **Firmware on the board: `blackmoon_relay_exerciser v0.1`** on COM7. Stage 1 v0.7 was flashed back and banner-confirmed after the tests (decision condition 4), then the **owner asked for the exerciser back on the board** and it was re-flashed, banner confirmed, all relays open. **Every relay screw terminal must stay empty while it is there.** Decision condition 4 is overruled by the owner (recorded in the decision file). Flash a stage sketch back before any stage work.
+- **Firmware on the board: `blackmoon_relay_exerciser v0.2`** on COM7 (v0.2 = relay closes on the press edge, no 150 ms hold, owner request; v0.1 folder deleted, in git history). Stage 1 v0.7 was flashed back and banner-confirmed after the tests (decision condition 4), then the **owner asked for the exerciser back on the board** and it was re-flashed, banner confirmed, all relays open. **Every relay screw terminal must stay empty while it is there.** Decision condition 4 is overruled by the owner (recorded in the decision file). Flash a stage sketch back before any stage work.
 - **Bench:** unchanged. Four LEDs on IO9/10/11/12, buttons on IO4/5/6/7, SN65HVD230 on IO15/IO16 with its 120 Ω still fitted. Relay screw terminals were empty throughout and still are.
 - **Repo:** sessions 2 and 3 committed as `0971de7` and pushed to `origin/main` on 2026-09-23. The condition 4 override and this wording went in a follow-up commit. Working tree clean at the end of the session.
 
@@ -53,7 +53,7 @@ Everything in the two earlier handoffs still applies. Added today:
 
 Committed in `0971de7` plus the follow-up:
 
-- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_1/blackmoon_relay_exerciser_v0_1.ino` (new)
+- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_2/blackmoon_relay_exerciser_v0_2.ino` (v0.1 committed in `0971de7`, then replaced by v0.2 in the follow-up)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays.txt` (new)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-serial-driven.txt` (new)
 - `Handoffs/2026-09-23-session-3-handoff.md` (this file, new)

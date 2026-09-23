@@ -6,6 +6,7 @@
 **Status:** draft for owner review. No sketch exists yet.
 2026-09-23: owner accepted the three open questions at their defaults (solid while held, serial `1` to `4` kept, no CH5 test). Sketch `Output/blackmoon_relay_exerciser_v0_1/` written to this PRD and compiles clean with `--warnings more` (322 kB flash, 22 kB RAM). Not yet flashed; A1 to A14 not yet run.
 2026-09-23, later: flashed to COM7, banner confirmed. A1-A6, A8-A11, A13 pass on the serial evidence (bench test 7, captures in `Output/`). A7 not exercised, meter checks and the by-eye LED items not reported. Relays released (92 level changes, no reset), **stage 1 v0.7 flashed back and banner confirmed** the same day. Definition of done met except A7 and the meter and by-eye items, which stay open in bench test 7.
+2026-09-23, later still: owner overruled decision condition 4 (exerciser stays on the board, terminals empty). Owner then asked for the relay to close on the press itself: **F8 is replaced for this tool.** v0.2 fires on the debounced press edge with no 150 ms hold and no arming blink; two buttons down together still fire nothing. Debounce (F7) and break-before-make (F11) unchanged. The stage sketches keep the arm-on-press hold; this change is tool-only. v0.2 compiled, flashed, banner confirmed. v0.1 folder removed per the one-current-sketch rule; it is in git history.
 **Governing decision:** `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` (the one-time exception to rule 6, relays untouched until stage 3)
 
 ## 1. Problem

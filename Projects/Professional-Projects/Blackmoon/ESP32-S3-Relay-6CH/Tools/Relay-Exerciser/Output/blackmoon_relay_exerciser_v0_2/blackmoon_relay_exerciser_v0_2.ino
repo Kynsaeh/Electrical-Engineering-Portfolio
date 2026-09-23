@@ -1,5 +1,5 @@
 // =============================================================================
-//  blackmoon_relay_exerciser_v0_1.ino
+//  blackmoon_relay_exerciser_v0_2.ino
 //  Black Moon PRND shifter node - RELAY EXERCISER.
 //  *** BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI. ***
 //
@@ -18,10 +18,11 @@
 //             gate, and this sketch is NOT a stage 3 draft)
 //
 //  What it does
-//    * Four momentary buttons (P R N D) with the stage 1 v0.7 arm-on-press
-//      model, unchanged: a press arms its gear (LED fast-blinks), the request
-//      fires after 150 ms held alone, a second button cancels, an early
-//      release cancels. R is the same as the others.
+//    * Four momentary buttons (P R N D). A press closes its relay AT ONCE on
+//      the debounced press edge: no hold time, no arming blink (owner request,
+//      v0.2). Two buttons down together: nothing fires. R is the same as the
+//      others. This is NOT the stage button model; stages keep the 150 ms
+//      arm-on-press hold from stage 1 v0.7.
 //    * A request closes that gear's relay (CH1..CH4 = GPIO 1/2/41/42, HIGH =
 //      closed). At most one gear relay is closed. A change of gear opens the
 //      closed relay, waits 25 ms with everything open (break-before-make),
@@ -55,7 +56,10 @@
 //
 //  v0.1 (2026-09-23): first version, written to PRD.md with the three open
 //  questions accepted at their defaults (solid while held, serial hold
-//  commands kept, no CH5 test).
+//  commands kept, no CH5 test). Passed bench test 7.
+//  v0.2 (2026-09-23): owner asked for the relay to close on the press itself,
+//  no 150 ms hold. Arm state, hold timer and fast-blink removed. Debounce and
+//  break-before-make unchanged.
 // =============================================================================
 
 #include <Arduino.h>
@@ -63,7 +67,7 @@
 
 // ------------------------------------------------------------------ identity
 #define FW_NAME     "blackmoon_relay_exerciser"
-#define FW_VERSION  "0.1"
+#define FW_VERSION  "0.2"
 #define FW_STAGE    "BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI"
 
 // ------------------------------------------------------------------ pins
@@ -79,7 +83,7 @@
 #define PIN_RGB       38
 
 // Gear relays. Waveshare schematic: GPIO -> 4.7 k -> PC817 opto -> coil
-// driver, so HIGH closes the contact. That is what this tool measures.
+// driver, so HIGH closes the contact. Verified on the bench 2026-09-23.
 #define PIN_RELAY_CH1  1      // P
 #define PIN_RELAY_CH2  2      // R
 #define PIN_RELAY_CH3  41     // N
@@ -89,20 +93,17 @@
 // and this tool has no business with either (PRD NG4, F14). Nothing in this
 // file configures them; they stay high-impedance as at reset.
 
-#define GEAROUT_ACTIVE_HIGH  1   // HIGH = closed (PRD F10). A11 proves it.
+#define GEAROUT_ACTIVE_HIGH  1   // HIGH = closed (PRD F10). Proven by A11.
 #define GEAROUT_HAS_NEUTRAL  1   // N has its own relay (CH3)
 
 // ------------------------------------------------------------------ behaviour
-#define DEBOUNCE_MS            40
-#define PRESS_HOLD_MS          150     // held this long, alone, before the request fires (stage 1 v0.7)
-#define REVERSE_HOLD_MS        PRESS_HOLD_MS  // R the same as the others. Shared/Decisions/2026-09-22-reverse-hold-same-as-other-gears.md
+#define DEBOUNCE_MS            40      // switch settle time; the only delay between finger and coil
 #define LOGIC_TICK_MS          5
 #define BBM_MS                 25      // all relays open for this long on a gear change (SKI GEARSEL_BBM_MS)
 #define CYCLE_STEP_MS          1000    // cycle test dwell per step
 #define SERIAL_WAIT_MS         2000
 
 // ------------------------------------------------------------------ rendering
-#define BLINK_FAST_MS          150     // half-period: 150 on / 150 off
 #define RENDER_TICK_MS         10
 #define PWM_FREQ               2000    // one frequency for every LEDC channel
 #define PWM_BITS               8
@@ -113,8 +114,7 @@
 #define LEDC_CH_LED_BASE       2       // LEDs on ch 2..5 (timers 1..2)
 
 // Per-gear "on" duty (0..255). Same table as stage 1 v0.7 so brightness on
-// the bench is the same. Bench test 6 (N and D looking "delayed") will show
-// here too if it is an LED matter.
+// the bench is the same.
 static const uint8_t LED_ON_DUTY[4] = { 255, 255, 255, 255 };   // P red, R yellow, N white, D green
 
 // ------------------------------------------------------------------ types
@@ -131,7 +131,6 @@ struct RelayOut {
 // What the panel should show. Logic writes, render task reads.
 struct Display {
   uint8_t  closedGear;       // solid: this gear's relay pin is HIGH, or GEAR_NONE
-  uint8_t  armedGear;        // fast blink: button held, request not yet fired, or GEAR_NONE
 };
 
 struct Button {
@@ -140,8 +139,7 @@ struct Button {
   bool     raw;
   bool     stable;
   uint32_t rawSinceMs;
-  uint32_t pressedAtMs;
-  bool     fired;            // request issued, or press cancelled, for this press
+  bool     fired;            // request issued, or press ignored, for this press
 };
 
 // ------------------------------------------------------------------ globals
@@ -157,10 +155,10 @@ static RelayOut g_relay[4] = {
 };
 
 static Button g_btn[4] = {
-  { PIN_BTN_P, GEAR_P, false, false, 0, 0, false },
-  { PIN_BTN_R, GEAR_R, false, false, 0, 0, false },
-  { PIN_BTN_N, GEAR_N, false, false, 0, 0, false },
-  { PIN_BTN_D, GEAR_D, false, false, 0, 0, false },
+  { PIN_BTN_P, GEAR_P, false, false, 0, false },
+  { PIN_BTN_R, GEAR_R, false, false, 0, false },
+  { PIN_BTN_N, GEAR_N, false, false, 0, false },
+  { PIN_BTN_D, GEAR_D, false, false, 0, false },
 };
 
 static Display  g_display;
@@ -168,10 +166,9 @@ static Display  g_display;
 static uint8_t  g_closed       = GEAR_NONE;   // gear whose relay is closed
 static uint8_t  g_bbmTarget    = GEAR_NONE;   // gear waiting to close after the BBM gap
 static uint32_t g_bbmOpenAtMs  = 0;           // when every relay went open
-static uint8_t  g_armedGear    = GEAR_NONE;   // sole button down, hold not yet reached
 static volatile uint8_t g_chirpRequest = 0;
 static uint32_t g_lastLogicMs  = 0;
-static uint32_t g_changes      = 0;           // relay level changes since boot (A13 counts to twenty)
+static uint32_t g_changes      = 0;           // relay level changes since boot
 
 // cycle test: P, R, N, D, release, one step per CYCLE_STEP_MS
 static const uint8_t CYCLE_STEPS[5] = { GEAR_P, GEAR_R, GEAR_N, GEAR_D, GEAR_NONE };
@@ -201,13 +198,9 @@ static const char *gearName(uint8_t v) {
   switch (v) { case 0: return "P"; case 1: return "R"; case 2: return "N"; case 3: return "D"; default: return "-"; }
 }
 
-static uint32_t holdMsFor(uint8_t gear) {
-  return gear == GEAR_R ? REVERSE_HOLD_MS : PRESS_HOLD_MS;
-}
-
 // ------------------------------------------------------------------ render task
-// Runs on its own so blink timing never depends on loop(). A frozen blink
-// looks solid. Solid here means "coil energized" (tool meaning, PRD F16).
+// Runs on its own so LED timing never depends on loop().
+// Solid here means "coil energized" (tool meaning, PRD F16).
 static void renderTask(void *) {
   uint8_t  chirpsLeft = 0;
   bool     chirpOn    = false;
@@ -219,19 +212,12 @@ static void renderTask(void *) {
     d = g_display;
     portEXIT_CRITICAL(&g_lock);
 
-    uint32_t now    = millis();
-    bool     fastOn = (now / BLINK_FAST_MS) & 1;
+    uint32_t now = millis();
 
-    // Solid follows the relay pin and nothing else (F15). The closed gear
-    // stays solid while a different gear is armed, because its coil is still
-    // energized; that differs from stage 1 v0.7 on purpose. Holding the gear
-    // that is already closed shows solid, not blink: the pin is HIGH.
+    // Solid follows the relay pin and nothing else (F15). No blink state in
+    // v0.2: there is nothing to arm, the press is the request.
     for (uint8_t g = 0; g < 4; g++) {
-      uint32_t duty = 0;
-      uint32_t on   = LED_ON_DUTY[g];
-      if      (g == d.closedGear) duty = on;
-      else if (g == d.armedGear)  duty = fastOn ? on : 0;
-      ledcWrite(LED_PINS[g], duty);
+      ledcWrite(LED_PINS[g], g == d.closedGear ? LED_ON_DUTY[g] : 0);
     }
 
     // buzzer: non-blocking chirp sequencer (only ever one chirp in this tool)
@@ -364,7 +350,7 @@ static void cycleTick(uint32_t now) {
 }
 
 // ------------------------------------------------------------------ buttons
-// Copied from stage 1 v0.7 with the [web fixture] lines removed. Nothing else changed.
+// Debounce only. Same 40 ms as every stage sketch; the hold timer is gone.
 static void pollButtons(uint32_t now) {
   for (int i = 0; i < 4; i++) {
     Button &b = g_btn[i];
@@ -372,46 +358,33 @@ static void pollButtons(uint32_t now) {
     if (r != b.raw) { b.raw = r; b.rawSinceMs = now; }
     if (r != b.stable && now - b.rawSinceMs >= DEBOUNCE_MS) {
       b.stable = r;
-      if (r) {
-        b.pressedAtMs = now;
-        b.fired       = false;
-      } else if (!b.fired) {
-        logLine("[btn] %s released after %lu ms, before the %lu ms hold: nothing sent",
-                gearName(b.gear), (unsigned long)(now - b.pressedAtMs), (unsigned long)holdMsFor(b.gear));
-      }
+      if (r) b.fired = false;            // new press, not yet acted on
     }
   }
 }
 
-// Arm-on-press. A press is armed (LED blinks) from its debounced edge until
-// either its hold time passes with no other button down (request fires),
-// a second button joins (press cancelled), or it is released (nothing sent).
+// Fire on the press edge. One press = one request. Two or more buttons down
+// at once: nothing fires until every button is released and pressed again.
 static void handleButtons(uint32_t now) {
   int pressed = 0;
   for (int i = 0; i < 4; i++) if (g_btn[i].stable) pressed++;
 
-  if (pressed > 1) {                     // simultaneous presses are ignored
-    bool cancelled = false;
+  if (pressed > 1) {
+    bool ignored = false;
     for (int i = 0; i < 4; i++) {
-      if (g_btn[i].stable && !g_btn[i].fired) cancelled = true;
-      g_btn[i].fired = true;             // nothing fires until every button is released and re-pressed
+      if (g_btn[i].stable && !g_btn[i].fired) ignored = true;
+      g_btn[i].fired = true;
     }
-    if (cancelled) logLine("[btn] more than one button down: press cancelled, nothing sent");
-    g_armedGear = GEAR_NONE;
+    if (ignored) logLine("[btn] more than one button down: ignored, nothing sent");
     return;
   }
 
-  g_armedGear = GEAR_NONE;
   for (int i = 0; i < 4; i++) {
     Button &b = g_btn[i];
     if (!b.stable || b.fired) continue;
-    if (now - b.pressedAtMs >= holdMsFor(b.gear)) {
-      b.fired = true;
-      cycleStop("button press");
-      requestGear(b.gear, now, "button");
-    } else {
-      g_armedGear = b.gear;              // seen, holding, not yet sent
-    }
+    b.fired = true;
+    cycleStop("button press");
+    requestGear(b.gear, now, "button");
   }
 }
 
@@ -419,7 +392,6 @@ static void handleButtons(uint32_t now) {
 static void updateDisplay() {
   Display d;
   d.closedGear = g_closed;
-  d.armedGear  = g_armedGear;
   portENTER_CRITICAL(&g_lock);
   g_display = d;
   portEXIT_CRITICAL(&g_lock);
@@ -442,8 +414,8 @@ static void printHelp() {
   Serial.println("  1 2 3 4  close CH1..CH4 (P R N D) through break-before-make");
   Serial.println("  c        cycle test: P R N D release, one second each");
   Serial.println("  b        buzzer test chirp");
-  Serial.printf ("Buttons: hold any gear %d ms alone to close its relay (R the same). A second button cancels.\n",
-                 PRESS_HOLD_MS);
+  Serial.printf ("Buttons: press any gear and its relay closes at once (%d ms debounce, no hold). Two down together: ignored.\n",
+                 DEBOUNCE_MS);
   Serial.printf ("Gear change: open, %d ms all open, close. No timeout: x or another gear releases.\n", BBM_MS);
   Serial.println();
 }
@@ -483,7 +455,7 @@ static void printState(uint32_t now) {
   Serial.printf("cycle:   %s\n", g_cycleActive ? "running" : "idle");
   Serial.print ("leds:    ");
   for (int g = 0; g < 4; g++)
-    Serial.printf("%s=%s ", gearName(g), g == d.closedGear ? "solid" : (g == d.armedGear ? "blink" : "dark"));
+    Serial.printf("%s=%s ", gearName(g), g == d.closedGear ? "solid" : "dark");
   Serial.println();
   Serial.print ("buttons: ");
   for (int i = 0; i < 4; i++) Serial.printf("%s=%d ", gearName(g_btn[i].gear), g_btn[i].stable);
@@ -537,7 +509,6 @@ void setup() {
   }
 
   g_display.closedGear = GEAR_NONE;
-  g_display.armedGear  = GEAR_NONE;
 
   Serial.begin(115200);
   uint32_t t0 = millis();

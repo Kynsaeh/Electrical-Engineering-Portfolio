@@ -19,7 +19,7 @@ A gear selector for a direct-drive EV. Four buttons request P/R/N/D, relays hold
 | Test the panel from a phone without the switches | stage 1 sketch, `web_page.h`; join WiFi `BlackMoon-Shifter`, open `http://192.168.4.1` (see `Setup/firmware-build.md`) |
 | Build the stage 1 bench (faceplate on a breadboard) | `Stages/01-Panel-Bench/References/bench-wiring-guide.md`, then `bench-breadboard-v2.md` beside it for the rebuilt layout |
 | Pick up where the last session stopped | `Handoffs/` (one dated file per session, newest wins) |
-| Click the relays on the bench with nothing on the terminals | `Tools/Relay-Exerciser/PRD.md` (spec) and `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_1/` (sketch, ran 2026-09-23, bench test 7), governed by `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` |
+| Click the relays on the bench with nothing on the terminals | `Tools/Relay-Exerciser/PRD.md` (spec) and `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_2/` (sketch; v0.1 ran 2026-09-23, bench test 7; v0.2 fires on the press edge), governed by `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` |
 | Decode the VCU CAN frame | `Shared/Hardware/can3-decode.md` |
 | Know what each LED / buzzer pattern means | `Shared/Hardware/led-behavior.md` |
 | Run or record a bench test | `Shared/Hardware/bench-tests.md` |
