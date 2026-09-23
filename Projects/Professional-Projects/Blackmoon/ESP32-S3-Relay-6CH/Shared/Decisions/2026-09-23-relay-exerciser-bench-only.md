@@ -50,8 +50,13 @@ simulated), no WiFi, no grace or confirm logic, and never touches CH5 or CH6.
    banner and the file header.
 2. CH5 and CH6 never configured.
 3. Not listed as current firmware in any stage `CONTEXT.md`.
-4. After the acceptance tests, stage 1 v0.7 is flashed back so the board does
-   not sit on a relay-driving sketch.
+4. ~~After the acceptance tests, stage 1 v0.7 is flashed back so the board does
+   not sit on a relay-driving sketch.~~ **Overruled by the owner 2026-09-23** after
+   the tests passed: the exerciser may stay on the board between bench sessions
+   so the relays can be clicked on demand. Condition 1 (terminals empty) carries
+   the whole safety case while it is there. Flash a stage sketch back before any
+   stage work, and confirm by banner which one is running before wiring anything
+   to a relay terminal.
 
 ## How to reverse this decision
 
