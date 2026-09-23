@@ -1,0 +1,73 @@
+blackmoon_relay_exerciser v0.2 on COM7, 2026-09-23 evening. All relay terminals empty, USB-C power only.
+Serial-driven run on v0.2 (relay fires on the press edge, no hold): 1, 2, 3, 4, x, c (cycle test), b, s.
+Host-side timestamps (seconds since the port opened). Owner watched and listened; the owner's
+button presses before this run had already registered (D was closed and the change count was 11
+when the run started).
+
+Reading: identical to the v0.1 runs. Every gear change is open -> 25 to 29 ms all open -> close,
+N and D take the same path and timing as P and R. Read-back matches written on every channel.
+28 level changes since boot, uptime climbing, no reset. Owner's by-eye report not yet recorded.
+  3.042  [serial] 1
+  3.046  [req] P from serial: open D first
+  3.046  [relay] D CH4 GPIO42 LOW (open)
+  3.046  [bbm] all open, P closes in 25 ms
+  3.066  [bbm] gap 27 ms done
+  3.066  [relay] P CH1 GPIO1 HIGH (closed)
+  5.535  [serial] 2
+  5.535  [req] R from serial: open P first
+  5.535  [relay] P CH1 GPIO1 LOW (open)
+  5.535  [bbm] all open, R closes in 25 ms
+  5.561  [bbm] gap 25 ms done
+  5.561  [relay] R CH2 GPIO2 HIGH (closed)
+  8.052  [serial] 3
+  8.052  [req] N from serial: open R first
+  8.052  [relay] R CH2 GPIO2 LOW (open)
+  8.052  [bbm] all open, N closes in 25 ms
+  8.077  [bbm] gap 29 ms done
+  8.077  [relay] N CH3 GPIO41 HIGH (closed)
+ 10.551  [serial] 4
+ 10.552  [req] D from serial: open N first
+ 10.552  [relay] N CH3 GPIO41 LOW (open)
+ 10.552  [bbm] all open, D closes in 25 ms
+ 10.586  [bbm] gap 28 ms done
+ 10.586  [relay] D CH4 GPIO42 HIGH (closed)
+ 13.047  [serial] x
+ 13.047  [req] release D (serial)
+ 13.047  [relay] D CH4 GPIO42 LOW (open)
+ 15.579  [serial] c
+ 15.579  [cycle] start: P R N D release, 1000 ms each
+ 15.579  [req] P from cycle: close now (nothing was closed)
+ 15.579  [relay] P CH1 GPIO1 HIGH (closed)
+ 16.574  [req] R from cycle: open P first
+ 16.574  [relay] P CH1 GPIO1 LOW (open)
+ 16.574  [bbm] all open, R closes in 25 ms
+ 16.599  [bbm] gap 25 ms done
+ 16.599  [relay] R CH2 GPIO2 HIGH (closed)
+ 17.582  [req] N from cycle: open R first
+ 17.582  [relay] R CH2 GPIO2 LOW (open)
+ 17.582  [bbm] all open, N closes in 25 ms
+ 17.598  [bbm] gap 25 ms done
+ 17.598  [relay] N CH3 GPIO41 HIGH (closed)
+ 18.588  [req] D from cycle: open N first
+ 18.588  [relay] N CH3 GPIO41 LOW (open)
+ 18.588  [bbm] all open, D closes in 25 ms
+ 18.601  [bbm] gap 25 ms done
+ 18.601  [relay] D CH4 GPIO42 HIGH (closed)
+ 19.576  [req] release D (cycle)
+ 19.576  [relay] D CH4 GPIO42 LOW (open)
+ 19.576  [cycle] done
+ 22.091  [buzz] test chirp (serial)
+ 23.077  
+ 23.077  relays:  gear  ch   gpio  written  read-back  contact
+ 23.077           P     CH1  1     LOW      LOW        open
+ 23.077           R     CH2  2     LOW      LOW        open
+ 23.094           N     CH3  41    LOW      LOW        open
+ 23.094           D     CH4  42    LOW      LOW        open
+ 23.094  closed:  - (none)
+ 23.094  bbm:     idle
+ 23.094  cycle:   idle
+ 23.094  leds:    P=dark R=dark N=dark D=dark 
+ 23.094  buttons: P=0 R=0 N=0 D=0 
+ 23.094  changes: 28 relay level changes since boot
+ 23.094  uptime:  216 s
+ 23.094  
