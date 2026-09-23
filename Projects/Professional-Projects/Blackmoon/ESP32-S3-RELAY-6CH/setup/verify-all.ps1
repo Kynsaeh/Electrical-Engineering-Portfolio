@@ -7,8 +7,8 @@ $root = Join-Path $PSScriptRoot "..\stages"
 
 $sketches = @(
   "00-sniffer\output\blackmoon_sniffer_v0_2",
-  "01-panel-bench\output\blackmoon_shifter_stage1_v0_6",
-  "02-can-truth\output\blackmoon_shifter_stage2_v0_4"
+  "01-panel-bench\output\blackmoon_shifter_stage1_v0_7",
+  "02-can-truth\output\blackmoon_shifter_stage2_v0_5"
 )
 
 foreach ($s in $sketches) {
