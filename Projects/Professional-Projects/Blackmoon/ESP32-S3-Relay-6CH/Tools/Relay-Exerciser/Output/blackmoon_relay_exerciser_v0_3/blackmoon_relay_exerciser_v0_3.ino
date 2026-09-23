@@ -1,5 +1,5 @@
 // =============================================================================
-//  blackmoon_relay_exerciser_v0_2.ino
+//  blackmoon_relay_exerciser_v0_3.ino
 //  Black Moon PRND shifter node - RELAY EXERCISER.
 //  *** BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI. ***
 //
@@ -60,6 +60,11 @@
 //  v0.2 (2026-09-23): owner asked for the relay to close on the press itself,
 //  no 150 ms hold. Arm state, hold timer and fast-blink removed. Debounce and
 //  break-before-make unchanged.
+//  v0.3 (2026-09-23): switch diagnostics. Every press logs how long it took
+//  from first contact to a clean debounced edge and how many bounces it had;
+//  every release logs the held time. Owner reported R lagging D and N; the
+//  request path is identical for all four, so the switch is the suspect.
+//  No behaviour change.
 // =============================================================================
 
 #include <Arduino.h>
@@ -67,7 +72,7 @@
 
 // ------------------------------------------------------------------ identity
 #define FW_NAME     "blackmoon_relay_exerciser"
-#define FW_VERSION  "0.2"
+#define FW_VERSION  "0.3"
 #define FW_STAGE    "BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI"
 
 // ------------------------------------------------------------------ pins
@@ -139,6 +144,9 @@ struct Button {
   bool     raw;
   bool     stable;
   uint32_t rawSinceMs;
+  uint32_t firstLowMs;       // first raw LOW of the current press, 0 = none (diagnostic)
+  uint16_t bounces;          // raw edges seen between first contact and the clean edge (diagnostic)
+  uint32_t pressedAtMs;      // clean press edge, for the held-time log
   bool     fired;            // request issued, or press ignored, for this press
 };
 
@@ -155,10 +163,10 @@ static RelayOut g_relay[4] = {
 };
 
 static Button g_btn[4] = {
-  { PIN_BTN_P, GEAR_P, false, false, 0, false },
-  { PIN_BTN_R, GEAR_R, false, false, 0, false },
-  { PIN_BTN_N, GEAR_N, false, false, 0, false },
-  { PIN_BTN_D, GEAR_D, false, false, 0, false },
+  { PIN_BTN_P, GEAR_P, false, false, 0, 0, 0, 0, false },
+  { PIN_BTN_R, GEAR_R, false, false, 0, 0, 0, 0, false },
+  { PIN_BTN_N, GEAR_N, false, false, 0, 0, 0, 0, false },
+  { PIN_BTN_D, GEAR_D, false, false, 0, 0, 0, 0, false },
 };
 
 static Display  g_display;
@@ -351,14 +359,32 @@ static void cycleTick(uint32_t now) {
 
 // ------------------------------------------------------------------ buttons
 // Debounce only. Same 40 ms as every stage sketch; the hold timer is gone.
+// v0.3 diagnostics: a clean switch settles in DEBOUNCE_MS + one tick with
+// zero bounces. A switch that chatters keeps resetting the timer and shows a
+// long settle time and a bounce count. Compare the four gears.
 static void pollButtons(uint32_t now) {
   for (int i = 0; i < 4; i++) {
     Button &b = g_btn[i];
     bool r = digitalRead(b.pin) == LOW;
-    if (r != b.raw) { b.raw = r; b.rawSinceMs = now; }
+    if (r != b.raw) {
+      b.raw = r; b.rawSinceMs = now;
+      if (!b.stable) {                   // not yet a clean press
+        if (r && b.firstLowMs == 0) b.firstLowMs = now;
+        else if (b.firstLowMs)      b.bounces++;
+      }
+    }
     if (r != b.stable && now - b.rawSinceMs >= DEBOUNCE_MS) {
       b.stable = r;
-      if (r) b.fired = false;            // new press, not yet acted on
+      if (r) {
+        b.fired       = false;           // new press, not yet acted on
+        b.pressedAtMs = now;
+        logLine("[btn] %s down: settled %lu ms after first contact, %u bounces",
+                gearName(b.gear), (unsigned long)(now - b.firstLowMs), b.bounces);
+      } else {
+        logLine("[btn] %s up after %lu ms held", gearName(b.gear), (unsigned long)(now - b.pressedAtMs));
+        b.firstLowMs = 0;
+        b.bounces    = 0;
+      }
     }
   }
 }
