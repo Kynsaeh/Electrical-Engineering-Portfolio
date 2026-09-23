@@ -29,14 +29,14 @@ $cli = "C:\Users\jbrad\arduino-cli\arduino-cli.exe"
 
 ```powershell
 & "C:\Users\jbrad\arduino-cli\arduino-cli.exe" compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc --warnings more `
-  "Projects\Professional-Projects\Blackmoon\stages\00-sniffer\output\blackmoon_sniffer_v0_2"
+  "Projects\Professional-Projects\Blackmoon\ESP32-S3-RELAY-6CH\stages\00-sniffer\output\blackmoon_sniffer_v0_2"
 ```
 
 Upload (board on native USB, port name from `arduino-cli board list`):
 
 ```powershell
 & "C:\Users\jbrad\arduino-cli\arduino-cli.exe" upload -p COM7 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc `
-  "Projects\Professional-Projects\Blackmoon\stages\00-sniffer\output\blackmoon_sniffer_v0_2"
+  "Projects\Professional-Projects\Blackmoon\ESP32-S3-RELAY-6CH\stages\00-sniffer\output\blackmoon_sniffer_v0_2"
 ```
 
 Confirm which firmware is on the board by its boot banner, not the filename. Every sketch prints its name, version, and a stage line that says what it will never do.
@@ -46,8 +46,8 @@ Confirm which firmware is on the board by its boot banner, not the filename. Eve
 | Stage | Sketch | Relays | CAN | Adds | Status |
 | --- | --- | --- | --- | --- | --- |
 | 0 | `stages/00-sniffer/output/blackmoon_sniffer_v0_2` | untouched | listen-only | Bus census, `0x2F0A000` decode with change log, DG1–8 from `0x2F0A048`. Answers bench tests 1 and 4. | compiles |
-| 1 | `stages/01-panel-bench/output/blackmoon_shifter_stage1_v0_6` | untouched | none | Buttons (arm on press, send after 150 ms held alone, second button cancels), four LEDs (no fault LED; fault = all four flash), buzzer, request/grace/confirm state machine against a **serial-driven simulated VCU**, plus a **WiFi test page** (`web_page.h`) that presses gears through the real button path and shows the physical inputs live. Bench fixture only. RGB is magenta, never green. | compiles |
-| 2 | `stages/02-can-truth/output/blackmoon_shifter_stage2_v0_4` | untouched | listen-only | Same panel, truth from real CAN3. The stage-1 sim is deleted, not disabled. Button presses are logged as requests and go nowhere. | compiles |
+| 1 | `stages/01-panel-bench/output/blackmoon_shifter_stage1_v0_7` | untouched | none | Buttons (arm on press, send after 150 ms held alone, second button cancels), four LEDs (no fault LED; fault = all four flash), buzzer, request/grace/confirm state machine against a **serial-driven simulated VCU**, plus a **WiFi test page** (`web_page.h`) that presses gears through the real button path and shows the physical inputs live. Confirmed gear LED goes dark while another gear is armed or requested (v0.7). Bench fixture only. RGB is magenta, never green. | compiles |
+| 2 | `stages/02-can-truth/output/blackmoon_shifter_stage2_v0_5` | untouched | listen-only | Same panel, truth from real CAN3. The stage-1 sim is deleted, not disabled. Button presses are logged as requests and go nowhere. | compiles |
 | 3 | `stages/03-relays-live/` | CH1–5 live | listen-only | Relays hold the VCU gear inputs, OTA. **Not written. Gated on bench test 2** (does the VCU hold gear when the node dies?). | not started |
 
 Rules carried by every sketch: the shifter requests and the VCU decides; a gear LED is solid only when `Drive_Mode_State` confirms it; no `0x2F0A000` for 3 s means unknown (all four pulse), never last-known; TWAI is `LISTEN_ONLY`; gear numbering is VCU native 0=P 1=R 2=N 3=D.
