@@ -9,7 +9,7 @@ $sketches = @(
   "Stages\00-Sniffer\Output\blackmoon_sniffer_v0_2",
   "Stages\01-Panel-Bench\Output\blackmoon_shifter_stage1_v0_7",
   "Stages\02-CAN-Truth\Output\blackmoon_shifter_stage2_v0_5",
-  "Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_3"    # bench tool, not a stage
+  "Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_4"    # bench tool, not a stage
 )
 
 foreach ($s in $sketches) {

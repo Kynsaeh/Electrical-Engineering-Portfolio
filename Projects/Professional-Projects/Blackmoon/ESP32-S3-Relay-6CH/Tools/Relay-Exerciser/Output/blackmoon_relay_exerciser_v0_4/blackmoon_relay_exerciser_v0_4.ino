@@ -1,5 +1,5 @@
 // =============================================================================
-//  blackmoon_relay_exerciser_v0_3.ino
+//  blackmoon_relay_exerciser_v0_4.ino
 //  Black Moon PRND shifter node - RELAY EXERCISER.
 //  *** BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI. ***
 //
@@ -18,23 +18,32 @@
 //             gate, and this sketch is NOT a stage 3 draft)
 //
 //  What it does
-//    * Four momentary buttons (P R N D). A press closes its relay AT ONCE on
+//    * Four momentary buttons (P R N D). A press closes its relay(s) AT ONCE on
 //      the debounced press edge: no hold time, no arming blink (owner request,
 //      v0.2). Two buttons down together: nothing fires. R is the same as the
 //      others. This is NOT the stage button model; stages keep the 150 ms
 //      arm-on-press hold from stage 1 v0.7.
-//    * A request closes that gear's relay (CH1..CH4 = GPIO 1/2/41/42, HIGH =
-//      closed). At most one gear relay is closed. A change of gear opens the
-//      closed relay, waits 25 ms with everything open (break-before-make),
-//      then closes the new one. Non-blocking. No timeout: the relay is held
-//      until another gear is requested or serial x releases it.
+//    * Gear to relay map (v0.4, owner request):
+//        P = CH1 + CH2 together    (GPIO 1 and GPIO 2)
+//        R = CH2                   (GPIO 2)
+//        N = CH3                   (GPIO 41)
+//        D = CH4                   (GPIO 42)
+//      HIGH = closed. A change of gear opens every closed relay, waits 25 ms
+//      with everything open (break-before-make), then closes the new gear's
+//      relay(s). Non-blocking. No timeout: held until another gear is
+//      requested or serial x releases.
+//      *** Park closing two relays is a BENCH DEMO ONLY. In the car CH1 and
+//      CH2 are the VCU's Park and Reverse inputs; asserting both at once is
+//      wrong there. Stage 3 does not take this map. ***
 //    * The faceplate LED for a gear is SOLID while and only while that gear's
-//      relay pin is HIGH. In this tool "solid" means "this coil is energized",
-//      which the sketch knows for certain from its own pin. It does NOT mean
+//      relay pin(s) are HIGH. In this tool "solid" means "coil energized",
+//      which the sketch knows for certain from its own pins. It does NOT mean
 //      "VCU confirmed" (rule 2): there is no VCU here. Never copy this render
 //      rule into a stage sketch.
-//    * One buzzer chirp when a relay is commanded closed. None on release.
+//    * One buzzer chirp when a gear is commanded closed. None on release.
 //    * Onboard RGB steady BLUE. No stage sketch uses blue.
+//    * Switch diagnostics (v0.3): every press logs settle time and bounce
+//      count, every release logs held time.
 //
 //  What it never does
 //    * Touch CH5 (GPIO 45, park brake NC in the car) or CH6 (GPIO 46). Both
@@ -47,24 +56,20 @@
 //    s        status: each relay's pin, commanded level, read-back level,
 //             closed gear, BBM state, faceplate LEDs, uptime
 //    x        release all gear relays now
-//    1 2 3 4  close CH1..CH4 (P R N D) through the same break-before-make path
-//             as a button press, for metering contacts hands-free
+//    1 2 3 4  select P R N D through the same break-before-make path as a
+//             button press (1 closes CH1 and CH2)
 //    c        cycle test: P, R, N, D, release, one second each, then stop
 //    b        buzzer test chirp
 //
 //  Gear numbering is VCU native: 0=P 1=R 2=N 3=D.
 //
 //  v0.1 (2026-09-23): first version, written to PRD.md with the three open
-//  questions accepted at their defaults (solid while held, serial hold
-//  commands kept, no CH5 test). Passed bench test 7.
-//  v0.2 (2026-09-23): owner asked for the relay to close on the press itself,
-//  no 150 ms hold. Arm state, hold timer and fast-blink removed. Debounce and
-//  break-before-make unchanged.
-//  v0.3 (2026-09-23): switch diagnostics. Every press logs how long it took
-//  from first contact to a clean debounced edge and how many bounces it had;
-//  every release logs the held time. Owner reported R lagging D and N; the
-//  request path is identical for all four, so the switch is the suspect.
-//  No behaviour change.
+//  questions accepted at their defaults. Passed bench test 7.
+//  v0.2 (2026-09-23): relay closes on the press itself, no 150 ms hold.
+//  v0.3 (2026-09-23): switch diagnostics in the [btn] log. No behaviour change.
+//  v0.4 (2026-09-23): owner request: Park closes CH1 and CH2 together. Gear
+//  to relay map is now a mask per gear; break-before-make opens every closed
+//  relay before closing the new set. Bench demo only, see the note above.
 // =============================================================================
 
 #include <Arduino.h>
@@ -72,7 +77,7 @@
 
 // ------------------------------------------------------------------ identity
 #define FW_NAME     "blackmoon_relay_exerciser"
-#define FW_VERSION  "0.3"
+#define FW_VERSION  "0.4"
 #define FW_STAGE    "BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI"
 
 // ------------------------------------------------------------------ pins
@@ -89,10 +94,10 @@
 
 // Gear relays. Waveshare schematic: GPIO -> 4.7 k -> PC817 opto -> coil
 // driver, so HIGH closes the contact. Verified on the bench 2026-09-23.
-#define PIN_RELAY_CH1  1      // P
-#define PIN_RELAY_CH2  2      // R
-#define PIN_RELAY_CH3  41     // N
-#define PIN_RELAY_CH4  42     // D
+#define PIN_RELAY_CH1  1
+#define PIN_RELAY_CH2  2
+#define PIN_RELAY_CH3  41
+#define PIN_RELAY_CH4  42
 // CH5 (GPIO 45) and CH6 (GPIO 46) are deliberately NOT defined. Both are
 // ESP32-S3 strapping pins, CH5 is the park brake's NC contact in the car,
 // and this tool has no business with either (PRD NG4, F14). Nothing in this
@@ -125,17 +130,16 @@ static const uint8_t LED_ON_DUTY[4] = { 255, 255, 255, 255 };   // P red, R yell
 // ------------------------------------------------------------------ types
 enum Gear : uint8_t { GEAR_P = 0, GEAR_R = 1, GEAR_N = 2, GEAR_D = 3, GEAR_NONE = 0xFF };
 
-// One gear relay. level is what this sketch last wrote to the pin.
+// One relay channel. level is what this sketch last wrote to the pin.
 struct RelayOut {
   uint8_t  pin;
-  uint8_t  gear;
   uint8_t  channel;          // 1..4, as printed on the board
   bool     level;            // true = pin HIGH = coil energized = closed
 };
 
 // What the panel should show. Logic writes, render task reads.
 struct Display {
-  uint8_t  closedGear;       // solid: this gear's relay pin is HIGH, or GEAR_NONE
+  uint8_t  closedGear;       // solid: this gear's relay pin(s) are HIGH, or GEAR_NONE
 };
 
 struct Button {
@@ -155,11 +159,21 @@ static portMUX_TYPE g_lock = portMUX_INITIALIZER_UNLOCKED;
 
 static const uint8_t LED_PINS[4] = { PIN_LED_P, PIN_LED_R, PIN_LED_N, PIN_LED_D };
 
+// Relay index 0..3 = CH1..CH4.
 static RelayOut g_relay[4] = {
-  { PIN_RELAY_CH1, GEAR_P, 1, false },
-  { PIN_RELAY_CH2, GEAR_R, 2, false },
-  { PIN_RELAY_CH3, GEAR_N, 3, false },
-  { PIN_RELAY_CH4, GEAR_D, 4, false },
+  { PIN_RELAY_CH1, 1, false },
+  { PIN_RELAY_CH2, 2, false },
+  { PIN_RELAY_CH3, 3, false },
+  { PIN_RELAY_CH4, 4, false },
+};
+
+// Which relays each gear closes, as a bit mask over relay index 0..3.
+// v0.4: Park closes CH1 and CH2. BENCH DEMO ONLY (see header).
+static const uint8_t GEAR_MASK[4] = {
+  0b0011,   // P: CH1 + CH2
+  0b0010,   // R: CH2
+  0b0100,   // N: CH3
+  0b1000,   // D: CH4
 };
 
 static Button g_btn[4] = {
@@ -171,7 +185,7 @@ static Button g_btn[4] = {
 
 static Display  g_display;
 
-static uint8_t  g_closed       = GEAR_NONE;   // gear whose relay is closed
+static uint8_t  g_closed       = GEAR_NONE;   // gear whose relay set is closed
 static uint8_t  g_bbmTarget    = GEAR_NONE;   // gear waiting to close after the BBM gap
 static uint32_t g_bbmOpenAtMs  = 0;           // when every relay went open
 static volatile uint8_t g_chirpRequest = 0;
@@ -206,6 +220,21 @@ static const char *gearName(uint8_t v) {
   switch (v) { case 0: return "P"; case 1: return "R"; case 2: return "N"; case 3: return "D"; default: return "-"; }
 }
 
+// "CH1+CH2" style list of the relays in a gear's mask, for logs and status.
+static const char *maskName(uint8_t gear) {
+  static char buf[20];
+  buf[0] = 0;
+  if (gear > GEAR_D) return "-";
+  for (int i = 0; i < 4; i++) {
+    if (!(GEAR_MASK[gear] & (1 << i))) continue;
+    if (buf[0]) strlcat(buf, "+", sizeof(buf));
+    char one[6];
+    snprintf(one, sizeof(one), "CH%u", g_relay[i].channel);
+    strlcat(buf, one, sizeof(buf));
+  }
+  return buf;
+}
+
 // ------------------------------------------------------------------ render task
 // Runs on its own so LED timing never depends on loop().
 // Solid here means "coil energized" (tool meaning, PRD F16).
@@ -222,8 +251,7 @@ static void renderTask(void *) {
 
     uint32_t now = millis();
 
-    // Solid follows the relay pin and nothing else (F15). No blink state in
-    // v0.2: there is nothing to arm, the press is the request.
+    // Solid follows the relay pins and nothing else (F15).
     for (uint8_t g = 0; g < 4; g++) {
       ledcWrite(LED_PINS[g], g == d.closedGear ? LED_ON_DUTY[g] : 0);
     }
@@ -253,9 +281,10 @@ static void renderTask(void *) {
 static void chirp(uint8_t n) { g_chirpRequest = n; }
 
 // The only place a relay pin is written. Every level change is logged with
-// gear, channel, GPIO and level, so a capture proves the map and polarity (F21).
-static void setRelay(uint8_t gear, bool closed) {
-  RelayOut &r = g_relay[gear];
+// the gear it serves, channel, GPIO and level, so a capture proves the map
+// and polarity (F21).
+static void setRelay(uint8_t idx, bool closed, uint8_t forGear) {
+  RelayOut &r = g_relay[idx];
   if (r.level == closed) return;
   r.level = closed;
 #if GEAROUT_ACTIVE_HIGH
@@ -264,19 +293,27 @@ static void setRelay(uint8_t gear, bool closed) {
   digitalWrite(r.pin, closed ? LOW : HIGH);
 #endif
   g_changes++;
-  logLine("[relay] %s CH%u GPIO%u %s (%s)", gearName(gear), r.channel, r.pin,
+  logLine("[relay] %s CH%u GPIO%u %s (%s)", gearName(forGear), r.channel, r.pin,
           closed ? "HIGH" : "LOW", closed ? "closed" : "open");
 }
 
-static void closeRelay(uint8_t gear) {
-  setRelay(gear, true);
+static void closeGear(uint8_t gear) {
+  for (int i = 0; i < 4; i++)
+    if (GEAR_MASK[gear] & (1 << i)) setRelay(i, true, gear);
   g_closed = gear;
   chirp(1);
 }
 
+// Opens every relay, whatever the bookkeeping says. Logged against the gear
+// that was closed (or "-" if none).
+static void openAll(uint8_t wasGear) {
+  for (int i = 0; i < 4; i++) setRelay(i, false, wasGear);
+  g_closed = GEAR_NONE;
+}
+
 // Every request goes through here: buttons, serial 1..4, and the cycle test.
-// At most one gear relay is ever closed. A change opens the closed one, waits
-// BBM_MS with everything open, then closes the new one (F11).
+// At most one GEAR is ever closed. A change opens every closed relay, waits
+// BBM_MS with everything open, then closes the new gear's relay set (F11).
 static void requestGear(uint8_t gear, uint32_t now, const char *source) {
   if (gear == g_closed && g_bbmTarget == GEAR_NONE) {
     logLine("[req] %s from %s: already closed, nothing to do", gearName(gear), source);
@@ -290,16 +327,15 @@ static void requestGear(uint8_t gear, uint32_t now, const char *source) {
   }
   if (g_closed != GEAR_NONE) {
     uint8_t was = g_closed;
-    logLine("[req] %s from %s: open %s first", gearName(gear), source, gearName(was));
-    setRelay(was, false);
-    g_closed      = GEAR_NONE;
+    logLine("[req] %s from %s: open %s (%s) first", gearName(gear), source, gearName(was), maskName(was));
+    openAll(was);
     g_bbmTarget   = gear;
     g_bbmOpenAtMs = now;
-    logLine("[bbm] all open, %s closes in %d ms", gearName(gear), BBM_MS);
+    logLine("[bbm] all open, %s (%s) closes in %d ms", gearName(gear), maskName(gear), BBM_MS);
     return;
   }
-  logLine("[req] %s from %s: close now (nothing was closed)", gearName(gear), source);
-  closeRelay(gear);
+  logLine("[req] %s from %s: close %s now (nothing was closed)", gearName(gear), source, maskName(gear));
+  closeGear(gear);
 }
 
 static void releaseAll(const char *source) {
@@ -307,15 +343,9 @@ static void releaseAll(const char *source) {
     logLine("[bbm] pending %s cancelled (%s)", gearName(g_bbmTarget), source);
     g_bbmTarget = GEAR_NONE;
   }
-  if (g_closed != GEAR_NONE) {
-    logLine("[req] release %s (%s)", gearName(g_closed), source);
-    setRelay(g_closed, false);
-    g_closed = GEAR_NONE;
-  } else {
-    logLine("[req] release from %s: nothing was closed", source);
-  }
-  // belt and braces: every gear pin low, whatever the bookkeeping says
-  for (int i = 0; i < 4; i++) setRelay(g_relay[i].gear, false);
+  if (g_closed != GEAR_NONE) logLine("[req] release %s (%s)", gearName(g_closed), source);
+  else                       logLine("[req] release from %s: nothing was closed", source);
+  openAll(g_closed);
 }
 
 // Finishes a break-before-make once the gap has elapsed. Timestamp compare,
@@ -326,7 +356,7 @@ static void relayTick(uint32_t now) {
   uint8_t g = g_bbmTarget;
   g_bbmTarget = GEAR_NONE;
   logLine("[bbm] gap %lu ms done", (unsigned long)(now - g_bbmOpenAtMs));
-  closeRelay(g);
+  closeGear(g);
 }
 
 // ------------------------------------------------------------------ cycle test
@@ -426,8 +456,17 @@ static void updateDisplay() {
 // ------------------------------------------------------------------ serial
 static void printPinTable() {
   Serial.println("  Gear relays (HIGH = closed):");
-  for (int i = 0; i < 4; i++)
-    Serial.printf("    %s  CH%u  GPIO%u\n", gearName(g_relay[i].gear), g_relay[i].channel, g_relay[i].pin);
+  for (int g = 0; g < 4; g++) {
+    Serial.printf("    %s  %s  (", gearName(g), maskName(g));
+    bool first = true;
+    for (int i = 0; i < 4; i++) {
+      if (!(GEAR_MASK[g] & (1 << i))) continue;
+      Serial.printf("%sGPIO%u", first ? "" : ", ", g_relay[i].pin);
+      first = false;
+    }
+    Serial.println(")");
+  }
+  Serial.println("    P closing two relays is a BENCH DEMO. Not the car map. Not for stage 3.");
   Serial.println("    CH5 (GPIO45) and CH6 (GPIO46): never configured, never driven");
 }
 
@@ -437,12 +476,12 @@ static void printHelp() {
   Serial.println("  ?        help");
   Serial.println("  s        status");
   Serial.println("  x        release all gear relays");
-  Serial.println("  1 2 3 4  close CH1..CH4 (P R N D) through break-before-make");
+  Serial.println("  1 2 3 4  select P R N D through break-before-make (1 = CH1+CH2)");
   Serial.println("  c        cycle test: P R N D release, one second each");
   Serial.println("  b        buzzer test chirp");
-  Serial.printf ("Buttons: press any gear and its relay closes at once (%d ms debounce, no hold). Two down together: ignored.\n",
+  Serial.printf ("Buttons: press any gear and its relay(s) close at once (%d ms debounce, no hold). Two down together: ignored.\n",
                  DEBOUNCE_MS);
-  Serial.printf ("Gear change: open, %d ms all open, close. No timeout: x or another gear releases.\n", BBM_MS);
+  Serial.printf ("Gear change: open all, %d ms all open, close. No timeout: x or another gear releases.\n", BBM_MS);
   Serial.println();
 }
 
@@ -453,7 +492,7 @@ static void printBanner() {
   Serial.printf ("  %s\n", FW_STAGE);
   Serial.println("  *** EVERY RELAY SCREW TERMINAL MUST BE EMPTY. USB-C POWER ONLY. ***");
   printPinTable();
-  Serial.println("  Faceplate LED solid = that relay's coil is energized (pin HIGH).");
+  Serial.println("  Faceplate LED solid = that gear's relay coil(s) energized (pin HIGH).");
   Serial.println("  It does NOT mean VCU confirmed. There is no VCU here.");
   Serial.println("  Gear numbering: VCU native 0=P 1=R 2=N 3=D");
   Serial.println("=====================================================");
@@ -465,14 +504,16 @@ static void printState(uint32_t now) {
   d = g_display;
   portEXIT_CRITICAL(&g_lock);
   Serial.println();
-  Serial.println("relays:  gear  ch   gpio  written  read-back  contact");
+  Serial.println("relays:  ch   gpio  written  read-back  contact");
   for (int i = 0; i < 4; i++) {
     const RelayOut &r = g_relay[i];
     int rb = digitalRead(r.pin);       // OUTPUT on this core keeps the input buffer on, so this reads the pad
-    Serial.printf("         %s     CH%u  %-4u  %-7s  %-9s  %s\n", gearName(r.gear), r.channel, r.pin,
+    Serial.printf("         CH%u  %-4u  %-7s  %-9s  %s\n", r.channel, r.pin,
                   r.level ? "HIGH" : "LOW", rb ? "HIGH" : "LOW", r.level ? "CLOSED" : "open");
   }
-  Serial.printf("closed:  %s%s\n", gearName(g_closed), g_closed == GEAR_NONE ? " (none)" : "");
+  Serial.printf("closed:  %s%s%s%s\n", gearName(g_closed),
+                g_closed == GEAR_NONE ? " (none)" : " (", g_closed == GEAR_NONE ? "" : maskName(g_closed),
+                g_closed == GEAR_NONE ? "" : ")");
   if (g_bbmTarget != GEAR_NONE)
     Serial.printf("bbm:     all open, %s closes in %ld ms\n", gearName(g_bbmTarget),
                   (long)BBM_MS - (long)(now - g_bbmOpenAtMs));

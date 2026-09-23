@@ -1,0 +1,38 @@
+blackmoon_relay_exerciser v0.4 on COM7, 2026-09-23 night. All relay terminals empty, USB-C power only.
+Serial-driven demo of the v0.4 Park map (P = CH1+CH2, owner request, bench demo only): 1, s, 2, 1, 3, x, s.
+Host-side timestamps (seconds since the port opened).
+
+Reading: Park closes CH1 and CH2 in the same tick and both read back HIGH. Leaving Park opens both,
+then the 25 to 28 ms gap, then the next gear closes. Two coils at once on the USB 5 V rail: uptime
+kept climbing, no banner reprint, so no brown-out. 12 relay level changes.
+
+  0.008  [serial] 1
+  0.012  [req] P from serial: close CH1+CH2 now (nothing was closed)
+  0.012  [relay] P CH1 GPIO1 HIGH (closed)
+  0.012  [relay] P CH2 GPIO2 HIGH (closed)
+  2.525  relays:  CH1 HIGH/HIGH CLOSED, CH2 HIGH/HIGH CLOSED, CH3 LOW open, CH4 LOW open; closed: P (CH1+CH2)
+  3.324  [serial] 2
+  3.324  [req] R from serial: open P (CH1+CH2) first
+  3.324  [relay] P CH1 GPIO1 LOW (open)
+  3.324  [relay] P CH2 GPIO2 LOW (open)
+  3.324  [bbm] all open, R (CH2) closes in 25 ms
+  3.352  [bbm] gap 28 ms done
+  3.352  [relay] R CH2 GPIO2 HIGH (closed)
+  5.828  [serial] 1
+  5.828  [req] P from serial: open R (CH2) first
+  5.828  [relay] R CH2 GPIO2 LOW (open)
+  5.828  [bbm] all open, P (CH1+CH2) closes in 25 ms
+  5.857  [bbm] gap 27 ms done
+  5.857  [relay] P CH1 GPIO1 HIGH (closed)
+  5.857  [relay] P CH2 GPIO2 HIGH (closed)
+  8.334  [serial] 3
+  8.351  [req] N from serial: open P (CH1+CH2) first
+  8.351  [relay] P CH1 GPIO1 LOW (open)
+  8.351  [relay] P CH2 GPIO2 LOW (open)
+  8.351  [bbm] all open, N (CH3) closes in 25 ms
+  8.365  [bbm] gap 25 ms done
+  8.365  [relay] N CH3 GPIO41 HIGH (closed)
+ 10.861  [serial] x
+ 10.861  [req] release N (serial)
+ 10.861  [relay] N CH3 GPIO41 LOW (open)
+ 12.372  relays: all LOW/LOW open; closed: - (none); changes: 12; uptime 17 s

@@ -4,7 +4,7 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 
 ## Continue here: the owner is mid-test on the relay exerciser
 
-**Board:** `blackmoon_relay_exerciser v0.3` on COM7, banner confirmed. v0.3 = v0.2 plus switch diagnostics in the `[btn]` log (settle time, bounce count, held time). P was left closed at the end of the last window; send `x` first. **Every relay screw terminal is empty and must stay empty while this sketch is on the board.** USB-C only.
+**Board:** `blackmoon_relay_exerciser v0.4` on COM7, banner confirmed, all relays open. v0.4 = v0.3 plus **Park closes CH1 and CH2 together** (owner request, bench demo only). In the car CH1 and CH2 are the VCU Park and Reverse inputs; this map must never reach stage 3. v0.3 = v0.2 plus switch diagnostics in the `[btn]` log. **Every relay screw terminal is empty and must stay empty while this sketch is on the board.** USB-C only.
 
 **What the owner was doing:** pressing the four faceplate buttons and watching the relays click. Their concern all evening was that N and D seemed to lag P and R.
 
@@ -15,6 +15,7 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 3. All four gears run one code path with one set of constants. Three serial-driven runs (two on v0.1, one on v0.2) and one button-driven run on v0.1 show N and D with the same 25 to 34 ms gap as P and R. Captures are in `Tools/Relay-Exerciser/Output/`.
 4. The owner's presses on v0.2 registered: when the last serial run started, D was already closed and the change count was 11 from their button presses.
 5. If N and D still look late by eye, it is the LEDs: white and green are the bare ones near their forward voltage on 3.3 V (bench test 6). The click is not late. Watch the onboard red relay LED for CH3/CH4, or do the bench test 6 swap (white LED to the P pin).
+7. Owner asked for Park to close CH1 and CH2 together. v0.4 does that with a per-gear relay mask; break-before-make opens every closed relay first. Serial run P, R, P, N, release: both coils close in the same tick, both read back HIGH, no reset on USB. Capture `serial-capture-2026-09-23-relays-v0_4-park-demo.txt`. Owner heard it; by-eye report not recorded.
 6. Owner then reported **R** lagging D and N (relay late, then LED late). v0.3 diagnostics, 23 presses: every gear settled in 40 ms with 0 bounces, relay pin HIGH in the same tick. R is identical to the others up to GPIO 2. Capture `serial-capture-2026-09-23-relays-v0_3-switch-diagnostics.txt`. What is left: the CH2 relay itself (compare its click against CH1 during the `c` cycle, which is machine-timed), or the yellow LED. Not the switch, not the firmware. A7 is closed as a side effect (90 to 115 ms taps closed their relay).
 
 **Not yet recorded from the owner:** the by-eye answers for the v0.2 run. Ask these five, one message, no window: (a) did each click land with its onboard red LED, (b) did the faceplate LED come on with the click, (c) did white and green look dimmer or later than red and yellow, (d) did relay LEDs 5 and 6 stay dark, (e) was the RGB blue throughout. Put the answers in bench test 7.
@@ -39,7 +40,7 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 
 - `main` pushed to `origin/main` through the v0.3 commit. Working tree clean at the end of the session.
 - Commits today after the morning: `3c43be0` housekeeping, `0971de7` exerciser v0.1 + PRD + decision + bench test 7 + session 2 and 3 handoffs, `5fe4ea6` condition 4 overruled, `fd51d53` exerciser v0.2 (v0.1 folder deleted, in history), then this one (v0.2 capture, handoff rewrite).
-- `Setup/verify-all.ps1` compiles four sketches (three stages plus `Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_3`). All four pass.
+- `Setup/verify-all.ps1` compiles four sketches (three stages plus `Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_4`). All four pass.
 
 ## Done this session, in order
 
@@ -49,6 +50,7 @@ For the next session. This supersedes `2026-09-23-session-2-handoff.md` for repo
 4. Owner reported the LED leading the click. Diagnosed as the 150 ms hold. v0.2 written, compiled, flashed, banner-confirmed. PRD Status records that F8 is replaced for this tool.
 5. v0.2 serial run watched by the owner; log identical to v0.1 runs. Capture saved.
 6. v0.3 switch diagnostics written, flashed, 23-press capture: no switch or firmware lag on any gear. A7 closed.
+7. v0.4 Park = CH1+CH2 written, flashed, demo run captured. Bench demo only.
 
 ## Open items from bench test 7
 
@@ -70,16 +72,17 @@ Everything in the two earlier handoffs still applies. Added today:
 
 - **The Bash tool's heredoc breaks on an apostrophe inside the text** even with a quoted delimiter. It bit twice. Long files go through the Write tool. Short edits through PowerShell `ReadAllText` / `.Replace` / `WriteAllText` with a throw if the anchor is missing.
 - **`Setup/firmware-build.md` has pre-existing double-encoded UTF-8 dashes** (`â€”`, `â€“`). Match on ASCII text when editing it and use plain hyphens in new text. Not fixed.
-- **"Solid" on the exerciser faceplate means coil energized**, never VCU confirmed. Do not carry its render rule or its press-edge button model into a stage sketch.
+- **"Solid" on the exerciser faceplate means coil energized**, never VCU confirmed. Do not carry its render rule, its press-edge button model, or its **Park = CH1+CH2 map** into a stage sketch. The last one would assert Park and Reverse to the VCU at once.
 - **One current sketch per tool**, as for stages: v0.1 folder was `git rm`'d after v0.2 was committed.
 
 ## Files touched this session
 
-- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_3/blackmoon_relay_exerciser_v0_3.ino` (current; v0.1 and v0.2 in git history)
+- `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_4/blackmoon_relay_exerciser_v0_4.ino` (current; v0.1 to v0.3 in git history)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays.txt` (v0.1, button-driven, A14)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-serial-driven.txt` (v0.1, serial-driven)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-v0_2-serial-driven.txt` (v0.2, serial-driven)
 - `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-v0_3-switch-diagnostics.txt` (v0.3, 23 button presses with settle and bounce numbers)
+- `Tools/Relay-Exerciser/Output/serial-capture-2026-09-23-relays-v0_4-park-demo.txt` (v0.4, Park closes two relays)
 - `Tools/Relay-Exerciser/PRD.md` (Status lines, checkboxes, F8 replaced for the tool)
 - `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` (Status, condition 4 overruled)
 - `Shared/Hardware/bench-tests.md` (test 7), `Shared/Hardware/pin-map.md` (relay rows verified)
