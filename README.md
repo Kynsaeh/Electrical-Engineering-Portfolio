@@ -16,7 +16,8 @@ board-level bring-up.
 ├── Global-Assets/                            # parts, standards, and templates shared by every project
 └── Projects/
     ├── Professional-Projects/
-    │   └── 2007-Porsche-997-EV-Conversion/   # one program, split into 6 numbered subsystems
+    │   ├── 2007-Porsche-997-EV-Conversion/   # one program, split into 6 numbered subsystems
+    │   └── Blackmoon/                        # Electric Supercar EV conversion: ESP32 PRND shifter node
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and first-time exercises
     │   ├── 01-Projects/                      # personal builds, finished and in progress
@@ -49,13 +50,19 @@ by type so the same kind of file is always in the same place:
 Folders are created ahead of the work they will hold, so a project's `README.md`
 is the reliable guide to what is actually finished.
 
+The Blackmoon shifter firmware is the one exception to the by-type layout. It is
+organized as numbered workflow stages (`Stages/00-Sniffer` through
+`Stages/03-Relays-Live`), each with its own `CONTEXT.md`, and its `README.md`
+explains that layout.
+
 **Folder naming.** Every folder name uses hyphens between words and never a
 space or underscore: `Personal-Builds`, `Hose-Clips`, `01-High-Voltage-Battery-Pack`.
 Each word starts with a capital letter and continues in lowercase, so `Cad` and
 `Docs`, never `CAD` or `DOCS`. A real acronym inside a longer name keeps its
 capitals, as in `CAN-Gateway` or `05-Cabin-HVAC-Integration`. The only other
-exceptions are folders a tool dictates: `src` (PlatformIO),
-which stays lowercase.
+exceptions are folders a tool dictates: `src` (PlatformIO) and Arduino sketch
+folders such as `blackmoon_sniffer_v0_2` (the folder must match the `.ino` file name),
+which stay lowercase.
 These rules apply to folders only; file names keep whatever the authoring tool
 or the part number gives them.
 
