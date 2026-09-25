@@ -16,6 +16,7 @@ A gear selector for a direct-drive EV. Four buttons request P/R/N/D, relays hold
 | Flash or test the current code | `Stages/<stage>/CONTEXT.md`, then that stage's `Output/` |
 | Wire the board, buttons, LEDs, relays | `Shared/Hardware/pin-map.md` |
 | Find a header pin on the physical board | `Shared/Hardware/board-header-pinout.md` and the three `ESP32-S3-Relay-6CH-*.png` images beside it |
+| Build the car harness in RapidHarness | `Shared/Hardware/Harness/README.md`, one ICD CSV per Device plus the wire list |
 | Test the panel from a phone without the switches | stage 1 sketch, `web_page.h`; join WiFi `BlackMoon-Shifter`, open `http://192.168.4.1` (see `Setup/firmware-build.md`) |
 | Build the stage 1 bench (faceplate on a breadboard) | `Stages/01-Panel-Bench/References/bench-wiring-guide.md`, then `bench-breadboard-v2.md` beside it for the rebuilt layout |
 | Pick up where the last session stopped | `Handoffs/` (one dated file per session, newest wins) |
