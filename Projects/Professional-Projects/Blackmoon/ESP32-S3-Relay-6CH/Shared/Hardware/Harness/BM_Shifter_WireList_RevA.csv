@@ -1,0 +1,29 @@
+Wire No,Net,From (device J.cavity),To (device J.cavity),AWG,Colour (proposed),Twist with,Inline part at board end,Segment,Evidence,Notes
+W01,BTN_P,BM-FACEPLATE J1.1,BM-RELAY-BOARD J1.26,22,White / Red,,1 kOhm series + clamp,Console,VERIFIED pin (pin-map.md; bench 2026-09-22),Momentary SPST to BTN_RTN; INPUT_PULLUP in firmware
+W02,BTN_R,BM-FACEPLATE J1.2,BM-RELAY-BOARD J1.27,22,White / Yellow,,1 kOhm series + clamp,Console,VERIFIED pin,
+W03,BTN_N,BM-FACEPLATE J1.3,BM-RELAY-BOARD J1.29,22,White / Blue,,1 kOhm series + clamp,Console,VERIFIED pin,
+W04,BTN_D,BM-FACEPLATE J1.4,BM-RELAY-BOARD J1.31,22,White / Green,,1 kOhm series + clamp,Console,VERIFIED pin,
+W05,BTN_RTN,BM-FACEPLATE J1.5,BM-RELAY-BOARD J1.28,22,Black / White,,,Console,VERIFIED pin,Button return ONLY. Never shared with LED_RTN outside the board
+W06,LED_P,BM-FACEPLATE J1.7,BM-RELAY-BOARD J1.34,22,Red,,none (LED carries its own resistor),Console,VERIFIED pin; resistor per owner 2026-09-22,
+W07,LED_R,BM-FACEPLATE J1.8,BM-RELAY-BOARD J1.35,22,Yellow,,none (LED carries its own resistor),Console,VERIFIED pin; resistor per owner 2026-09-22,
+W08,LED_N,BM-FACEPLATE J1.9,BM-RELAY-BOARD J1.19,22,Blue,,47 Ohm series,Console,VERIFIED pin; 47 Ohm per bench-breadboard-v2.md,Bare white LED
+W09,LED_D,BM-FACEPLATE J1.10,BM-RELAY-BOARD J1.20,22,Green,,47 Ohm series,Console,VERIFIED pin; 47 Ohm per bench-breadboard-v2.md,Bare green LED
+W10,LED_RTN,BM-FACEPLATE J1.11,BM-RELAY-BOARD J1.18,22,Black,,,Console,VERIFIED pin,LED return ONLY
+W11,CAN_3V3,BM-RELAY-BOARD J1.36,BM-CAN-XCVR J1.1,22,Orange,,,Board local,VERIFIED (transceiver-wiring.md),Under 20 mA
+W12,CAN_GND,BM-RELAY-BOARD J1.8,BM-CAN-XCVR J1.2,22,Black,,,Board local,VERIFIED (transceiver-wiring.md),
+W13,CAN_TX,BM-RELAY-BOARD J1.6,BM-CAN-XCVR J1.3,22,Grey,,,Board local,VERIFIED (transceiver-wiring.md),GPIO 15 to D (CTX)
+W14,CAN_RX,BM-RELAY-BOARD J1.7,BM-CAN-XCVR J1.4,22,Violet,,,Board local,VERIFIED (transceiver-wiring.md),GPIO 16 from R (CRX)
+W15,CAN3_H,BM-CAN-XCVR J2.1,BM-VCU275 A.92,22,Yellow / Green,W16,,CAN stub,VERIFIED (VCU275 manual p.16),Twisted pair; stub under 30 cm; 120 Ohm removed from breakout
+W16,CAN3_L,BM-CAN-XCVR J2.2,BM-VCU275 A.93,22,Green / Yellow,W15,,CAN stub,VERIFIED (VCU275 manual p.16),
+W17,MRIGN_12V,Main-relay-switched 12 V distribution (TBD ?),BM-FUSE J1.1,18,Red,,,Power,INFERRED source,Downstream of the VCU-controlled main relay; never permanent battery
+W18,NODE_12V_F,BM-FUSE J1.2,SP1,18,Red / White,,,Power,,3 A fuse INFERRED; TVS across J3.1 / J3.2 at the board
+W19,NODE_12V_F,SP1,BM-RELAY-BOARD J3.1,18,Red / White,,TVS to GND_PWR,Power,,Board VIN 7 to 36 V
+W20,NODE_12V_F,SP1,BM-RELAY-BOARD J2.5,20,Red / White,,,Power,,CH2 COM (Reverse relay)
+W21,NODE_12V_F,SP1,BM-RELAY-BOARD J2.11,20,Red / White,,,Power,,CH4 COM (Drive relay)
+W22,GND_PWR,BM-RELAY-BOARD J3.2,Chassis ground stud near the VCU (TBD ?),18,Black,,,Power,INFERRED location,Also the CAN transceiver common-mode reference (board grounds are common)
+W23,VCU_REVSW,BM-RELAY-BOARD J2.6,BM-VCU275 A.38,20,Brown / Yellow,,,VCU,VERIFIED default pin (manual p.14 and p.79 DG7),CH2 NO. 12 V = on with DG7_SW_Polarity set by Tony
+W24,VCU_DRVSW,BM-RELAY-BOARD J2.12,BM-VCU275 B.19,20,Brown / Green,,,VCU,VERIFIED default pin (manual p.17),CH4 NO. 3.3k PD 12 V = on
+W25,VCU_SENSOR_5V,BM-VCU275 A.28,BM-RELAY-BOARD J2.8,20,Pink,,,VCU,VERIFIED default conditioning (manual p.17 and p.79 tip 4),CH3 COM. Neutral default pin B.43 is ANALOG 470k PD: switch 5 V sensor power to it, never 12 V
+W26,VCU_NTRLSW,BM-RELAY-BOARD J2.9,BM-VCU275 B.43,20,Brown / Blue,,,VCU,VERIFIED default pin (manual p.17),CH3 NO
+W27,VCU_SENSOR_GND,BM-VCU275 A.22,BM-RELAY-BOARD J2.2,20,Black / Pink,,,VCU,VERIFIED default conditioning (manual p.17 and p.79 tip 3),CH1 COM. Park default pin B.45 is ANALOG 220k PU to 5 V: switch sensor ground to it, never 12 V
+W28,VCU_PRKSW,BM-RELAY-BOARD J2.3,BM-VCU275 B.45,20,Brown / Red,,,VCU,VERIFIED default pin (manual p.17),CH1 NO

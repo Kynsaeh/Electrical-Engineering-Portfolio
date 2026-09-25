@@ -53,7 +53,7 @@ Source: engineering handoff, 2026-09-22. Physical header positions for every GPI
 
 - Gear relays use NO so a dead node asserts no gear. Park brake uses NC so a dead node leaves it locked.
 - Relay commons come from a **fused, ignition-switched** 12 V, never permanent battery.
-- VCU pins for `PrkSw` / `RevSw` / `NtrlSw` / `DrvSw` are set by Tony in AEMCal via `*_InputSelect`: **?**
+- VCU pins for `PrkSw` / `RevSw` / `NtrlSw` / `DrvSw` are set by Tony in AEMCal via `*_InputSelect`: **? (Tony)**. The VCU275 manual defaults (read 2026-09-24) are DrvSw B-19 and RevSw A-38, both digital 12 V = on, but NtrlSw B-43 and PrkSw B-45 are **analog** pins that take 5 V sensor power or sensor ground, never 12 V. The "switched +12 V" column above is only right for the two digital pins until Tony reassigns the other two. Full table and the car harness in `Harness/README.md`.
 
 ## CAN termination
 
