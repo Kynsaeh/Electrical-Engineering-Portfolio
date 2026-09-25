@@ -11,6 +11,7 @@
 2026-09-23, night: owner asked that **Park close CH1 and CH2 together**. v0.4 makes the gear map a mask per gear (P = CH1+CH2, R = CH2, N = CH3, D = CH4); break-before-make now opens every closed relay before closing the new set. **F10 and F11 are replaced for this tool: at most one GEAR is closed, not one relay.** This is a bench demo. In the car CH1 and CH2 are the VCU Park and Reverse inputs and must never be asserted together; stage 3 does not take this map. v0.4 compiled, flashed, banner confirmed; serial run P, R, P, N, release: both coils close in the same tick, both read back HIGH, 12 changes, no reset. v0.3 folder removed; in git history. Capture `Output/serial-capture-2026-09-23-relays-v0_4-park-demo.txt`. Owner confirmed Park from the button.
 2026-09-23, last: owner asked for a bug review. Behaviour path (press edge, gear mask, break-before-make, release, cycle, serial, LED render, boot) found clean and consistent with every capture. One diagnostics-only bug: chatter after a clean release left the first-contact stamp set, so the next press could log a huge settle time. Fixed in v0.5 (a low edge after 40 ms or more of high starts a fresh measurement). Compiled, flashed, banner confirmed. v0.4 folder removed; in git history.
 2026-09-23, after the v0.5 button run: owner corrected the Park map: **Park closes CH1 and CH3 (the Neutral relay) together**, not CH1 and CH2. v0.6 changes the P mask to CH1+CH3 and nothing else (R = CH2, N = CH3, D = CH4 unchanged). Still a bench demo; in the car CH1 and CH3 are the VCU Park and Neutral inputs, and whether they may be asserted together is a stage 3 question. Compiled (322,799 bytes), flashed, banner confirmed, status shows P CH1+CH3 with all relays open. v0.5 folder removed; in git history.
+2026-09-25: owner asked for **no sound cue**. v0.7 removes the chirp on relay close (F13) and the serial `b` test command, and holds GPIO 21 LOW from boot, the level v0.6 idled at. Nothing else changed. Compiled with `--warnings more` (322,667 bytes), flashed, banner `blackmoon_relay_exerciser v0.7` confirmed; serial R then D showed the 25 ms break-before-make (gap 26 ms) and `x` released, all four read back LOW. The v0_6 folder stays until v0.7 is committed, then is removed per the one-current-sketch rule.
 **Governing decision:** `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` (the one-time exception to rule 6, relays untouched until stage 3)
 
 ## 1. Problem
@@ -80,7 +81,7 @@ One user: the owner at the bench, board on USB-C on COM7, serial monitor at 1152
 - F10. Gear to relay map: P = CH1 = GPIO 1, R = CH2 = GPIO 2, N = CH3 = GPIO 41, D = CH4 = GPIO 42. `GEAROUT_ACTIVE_HIGH 1`. `GEAROUT_HAS_NEUTRAL 1`.
 - F11. Exactly one gear relay closed at most. A request for a different gear releases the closed relay, waits `BBM_MS = 25`, then closes the new one. The wait is non-blocking (timestamp compare in the logic tick, as in SKI `aem_node` v1.9.9), so the render task and serial are never stalled.
 - F12. A closed relay stays closed until another gear is requested or serial `x` releases all. There is no timeout. This matches the car, where the gear input is held.
-- F13. One buzzer chirp (60 ms) when a relay is commanded closed. No chirp on release.
+- F13. ~~One buzzer chirp (60 ms) when a relay is commanded closed. No chirp on release.~~ **Removed in v0.7** (owner, 2026-09-25): the tool is silent, GPIO 21 held LOW.
 - F14. CH5 and CH6 are excluded at compile time: no pin defines, no `pinMode`, no map entry. A code comment says why.
 
 ### 6.5 Faceplate LEDs
@@ -98,7 +99,7 @@ One user: the owner at the bench, board on USB-C on COM7, serial monitor at 1152
   - `x` release all gear relays now (through the same path; logs it)
   - `1` `2` `3` `4` close CH1 to CH4 respectively through the same break-before-make path as a button, for metering contacts without holding a switch. Logged with source `serial`.
   - `c` cycle test: P, R, N, D, release, one second each, through the BBM path, then stop. For listening to the click sequence hands-free.
-  - `b` buzzer test chirp
+  - ~~`b` buzzer test chirp~~ removed in v0.7
 - F20. Log format matches stage 1 (`[btn]`, `[req]`, `[relay]`, `[bbm]`, `[boot]`, `[serial]` prefixes) so the owner reads it the same way. No timestamps in the lines; stamp them host-side as before.
 - F21. Every relay level change is logged with the gear, channel, GPIO number and new level, so a capture proves polarity: `[relay] P CH1 GPIO1 HIGH (closed)`.
 
