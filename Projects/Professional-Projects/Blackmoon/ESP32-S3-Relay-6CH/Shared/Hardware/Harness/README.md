@@ -16,6 +16,7 @@ Every pin and part claim below is tagged **VERIFIED** (read from a document or m
 | `BM_VCU275_ICD_RevA.csv` | `BM-VCU275` | A and B, only the eight cavities this harness touches |
 | `BM_Fuse_ICD_RevA.csv` | `BM-FUSE` | J1 inline fuse holder, 2 cavities |
 | `BM_Shifter_WireList_RevA.csv` | the harness | 28 wires, one splice (SP1) |
+| `DTM06-12S-console-pinout.md` | (reference) | The 12-way console connector cavity by cavity, board header photo locations, plug vs receptacle side |
 
 ## The finding that shapes Rev A: the VCU275 default gear pins are not all "12 V = on"
 
