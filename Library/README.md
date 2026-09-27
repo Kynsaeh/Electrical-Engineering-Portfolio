@@ -21,7 +21,7 @@ name as its model, with `.pdf`.
 | File | Part | Used by |
 |------|------|---------|
 | `91920A046_Female Threaded Hex Standoff.SLDPRT` | McMaster-Carr 91920A046, female-threaded hex standoff | [06 — DC-DC Converter & Charger](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/06-DCDC-Converter-and-Charger), Charger Enclosure assembly. Datasheet: `Datasheets/91920A046_Female Threaded Hex Standoff.pdf`. |
-| `91020A430_Click-Lock Shank Push-In Rivets.SLDPRT` | McMaster-Carr 91020A430, click-lock shank push-in rivet | [02 — Thermal Management System](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/02-Thermal-Management-System), Hose Clip assemblies (`Cad/Hose-Clips/SolidWorks/Hose Clip Assembly 1.SLDASM`, `Hose Clip Assembly 2.SLDASM`). |
+| `91020A430_Click-Lock Shank Push-In Rivets.SLDPRT` | McMaster-Carr 91020A430, click-lock shank push-in rivet | [02 — Thermal Management System](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/02-Thermal-Management-System), Hose Clip assemblies (`Mechanical/Hose-Clips/Hose Clip Assembly 1.SLDASM`, `Hose Clip Assembly 2.SLDASM`). |
 
 **Path note.** SolidWorks resolves referenced parts by absolute path. These
 parts moved from `Global-Assets\Libraries` to `Library\Mechanical`. If an

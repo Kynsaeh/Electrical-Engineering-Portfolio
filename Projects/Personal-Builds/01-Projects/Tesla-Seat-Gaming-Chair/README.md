@@ -22,7 +22,7 @@ Tesla seats contain multiple 12V DC motors (recline, slide, height, lumbar), nor
 | Structure | Fabricated floor base adapting the seat's OEM floor-pan bolt pattern to a stable pedestal. Must resist tipping at full recline under load |
 | Power | 12V supply, fused at the source. *(Supply selection pending — wall PSU vs. battery; documented when decided)* |
 | Control | ESP32 → BTS7960 H-bridge → seat recline motor. Momentary buttons with software travel limits |
-| Firmware | C/C++, PlatformIO, version-controlled in `src/` |
+| Firmware | C/C++, PlatformIO, version-controlled in `Firmware/` |
 
 ## Hardware
 
@@ -33,7 +33,7 @@ Tesla seats contain multiple 12V DC motors (recline, slide, height, lumbar), nor
 | Motor driver | BTS7960 43A H-bridge module | Seat motors draw 10–20A+, stall currents higher |
 | Power | 12V supply, fused | Fuse sized to motor stall current |
 | Controls | 2× momentary buttons | Recline forward / back |
-| Base | Custom fabricated | Design documented in `Design/` |
+| Base | Custom fabricated | Design documented in `Mechanical/` |
 
 ## Safety Design
 
@@ -83,10 +83,12 @@ Tesla seats contain multiple 12V DC motors (recline, slide, height, lumbar), nor
 ## Repository Layout
 
 ```
-├── src/          # ESP32 firmware (PlatformIO)
-├── design/       # Base CAD, mounting drawings
-├── media/        # Build photos, wiring diagrams
-└── docs/         # Harness notes, motor measurements
+├── Docs/           # Harness notes, motor measurements
+├── Electrical/     # Seat harness pinout, wiring diagram
+├── Mechanical/     # Base CAD, mounting drawings
+├── Firmware/       # ESP32 firmware (PlatformIO)
+├── Manufacturing/  # Cut and print files for the base
+└── Media/          # Build photos
 ```
 
 ## Build Log

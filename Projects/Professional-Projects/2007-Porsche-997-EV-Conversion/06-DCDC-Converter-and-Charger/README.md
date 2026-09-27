@@ -109,12 +109,12 @@ sourced from a datasheet.*
 - [ ] HV distribution, fusing, and contactor coordination drawn
 - [ ] LV control, enable, and interlock wiring drawn
 - [ ] AC input and charge-port wiring drawn
-- [ ] Schematics in `Schematics/`
+- [ ] Schematics in `Electrical/`
 
 ### Stage 5 — Mechanical integration
 - [ ] Mounting bracket modeled against measured envelope
 - [ ] Coolant routing resolved with [02](../02-Thermal-Management-System)
-- [ ] CAD and STEP exports in `Cad/`
+- [ ] CAD and STEP exports in `Mechanical/`
 
 ### Stage 6 — Commissioning
 - [ ] Isolation and continuity verified before energizing
@@ -125,9 +125,12 @@ sourced from a datasheet.*
 ## Directory Layout
 
 ```
-├── Cad/           # Mounting brackets, test-fit models, STEP exports
-├── Docs/          # Field measurements, datasheets, photos, calculations
-└── Schematics/    # HV, LV control, and AC input schematics
+├── Docs/           # Field measurements, datasheets, photos, calculations
+├── Electrical/     # HV, LV control, and AC input schematics
+├── Mechanical/     # Charger enclosure, mounting brackets, STEP exports
+├── Firmware/       # (empty)
+├── Manufacturing/  # Print files for the enclosure
+└── Media/          # (empty)
 ```
 
 ## Build Log

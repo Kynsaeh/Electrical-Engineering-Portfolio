@@ -12,20 +12,23 @@ laser cutting. Firmware and schematics not started.
 ## Directory Layout
 
 ```
-├── Cad/
-│   └── VCU-Bracket/
-│       ├── VCU Plate.SLDPRT                 # mounting plate (2026-09-17)
-│       ├── VCU Plate.STEP                   # neutral export of the plate
-│       ├── VCU Plate.DXF                    # flat profile for laser cutting
-│       ├── Final Test Piece.STEP            # test-fit piece as printed
-│       ├── Bambu-Files/Vacuum Pump Piece.3mf  # Bambu Studio slice of VCU Plate.STEP
-│       └── xTool-Files/VCU-xTool.xs         # xTool Studio laser-cut project
 ├── Docs/
 │   ├── 997EV_VCUplus_ICD_RevA.csv           # interface control document, Rev A (pin to signal name)
 │   ├── 997EV_VCUplus_Pinout_RevB.csv        # full pinout sheet, Rev B
 │   └── Vendor-Docs/                         # Dynam Labs VCU+ quick start guide and plugin reference manual
+├── Electrical/    # (empty)
+├── Mechanical/
+│   └── VCU-Bracket/
+│       ├── VCU Plate.SLDPRT                 # mounting plate (2026-09-17)
+│       ├── VCU Plate.STEP                   # neutral export of the plate
+│       └── Final Test Piece.STEP            # test-fit piece as printed
 ├── Firmware/      # (empty)
-└── Schematics/    # (empty)
+├── Manufacturing/
+│   └── VCU-Bracket/
+│       ├── VCU Plate.DXF                    # flat profile for laser cutting
+│       ├── Bambu-Files/Vacuum Pump Piece.3mf  # Bambu Studio slice of VCU Plate.STEP
+│       └── xTool-Files/VCU-xTool.xs         # xTool Studio laser-cut project
+└── Media/         # (empty)
 ```
 
 `Bambu-Files/` holds slicer projects for 3D-printed test fits. `xTool-Files/`

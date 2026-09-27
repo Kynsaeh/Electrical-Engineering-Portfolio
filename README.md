@@ -37,28 +37,34 @@ run `01` through `06`, and the personal folders run from `00-Sandbox`
 finished builds.
 
 **Every project folder has its own `README.md`** explaining what the project is,
-what has been built so far, and what is still planned. Inside, files are sorted
-by type so the same kind of file is always in the same place:
+what has been built so far, and what is still planned. Inside, every project
+uses the same six folders, so the same kind of file is always in the same place:
 
 | Folder | What it contains |
 |--------|------------------|
-| `Schematics/` | Electrical drawings (Altium Designer) |
-| `Cad/` | 3D mechanical models (SolidWorks, exported to STEP) |
-| `Docs/` | Notes, calculations, and bills of materials |
-| `Firmware/` or `src/` | Microcontroller and software source code |
+| `Docs/` | Anything written or calculated: notes, calculations, decisions, bills of materials, test results |
+| `Electrical/` | Schematics, wiring harnesses, and PCBs (Altium Designer) |
+| `Mechanical/` | 3D models (SolidWorks), with a STEP export beside each part |
+| `Firmware/` | Code that runs on the microcontroller |
+| `Manufacturing/` | Files sent out to get something made: print slices, laser and flat-pattern files, Gerbers |
+| `Media/` | Photos, renders, and screenshots |
+
+Inside `Electrical/`, `Mechanical/`, and `Manufacturing/`, each board, harness,
+or part gets its own subfolder, such as `Mechanical/Hose-Clips/` and
+`Manufacturing/Hose-Clips/`.
 
 Folders are created ahead of the work they will hold, so a project's `README.md`
 is the reliable guide to what is actually finished.
 
-The Blackmoon shifter firmware is the one exception to the by-type layout. It is
+The Blackmoon shifter firmware is the one exception to this layout. It is
 organized as numbered workflow stages (`Stages/00-Sniffer` through
 `Stages/03-Relays-Live`), each with its own `CONTEXT.md`, and its `README.md`
 explains that layout.
 
 **Folder naming.** Every folder name uses hyphens between words and never a
 space or underscore: `Personal-Builds`, `Hose-Clips`, `01-High-Voltage-Battery-Pack`.
-Each word starts with a capital letter and continues in lowercase, so `Cad` and
-`Docs`, never `CAD` or `DOCS`. A short joining word such as `and` stays lowercase, as in
+Each word starts with a capital letter and continues in lowercase, so `Docs` and
+`Media`, never `DOCS` or `MEDIA`. A short joining word such as `and` stays lowercase, as in
 `04-Powertrain-and-Subframes`. A real acronym inside a longer name keeps its
 capitals, as in `CAN-Gateway` or `05-Cabin-HVAC-Integration`, and a brand name
 keeps its own spelling, as in `SolidWorks`, `MathWorks`, or `xTool-Files`. The only other

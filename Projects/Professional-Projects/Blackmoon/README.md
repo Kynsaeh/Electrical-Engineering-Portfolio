@@ -23,8 +23,8 @@ signed off on hardware yet. Stage 3 (relays live) is gated on bench test 2.
     └── Setup/             # toolchain setup, compile-all script, open questions
 ```
 
-The shifter folder does not use the repository's by-type layout (`Cad/`,
-`Docs/`, `Firmware/`). It is organized as numbered workflow stages, each with
+The shifter folder does not use the repository's standard layout (`Docs/`,
+`Electrical/`, `Mechanical/`, `Firmware/`). It is organized as numbered workflow stages, each with
 its own `CONTEXT.md` contract, `References/` inputs and `Output/` sketch. Its
 own `README.md` explains that layout. Arduino sketch folders inside `Output/`
 keep the lowercase name of their `.ino` file, which the Arduino IDE requires.
