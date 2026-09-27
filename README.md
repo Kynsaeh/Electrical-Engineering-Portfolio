@@ -23,7 +23,8 @@ board-level bring-up.
     │   ├── 01-Projects/                      # personal builds, finished and in progress
     │   ├── 02-Resources/                     # datasheets and reusable code
     │   └── 03-Archive/                       # retired work
-    └── Academic-Work/                        # SolidWorks CSWP certification practice parts
+    └── Academic-Work/
+        └── CSWP-Practice/                    # SolidWorks CSWP certification practice parts
 ```
 
 **Projects/** is split first by context — professional, personal, and
