@@ -22,7 +22,7 @@ circuit not yet documented.
 │       ├── Compressor Bracket rev1 3d print.SLDPRT    # rev1 as prepared for the test print
 │       ├── OG Compressor Bracket rev1 3d print.SLDPRT # original rev1 before print edits
 │       ├── Bambu-Files/Compressor Bracket.3mf         # Bambu Studio slice of the test print
-│       └── xTool-Files/AC Compessor.xs                # xTool Studio laser-cut project
+│       └── xTool-Files/AC Compressor.xs               # xTool Studio laser-cut project
 ├── Docs/          # (empty) compressor datasheet, refrigerant loop notes
 └── Schematics/    # (empty) compressor power and control wiring
 ```

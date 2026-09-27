@@ -21,9 +21,8 @@ board-level bring-up.
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and first-time exercises
     │   ├── 01-Projects/                      # personal builds, finished and in progress
-    │   ├── 02-Resources/                     # datasheets, part libraries, reusable code
-    │   ├── 03-Templates/                     # blank starting points for new projects
-    │   └── 04-Archive/                       # retired work
+    │   ├── 02-Resources/                     # datasheets and reusable code
+    │   └── 03-Archive/                       # retired work
     └── Academic-Work/                        # CSWP practice parts
 ```
 
@@ -33,7 +32,7 @@ repository root: the first holds parts, standards, and templates that any projec
 draw on.
 Numbered prefixes fix the reading order: the professional program's subsystems
 run `01` through `06`, and the personal folders run from `00-Sandbox`
-(practice) through `04-Archive` (retired), so scratch work never sits beside
+(practice) through `03-Archive` (retired), so scratch work never sits beside
 finished builds.
 
 **Every project folder has its own `README.md`** explaining what the project is,
@@ -59,7 +58,8 @@ explains that layout.
 space or underscore: `Personal-Builds`, `Hose-Clips`, `01-High-Voltage-Battery-Pack`.
 Each word starts with a capital letter and continues in lowercase, so `Cad` and
 `Docs`, never `CAD` or `DOCS`. A real acronym inside a longer name keeps its
-capitals, as in `CAN-Gateway` or `05-Cabin-HVAC-Integration`. The only other
+capitals, as in `CAN-Gateway` or `05-Cabin-HVAC-Integration`, and a brand name
+keeps its own spelling, as in `SolidWorks`, `MathWorks`, or `xTool-Files`. The only other
 exceptions are folders a tool dictates: `src` (PlatformIO) and Arduino sketch
 folders such as `blackmoon_sniffer_v0_2` (the folder must match the `.ino` file name),
 which stay lowercase.
@@ -76,13 +76,13 @@ certificates.
 
 | Certification | Issuer | Completed |
 |---------------|--------|-----------|
-| [NFPA 70E 2024: Standard for Electrical Safety in the Workplace](Certifications/NFPA%2070E%202024.pdf) | 360training OSHAcampus | Sep 2026 |
-| [Systems Engineering](Certifications/Mathworks/Systems%20Engineering%20Certificate.pdf) | MathWorks, via Coursera | Apr 2026 |
-| [Foundations of Cybersecurity](Certifications/Google-Cybersecurity/Foundations%20of%20Cybersecurity.pdf) | Google, via Coursera | Apr 2026 |
-| [Play It Safe: Manage Security Risks](Certifications/Google-Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 |
+| [NFPA 70E 2024: Standard for Electrical Safety in the Workplace](Certifications/360training/NFPA%2070E%202024.pdf) | 360training OSHAcampus | Sep 2026 |
 | [Claude Code in Action](Certifications/Anthropic/Claude%20Code%20in%20Action.pdf) | Anthropic Education | May 2026 |
 | [Introduction to Agent Skills](Certifications/Anthropic/Introduction%20to%20Agent%20Skills.pdf) | Anthropic Education | May 2026 |
 | [Introduction to Subagents](Certifications/Anthropic/Introduction%20to%20Subagents.pdf) | Anthropic Education | May 2026 |
+| [Systems Engineering](Certifications/MathWorks/Systems%20Engineering%20Certificate.pdf) | MathWorks, via Coursera | Apr 2026 |
+| [Foundations of Cybersecurity](Certifications/Google-Cybersecurity/Foundations%20of%20Cybersecurity.pdf) | Google, via Coursera | Apr 2026 |
+| [Play It Safe: Manage Security Risks](Certifications/Google-Cybersecurity/Manage%20Security%20Risks.pdf) | Google, via Coursera | Apr 2026 |
 | [AI Fluency for Students](Certifications/Anthropic/AI%20Fluency%20for%20Students.pdf) | Anthropic Education | Apr 2026 |
 
 <!-- TODO: add name, contact, and LinkedIn/resume links here -->

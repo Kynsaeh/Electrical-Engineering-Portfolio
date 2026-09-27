@@ -65,7 +65,7 @@ VIN entered / scanned
 - [ ] Second vehicle or second target added as a file, proving the pattern generalizes
 
 ### Stage 6 — Product form
-- [ ] Custom PCB in KiCad — ESP32 module, transceivers, connectors, enclosure
+- [ ] Custom PCB in Altium Designer — ESP32 module, transceivers, connectors, enclosure
 - [ ] Field-flashable profiles
 
 ## Hardware
@@ -85,7 +85,7 @@ Approx. hardware cost: ~$10 plus the ESP32 already in hand. Custom PCB at Stage 
 ├── firmware/     # ESP32 CAN firmware (PlatformIO, C/C++)
 ├── tools/        # Python decode/analysis, VIN lookup, profile generation
 ├── profiles/     # Per-vehicle decode profiles (DBC)
-├── hardware/     # KiCad PCB design (Stage 6)
+├── hardware/     # Altium PCB design (Stage 6)
 ├── media/        # Bus captures, wiring photos
 └── docs/         # Reverse-engineering notes, per message
 ```
