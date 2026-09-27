@@ -10,7 +10,7 @@ Source: engineering handoff, 2026-09-22. Physical header positions for every GPI
 | 9, 10, 11, 12 | LEDs P, R, N, D | LEDC channels |
 | 13 | spare | was the fault LED; the faceplate has four LEDs (2026-09-22) |
 | 15, 16 | CAN TX, RX | to SN65HVD230 D and R pins. Transceiver VCC is 3V3 |
-| 1, 2, 41, 42 | Relay CH1–4 (P, R, N, D) | board-fixed, active-high through PC817 optos |
+| 1, 2, 41, 42 | Relay CH1–4 (P, R, N, D) | board-fixed, active-high through PC817 optos. **Verified on bench 2026-09-23** with the relay exerciser: HIGH closes the contact, click heard, pin read-back matches, terminals empty (bench test 7) |
 | 45 | Relay CH5 (park brake) | board-fixed, strapping pin, output only |
 | 46 | Relay CH6 (spare) | board-fixed, strapping pin |
 | 21 | Buzzer | board-fixed |
@@ -18,7 +18,7 @@ Source: engineering handoff, 2026-09-22. Physical header positions for every GPI
 
 **Do not use:** GPIO 0 and 3 (strapping), 17/18 (RS485 transceiver), 19/20 (USB), 26–32 (flash), 43/44 (UART0 log). **Spare:** 8, 14, 39, 40, 47, 48, probably 35–37.
 
-**Board facts.** Every GPIO is high-impedance at reset, so every relay stays open during boot. Each channel exposes COM, NO, NC on screw terminals, 10 A at 30 VDC. Power 7–36 VDC or USB-C. The onboard buck is 36 V max, so a fuse and TVS go upstream.
+**Board facts.** Every GPIO is high-impedance at reset, so every relay stays open during boot (seen 2026-09-23: exerciser boots with CH1-4 LOW, no click, bench test 7). Each channel exposes COM, NO, NC on screw terminals, 10 A at 30 VDC. Power 7–36 VDC or USB-C. The onboard buck is 36 V max, so a fuse and TVS go upstream.
 
 ## Faceplate harness, 10 conductors
 
@@ -53,7 +53,7 @@ Source: engineering handoff, 2026-09-22. Physical header positions for every GPI
 
 - Gear relays use NO so a dead node asserts no gear. Park brake uses NC so a dead node leaves it locked.
 - Relay commons come from a **fused, ignition-switched** 12 V, never permanent battery.
-- VCU pins for `PrkSw` / `RevSw` / `NtrlSw` / `DrvSw` are set by Tony in AEMCal via `*_InputSelect`: **?**
+- VCU pins for `PrkSw` / `RevSw` / `NtrlSw` / `DrvSw` are set by Tony in AEMCal via `*_InputSelect`: **? (Tony)**. The VCU275 manual defaults (read 2026-09-24) are DrvSw B-19 and RevSw A-38, both digital 12 V = on, but NtrlSw B-43 and PrkSw B-45 are **analog** pins that take 5 V sensor power or sensor ground, never 12 V. The "switched +12 V" column above is only right for the two digital pins until Tony reassigns the other two. Full table and the car harness in `Harness/README.md`.
 
 ## CAN termination
 

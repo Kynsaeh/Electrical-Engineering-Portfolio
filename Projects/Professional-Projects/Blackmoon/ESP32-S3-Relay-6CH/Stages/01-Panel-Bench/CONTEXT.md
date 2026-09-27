@@ -12,7 +12,7 @@
 - Faceplate harness, 10 conductors, two separate grounds
 
 ## Process
-1. Build `Output/blackmoon_shifter_stage1_v0_6/` per `Config/build.md` (the `.ino` plus `web_page.h` beside it).
+1. Build `Output/blackmoon_shifter_stage1_v0_7/` per `Config/build.md` (the `.ino` plus `web_page.h` beside it).
 2. Wire the faceplate. Measure LED current first (**bench test 5**): under 15 mA wire direct, over 25 mA add a 150 Ω resistor at the board end.
 3. Confirm the boot banner. The panel must pulse "unknown" at power-on until the sim VCU is told to answer.
 4. Walk the sim commands: `r` refuse next, `s` toggle Start_Safe, `t` toggle truth alive, `l` cycle latency 100/400/1200 ms, `P R N D` force sim gear, `1 2 3 4` inject a request, `b` buzzer, `?` state, `h` help.
@@ -21,7 +21,7 @@
 7. Tune blink rates and hold time by feel on the real faceplate and record the chosen values.
 
 ## Outputs
-- `Output/blackmoon_shifter_stage1_v0_6/blackmoon_shifter_stage1_v0_6.ino` and `web_page.h` (exist, compile)
+- `Output/blackmoon_shifter_stage1_v0_7/blackmoon_shifter_stage1_v0_7.ino` and `web_page.h` (exist, compile)
 - `Output/panel-checklist-<date>.md`: every pattern row ticked, tuned timing values
 - Bench test 5 recorded in `Shared/Hardware/bench-tests.md`
 
@@ -50,4 +50,6 @@ Every pattern verified. Bench test 5 recorded. Human sign-off below.
 - Bench test 5: 12.75 mA on 3V3 (2026-09-22). Wire direct, no series resistors. (A first attempt put the meter between 3V3 and IO10 with no LED; IO10 sank ~31 mA briefly. Confirm the R LED lights before trusting that pin.)
 - Tuned values: fast blink 150 ms, slow pulse 600 ms, press hold 150 ms for every gear including R (2026-09-22).
 - v0.6 (2026-09-22, written, compiles clean, **not yet flashed**: the board was off USB at the time): WiFi access point `BlackMoon-Shifter` and a gear selector page at `http://192.168.4.1` (`web_page.h`). Page presses hold the input "down" for 300 ms (or 80 ms in tap mode, which must send nothing) through the same debounce / hold / cancel path as a physical button and log as `web button`; N+D together from the page exercises the cancel. The page shows the raw state, press count and last press length of each physical input, the truth / panel / sim state, the sim commands as buttons, and the last 40 log lines. Per-gear `LED_ON_DUTY[4]` added for brightness balance, all 255 until the brightness question is answered. Button state machine otherwise unchanged from v0.5.
+- v0.7 (2026-09-23, compiles clean, **flashed to COM7 and confirmed by banner `blackmoon_shifter_stage1 v0.7`, `[boot] AP up`**; serial-injected R request showed `confirmed P requested R` for the grace window then `confirmed R` at 493 ms; the dark-old-LED rule itself still needs a by-eye check on the faceplate): owner decision, the confirmed gear's LED goes dark the moment another gear is armed or requested, so exactly one LED is lit during a shift (old dark, new blinking, new solid). Returns solid on cancel or refusal. Render rule only; button model unchanged. Web page LED dots mirror it. Record: `Shared/Decisions/2026-09-23-confirmed-led-dark-while-requesting.md`. v0.6 was never flashed either, so the board still runs v0.5; verify the WiFi page from a phone and the new LED rule by eye.
+- 2026-09-23, physical switches on v0.7: owner sees N and D switch with a delay P and R do not have. Capture in `Output/serial-capture-2026-09-23-switches.txt` shows identical firmware timing for all four (415-460 ms to confirm, clean single sends). Diagnosis and next steps recorded as bench test 6 in `Shared/Hardware/bench-tests.md`: meter the two bare LEDs, do the white/red swap test, resistor only if over 20 mA. Open until that is done.
 - Signed off by / date: —

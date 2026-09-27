@@ -1,5 +1,5 @@
 // =============================================================================
-//  blackmoon_shifter_stage1_v0_6.ino
+//  blackmoon_shifter_stage1_v0_7.ino
 //  Black Moon PRND shifter node — Stage 1: faceplate bring-up with a
 //  SIMULATED VCU and a WiFi TEST PAGE.  *** BENCH FIXTURE ONLY. NOT FOR THE VEHICLE. ***
 //
@@ -68,6 +68,10 @@
 //  v0.6 (2026-09-22): WiFi access point + gear selector test page; every log
 //  line also goes to a ring buffer the page reads; per-gear LED duty so the
 //  white and green LEDs can be balanced against red and yellow in firmware.
+//  v0.7 (2026-09-23): the confirmed gear's LED goes DARK the moment another
+//  gear is armed or requested, so only the new gear blinks; it comes back
+//  solid if the press is cancelled or the request is refused. Owner decision:
+//  Shared/Decisions/2026-09-23-confirmed-led-dark-while-requesting.md
 // =============================================================================
 
 #include <Arduino.h>
@@ -78,7 +82,7 @@
 
 // ------------------------------------------------------------------ identity
 #define FW_NAME     "blackmoon_shifter_stage1"
-#define FW_VERSION  "0.6"
+#define FW_VERSION  "0.7"
 #define FW_STAGE    "1 (SIMULATED VCU + WIFI TEST PAGE - BENCH ONLY) - RELAYS NOT DRIVEN - NO CAN"
 
 // ------------------------------------------------------------------ pins
@@ -282,6 +286,10 @@ static void renderTask(void *) {
     uint32_t tri    = ph < half ? ph : (PULSE_PERIOD_MS - ph);
     uint8_t  pulse  = (uint8_t)((uint32_t)LED_PULSE_MAX_DUTY * tri / half);
 
+    // v0.7: while a different gear is armed or requested, the confirmed
+    // gear's LED is dark so exactly one LED (the new one) is blinking.
+    bool changing = (d.requestedGear != GEAR_NONE) || (d.armedGear != GEAR_NONE);
+
     for (uint8_t g = 0; g < 4; g++) {
       uint32_t duty = 0;
       uint32_t on   = LED_ON_DUTY[g];
@@ -289,7 +297,7 @@ static void renderTask(void *) {
       else if (d.stale)                  duty = pulse;
       else if (g == d.requestedGear)     duty = fastOn ? on : 0;   // sent, awaiting VCU
       else if (g == d.armedGear)         duty = fastOn ? on : 0;   // held, not yet sent
-      else if (g == d.confirmedGear)     duty = on;
+      else if (g == d.confirmedGear && !changing) duty = on;       // solid only while nothing else is asked for
       ledcWrite(LED_PINS[g], duty);
     }
 

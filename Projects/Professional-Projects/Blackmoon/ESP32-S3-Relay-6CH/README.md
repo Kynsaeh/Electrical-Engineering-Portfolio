@@ -16,9 +16,11 @@ A gear selector for a direct-drive EV. Four buttons request P/R/N/D, relays hold
 | Flash or test the current code | `Stages/<stage>/CONTEXT.md`, then that stage's `Output/` |
 | Wire the board, buttons, LEDs, relays | `Shared/Hardware/pin-map.md` |
 | Find a header pin on the physical board | `Shared/Hardware/board-header-pinout.md` and the three `ESP32-S3-Relay-6CH-*.png` images beside it |
+| Build the car harness in RapidHarness | `Shared/Hardware/Harness/README.md`, one ICD CSV per Device plus the wire list |
 | Test the panel from a phone without the switches | stage 1 sketch, `web_page.h`; join WiFi `BlackMoon-Shifter`, open `http://192.168.4.1` (see `Setup/firmware-build.md`) |
 | Build the stage 1 bench (faceplate on a breadboard) | `Stages/01-Panel-Bench/References/bench-wiring-guide.md`, then `bench-breadboard-v2.md` beside it for the rebuilt layout |
 | Pick up where the last session stopped | `Handoffs/` (one dated file per session, newest wins) |
+| Click the relays on the bench with nothing on the terminals | `Tools/Relay-Exerciser/PRD.md` (spec) and `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_7/` (sketch; v0.1 ran 2026-09-23, bench test 7; v0.2 fires on the press edge; v0.3 adds switch diagnostics; v0.4 Park closes CH1+CH2, bench demo only; v0.5 diagnostics fix; v0.6 Park closes CH1+CH3, the Neutral relay, bench demo only; v0.7 silent, no buzzer), governed by `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` |
 | Decode the VCU CAN frame | `Shared/Hardware/can3-decode.md` |
 | Know what each LED / buzzer pattern means | `Shared/Hardware/led-behavior.md` |
 | Run or record a bench test | `Shared/Hardware/bench-tests.md` |
@@ -45,6 +47,7 @@ ESP32-S3-Relay-6CH/
       References/           <- Layer 3: inputs this stage needs
       Output/               <- Layer 4: the sketch and test records this stage produces
   Handoffs/                 <- dated session handoffs: bench state, what is done, where to pick up
+  Tools/                    <- bench tools that are not stages (Relay-Exerciser: PRD and its sketch under Output/)
   Shared/                   <- Layer 3: cross-stage reference
     Handoff/                <- the two source documents (copies; originals on the NAS)
     Decisions/              <- dated records of decisions that override the handoff documents
