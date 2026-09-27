@@ -18,7 +18,7 @@ laser cutting. Firmware and schematics not started.
 │       ├── VCU Plate.STEP                   # neutral export of the plate
 │       ├── VCU Plate.DXF                    # flat profile for laser cutting
 │       ├── Final Test Piece.STEP            # test-fit piece as printed
-│       ├── Bambu-Files/Vaccum Pump Piece.3mf  # Bambu Studio slice of VCU Plate.STEP (file name kept as saved by the slicer)
+│       ├── Bambu-Files/Vacuum Pump Piece.3mf  # Bambu Studio slice of VCU Plate.STEP
 │       └── xTool-Files/VCU-xTool.xs         # xTool Studio laser-cut project
 ├── Docs/
 │   ├── 997EV_VCUplus_ICD_RevA.csv           # interface control document, Rev A (pin to signal name)

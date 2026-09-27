@@ -7,7 +7,7 @@ lives here so it exists in exactly one place.
 ```
 ├── Libraries/     # purchased hardware modeled once and referenced by assemblies
 ├── Standards/     # design rules and reference specs that apply repo-wide (empty)
-├── Templates/     # blank starting files for new parts, boards, and documents (empty)
+├── Templates/     # blank starting points for new projects, parts, boards, and documents
 └── Portfolio.code-workspace   # VS Code multi-root workspace for the whole repo
 ```
 
@@ -15,12 +15,13 @@ lives here so it exists in exactly one place.
 
 Every part is a McMaster-Carr item, and the file is named by its McMaster part
 number so the datasheet, the order, and the model all match. Keep the catalog
-number in the filename when adding a part.
+number in the filename when adding a part, and file its datasheet PDF here
+under the same name.
 
 | File | Part | Used by |
 |------|------|---------|
-| `91920A046_Female Threaded Hex Standoff.SLDPRT` | McMaster 91920A046, female-threaded hex standoff | [06 — DC-DC Converter & Charger](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/06-DCDC-Converter-and-Charger), Charger Enclosure assembly. Datasheet filed in that subsystem's `Docs/`. |
-| `91020A430_Click-Lock Shank Push-In Rivets.SLDPRT` | McMaster 91020A430, click-lock shank push-in rivet | [02 — Thermal Management System](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/02-Thermal-Management-System), Hose Clip assemblies (`Cad/Hose-Clips/Solidworks/Assem1.SLDASM`, `Assem2.SLDASM`). |
+| `91920A046_Female Threaded Hex Standoff.SLDPRT` | McMaster 91920A046, female-threaded hex standoff | [06 — DC-DC Converter & Charger](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/06-DCDC-Converter-and-Charger), Charger Enclosure assembly. Datasheet beside it: `91920A046_Female Threaded Hex Standoff.pdf`. |
+| `91020A430_Click-Lock Shank Push-In Rivets.SLDPRT` | McMaster 91020A430, click-lock shank push-in rivet | [02 — Thermal Management System](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/02-Thermal-Management-System), Hose Clip assemblies (`Cad/Hose-Clips/SolidWorks/Hose Clip Assembly 1.SLDASM`, `Hose Clip Assembly 2.SLDASM`). |
 
 **Path note.** SolidWorks resolves referenced parts by absolute path. The
 library used to live under `Projects\Global-Assets\Libraries`; it now lives at
@@ -34,9 +35,10 @@ references, and the folder conventions in the root README.
 
 ## Templates
 
-Empty. Blank starting points for new work. Project-scaffolding templates
-currently sit in
-[`Projects/Personal-Builds/03-Templates`](../Projects/Personal-Builds/03-Templates).
+Blank starting points for new work, all in one place. `Hardware-Template/`
+is the folder scaffold for a new hardware project. `Altium/`, `SolidWorks/`,
+`Code/`, and `Docs/` are reserved for tool-specific starting files and are
+empty for now.
 
 ## Portfolio.code-workspace
 
