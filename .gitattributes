@@ -1,6 +1,10 @@
 # Default: let git detect text files and normalize their line endings.
 * text=auto
 
+# Shell scripts must keep LF endings on every OS: bash fails on CRLF
+# ("$'': command not found"), which breaks the bundled statusline.
+*.sh      text eol=lf
+
 # Everything below is declared binary explicitly ("binary" == -diff -merge
 # -text), so git never applies line-ending conversion to it. This matters
 # most for formats that are plain ASCII and would otherwise be normalized
