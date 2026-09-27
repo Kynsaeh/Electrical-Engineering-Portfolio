@@ -13,7 +13,7 @@ board-level bring-up.
 
 ```
 ├── Certifications/                           # earned course and training certificates
-├── Global-Assets/                            # parts, standards, and templates shared by every project
+├── Library/                                  # downloaded parts and datasheets the projects design around
 └── Projects/
     ├── Professional-Projects/
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, split into 6 numbered subsystems
@@ -21,16 +21,16 @@ board-level bring-up.
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and first-time exercises
     │   ├── 01-Projects/                      # personal builds, finished and in progress
-    │   ├── 02-Resources/                     # datasheets and reusable code
     │   └── 03-Archive/                       # retired work
     └── Academic-Work/
         └── CSWP-Practice/                    # SolidWorks CSWP certification practice parts
 ```
 
 **Projects/** is split first by context — professional, personal, and
-academic — and then by project. `Global-Assets/` and `Certifications/` sit beside `Projects/` at the
-repository root: the first holds parts, standards, and templates that any project can
-draw on.
+academic — and then by project. `Library/` and `Certifications/` sit beside `Projects/` at the
+repository root: `Library/` holds parts other people made (purchased hardware
+models and vendor datasheets) that any project can draw on, so everything outside it is
+original work.
 Numbered prefixes fix the reading order: the professional program's subsystems
 run `01` through `06`, and the personal folders run from `00-Sandbox`
 (practice) through `03-Archive` (retired), so scratch work never sits beside
