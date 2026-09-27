@@ -1,6 +1,7 @@
 ---
 name: portfolio-audit
 description: Audit this portfolio repo for inconsistencies before employers see it — broken links and paths, folder-naming breaks, missing or empty READMEs, stale status lines, layout drift. Use when asked to audit, tidy, organize, or check the repo for errors or inconsistencies.
+disable-model-invocation: true
 ---
 
 This repo is a public portfolio: an employer should land on the root `README.md` and reach any project, and understand what it is, within two clicks. The root `README.md` is the single source of truth for layout and folder naming; read it first and judge everything against it.
