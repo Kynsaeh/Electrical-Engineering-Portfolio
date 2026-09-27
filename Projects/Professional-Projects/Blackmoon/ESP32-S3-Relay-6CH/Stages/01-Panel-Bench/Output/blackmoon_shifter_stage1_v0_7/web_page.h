@@ -96,7 +96,7 @@ pre .w{color:#8fa0ff}pre .b{color:#ffd27a}pre .r{color:#ff8a8a}pre .g{color:#9df
   <button class="btn" id="mTap" onclick="setMode('tap')">Tap 80 ms (must not send)</button>
   <button class="btn warn" onclick="press('ND')">N + D together (must cancel)</button>
  </div>
- <div class="legend">LED dots mirror the faceplate: solid = VCU confirmed, blink = armed or requested, all four blinking = fault, all four pulsing = truth stale.</div>
+ <div class="legend">LED dots mirror the faceplate: solid = VCU confirmed, blink = armed or requested (the confirmed gear goes dark meanwhile), all four blinking = fault, all four pulsing = truth stale.</div>
 </section>
 
 <section>
@@ -146,7 +146,7 @@ function render(s){
  const p=s.panel;
  G.forEach((g,i)=>{const e=document.getElementById('led'+g);e.className='led';
   if(p.hazard)e.classList.add('blink');else if(p.stale)e.classList.add('pulse');
-  else if(p.requested===i||p.armed===i)e.classList.add('blink');else if(p.confirmed===i)e.classList.add('solid');});
+  else if(p.requested===i||p.armed===i)e.classList.add('blink');else if(p.confirmed===i&&p.requested<0&&p.armed<0)e.classList.add('solid');});
  const rgb=document.getElementById('rgb'),rt=document.getElementById('rgbtxt');
  let col='#ff2020',txt='RGB red: truth STALE';
  if(p.healthy){if(p.notReady){col='#ffa020';txt='RGB amber: fresh, Start_Safe = 0';}else{col='#ff40ff';txt='RGB magenta: fresh (stage 1 fixture)';}}

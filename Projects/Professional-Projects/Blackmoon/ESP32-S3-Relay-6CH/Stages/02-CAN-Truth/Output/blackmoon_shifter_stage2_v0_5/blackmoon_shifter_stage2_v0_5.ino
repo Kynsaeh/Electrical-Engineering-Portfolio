@@ -1,63 +1,51 @@
 // =============================================================================
-//  blackmoon_shifter_stage1_v0_5.ino
-//  Black Moon PRND shifter node — Stage 1: faceplate bring-up with a
-//  SIMULATED VCU.  *** BENCH FIXTURE ONLY. NOT FOR THE VEHICLE. ***
+//  blackmoon_shifter_stage2_v0_5.ino
+//  Black Moon PRND shifter node — Stage 2: faceplate driven by REAL CAN3 truth.
 //
 //  Board:  Waveshare ESP32-S3-Relay-6CH  (build as "ESP32S3 Dev Module",
 //          USB CDC On Boot: Enabled, arduino-esp32 3.3.10)
+//  Bus:    AEM VCU275 CAN3, 500 kbps, terminated at the VCU.
+//          SN65HVD230 on GPIO 15 (TX -> D) / 16 (RX <- R). Remove the 120R.
 //
 //  What it does
-//    * Four momentary buttons (P R N D). Every press ARMS its gear: the LED
-//      fast-blinks at once so the driver sees the press was seen. The request
-//      goes out only when the button has been held for its hold time AND it
-//      is still the only button down (PRESS_HOLD_MS; R is the same by decision).
-//      A second button joining, or a release before the hold time, cancels
-//      the press: blink stops, nothing sent, no chirp.
-//    * Four gear LEDs on LEDC, rendered from a FreeRTOS task so a stalled
-//      loop() can never freeze a blink into a fake "solid". There is no
-//      separate fault LED: a fault is all four flashing together (hazards).
-//    * Buzzer chirps: one = request sent, two = refused / not ready.
-//    * Onboard RGB = node health. MAGENTA in this stage (never green), so a
-//      stage-1 build is visually unmistakable from a real-truth build.
-//    * A serial-driven simulated VCU stands in for CAN3 so the whole
-//      request -> grace -> confirm / expire state machine can be exercised
-//      on the bench before the transceiver is wired.
+//    * Everything stage 1 did on the faceplate: arm-on-press buttons (LED
+//      blinks at once, request sent after PRESS_HOLD_MS held alone, a second
+//      button cancels; R the same as the others by decision, see
+//      Shared/Decisions/2026-09-22-reverse-hold-same-as-other-gears.md), LEDs from a render task, buzzer chirps.
+//    * TWAI in LISTEN_ONLY. Reads 0x2F0A000 (M100) and lights the LED for
+//      the gear the VCU CONFIRMS. Solid means confirmed and nothing else.
+//    * No 0x2F0A000 for 3 s -> all four pulse dimly, RGB red.
+//      Stale truth is unknown, never last-known.
 //
 //  What it never does
 //    * Touch a relay pin. GPIO 1/2/41/42/45/46 are left high-impedance.
-//    * Touch CAN. No TWAI driver is installed in this stage.
-//
-//  Stage 2 DELETES the simulated VCU and replaces it with CAN3 truth.
-//  It is not disabled with a flag; it does not exist in stage 2.
+//      A button press is logged as a request and nothing else happens. To
+//      see a confirmation in this stage, shift the VCU by its existing path
+//      within the grace window.
+//    * Transmit on CAN.
+//    * Simulate anything. The stage-1 sim VCU does not exist in this file.
 //
 //  Serial commands (115200, USB CDC)
-//    r   refuse the next request (sim VCU ignores it)
-//    s   toggle sim Start_Safe
-//    t   toggle sim truth alive (off -> frames stop -> panel goes stale in 3 s)
-//    l   cycle sim latency 100 / 400 / 1200 ms
-//    P R N D   force the sim VCU into a gear (VCU changed gear on its own)
-//    1 2 3 4   inject a P/R/N/D request without hardware buttons
-//              (bypasses debounce and the hold times)
+//    d   raw dump of the last 0x2F0A000 with bit fields
 //    b   buzzer test (one chirp)
 //    ?   print state
 //    h   help
 //
 //  Gear numbering is VCU native: 0=P 1=R 2=N 3=D.
 //
-//  v0.4 (2026-09-22): arm-on-press button model. v0.3 fired P/N/D on the
-//  debounced press edge, so two buttons pressed "together" always sent the
-//  first to settle, and R gave no feedback for its whole 600 ms hold.
-//  v0.5 (2026-09-22): press hold 80 -> 150 ms (80 let a loose two-finger press
-//  through); reverse hold removed, R = same hold as the others. Why:
-//  Shared/Decisions/2026-09-22-reverse-hold-same-as-other-gears.md
+//  v0.5 (2026-09-23): mirrors stage 1 v0.7. The confirmed gear's LED goes
+//  DARK while another gear is armed or requested, so only the new gear
+//  blinks; it returns solid on cancel or refusal. Owner decision:
+//  Shared/Decisions/2026-09-23-confirmed-led-dark-while-requesting.md
 // =============================================================================
 
 #include <Arduino.h>
+#include "driver/twai.h"
 
 // ------------------------------------------------------------------ identity
-#define FW_NAME     "blackmoon_shifter_stage1"
+#define FW_NAME     "blackmoon_shifter_stage2"
 #define FW_VERSION  "0.5"
-#define FW_STAGE    "1 (SIMULATED VCU - BENCH ONLY) - RELAYS NOT DRIVEN - NO CAN"
+#define FW_STAGE    "2 (CAN truth) - RELAYS NOT DRIVEN - CAN LISTEN_ONLY"
 
 // ------------------------------------------------------------------ pins
 #define PIN_BTN_P     4
@@ -69,14 +57,21 @@
 #define PIN_LED_N     11
 #define PIN_LED_D     12
 // GPIO 13 is spare. The faceplate has four LEDs; a fault is all four flashing.
+#define PIN_CAN_TX    15
+#define PIN_CAN_RX    16
 #define PIN_BUZZER    21
 #define PIN_RGB       38
 
 // Relays CH1..CH6 = GPIO 1, 2, 41, 42, 45, 46. Not referenced in this stage.
 
+// ------------------------------------------------------------------ CAN
+#define CAN_BITRATE            500000UL
+#define CAN_RX_QUEUE_LEN       64
+#define VCU_ID_STATE           0x2F0A000UL   // M100: Run/Drive mode, OPState, Start_Safe
+
 // ------------------------------------------------------------------ behaviour
 #define DEBOUNCE_MS            40
-#define PRESS_HOLD_MS          150     // every gear: held this long, alone, before the request goes out (80 ms let a two-finger press through)
+#define PRESS_HOLD_MS          150     // every gear: held this long, alone, before the request goes out
 #define REVERSE_HOLD_MS        PRESS_HOLD_MS  // was 600. Owner decision 2026-09-22: R behaves like the others.
                                               // Shared/Decisions/2026-09-22-reverse-hold-same-as-other-gears.md
 #define GRACE_MS               1500    // requested -> confirmed window
@@ -84,6 +79,8 @@
 #define HAZARD_MS              2000    // all four LEDs flash this long after a refusal
 #define GATE_ON_START_SAFE     1       // 1: D/R press with Start_Safe=0 is refused locally
 #define LOGIC_TICK_MS          5
+#define STATUS_PERIOD_MS       5000
+#define SERIAL_WAIT_MS         2000
 
 // ------------------------------------------------------------------ rendering
 #define BLINK_FAST_MS          150     // half-period: 150 on / 150 off
@@ -99,21 +96,20 @@
 #define LEDC_CH_BUZZER         0       // own timer (ch 0/1 -> timer 0)
 #define LEDC_CH_LED_BASE       2       // LEDs on ch 2..5 (timers 1..2)
 
-// ------------------------------------------------------------------ sim VCU
-#define SIM_FRAME_MS           100     // M100 cadence
-#define SERIAL_WAIT_MS         2000
-
 // ------------------------------------------------------------------ types
 enum Gear : uint8_t { GEAR_P = 0, GEAR_R = 1, GEAR_N = 2, GEAR_D = 3, GEAR_NONE = 0xFF };
 
-// What the VCU says. In stage 1 the sim writes this; in stage 2 the CAN task does.
+// What the VCU says. Written only by the CAN task.
 struct Truth {
-  uint8_t  gear;        // GEAR_* or GEAR_NONE
+  uint8_t  gear;        // GEAR_* or GEAR_NONE (field outside 0..3)
+  uint8_t  driveModeRaw;
   bool     startSafe;
   uint8_t  opState;
   uint8_t  runMode;
+  uint8_t  mc1Enable;
   uint32_t lastMs;      // millis() of last frame, 0 = never
   uint32_t frames;
+  uint8_t  raw[8];
 };
 
 // What the panel should show. Logic writes, render task reads.
@@ -137,19 +133,9 @@ struct Button {
   bool     fired;            // request issued, or press cancelled, for this press
 };
 
-struct SimVcu {
-  bool     alive;
-  bool     startSafe;
-  uint8_t  gear;
-  uint32_t latencyMs;
-  bool     refuseNext;
-  uint8_t  pendingGear;
-  uint32_t applyAtMs;
-  uint32_t lastFrameMs;
-};
-
 // ------------------------------------------------------------------ globals
-static portMUX_TYPE g_lock = portMUX_INITIALIZER_UNLOCKED;
+static portMUX_TYPE   g_lock = portMUX_INITIALIZER_UNLOCKED;
+static twai_handle_t  g_can  = nullptr;
 
 static const uint8_t LED_PINS[4] = { PIN_LED_P, PIN_LED_R, PIN_LED_N, PIN_LED_D };
 
@@ -162,7 +148,6 @@ static Button g_btn[4] = {
 
 static Truth    g_truth;
 static Display  g_display;
-static SimVcu   g_sim;
 
 static uint8_t  g_pending      = GEAR_NONE;
 static uint32_t g_pendingMs    = 0;
@@ -170,7 +155,10 @@ static uint32_t g_refusedUntil = 0;
 static uint8_t  g_armedGear    = GEAR_NONE;   // sole button down, hold not yet reached
 static volatile uint8_t g_chirpRequest = 0;
 static uint32_t g_lastLogicMs  = 0;
+static uint32_t g_lastStatusMs = 0;
 static bool     g_lastStale    = true;
+static bool     g_printedOnce  = false;
+static Truth    g_lastPrinted;
 
 // ------------------------------------------------------------------ RGB helper
 // Bench finding 2026-09-22: this board's WS2812 takes its bytes in RGB order,
@@ -185,6 +173,82 @@ static const char *gearName(uint8_t v) {
 
 static uint32_t holdMsFor(uint8_t gear) {
   return gear == GEAR_R ? REVERSE_HOLD_MS : PRESS_HOLD_MS;
+}
+static const char *runName(uint8_t v) {
+  switch (v) { case 0: return "Standby"; case 1: return "Indirect"; case 2: return "Direct"; default: return "?"; }
+}
+static const char *opName(uint8_t v) {
+  switch (v) {
+    case 0: return "VCU Off";          case 1: return "Wait Ign Sw";
+    case 2: return "Wait PreCharge";   case 3: return "PreCharge";
+    case 4: return "HV Increase Chk";  case 5: return "Main Closed";
+    case 6: return "PreCharge Done";   case 7: return "Discharge";
+    case 8: return "PreCharge Fault";  case 9: return "Contactors Open";
+    default: return "?";
+  }
+}
+
+// ------------------------------------------------------------------ CAN
+// A floating TXD can read as dominant and jam the bus. Hold it recessive
+// before install; the driver remaps the pin. In LISTEN_ONLY the controller
+// never drives it anyway.
+static void parkTxRecessive() {
+  pinMode(PIN_CAN_TX, OUTPUT);
+  digitalWrite(PIN_CAN_TX, HIGH);
+}
+
+static bool canStart() {
+  twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT(
+      (gpio_num_t)PIN_CAN_TX, (gpio_num_t)PIN_CAN_RX, TWAI_MODE_LISTEN_ONLY);
+  g.controller_id = 0;
+  g.rx_queue_len  = CAN_RX_QUEUE_LEN;
+  twai_timing_config_t t = TWAI_TIMING_CONFIG_500KBITS();
+  twai_filter_config_t f = TWAI_FILTER_CONFIG_ACCEPT_ALL();
+  if (twai_driver_install_v2(&g, &t, &f, &g_can) != ESP_OK) return false;
+  if (twai_start_v2(g_can) != ESP_OK) {
+    twai_driver_uninstall_v2(g_can);
+    g_can = nullptr;
+    return false;
+  }
+  return true;
+}
+
+// Big-endian frame. Within byte N, mask = 1 << (startbit - 8N).
+// Reads the full 4-bit Drive_Mode_State. Not the Build A one-bit decode.
+static void canTask(void *) {
+  twai_message_t m;
+  for (;;) {
+    if (twai_receive_v2(g_can, &m, pdMS_TO_TICKS(20)) != ESP_OK) continue;
+    if (!m.extd || m.rtr) continue;
+    if (m.identifier != VCU_ID_STATE || m.data_length_code < 4) continue;
+
+    uint8_t runMode   =  m.data[1]       & 0x03;
+    uint8_t driveMode = (m.data[1] >> 2) & 0x0F;
+    uint8_t opState   = (m.data[2] >> 2) & 0x3F;
+    uint8_t mc1Enable = (m.data[3] >> 6) & 0x01;
+    uint8_t startSafe = (m.data[3] >> 7) & 0x01;
+    uint32_t now = millis();
+
+    portENTER_CRITICAL(&g_lock);
+    g_truth.driveModeRaw = driveMode;
+    g_truth.gear         = driveMode <= GEAR_D ? driveMode : GEAR_NONE;
+    g_truth.startSafe    = startSafe != 0;
+    g_truth.opState      = opState;
+    g_truth.runMode      = runMode;
+    g_truth.mc1Enable    = mc1Enable;
+    g_truth.lastMs       = now;
+    g_truth.frames++;
+    memcpy(g_truth.raw, m.data, 8);
+    portEXIT_CRITICAL(&g_lock);
+  }
+}
+
+static void canWatchdog() {
+  if (!g_can) return;
+  twai_status_info_t st;
+  if (twai_get_status_info_v2(g_can, &st) != ESP_OK) return;
+  if (st.state == TWAI_STATE_BUS_OFF)      twai_initiate_recovery_v2(g_can);
+  else if (st.state == TWAI_STATE_STOPPED) twai_start_v2(g_can);
 }
 
 // ------------------------------------------------------------------ render task
@@ -209,13 +273,17 @@ static void renderTask(void *) {
     uint32_t tri    = ph < half ? ph : (PULSE_PERIOD_MS - ph);
     uint8_t  pulse  = (uint8_t)((uint32_t)LED_PULSE_MAX_DUTY * tri / half);
 
+    // v0.5: while a different gear is armed or requested, the confirmed
+    // gear's LED is dark so exactly one LED (the new one) is blinking.
+    bool changing = (d.requestedGear != GEAR_NONE) || (d.armedGear != GEAR_NONE);
+
     for (uint8_t g = 0; g < 4; g++) {
       uint32_t duty = 0;
       if (d.hazard)                      duty = fastOn ? LED_ON_DUTY : 0;   // hazards: all four
       else if (d.stale)                  duty = pulse;
       else if (g == d.requestedGear)     duty = fastOn ? LED_ON_DUTY : 0;   // sent, awaiting VCU
       else if (g == d.armedGear)         duty = fastOn ? LED_ON_DUTY : 0;   // held, not yet sent
-      else if (g == d.confirmedGear)     duty = LED_ON_DUTY;
+      else if (g == d.confirmedGear && !changing) duty = LED_ON_DUTY; // solid only while nothing else is asked for
       ledcWrite(LED_PINS[g], duty);
     }
 
@@ -236,62 +304,17 @@ static void renderTask(void *) {
       }
     }
 
-    // RGB: stage 1 is a fixture, so "healthy" is MAGENTA, never green.
-    // Amber = truth fresh but Start_Safe is 0 (the faceplate has no fault LED).
+    // RGB node health: green = truth fresh, amber = fresh but Start_Safe 0, red = stale.
     int8_t rs = !d.healthy ? 0 : (d.notReady ? 2 : 1);
     if (rs != rgbState) {
       rgbState = rs;
-      if      (rs == 1) rgbWrite(10, 0, 10);  // fresh: MAGENTA (fixture)
+      if      (rs == 1) rgbWrite(0, 12, 0);  // fresh: green
       else if (rs == 2) rgbWrite(12, 5, 0);   // fresh, not shift-ready: amber
       else              rgbWrite(12, 0, 0);   // stale: red
     }
 
     vTaskDelay(pdMS_TO_TICKS(RENDER_TICK_MS));
   }
-}
-
-// ------------------------------------------------------------------ sim VCU (stage 1 only)
-static void simInit() {
-  g_sim.alive       = true;
-  g_sim.startSafe   = true;
-  g_sim.gear        = GEAR_P;
-  g_sim.latencyMs   = 400;
-  g_sim.refuseNext  = false;
-  g_sim.pendingGear = GEAR_NONE;
-  g_sim.applyAtMs   = 0;
-  g_sim.lastFrameMs = 0;
-}
-
-static void simReceiveRequest(uint8_t gear, uint32_t now) {
-  if (g_sim.refuseNext) {
-    g_sim.refuseNext = false;
-    Serial.printf("[sim] request %s REFUSED (armed by 'r')\n", gearName(gear));
-    return;
-  }
-  g_sim.pendingGear = gear;
-  g_sim.applyAtMs   = now + g_sim.latencyMs;
-  Serial.printf("[sim] request %s accepted, will confirm in %lu ms\n", gearName(gear), (unsigned long)g_sim.latencyMs);
-}
-
-// Emits a "frame" every SIM_FRAME_MS while alive. Writes Truth exactly the way
-// the stage-2 CAN task will, so the logic above it is identical.
-static void simTick(uint32_t now) {
-  if (g_sim.pendingGear != GEAR_NONE && (int32_t)(now - g_sim.applyAtMs) >= 0) {
-    g_sim.gear        = g_sim.pendingGear;
-    g_sim.pendingGear = GEAR_NONE;
-    Serial.printf("[sim] VCU now in %s\n", gearName(g_sim.gear));
-  }
-  if (!g_sim.alive) return;
-  if (now - g_sim.lastFrameMs < SIM_FRAME_MS) return;
-  g_sim.lastFrameMs = now;
-  portENTER_CRITICAL(&g_lock);
-  g_truth.gear      = g_sim.gear;
-  g_truth.startSafe = g_sim.startSafe;
-  g_truth.opState   = 5;   // Main Closed
-  g_truth.runMode   = 2;   // Direct
-  g_truth.lastMs    = now;
-  g_truth.frames++;
-  portEXIT_CRITICAL(&g_lock);
 }
 
 // ------------------------------------------------------------------ buttons
@@ -320,7 +343,9 @@ static bool truthIsStale(const Truth &t, uint32_t now) {
   return t.lastMs == 0 || (now - t.lastMs) > STALE_MS;
 }
 
-// Every request is exactly that. The VCU (here, the sim) decides.
+// Every request is exactly that. The VCU decides. In stage 2 the request
+// goes nowhere but the log: there is no relay output until stage 3, and
+// stage 3 is gated on bench test 2.
 static void requestGear(uint8_t gear, uint32_t now, const char *source) {
   Truth t;
   portENTER_CRITICAL(&g_lock);
@@ -348,8 +373,8 @@ static void requestGear(uint8_t gear, uint32_t now, const char *source) {
   g_pending   = gear;
   g_pendingMs = now;
   chirp(1);
-  Serial.printf("[req] %s from %s: sent (grace %d ms)\n", gearName(gear), source, GRACE_MS);
-  simReceiveRequest(gear, now);          // stage 1: the sim is the "wire"
+  Serial.printf("[req] %s from %s: logged (grace %d ms) - stage 2 has no relay output\n",
+                gearName(gear), source, GRACE_MS);
 }
 
 // Arm-on-press. A press is armed (LED blinks) from its debounced edge until
@@ -427,18 +452,11 @@ static void reconcile(uint32_t now) {
 // ------------------------------------------------------------------ serial
 static void printHelp() {
   Serial.println();
-  Serial.println("Commands (stage 1 sim VCU):");
-  Serial.println("  r        refuse the next request");
-  Serial.println("  s        toggle sim Start_Safe");
-  Serial.println("  t        toggle sim truth alive (off -> stale in 3 s)");
-  Serial.println("  l        cycle sim latency 100 / 400 / 1200 ms");
-  Serial.println("  P R N D  force sim VCU gear");
-  Serial.println("  1 2 3 4  inject P/R/N/D request (no debounce, no hold)");
-  Serial.println("  b        buzzer test");
-  Serial.println("  ?        state");
-  Serial.println("  h        help");
-  Serial.printf ("Buttons: hold any gear %d ms alone to send (R the same, by decision). A second button cancels.\n",
-                 PRESS_HOLD_MS);
+  Serial.println("Commands (stage 2):");
+  Serial.println("  d   raw dump of last 0x2F0A000 with bit fields");
+  Serial.println("  b   buzzer test");
+  Serial.println("  ?   state");
+  Serial.println("  h   help");
   Serial.println();
 }
 
@@ -447,9 +465,35 @@ static void printBanner() {
   Serial.println("=====================================================");
   Serial.printf ("  %s v%s\n", FW_NAME, FW_VERSION);
   Serial.printf ("  Stage %s\n", FW_STAGE);
-  Serial.println("  *** SIMULATED VCU. BENCH FIXTURE. NOT FOR VEHICLE. ***");
+  Serial.printf ("  CAN3 %lu bps on TX=%d RX=%d, mode LISTEN_ONLY\n",
+                 (unsigned long)CAN_BITRATE, PIN_CAN_TX, PIN_CAN_RX);
   Serial.println("  Gear numbering: VCU native 0=P 1=R 2=N 3=D");
   Serial.println("=====================================================");
+}
+
+static void printBits(uint8_t v) {
+  for (int b = 7; b >= 0; b--) Serial.print((v >> b) & 1 ? '1' : '0');
+}
+
+static void printRawDump(uint32_t now) {
+  Truth t;
+  portENTER_CRITICAL(&g_lock);
+  t = g_truth;
+  portEXIT_CRITICAL(&g_lock);
+  Serial.println();
+  if (!t.lastMs) { Serial.println("0x2F0A000: never received"); Serial.println(); return; }
+  Serial.printf("0x2F0A000  age %lu ms  data:", (unsigned long)(now - t.lastMs));
+  for (int b = 0; b < 8; b++) Serial.printf(" %02X", t.raw[b]);
+  Serial.println();
+  for (int b = 0; b < 4; b++) {
+    Serial.printf("  d[%d] = ", b); printBits(t.raw[b]); Serial.printf("  (0x%02X)\n", t.raw[b]);
+  }
+  Serial.printf("  Run_Mode_State   = %u (%s)      d[1] & 0x03\n", t.runMode, runName(t.runMode));
+  Serial.printf("  Drive_Mode_State = %u (%s)      (d[1] >> 2) & 0x0F\n", t.driveModeRaw, gearName(t.driveModeRaw));
+  Serial.printf("  OPState          = %u (%s)      (d[2] >> 2) & 0x3F\n", t.opState, opName(t.opState));
+  Serial.printf("  MC1Enable        = %u            (d[3] >> 6) & 1   (not a gear field)\n", t.mc1Enable);
+  Serial.printf("  Start_Safe       = %u            (d[3] >> 7) & 1\n", t.startSafe);
+  Serial.println();
 }
 
 static void printState(uint32_t now) {
@@ -460,42 +504,51 @@ static void printState(uint32_t now) {
   d = g_display;
   portEXIT_CRITICAL(&g_lock);
   Serial.println();
-  Serial.printf("truth:   gear %s  Start_Safe %d  frames %lu  age %ld ms  %s\n",
-                gearName(t.gear), t.startSafe, (unsigned long)t.frames,
+  Serial.printf("truth:   gear %s (raw %u)  Start_Safe %d  OP %u (%s)  Run %u (%s)  frames %lu  age %ld ms  %s\n",
+                gearName(t.gear), t.driveModeRaw, t.startSafe, t.opState, opName(t.opState),
+                t.runMode, runName(t.runMode), (unsigned long)t.frames,
                 t.lastMs ? (long)(now - t.lastMs) : -1L, d.stale ? "STALE" : "fresh");
   Serial.printf("panel:   confirmed %s  requested %s  armed %s  hazard %s  not-ready %d\n",
                 gearName(d.confirmedGear), gearName(d.requestedGear), gearName(d.armedGear),
                 d.hazard ? "FLASHING" : "off", d.notReady);
-  Serial.printf("pending: %s%s\n", gearName(g_pending),
-                g_pending != GEAR_NONE ? "" : " (none)");
-  Serial.printf("sim:     alive %d  Start_Safe %d  gear %s  latency %lu ms  refuseNext %d  pending %s\n",
-                g_sim.alive, g_sim.startSafe, gearName(g_sim.gear), (unsigned long)g_sim.latencyMs,
-                g_sim.refuseNext, gearName(g_sim.pendingGear));
+  Serial.printf("pending: %s%s\n", gearName(g_pending), g_pending != GEAR_NONE ? "" : " (none)");
   Serial.print ("buttons: ");
   for (int i = 0; i < 4; i++) Serial.printf("%s=%d ", gearName(g_btn[i].gear), g_btn[i].stable);
   Serial.println();
+  twai_status_info_t st;
+  if (g_can && twai_get_status_info_v2(g_can, &st) == ESP_OK) {
+    Serial.printf("twai:    state %d  rx_missed %lu  bus_err %lu\n",
+                  (int)st.state, (unsigned long)st.rx_missed_count, (unsigned long)st.bus_error_count);
+  }
   Serial.println();
+}
+
+// One line whenever a decoded VCU field changes.
+static void printTruthChanges(uint32_t now) {
+  Truth t;
+  portENTER_CRITICAL(&g_lock);
+  t = g_truth;
+  portEXIT_CRITICAL(&g_lock);
+  if (!t.lastMs) return;
+  bool changed = !g_printedOnce ||
+                 t.driveModeRaw != g_lastPrinted.driveModeRaw ||
+                 t.startSafe    != g_lastPrinted.startSafe    ||
+                 t.opState      != g_lastPrinted.opState      ||
+                 t.runMode      != g_lastPrinted.runMode      ||
+                 t.mc1Enable    != g_lastPrinted.mc1Enable;
+  if (!changed) return;
+  Serial.printf("[%8.1f s] VCU Run=%u(%s) Gear=%u(%s) OP=%u(%s) MC1En=%u Start_Safe=%u\n",
+                now / 1000.0f, t.runMode, runName(t.runMode), t.driveModeRaw, gearName(t.driveModeRaw),
+                t.opState, opName(t.opState), t.mc1Enable, t.startSafe);
+  g_lastPrinted = t;
+  g_printedOnce = true;
 }
 
 static void handleSerial(uint32_t now) {
   while (Serial.available()) {
     char c = (char)Serial.read();
     switch (c) {
-      case 'r': g_sim.refuseNext = true;  Serial.println("[sim] next request will be refused"); break;
-      case 's': g_sim.startSafe = !g_sim.startSafe;
-                Serial.printf("[sim] Start_Safe = %d\n", g_sim.startSafe); break;
-      case 't': g_sim.alive = !g_sim.alive;
-                Serial.printf("[sim] truth %s\n", g_sim.alive ? "alive" : "DEAD (frames stopped)"); break;
-      case 'l': g_sim.latencyMs = g_sim.latencyMs == 100 ? 400 : (g_sim.latencyMs == 400 ? 1200 : 100);
-                Serial.printf("[sim] latency = %lu ms\n", (unsigned long)g_sim.latencyMs); break;
-      case 'P': g_sim.gear = GEAR_P; Serial.println("[sim] forced P"); break;
-      case 'R': g_sim.gear = GEAR_R; Serial.println("[sim] forced R"); break;
-      case 'N': g_sim.gear = GEAR_N; Serial.println("[sim] forced N"); break;
-      case 'D': g_sim.gear = GEAR_D; Serial.println("[sim] forced D"); break;
-      case '1': requestGear(GEAR_P, now, "serial"); break;
-      case '2': requestGear(GEAR_R, now, "serial"); break;
-      case '3': requestGear(GEAR_N, now, "serial"); break;
-      case '4': requestGear(GEAR_D, now, "serial"); break;
+      case 'd': printRawDump(now); break;
       case 'b': chirp(1); break;
       case '?': printState(now); break;
       case 'h': printHelp(); break;
@@ -506,6 +559,7 @@ static void handleSerial(uint32_t now) {
 
 // ------------------------------------------------------------------ arduino
 void setup() {
+  parkTxRecessive();
   rgbWrite(0, 0, 0);
 
   for (int i = 0; i < 4; i++) pinMode(g_btn[i].pin, INPUT_PULLUP);
@@ -525,30 +579,41 @@ void setup() {
   g_display.confirmedGear = GEAR_NONE;
   g_display.requestedGear = GEAR_NONE;
   g_display.armedGear     = GEAR_NONE;
-  g_display.stale         = true;      // boot to unknown
+  g_display.stale         = true;      // boot to unknown, pulse until the VCU is heard
   g_display.hazard        = false;
   g_display.notReady      = false;
   g_display.healthy       = false;
-  simInit();
 
   Serial.begin(115200);
   uint32_t t0 = millis();
   while (!Serial && millis() - t0 < SERIAL_WAIT_MS) delay(10);
   printBanner();
-  printHelp();
 
+  // Render first so the panel pulses "unknown" even if CAN fails to start.
   xTaskCreatePinnedToCore(renderTask, "render", 4096, nullptr, 2, nullptr, 1);
+
+  if (!canStart()) {
+    Serial.println("[CAN] driver install/start FAILED - panel stays in unknown");
+  } else {
+    Serial.println("[CAN] listening");
+    xTaskCreatePinnedToCore(canTask, "can", 4096, nullptr, 3, nullptr, 0);
+  }
+  printHelp();
 }
 
 void loop() {
   uint32_t now = millis();
   handleSerial(now);
-  simTick(now);
   if (now - g_lastLogicMs >= LOGIC_TICK_MS) {
     g_lastLogicMs = now;
     pollButtons(now);
     handleButtons(now);
     reconcile(now);
+    printTruthChanges(now);
+  }
+  if (now - g_lastStatusMs >= STATUS_PERIOD_MS) {
+    g_lastStatusMs = now;
+    canWatchdog();
   }
   delay(1);
 }

@@ -5,7 +5,7 @@ Solid means confirmed, and nothing else ever looks solid. The faceplate has **fo
 | Indicator | Pattern | Meaning |
 | --- | --- | --- |
 | P / R / N / D | One LED solid | VCU confirms this gear |
-| P / R / N / D | One LED fast blink (150 ms) | Button held (armed, not yet sent) or requested and not yet confirmed (up to 1.5 s grace). The chirp marks the moment it is sent |
+| P / R / N / D | One LED fast blink (150 ms), **the confirmed gear's LED dark meanwhile** | Button held (armed, not yet sent) or requested and not yet confirmed (up to 1.5 s grace). The chirp marks the moment it is sent. The old gear comes back solid if the press is cancelled or refused. See `Shared/Decisions/2026-09-23-confirmed-led-dark-while-requesting.md` |
 | P / R / N / D | **All four flashing hard together (150 ms), for 2 s** | **Fault (hazards): last request refused or expired, or D/R pressed while not shift-ready, or any press while truth is stale** |
 | P / R / N / D | All four pulsing together (600 ms, dim) | Truth stale or unknown: no VCU frame for 3 s |
 | All | Dark | Unpowered. Never used to mean "unknown" |
@@ -32,5 +32,5 @@ Not shift-ready has no standing indication on the faceplate. It shows on the RGB
 
 - **Boot to unknown.** The panel pulses at power-on until the VCU is heard from. It never assumes a gear.
 - **Blink timing runs from a FreeRTOS task, never `loop()`.** A frozen blink looks solid, and solid means confirmed.
-- Every press arms its gear and blinks at once. The request is sent only when that button has been held alone for the press hold. A second button joining cancels the press; releasing early sends nothing. That is how simultaneous presses are ignored (v0.4 onward; v0.3 fired on the press edge and could not reject a human two-finger press).
+- Every press arms its gear and blinks at once, and the confirmed gear's LED goes dark until the request settles (v0.7 onward, owner decision 2026-09-23). During a normal shift exactly one LED is lit. The request is sent only when that button has been held alone for the press hold. A second button joining cancels the press; releasing early sends nothing. That is how simultaneous presses are ignored (v0.4 onward; v0.3 fired on the press edge and could not reject a human two-finger press).
 - LEDs stay on LEDC channels so PWM is available as the only brightness control if the prewired LEDs glare at night.

@@ -1,14 +1,15 @@
-# Compile every Black Moon stage sketch. Stops on the first failure.
+# Compile every Black Moon sketch: the stage sketches and the bench tools. Stops on the first failure.
 # Usage:  powershell -ExecutionPolicy Bypass -File Setup\verify-all.ps1
 
 $cli  = "C:\Users\jbrad\arduino-cli\arduino-cli.exe"
 $fqbn = "esp32:esp32:esp32s3:CDCOnBoot=cdc"
-$root = Join-Path $PSScriptRoot "..\Stages"
+$root = Join-Path $PSScriptRoot ".."
 
 $sketches = @(
-  "00-Sniffer\Output\blackmoon_sniffer_v0_2",
-  "01-Panel-Bench\Output\blackmoon_shifter_stage1_v0_6",
-  "02-CAN-Truth\Output\blackmoon_shifter_stage2_v0_4"
+  "Stages\00-Sniffer\Output\blackmoon_sniffer_v0_2",
+  "Stages\01-Panel-Bench\Output\blackmoon_shifter_stage1_v0_7",
+  "Stages\02-CAN-Truth\Output\blackmoon_shifter_stage2_v0_5",
+  "Tools\Relay-Exerciser\Output\blackmoon_relay_exerciser_v0_7"    # bench tool, not a stage
 )
 
 foreach ($s in $sketches) {

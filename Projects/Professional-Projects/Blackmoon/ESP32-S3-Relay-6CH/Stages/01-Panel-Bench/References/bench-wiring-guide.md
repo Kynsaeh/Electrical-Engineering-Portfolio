@@ -23,7 +23,7 @@ Find these on the board (numbered photo: `Shared/Hardware/ESP32-S3-Relay-6CH-boa
 ## 2. Power and flash before wiring anything
 
 1. Plug in USB-C. The board's power LED comes on. Relay LEDs stay dark.
-2. Flash `Output/blackmoon_shifter_stage1_v0_5/` per `Setup/firmware-build.md`.
+2. Flash the current stage 1 sketch named in `CONTEXT.md` (`Output/blackmoon_shifter_stage1_v0_7/` at the time of writing) per `Setup/firmware-build.md`.
 3. Open the serial monitor at 115200. Confirm the banner says `blackmoon_shifter_stage1` and `SIMULATED VCU. BENCH FIXTURE`. The RGB should be magenta within about a second.
 4. Type `?`. Expect `truth: gear P`, `frames` counting up, `fresh`.
 
@@ -78,7 +78,7 @@ The firmware enables the internal pull-up, so no external resistor is required f
 
 Verify, watching both the panel and the serial log:
 
-- Tap **N**. N blinks the instant it is pressed; after 150 ms held alone, one chirp and the request goes out; N keeps blinking for about 400 ms (sim latency), then goes solid. Log shows `sent` then `CONFIRMED`.
+- Tap **N**. The confirmed gear's LED goes dark and N blinks the instant it is pressed; after 150 ms held alone, one chirp and the request goes out; N keeps blinking for about 400 ms (sim latency), then goes solid. Log shows `sent` then `CONFIRMED`.
 - Tap **D**. Same.
 - Tap **R**. Same as N and D: one chirp, R blinks, then solid. R used to need a 600 ms hold; see `Shared/Decisions/2026-09-22-reverse-hold-same-as-other-gears.md`.
 - Tap any gear very briefly (under 150 ms). Its LED flickers, no chirp, log says `released ... before the 150 ms hold: nothing sent`.

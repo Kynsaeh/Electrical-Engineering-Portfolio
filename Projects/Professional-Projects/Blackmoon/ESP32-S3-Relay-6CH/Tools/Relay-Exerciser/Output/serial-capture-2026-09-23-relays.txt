@@ -1,0 +1,167 @@
+blackmoon_relay_exerciser v0.1 on COM7, 2026-09-23. All relay terminals empty, USB-C power only.
+Button-driven run from the faceplate breadboard (IO4/5/6/7). Owner held P, R, N, D in turn, then
+pressed two together, then tapped D while D was closed, then played through the gears freely.
+Host-side timestamps (seconds since the port opened). Covers PRD acceptance tests A3, A4, A5, A6,
+A8 and A13. The serial-driven run (A9 to A11) is in serial-capture-2026-09-23-relays-serial-driven.txt.
+
+Reading:
+  2.494   A3  P from button: one click, CH1 HIGH (closed).
+  6.606   A4  R after P: P opens, 25 ms all open, R closes. Two clicks with a gap, never two closed.
+  8.714  10.139   A5  N then D, same pattern, gap 25 ms each.
+ 13.206   A6  two buttons down: press cancelled, nothing sent, no relay change.
+ 22.382   A8  D pressed while D closed: "already closed, nothing to do", no relay change.
+ 19 to 33 s   free play, 16 gear changes in 14 s, every gap 25 to 34 ms, every change logged
+              open -> [bbm] -> close. Status at the end: P closed, 83 level changes since boot,
+              uptime 403 s with no banner reprint, so no brown-out reset on USB (A13).
+A7 (release before the 150 ms hold) did not occur in this run: every tap was held past 150 ms.
+  2.494  [req] P from button: close now (nothing was closed)
+  2.497  [relay] P CH1 GPIO1 HIGH (closed)
+  6.606  [req] R from button: open P first
+  6.606  [relay] P CH1 GPIO1 LOW (open)
+  6.606  [bbm] all open, R closes in 25 ms
+  6.622  [bbm] gap 25 ms done
+  6.622  [relay] R CH2 GPIO2 HIGH (closed)
+  8.714  [req] N from button: open R first
+  8.714  [relay] R CH2 GPIO2 LOW (open)
+  8.714  [bbm] all open, N closes in 25 ms
+  8.730  [bbm] gap 25 ms done
+  8.730  [relay] N CH3 GPIO41 HIGH (closed)
+ 10.139  [req] D from button: open N first
+ 10.139  [relay] N CH3 GPIO41 LOW (open)
+ 10.139  [bbm] all open, D closes in 25 ms
+ 10.155  [bbm] gap 25 ms done
+ 10.155  [relay] D CH4 GPIO42 HIGH (closed)
+ 13.206  [btn] more than one button down: press cancelled, nothing sent
+ 19.165  [req] P from button: open D first
+ 19.165  [relay] D CH4 GPIO42 LOW (open)
+ 19.165  [bbm] all open, P closes in 25 ms
+ 19.182  [bbm] gap 25 ms done
+ 19.182  [relay] P CH1 GPIO1 HIGH (closed)
+ 20.299  [req] R from button: open P first
+ 20.299  [relay] P CH1 GPIO1 LOW (open)
+ 20.299  [bbm] all open, R closes in 25 ms
+ 20.315  [bbm] gap 25 ms done
+ 20.316  [relay] R CH2 GPIO2 HIGH (closed)
+ 20.715  [req] N from button: open R first
+ 20.715  [relay] R CH2 GPIO2 LOW (open)
+ 20.716  [bbm] all open, N closes in 25 ms
+ 20.732  [bbm] gap 25 ms done
+ 20.732  [relay] N CH3 GPIO41 HIGH (closed)
+ 21.123  [btn] more than one button down: press cancelled, nothing sent
+ 21.390  [btn] more than one button down: press cancelled, nothing sent
+ 21.872  [req] D from button: open N first
+ 21.873  [relay] N CH3 GPIO41 LOW (open)
+ 21.873  [bbm] all open, D closes in 25 ms
+ 21.889  [bbm] gap 25 ms done
+ 21.889  [relay] D CH4 GPIO42 HIGH (closed)
+ 21.914  [btn] more than one button down: press cancelled, nothing sent
+ 22.382  [req] D from button: already closed, nothing to do
+ 22.464  [btn] more than one button down: press cancelled, nothing sent
+ 23.046  [req] N from button: open D first
+ 23.046  [relay] D CH4 GPIO42 LOW (open)
+ 23.046  [bbm] all open, N closes in 25 ms
+ 23.070  [bbm] gap 25 ms done
+ 23.070  [relay] N CH3 GPIO41 HIGH (closed)
+ 23.556  [req] P from button: open N first
+ 23.556  [relay] N CH3 GPIO41 LOW (open)
+ 23.556  [bbm] all open, P closes in 25 ms
+ 23.583  [bbm] gap 25 ms done
+ 23.583  [relay] P CH1 GPIO1 HIGH (closed)
+ 23.978  [req] D from button: open P first
+ 23.978  [relay] P CH1 GPIO1 LOW (open)
+ 23.978  [bbm] all open, D closes in 25 ms
+ 24.003  [bbm] gap 25 ms done
+ 24.003  [relay] D CH4 GPIO42 HIGH (closed)
+ 24.382  [req] R from button: open D first
+ 24.382  [relay] D CH4 GPIO42 LOW (open)
+ 24.382  [bbm] all open, R closes in 25 ms
+ 24.407  [bbm] gap 25 ms done
+ 24.407  [relay] R CH2 GPIO2 HIGH (closed)
+ 24.817  [req] N from button: open R first
+ 24.817  [relay] R CH2 GPIO2 LOW (open)
+ 24.817  [bbm] all open, N closes in 25 ms
+ 24.850  [bbm] gap 25 ms done
+ 24.851  [relay] N CH3 GPIO41 HIGH (closed)
+ 26.140  [req] P from button: open N first
+ 26.140  [relay] N CH3 GPIO41 LOW (open)
+ 26.140  [bbm] all open, P closes in 25 ms
+ 26.156  [bbm] gap 25 ms done
+ 26.156  [relay] P CH1 GPIO1 HIGH (closed)
+ 26.922  [req] R from button: open P first
+ 26.922  [relay] P CH1 GPIO1 LOW (open)
+ 26.922  [bbm] all open, R closes in 25 ms
+ 26.939  [bbm] gap 25 ms done
+ 26.939  [relay] R CH2 GPIO2 HIGH (closed)
+ 27.543  [req] N from button: open R first
+ 27.543  [relay] R CH2 GPIO2 LOW (open)
+ 27.543  [bbm] all open, N closes in 25 ms
+ 27.575  [bbm] gap 25 ms done
+ 27.575  [relay] N CH3 GPIO41 HIGH (closed)
+ 27.947  [req] D from button: open N first
+ 27.947  [relay] N CH3 GPIO41 LOW (open)
+ 27.947  [bbm] all open, D closes in 25 ms
+ 27.980  [bbm] gap 25 ms done
+ 27.980  [relay] D CH4 GPIO42 HIGH (closed)
+ 28.339  [req] P from button: open D first
+ 28.339  [relay] D CH4 GPIO42 LOW (open)
+ 28.339  [bbm] all open, P closes in 25 ms
+ 28.373  [bbm] gap 25 ms done
+ 28.373  [relay] P CH1 GPIO1 HIGH (closed)
+ 28.765  [req] N from button: open P first
+ 28.765  [relay] P CH1 GPIO1 LOW (open)
+ 28.765  [bbm] all open, N closes in 25 ms
+ 28.782  [bbm] gap 25 ms done
+ 28.782  [relay] N CH3 GPIO41 HIGH (closed)
+ 28.949  [btn] more than one button down: press cancelled, nothing sent
+ 29.881  [req] P from button: open N first
+ 29.881  [relay] N CH3 GPIO41 LOW (open)
+ 29.881  [bbm] all open, P closes in 25 ms
+ 29.907  [bbm] gap 25 ms done
+ 29.907  [relay] P CH1 GPIO1 HIGH (closed)
+ 30.261  [req] D from button: open P first
+ 30.261  [relay] P CH1 GPIO1 LOW (open)
+ 30.261  [bbm] all open, D closes in 25 ms
+ 30.294  [bbm] gap 25 ms done
+ 30.294  [relay] D CH4 GPIO42 HIGH (closed)
+ 30.715  [req] R from button: open D first
+ 30.715  [relay] D CH4 GPIO42 LOW (open)
+ 30.715  [bbm] all open, R closes in 25 ms
+ 30.741  [bbm] gap 25 ms done
+ 30.741  [relay] R CH2 GPIO2 HIGH (closed)
+ 31.048  [req] N from button: open R first
+ 31.048  [relay] R CH2 GPIO2 LOW (open)
+ 31.048  [bbm] all open, N closes in 25 ms
+ 31.064  [bbm] gap 25 ms done
+ 31.064  [relay] N CH3 GPIO41 HIGH (closed)
+ 31.355  [req] P from button: open N first
+ 31.355  [relay] N CH3 GPIO41 LOW (open)
+ 31.355  [bbm] all open, P closes in 25 ms
+ 31.380  [bbm] gap 25 ms done
+ 31.380  [relay] P CH1 GPIO1 HIGH (closed)
+ 31.438  [btn] more than one button down: press cancelled, nothing sent
+ 31.863  [req] R from button: open P first
+ 31.863  [relay] P CH1 GPIO1 LOW (open)
+ 31.863  [bbm] all open, R closes in 25 ms
+ 31.888  [bbm] gap 25 ms done
+ 31.888  [relay] R CH2 GPIO2 HIGH (closed)
+ 32.063  [btn] more than one button down: press cancelled, nothing sent
+ 32.566  [req] P from button: open R first
+ 32.566  [relay] R CH2 GPIO2 LOW (open)
+ 32.566  [bbm] all open, P closes in 25 ms
+ 32.590  [bbm] gap 25 ms done
+ 32.590  [relay] P CH1 GPIO1 HIGH (closed)
+ 32.650  [btn] more than one button down: press cancelled, nothing sent
+ 40.031  
+ 40.031  relays:  gear  ch   gpio  written  read-back  contact
+ 40.031           P     CH1  1     HIGH     HIGH       CLOSED
+ 40.031           R     CH2  2     LOW      LOW        open
+ 40.031           N     CH3  41    LOW      LOW        open
+ 40.031           D     CH4  42    LOW      LOW        open
+ 40.031  closed:  P
+ 40.031  bbm:     idle
+ 40.031  cycle:   idle
+ 40.031  leds:    P=solid R=dark N=dark D=dark 
+ 40.031  buttons: P=0 R=0 N=0 D=0 
+ 40.031  changes: 83 relay level changes since boot
+ 40.031  uptime:  403 s
+ 40.031  
