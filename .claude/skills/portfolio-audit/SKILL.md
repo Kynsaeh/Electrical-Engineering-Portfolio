@@ -19,7 +19,7 @@ It covers tracked files only. Done when you have its full ERROR/WARN list. Paths
 Walk every item; done when each has a verdict.
 
 - **Status truth.** Every status line, "current stage", and build log matches the newest evidence (stage `CONTEXT.md` Status blocks, dated handoffs, sketch folder versions). The Blackmoon program README, `ESP32-S3-Relay-6CH/README.md` and `CONTEXT.md` must agree.
-- **Map truth.** The directory trees in the root and `Global-Assets` READMEs match the real folders; every tracked top-level project appears in them.
+- **Map truth.** The directory trees in the root and `Library` READMEs match the real folders; every tracked top-level project appears in them.
 - **Certifications.** Every PDF in `Certifications/` has a row in the root README table, and every row links a real file.
 - **Navigability.** Each project README says what it is, what is built, and what is next, in the first screen. Flag any project whose best work sits behind an empty or thin README.
 - **Presentation.** Placeholders, TODOs, personal machine paths, and half-finished sentences read as unfinished to an employer.

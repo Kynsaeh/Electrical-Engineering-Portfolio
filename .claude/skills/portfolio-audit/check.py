@@ -24,6 +24,8 @@ for f in FILES:
 # Dated session records describe the repo as it was that day; their paths are
 # history, not links to keep alive.
 HISTORICAL = ("/Handoffs/",)
+# Skill files describe paths in projects they create or check, not in this repo.
+NOT_LINKED = (".claude/",)
 
 # Folder names the root README allows outside the Capitalized-Hyphen rule.
 NAME_EXCEPTIONS = re.compile(r"^(src|blackmoon_[a-z0-9_]+|360training)$")
@@ -67,7 +69,7 @@ def children(d):
 
 # 1. Markdown links and backtick paths
 for f in FILES:
-    if not f.lower().endswith(".md"):
+    if not f.lower().endswith(".md") or f.startswith(NOT_LINKED):
         continue
     base = os.path.dirname(f)
     historical = any(h in "/" + f for h in HISTORICAL)
