@@ -21,7 +21,7 @@ board-level bring-up.
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and first-time exercises
     │   ├── 01-Projects/                      # personal builds, finished and in progress
-    │   └── 03-Archive/                       # retired work
+    │   └── 02-Archive/                       # retired work
     └── Academic-Work/
         └── CSWP-Practice/                    # SolidWorks CSWP certification practice parts
 ```
@@ -33,7 +33,7 @@ models and vendor datasheets) that any project can draw on, so everything outsid
 original work.
 Numbered prefixes fix the reading order: the professional program's subsystems
 run `01` through `06`, and the personal folders run from `00-Sandbox`
-(practice) through `03-Archive` (retired), so scratch work never sits beside
+(practice) through `02-Archive` (retired), so scratch work never sits beside
 finished builds.
 
 **Every project folder has its own `README.md`** explaining what the project is,

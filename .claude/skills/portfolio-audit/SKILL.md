@@ -20,6 +20,7 @@ Walk every item; done when each has a verdict.
 
 - **Status truth.** Every status line, "current stage", and build log matches the newest evidence (stage `CONTEXT.md` Status blocks, dated handoffs, sketch folder versions). The Blackmoon program README, `ESP32-S3-Relay-6CH/README.md` and `CONTEXT.md` must agree.
 - **Map truth.** The directory trees in the root and `Library` READMEs match the real folders; every tracked top-level project appears in them.
+- **Numbered folders.** Where sibling folders carry a number prefix (`00-Sandbox`, `01-High-Voltage-Battery-Pack`, `Stages/02-CAN-Truth`), the numbers run in order from `00` or `01` with no gaps and no repeats. A gap usually means a folder was removed or renamed without renumbering the rest. Ask before renumbering: it is a rename, and a gap can be deliberate (a retired subsystem kept out of the sequence on purpose).
 - **Certifications.** Every PDF in `Certifications/` has a row in the root README table, and every row links a real file.
 - **Navigability.** Each project README says what it is, what is built, and what is next, in the first screen. Flag any project whose best work sits behind an empty or thin README.
 - **Presentation.** Placeholders, TODOs, personal machine paths, and half-finished sentences read as unfinished to an employer.
