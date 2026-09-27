@@ -1,69 +1,158 @@
 # Low-Voltage Wiring Guide
 
+12 V wiring for battery-electric vehicles. High voltage is in the [High-Voltage Wiring Guide](High-Voltage-Wiring-Guide.md).
+
+## Color families
+
+The base color says what kind of circuit a wire is. The tracer says which circuit.
+
+| Base color | Family |
+| --- | --- |
+| Red | Permanent 12 V (KL30) |
+| Pink | Switched 12 V: wake, ignition-on, charge wake (KL15) |
+| Black | Ground (KL31) |
+| Violet | Contactor coils, relay coils, HVIL |
+| Yellow / Green | CAN High / CAN Low |
+| Light blue | Analog sensor signals |
+| Gray | 5 V sensor supply |
+| Tan | Digital and switch inputs to controllers |
+| Brown | Temperature sensors |
+| Dark blue | Loads: pumps, fans, heater, compressor, horn |
+| Light green | Charge inlet signals |
+| Dark green | LIN |
+| White | Lighting |
+| Orange | Never on 12 V. Reserved for high voltage |
+
 ## Power and ground
 
 | Circuit | Color | Notes |
 | --- | --- | --- |
-| Battery + (unswitched, always hot) | Red | Fused within 18 in (457 mm) of the battery |
-| Fused battery feed to a load | Red with white tracer | Downstream of a fuse or breaker |
-| Ignition-switched + (Run and Start) | Pink | Live in Run and Start only |
-| Start (crank solenoid) | Yellow with black tracer | Live in Start only |
-| Accessory + (ACC) | Orange | Live in ACC and Run |
-| Relay coil feed | Violet | Switch side of a relay coil |
-| Chassis or body ground | Black | Ring terminal to a bare-metal ground point |
-| Sensor or signal ground (clean) | Black with white tracer | Returns to the ECU sensor ground, never to chassis |
-| Switched ground (switch side) | Black with green tracer | Ground-side switching, e.g. horn or dome light |
+| Permanent 12 V: DC-DC output, 12 V battery + | Red | Fused within 18 in (457 mm) of the source |
+| Fused branch of permanent 12 V | Red/White | |
+| Switchable 12 V feed (KL30C): contactor coils, DC-DC enable | Red/Light blue | Cut by the crash sensor and the service disconnect |
+| Wake / ignition-on (KL15) | Pink | |
+| Charge wake | Pink/White | Wakes the BMS and charger when a plug is inserted |
+| Accessory (KL15R) | Pink/Black | |
+| Chassis ground | Black | Ring terminal to bare metal |
+| Sensor ground | Black/White | Returns to the controller's sensor ground, never to chassis |
+| Switched ground | Black/Green | Ground-side switching |
 
-## Lighting, signal and data
+## Contactors and HV safety
 
 | Circuit | Color | Notes |
 | --- | --- | --- |
-| Headlight low beam | Tan | |
-| Headlight high beam | Light green | |
-| Park, tail and marker lamps | Brown | |
-| Instrument and dash illumination | Gray | Dimmer output |
-| Left turn signal | Light blue | |
-| Right turn signal | Dark green | |
-| Brake lamps | White | |
-| Reverse lamps | Light green with black tracer | |
-| Horn | Dark blue | Relay output to horn |
-| Fuel pump | Gray with red tracer | Relay output to pump |
-| Cooling fan | Dark blue with white tracer | Relay output to fan |
-| Analog sensor signal (0–5 V) | Light blue with tracer | One tracer color per sensor |
-| 5 V sensor reference | Gray with black tracer | ECU reference out |
-| Digital or switch input to a controller | Violet with tracer | One tracer color per input |
-| CAN High | Yellow | Twisted pair, about 1 twist per inch (33–50 twists/m) |
-| CAN Low | Green | Twisted with CAN High |
-| LIN bus | Violet with white tracer | Single wire |
-| High-voltage interlock loop (HVIL) | Violet with yellow tracer | 12 V loop through every HV connector and cover |
-| Shielded cable (crank or cam sensor, audio) | Per cable | Shield drain grounded at the ECU end only |
+| Main+ contactor coil | Violet/Red | Fed from KL30C |
+| Main− contactor coil | Violet/Black | Fed from KL30C |
+| Precharge contactor coil | Violet/Green | Fed from KL30C |
+| DC fast-charge contactor coil | Violet/White | Fed from KL30C |
+| HVIL | Violet/Yellow | One loop through every HV connector and cover |
+| Other relay coils | Violet | |
+
+## CAN and LIN
+
+Every bus uses yellow for High and green for Low. The tracer identifies the bus, and every connector is labeled with the bus name.
+
+| Bus | CAN High | CAN Low |
+| --- | --- | --- |
+| CAN1: powertrain (VCU, inverter, BMS) | Yellow | Green |
+| CAN2: charging (charger, DC-DC, inlet) | Yellow/Black | Green/Black |
+| CAN3: body and diagnostics | Yellow/White | Green/White |
+| LIN | Dark green | Single wire |
+
+- **Twist:** at least 33 twists/m (10/ft). Untwisted ends ≤ 2 in (50 mm).
+- **Termination:** exactly two 120 Ω resistors per bus. Check for 60 Ω between High and Low with power off.
+- **Stubs:** ≤ 1 m.
+- **Shield (if used):** grounded at one point only.
+- **Routing:** never parallel to HV or motor cables.
+
+## Sensors and inputs
+
+| Circuit | Color | Notes |
+| --- | --- | --- |
+| Accelerator pedal, channel 1 | Light blue | Own 5 V supply and ground |
+| Accelerator pedal, channel 2 | Light blue/Black | Own 5 V supply and ground |
+| Other analog sensors (brake pressure, current sensor) | Light blue with tracer | One tracer per sensor |
+| 5 V sensor supply, pedal channel 1 | Gray | |
+| 5 V sensor supply, pedal channel 2 | Gray/Black | |
+| Brake switch | Tan | |
+| Brake switch, redundant | Tan/Black | |
+| Shifter and other switch inputs | Tan with tracer | One tracer per input |
+| Isolation monitor status | Tan/Red | |
+| Motor temperature | Brown, Brown/White | Signal and return |
+| Other temperature sensors (inverter, inlet, pack) | Brown with tracer | |
+| Motor resolver or encoder | Vendor's shielded cable | Twisted pairs, shield grounded at the inverter end only |
+
+## Loads
+
+| Circuit | Color |
+| --- | --- |
+| Horn | Dark blue |
+| Coolant pump | Dark blue/White |
+| Radiator fan | Dark blue/Red |
+| Brake vacuum pump | Dark blue/Yellow |
+| E-compressor enable | Dark blue/Green |
+| Cabin heater enable | Dark blue/Black |
+| Coolant valve | Dark blue/Gray |
+
+## Charge inlet
+
+Inlet pigtail colors vary by maker. Map each pigtail wire to the colors below at the first connector.
+
+| Circuit | Color | Notes |
+| --- | --- | --- |
+| Control pilot (CP) | Light green | ±12 V, 1 kHz PWM. To the charger or charge controller |
+| Proximity pilot (PP) | Light green/Black | |
+| Port lock motor | Light green/Red, Light green/White | Polarity reverses to lock or unlock |
+| Port lock position | Light green/Yellow | |
+| Charge port LED | Light green/Light blue | |
+| Inlet PE | Black | To chassis |
+| Inlet temperature sensors | Brown with tracer | |
+
+## Lighting
+
+| Circuit | Color |
+| --- | --- |
+| Park, tail and marker lamps | White |
+| Brake lamps | White/Red |
+| Low beam | White/Yellow |
+| High beam | White/Light blue |
+| Left turn | White/Green |
+| Right turn | White/Brown |
+| Reverse lamps | White/Black |
+| Dash illumination | White/Gray |
 
 ## Reserved colors and harness covering
 
 | Item | Rule | Basis |
 | --- | --- | --- |
-| High-voltage cable and conduit (above 60 V DC or 30 V AC) | Orange only. See [High-Voltage Wiring Guide](High-Voltage-Wiring-Guide.md) | SAE J1673, ISO 6469-3 |
+| HV cable and conduit | Orange only. See [High-Voltage Wiring Guide](High-Voltage-Wiring-Guide.md) | UNECE R100, FMVSS 305 |
 | Airbag / SRS circuits | Yellow conduit and yellow connectors | Industry practice |
-| Standard 12 V harness covering | Black | UV- and heat-stable |
-| Engine bay | Black braided PET sleeve or split convoluted loom rated to 125 °C or higher, finished with cloth harness tape | |
-| Cabin | Black fleece or cloth harness tape | Cuts rattle and squeak |
-| Near exhaust or turbo | Fiberglass or aluminized heat sleeve over the loom | Keep at least 6 in (150 mm) from the exhaust where possible |
+| 12 V harness covering | Black | |
+| Motor bay | Black braided PET sleeve or split loom rated ≥ 125 °C, finished with cloth tape | |
+| Cabin | Black fleece or cloth tape | Stops rattles |
+| Near motor, inverter or brakes | Heat sleeve over the loom | |
 
 ## Tracers, wire spec and gauge
 
-- **Naming:** base color first, then the tracer, e.g. RED/WHT. Use the abbreviations BLK, BRN, RED, ORN, YEL, GRN, LT GRN, DK GRN, BLU, LT BLU, DK BLU, VIO, GRY, WHT, PNK, TAN.
-- **Tracers:** base color = function, tracer = circuit. Never reuse a color for a different function. Use contrasting tracers (no YEL/WHT).
-- **Wire type:** SAE J1128 TXL as the default (thin wall, 125 °C). Use GXL where abrasion is a concern. PVC hookup wire (GPT) is not allowed.
-- **Gauge:** size each wire for both current and voltage drop. Keep voltage drop at or below 3% on power circuits and below 0.1 V on sensor grounds. No wire smaller than 20 AWG (0.5 mm²), except inside a sealed multi-pin connector that calls for 22 AWG.
+- **Naming:** base color first, then tracer, e.g. VIO/RED. Abbreviations: BLK, BRN, RED, PNK, YEL, GRN, LT GRN, DK GRN, LT BLU, DK BLU, VIO, GRY, TAN, WHT.
+- **Tracers:** use contrasting tracers (no YEL/WHT). Never reuse a color combination for a different circuit.
+- **Wire type:** SAE J1128 TXL by default; GXL where abrasion is a concern. No PVC hookup wire (GPT).
+- **Gauge:** voltage drop ≤ 3% on power circuits and < 0.1 V on sensor grounds. No wire smaller than 20 AWG (0.5 mm²), except 22 AWG where a sealed connector requires it.
 - **Fusing:** fuse rating at or below the wire's ampacity.
 
 ## Labeling and documentation
 
-- **Wire labels:** heat-shrink printed labels within 3 in (75 mm) of each termination, showing the wire number and destination, e.g. `W104 → ECU-B12`.
-- **Connectors:** label each connector with its reference designator (e.g. C12) and mating half.
-- **Diagram:** every harness ships with a wiring diagram listing wire number, color, gauge, from pin, to pin, and fuse.
+- **Wire labels:** printed heat-shrink within 3 in (75 mm) of each end, showing wire number and destination, e.g. `W104 → VCU-B12`.
+- **Connectors:** reference designator (e.g. C12) and mating half. CAN connectors also carry the bus name.
+- **Diagram:** every harness ships with a wiring diagram listing wire number, color, gauge, from pin, to pin and fuse.
 - **Changes:** deviations from this guide are noted on the diagram and approved before build.
 
-## Open questions
+## Sources
 
-- [ ] Do we use US (black ground) or European DIN 72551 (brown ground) as the house convention? This draft uses US.
+No SAE, ISO or USCAR standard assigns 12 V colors by function, so this guide defines its own. Practices borrowed:
+- [Tesla Model S electrical reference](https://service.tesla.com/docs/ModelS/ElectricalReference2012/s-lhd-sop1/2012_ModelS_LHD_Release.pdf): one color family per circuit type, and KL30/KL15/KL31 naming
+- [VW ID.4 self-study program](https://static.nhtsa.gov/odi/tsbs/2021/MC-10186407-0001.pdf): switchable KL30C feed for the contactor coils and DC-DC
+- [AEM VCU harness](https://documents.holley.com/a1c2099313ad6253665fb1757de7c45f116cfaf7.pdf): buses told apart by connector labels
+- [SAE J1939 wiring](https://jcom1939.com/sae-j1939-network-wiring-and-connectors/): yellow CAN High, green CAN Low, twist rate
+- [Orion BMS 2 wiring manual](https://www.orionbms.com/manuals/pdf/orionbms2_wiring_manual.pdf): CAN termination, stubs and shield grounding
+- [Phoenix Contact CCS1 inlet](https://rspsupply.com/images/downloads/Phoenix/1/Phoenix%201360816/Specification%20Sheet.pdf): inlet signals and pigtail colors
