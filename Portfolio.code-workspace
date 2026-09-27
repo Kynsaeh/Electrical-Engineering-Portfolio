@@ -1,18 +1,17 @@
 {
 	// Multi-root workspace: the portfolio plus the PlatformIO project.
-	// Lives in Global-Assets/ at the repo root;
-	// paths below are relative to THIS file, hence the leading "..".
+	// Lives at the repo root; paths below are relative to THIS file.
 	// PlatformIO and the C/C++ extension both resolve config per workspace
 	// folder root, so ESP32-Blink must be listed here in its own right for
 	// its .vscode/c_cpp_properties.json (and the PlatformIO toolbar) to work.
 	"folders": [
 		{
 			"name": "ESP32-Blink",
-			"path": "../Projects/Personal-Builds/00-Sandbox/ESP32-Blink"
+			"path": "Projects/Personal-Builds/00-Sandbox/ESP32-Blink"
 		},
 		{
 			"name": "Portfolio",
-			"path": ".."
+			"path": "."
 		}
 	],
 	"settings": {
