@@ -42,11 +42,9 @@ obj/
 # --- Editor / IDE ---
 .vscode/
 .idea/
-# VS Code workspace files are ignored everywhere except the one real
-# workspace at the repo root, which IS tracked so it clones to every
-# machine.
+# VS Code workspace files are local-only; settings live in the
+# (ignored) .vscode/settings.json instead.
 *.code-workspace
-!/Portfolio.code-workspace
 
 # --- OS junk ---
 Thumbs.db
