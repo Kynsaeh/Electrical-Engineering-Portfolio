@@ -14,7 +14,7 @@ Read everything in the project that says what was actually done, newest first:
 - The current `README.md`, and any `CONTEXT.md` files (Blackmoon stages have a Status block in each).
 - `Handoffs/` and `Shared/Decisions/`, if present. They are the best record of what was verified and why choices were made.
 - `Docs/`: calculations, BOMs, test notes.
-- `Cad/` and `Firmware/` or `src/`: what exists, which revision is newest, whether STEP exports exist. Read the firmware header comments and version strings.
+- `Electrical/`, `Mechanical/`, `Firmware/` and `Manufacturing/`: what exists, which revision is newest, whether STEP exports exist. Read the firmware header comments and version strings.
 - `Media/`: photos and renders you can embed.
 - `git log --follow` on the project folder for dates and the order of work.
 

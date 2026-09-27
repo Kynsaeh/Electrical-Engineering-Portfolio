@@ -61,7 +61,7 @@ One user: the owner at the bench, board on USB-C on COM7, serial monitor at 1152
 ### 6.1 Identity
 
 - F1. `FW_NAME` is `blackmoon_relay_exerciser`, `FW_VERSION` starts at `0.1`, and `FW_STAGE` reads `BENCH TOOL, NOT A STAGE. RELAY TERMINALS MUST BE EMPTY. NO CAN, NO VCU, NO WIFI`. The banner prints all three at boot, then the relay pin table and the polarity in words (`HIGH = closed`).
-- F2. The sketch folder is `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_1/` with the `.ino` named to match. It is added to `Setup/verify-all.ps1` so it compiles with the stage sketches, and it appears in the `Setup/firmware-build.md` table flagged as a bench tool.
+- F2. The sketch folder is `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v<major>_<minor>/` (v0_1 at first, v0_7 now) with the `.ino` named to match. It is added to `Setup/verify-all.ps1` so it compiles with the stage sketches, and it appears in the `Setup/firmware-build.md` table flagged as a bench tool.
 - F3. The file header repeats preconditions H1 and H2 in plain words, and names this PRD and the governing decision.
 
 ### 6.2 Boot
