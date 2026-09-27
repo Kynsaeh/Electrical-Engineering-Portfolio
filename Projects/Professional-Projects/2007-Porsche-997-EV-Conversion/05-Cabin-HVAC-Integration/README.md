@@ -14,17 +14,21 @@ circuit not yet documented.
 ## Directory Layout
 
 ```
-├── Cad/
+├── Docs/          # (empty) compressor datasheet, refrigerant loop notes
+├── Electrical/    # (empty) compressor power and control wiring
+├── Mechanical/
 │   └── Compressor-Bracket/
 │       ├── Compressor Bracket.SLDPRT                  # current sheet-metal bracket (2026-09-17)
 │       ├── Compressor Bracket.STEP                    # neutral export of the current part
-│       ├── Flat pattern - Compressor Bracket.DXF      # unfolded profile for laser cutting
 │       ├── Compressor Bracket rev1 3d print.SLDPRT    # rev1 as prepared for the test print
-│       ├── OG Compressor Bracket rev1 3d print.SLDPRT # original rev1 before print edits
+│       └── OG Compressor Bracket rev1 3d print.SLDPRT # original rev1 before print edits
+├── Firmware/      # (empty)
+├── Manufacturing/
+│   └── Compressor-Bracket/
+│       ├── Flat pattern - Compressor Bracket.DXF      # unfolded profile for laser cutting
 │       ├── Bambu-Files/Compressor Bracket.3mf         # Bambu Studio slice of the test print
 │       └── xTool-Files/AC Compressor.xs               # xTool Studio laser-cut project
-├── Docs/          # (empty) compressor datasheet, refrigerant loop notes
-└── Schematics/    # (empty) compressor power and control wiring
+└── Media/         # (empty)
 ```
 
 `Bambu-Files/` holds slicer projects for 3D-printed test fits. `xTool-Files/`

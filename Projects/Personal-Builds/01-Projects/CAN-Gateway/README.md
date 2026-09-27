@@ -82,12 +82,14 @@ Approx. hardware cost: ~$10 plus the ESP32 already in hand. Custom PCB at Stage 
 ## Repository Layout
 
 ```
-├── firmware/     # ESP32 CAN firmware (PlatformIO, C/C++)
-├── tools/        # Python decode/analysis, VIN lookup, profile generation
-├── profiles/     # Per-vehicle decode profiles (DBC)
-├── hardware/     # Altium PCB design (Stage 6)
-├── media/        # Bus captures, wiring photos
-└── docs/         # Reverse-engineering notes, per message
+├── Docs/           # Reverse-engineering notes, per message
+├── Electrical/     # Altium PCB design (Stage 6)
+├── Mechanical/     # Enclosure
+├── Firmware/       # ESP32 CAN firmware (PlatformIO, C/C++)
+├── Manufacturing/  # PCB fabrication and enclosure print files
+├── Media/          # Bus captures, wiring photos
+├── Profiles/       # Per-vehicle decode profiles (DBC)
+└── Tools/          # Python decode/analysis, VIN lookup, profile generation
 ```
 
 ## Why This Project Matters
