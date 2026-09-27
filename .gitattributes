@@ -2,7 +2,7 @@
 * text=auto
 
 # Shell scripts must keep LF endings on every OS: bash fails on CRLF
-# ("$'': command not found"), which breaks the bundled statusline.
+# ("$'\r': command not found"), which breaks the bundled statusline.
 *.sh      text eol=lf
 
 # Everything below is declared binary explicitly ("binary" == -diff -merge
