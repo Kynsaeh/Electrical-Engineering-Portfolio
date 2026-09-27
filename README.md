@@ -13,7 +13,7 @@ board-level bring-up.
 
 ```
 ├── Certifications/                           # earned course and training certificates
-├── Library/                                  # downloaded parts and datasheets the projects design around
+├── Library/                                  # shared parts, datasheets, and design guides the projects design around
 └── Projects/
     ├── Professional-Projects/
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, split into 6 numbered subsystems
@@ -28,9 +28,9 @@ board-level bring-up.
 
 **Projects/** is split first by context — professional, personal, and
 academic — and then by project. `Library/` and `Certifications/` sit beside `Projects/` at the
-repository root: `Library/` holds parts other people made (purchased hardware
-models and vendor datasheets) that any project can draw on, so everything outside it is
-original work.
+repository root: `Library/` holds shared reference material that any project can
+draw on — a folder per purchased part (3D model and datasheet together) and
+the design guides every build follows.
 Numbered prefixes fix the reading order: the professional program's subsystems
 run `01` through `06`, and the personal folders run from `00-Sandbox`
 (practice) through `02-Archive` (retired), so scratch work never sits beside
