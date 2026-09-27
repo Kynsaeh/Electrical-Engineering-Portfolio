@@ -1,7 +1,7 @@
 # Compile every Black Moon sketch: the stage sketches and the bench tools. Stops on the first failure.
 # Usage:  powershell -ExecutionPolicy Bypass -File Setup\verify-all.ps1
 
-$cli  = "C:\Users\jbrad\arduino-cli\arduino-cli.exe"
+$cli  = "$env:USERPROFILE\arduino-cli\arduino-cli.exe"
 $fqbn = "esp32:esp32:esp32s3:CDCOnBoot=cdc"
 $root = Join-Path $PSScriptRoot ".."
 

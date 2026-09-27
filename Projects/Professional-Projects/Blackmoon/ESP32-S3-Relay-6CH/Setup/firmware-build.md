@@ -10,14 +10,14 @@ As of 2026-09-23. All four sketches below (three stages and one bench tool) comp
 | Board | *ESP32S3 Dev Module* |
 | USB CDC On Boot | **Enabled** (serial is native USB, not UART0) |
 | FQBN | `esp32:esp32:esp32s3:CDCOnBoot=cdc` |
-| arduino-cli | `C:\Users\jbrad\arduino-cli\arduino-cli.exe` (1.5.2), data in `%LOCALAPPDATA%\Arduino15` |
+| arduino-cli | `%USERPROFILE%\arduino-cli\arduino-cli.exe` (1.5.2), data in `%LOCALAPPDATA%\Arduino15` |
 
 No external libraries. Everything is in the core.
 
 One-time setup, if `Arduino15` is ever wiped:
 
 ```powershell
-$cli = "C:\Users\jbrad\arduino-cli\arduino-cli.exe"
+$cli = "$env:USERPROFILE\arduino-cli\arduino-cli.exe"
 & $cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 & $cli core update-index
 & $cli core install esp32:esp32@3.3.10
@@ -28,14 +28,14 @@ $cli = "C:\Users\jbrad\arduino-cli\arduino-cli.exe"
 `verify-all.ps1` in this folder compiles every stage sketch and the bench tool, and stops on the first error. For one sketch:
 
 ```powershell
-& "C:\Users\jbrad\arduino-cli\arduino-cli.exe" compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc --warnings more `
+& "$env:USERPROFILE\arduino-cli\arduino-cli.exe" compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc --warnings more `
   "Projects\Professional-Projects\Blackmoon\ESP32-S3-Relay-6CH\Stages\00-Sniffer\Output\blackmoon_sniffer_v0_2"
 ```
 
 Upload (board on native USB, port name from `arduino-cli board list`):
 
 ```powershell
-& "C:\Users\jbrad\arduino-cli\arduino-cli.exe" upload -p COM7 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc `
+& "$env:USERPROFILE\arduino-cli\arduino-cli.exe" upload -p COM7 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc `
   "Projects\Professional-Projects\Blackmoon\ESP32-S3-Relay-6CH\Stages\00-Sniffer\Output\blackmoon_sniffer_v0_2"
 ```
 
