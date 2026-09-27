@@ -3,9 +3,11 @@
 Electric Supercar's Wingho Concordia II EV conversion, built around an AEM
 VCU275. This folder holds the parts of that program I am responsible for.
 
-**Status:** One subsystem so far, the PRND shifter node. The stage 0 (bus
-sniffer) and stage 1 (panel bench) sketches compile clean; neither has been
-signed off on hardware yet. Stage 3 (relays live) is gated on bench test 2.
+**Status:** One subsystem so far, the PRND shifter node. The stage 1 panel
+(v0.7) runs on the bench board and is verified by eye; the stage 0 sniffer is
+flashed and listening on an idle bus. Neither stage is signed off yet. A bench
+relay exerciser (v0.7) clicks the relays with the terminals empty. Stage 3
+(relays live) is gated on bench test 2.
 
 ---
 
@@ -34,3 +36,4 @@ keep the lowercase name of their `.ino` file, which the Arduino IDE requires.
 | Date | Notes |
 |------|-------|
 | 2026-09-22 | Shifter node scaffolded. Sniffer v0.2, stage 1 v0.6 and stage 2 v0.4 compile clean. Reverse-hold decision recorded |
+| 2026-09-23 | Transceiver wired; sniffer flashed and idle-bus clean. Stage 1 v0.7 flashed and confirmed by banner; stage 2 v0.5 compiles clean. Relay exerciser v0.1 to v0.7 run on the bench (bench test 7) |

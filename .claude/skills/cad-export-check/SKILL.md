@@ -16,7 +16,7 @@ python .claude/skills/cad-export-check/check_exports.py [PATH ...]
 Pass the user's arguments as `PATH`s if they gave any. With none it checks `Projects/Professional-Projects` and `Projects/Personal-Builds/01-Projects`; practice work (Sandbox, CSWP, `Global-Assets` libraries) is skipped on purpose.
 
 It reports:
-- **MISSING**: a part with no STEP of the same name in its folder or anywhere under the same `Cad/` folder.
+- **MISSING**: a part with no STEP of the same name in its folder or anywhere under the same `Mechanical/` folder.
 - **STALE**: a STEP last changed before its part. Timestamps come from the last commit, or the file time for uncommitted edits, so a part that was only renamed or re-committed can show up here; check `git log` for the part before calling it stale.
 - **INFO**: an assembly with no STEP (usually fine, since its parts are exported), or a STEP with no tracked SolidWorks source (a vendor model, or a part that was never committed).
 

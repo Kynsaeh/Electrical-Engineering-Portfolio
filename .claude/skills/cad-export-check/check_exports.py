@@ -8,7 +8,7 @@ With no PATH it checks the project folders in DEFAULT_SCOPE; practice work
 it. Pass one or more paths to check those instead.
 
 A STEP export counts when it has the same file name (case-insensitive) and sits
-in the same folder or anywhere under the same `Cad/` folder. Tracked files only.
+in the same folder or anywhere under the same `Mechanical/` folder. Tracked files only.
 Exit code is 1 when any part is missing its export, 0 otherwise.
 """
 import os
@@ -29,6 +29,16 @@ scope = [p.replace("\\", "/").rstrip("/") for p in sys.argv[1:]] or DEFAULT_SCOP
 files = subprocess.check_output(["git", "ls-files", "--", *scope], text=True, encoding="utf-8").splitlines()
 modified = set(subprocess.check_output(["git", "ls-files", "-m", "--", *scope], text=True, encoding="utf-8").splitlines())
 
+# Staged but uncommitted moves have no history at the new path; look it up at the old one.
+_status = subprocess.check_output(["git", "diff", "--cached", "-M", "-z", "--name-status"], text=True, encoding="utf-8").split("\0")
+renamed_from, i = {}, 0
+while i < len(_status) - 1:
+    if _status[i].startswith(("R", "C")):
+        renamed_from[_status[i + 2]] = _status[i + 1]
+        i += 3
+    else:
+        i += 2
+
 
 def split(f):
     d, name = os.path.split(f)
@@ -37,10 +47,10 @@ def split(f):
 
 
 def group(d):
-    """The folder an export may live in: the nearest Cad/ ancestor, else the file's own folder."""
+    """The folder an export may live in: the nearest Mechanical/ ancestor, else the file's own folder."""
     parts = d.split("/")
     for i in range(len(parts) - 1, -1, -1):
-        if parts[i] == "Cad":
+        if parts[i] == "Mechanical":
             return "/".join(parts[: i + 1])
     return d
 
@@ -49,7 +59,7 @@ def changed_at(f):
     """Last change time: file mtime if edited but uncommitted, else last commit time."""
     if f in modified:
         return os.path.getmtime(f)
-    out = subprocess.check_output(["git", "log", "-1", "--format=%ct", "--", f], text=True).strip()
+    out = subprocess.check_output(["git", "log", "-1", "--format=%ct", "--", renamed_from.get(f, f)], text=True).strip()
     return int(out) if out else os.path.getmtime(f)
 
 
