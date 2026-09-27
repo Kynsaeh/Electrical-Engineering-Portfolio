@@ -18,6 +18,8 @@
 *.x_b     binary
 *.stl     binary
 *.3mf     binary
+*.DXF     binary
+*.xs      binary
 
 # --- ECAD (Altium) ---
 # Note: .PrjPcb is a plain-text INI file and is deliberately NOT listed.
