@@ -23,7 +23,7 @@ board-level bring-up.
     │   ├── 01-Projects/                      # personal builds, finished and in progress
     │   ├── 02-Resources/                     # datasheets and reusable code
     │   └── 03-Archive/                       # retired work
-    └── Academic-Work/                        # CSWP practice parts
+    └── Academic-Work/                        # SolidWorks CSWP certification practice parts
 ```
 
 **Projects/** is split first by context — professional, personal, and
@@ -61,8 +61,7 @@ Each word starts with a capital letter and continues in lowercase, so `Cad` and
 capitals, as in `CAN-Gateway` or `05-Cabin-HVAC-Integration`, and a brand name
 keeps its own spelling, as in `SolidWorks`, `MathWorks`, or `xTool-Files`. The only other
 exceptions are folders a tool dictates: `src` (PlatformIO) and Arduino sketch
-folders such as `blackmoon_sniffer_v0_2` (the folder must match the `.ino` file name),
-which stay lowercase.
+folders such as `blackmoon_sniffer_v0_2` (the folder must match the `.ino` file name).
 These rules apply to folders only; file names keep whatever the authoring tool
 or the part number gives them.
 
