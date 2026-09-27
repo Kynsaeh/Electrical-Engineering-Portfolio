@@ -25,7 +25,7 @@ It reports:
 Not every MISSING needs an export. For each one, decide which of these it is:
 
 - **Export it**: the part is a current design an employer would want to open.
-- **Superseded draft**: an older revision or a test piece (names like `rev1`, `OG`, `test`, or a lower version number beside a newer exported one). Recommend moving it to `03-Archive/` or deleting it rather than exporting it. Moving and deleting are the user's call, and SolidWorks assemblies find parts by absolute path, so name any `.SLDASM` in the same folder that might reference it.
+- **Superseded draft**: an older revision or a test piece (names like `rev1`, `OG`, `test`, or a lower version number beside a newer exported one). Recommend moving it to `02-Archive/` or deleting it rather than exporting it. Moving and deleting are the user's call, and SolidWorks assemblies find parts by absolute path, so name any `.SLDASM` in the same folder that might reference it.
 - **Source missing**: for a STEP with no source, ask whether the `.SLDPRT` exists on the user's machine and should be committed, or whether the STEP came from a vendor and is fine as it is.
 
 ## 3. Report
