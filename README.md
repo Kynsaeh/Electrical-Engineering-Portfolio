@@ -58,7 +58,8 @@ explains that layout.
 **Folder naming.** Every folder name uses hyphens between words and never a
 space or underscore: `Personal-Builds`, `Hose-Clips`, `01-High-Voltage-Battery-Pack`.
 Each word starts with a capital letter and continues in lowercase, so `Cad` and
-`Docs`, never `CAD` or `DOCS`. A real acronym inside a longer name keeps its
+`Docs`, never `CAD` or `DOCS`. A short joining word such as `and` stays lowercase, as in
+`04-Powertrain-and-Subframes`. A real acronym inside a longer name keeps its
 capitals, as in `CAN-Gateway` or `05-Cabin-HVAC-Integration`, and a brand name
 keeps its own spelling, as in `SolidWorks`, `MathWorks`, or `xTool-Files`. The only other
 exceptions are folders a tool dictates: `src` (PlatformIO) and Arduino sketch

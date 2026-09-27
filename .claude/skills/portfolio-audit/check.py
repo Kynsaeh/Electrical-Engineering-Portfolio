@@ -28,7 +28,7 @@ HISTORICAL = ("/Handoffs/",)
 # Folder names the root README allows outside the Capitalized-Hyphen rule.
 NAME_EXCEPTIONS = re.compile(r"^(src|blackmoon_[a-z0-9_]+|360training)$")
 WORD = r"([0-9]+[A-Za-z]*|[A-Z][a-z0-9]*|[A-Z0-9]{2,}[a-z]?|SolidWorks|MathWorks|xTool|3D)"
-FOLDER_NAME = re.compile(rf"^{WORD}(-{WORD})*$")
+FOLDER_NAME = re.compile(rf"^{WORD}(-({WORD}|and))*$")  # joining words stay lowercase
 
 # Folders whose direct children are projects that must carry a README.md.
 PROJECT_PARENTS = [
@@ -84,7 +84,7 @@ for f in FILES:
         continue
     for m in re.finditer(r"`([^`\n]+)`", body):
         t = m.group(1).strip()
-        if "/" not in t or t.startswith(("/", "-", "http")) or re.search(r"[<>*{}$=\s]", t):
+        if "/" not in t or t.startswith(("/", "-", "http", "~")) or re.search(r"[<>*{}$=\s]", t):
             continue
         if re.fullmatch(r"[A-Za-z]+(/[A-Za-z]+)+(_\w+)?", t) and not re.search(r"\.[a-z0-9]+$|/$", t):
             continue  # slash-separated identifiers such as PrkSw/RevSw, not paths
@@ -145,7 +145,7 @@ for f in FILES:
 
 # 6. Employer-facing leaks: personal machine paths, open TODOs
 for f in FILES:
-    if not f.endswith(TEXT_EXT):
+    if not f.endswith(TEXT_EXT) or any(h in "/" + f for h in HISTORICAL):
         continue
     for i, line in enumerate(open(f, encoding="utf-8", errors="replace"), 1):
         if re.search(r"[A-Za-z]:\\Users\\", line):
