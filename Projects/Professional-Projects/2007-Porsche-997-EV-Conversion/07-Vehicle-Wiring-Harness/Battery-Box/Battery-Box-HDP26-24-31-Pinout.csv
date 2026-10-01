@@ -1,0 +1,32 @@
+Cavity,Signal,To,Wire colour,Source
+1,BMS_EMG,VCU J1.23,Blue,From Rev B CSV
+2,CAN2_H,VCU J2.31,Yellow,From Rev B CSV
+3,CAN2_L,VCU J2.32,Green,From Rev B CSV
+4,K5_TAP (PTC thermostat),VCU J1.22,Blue,From Rev B CSV
+5,Spare,,,
+6,Spare,,,
+7,Spare,,,
+8,K1 coil +,VCU J3.3 (HS 2),Violet,From Rev B CSV
+9,K1 coil return,Ground,Black,"Proposed, not in CSV"
+10,K2 coil +,VCU J3.4 (HS 3),Violet,From Rev B CSV
+11,K2 coil return,Ground,Black,"Proposed, not in CSV"
+12,K3 pre-charge coil +,VCU J3.2 (HS 1),Violet,From Rev B CSV
+13,K3 coil return,Ground,Black,"Proposed, not in CSV"
+14,K4 coil +,VCU J3.19 (HS 8),Violet,From Rev B CSV
+15,K4 coil return,Ground,Black,"Proposed, not in CSV"
+16,K5 coil +12 V feed,Fuse box (TBD),Red,"Proposed, not in CSV"
+17,K5 coil -,VCU J3.14 (LS 1),Grey,From Rev B CSV
+18,K6 coil +12 V feed,Fuse box (TBD),Red,"Proposed, not in CSV"
+19,K6 coil -,VCU J3.15 (LS 2),Grey,From Rev B CSV
+20,BMS + IMD +12 V (K18),Eaton relay (TBD),Red,"Proposed, not in CSV"
+21,BMS ground,Ground,Black,"Proposed, not in CSV"
+22,HVIL in,TBD (LAY-3),Pink,"Proposed, not in CSV"
+23,HVIL out,TBD (LAY-3),Pink,"Proposed, not in CSV"
+24,Spare,,,
+25,Spare,,,
+26,Spare,,,
+27,Spare,,,
+28,Spare,,,
+29,Spare,,,
+30,Spare,,,
+31,Spare,,,
