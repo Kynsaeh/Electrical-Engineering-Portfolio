@@ -37,6 +37,17 @@ which matters most for the output supply pins J3-6/7 (+12 V) and J3-1/8/9 (GND).
   a name (`VCU_AGND` ×4, `VCU_LS_GND` ×3, `VCU_HS_12V_IN` ×2, `VCU_5V_A` ×2,
   `VCU_5V_B` ×2).
 
+## Images
+
+Face views of the harness plugs, with cavity numbers, from the TE
+customer drawings (all under 1 MB so RapidHarness will paste them):
+
+- `VCU J1.png`: 4-1437290-1, 34-way.
+- `VCU J2.png`: 4-1437290-0, 34-way (replaced a wrong wallpaper image
+  2026-09-30).
+- `VCU J3.png`: 3-1437290-7, 26-way (replaced a wrong wallpaper image
+  2026-09-30).
+
 ## Design notes for the harness
 
 - The VCU boots only when J1-34 (logic +12 V) and J1-27 (Wakeup) are both +12 V.
@@ -52,8 +63,11 @@ which matters most for the output supply pins J3-6/7 (+12 V) and J3-1/8/9 (GND).
 - [x] ICD imported (92 valid lines), spot-checked, VCU+ Device saved (2026-09-29).
 - [ ] Check the TE 3-1447221-4 datasheet for the real wire range.
 - [x] Commit `VCUplus-ICD.csv` and this file.
-- [ ] The vacuum pump draws < 10 A average but a VCU HS output is 1.5 A max,
-      so the pump needs a relay (probably in the Eaton box) switched by the VCU.
-- [ ] Next Device: vacuum pump (2 pins). Then brake switch → coolant pump →
-      throttle pedal → FDU → IVT-S → J1772 inlet → GFM v2 IMD → AC compressor →
-      TC charger → LDU → Eaton fuse/relay box.
+- [x] Pumps need relays: a VCU output is 1.5 A max. Wire schedule Rev AC has
+      the VCU sinking fuse-box relay coils: J3-17 (LS 4) → K12 vacuum pump,
+      J3-18/20/21 (LS 5/6/7) → K13/K14/K15 coolant pumps. Details in each
+      pump's `notes.md`.
+- [ ] Device build order: vacuum pump (in progress) → coolant pump → throttle
+      pedal → FDU → IVT-S → J1772 inlet → GFM v2 IMD → AC compressor →
+      TC charger → LDU → Eaton fuse/relay box. Brake switch deferred to the
+      harness (see `Porsche-Brake-Switch/notes.md`).

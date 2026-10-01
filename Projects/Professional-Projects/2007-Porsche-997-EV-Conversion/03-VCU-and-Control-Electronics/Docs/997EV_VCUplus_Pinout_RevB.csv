@@ -78,8 +78,8 @@ J3,8,GND_LS,GND,GND,G-11,Chassis single point (Z4),1.25,16,,Black,3-1447221-3,ye
 J3,9,GND_LS,GND,GND,G-11,Chassis single point (Z4),0.75,18,,Black,3-1447221-3,,—,Z2,2.5 x3,"Schedule Rev AB says 2.5 x3 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. GND_LS, three of three."
 J3,10,NC,NC,,,,,,,,cavity plug,,,,,No connection - leave empty.
 J3,11,FDU_KL15,HS,OUT (HS),L-15,Tesla FDU · MX150 pin 10 (KL15_PWR),0.75,18,,Violet,3-1447221-3,,via L-11,SEG-C,1.0,"Schedule Rev AB says 1.0 mm2 - inner cavity, 0.85 mm2 max (TE note 3). Crimp 0.75 mm2 here; splice to the schedule gauge within ~150 mm of the plug. See O3. HS 5. Switched 12 V - the VCU wakes the FDU."
-J3,12,RLY_K10_RAD_FAN,HS,OUT (HS),S-16,Fuse box relay K10 · coil,0.5,20,,Violet,3-1447221-4,,—,Z2,0.5,HS 6. Radiator fan. Coil returns to ground in the box.
-J3,13,RLY_K11_COND_FAN,HS,OUT (HS),S-17,Fuse box relay K11 · coil,0.5,20,,Violet,3-1447221-4,yes,—,Z2,0.5,HS 7. Condenser fan.
+J3,12,SPARE_HS6,SPARE,,,,,,,,cavity plug,,,,,Freed 2026-09-30: K10 moved to J3.22 (Eaton coils all low-side).
+J3,13,SPARE_HS7,SPARE,,,,,,,,cavity plug,yes,,,,Freed 2026-09-30: K11 moved to J3.23 (Eaton coils all low-side).
 J3,14,K5_COIL_LS,LS,OUT (LS),S-14,K5 DCNHR40PF12 · A2 (-) via PTC thermostat,0.5,20,,Grey,3-1447221-4,yes,—,SEG-A,0.5,LS 1. Thermostat in series with the coil.
 J3,15,K6_COIL_LS,LS,OUT (LS),S-15,K6 DCNHR40PF12 · A2 (-),0.5,20,,Grey,3-1447221-4,,—,SEG-A,0.5,LS 2.
 J3,16,AC_COMP_STB,LS,OUT (LS),S-50,A/C compressor · Sumitomo 6189-1083 pin 2 (STB),0.5,20,,Grey,3-1447221-4,,—,SEG-C,0.5,LS 3. LOW = run.
@@ -88,8 +88,8 @@ J3,18,RLY_K13_PUMP1,LS,OUT (LS),S-19,Fuse box relay K13 · coil,0.5,20,,Grey,3-1
 J3,19,K4_COIL,HS,OUT (HS),S-13,K4 DCNHR40PF12 · A1 (+),0.5,20,,Violet,3-1447221-4,yes,via L-11,SEG-A,0.5,"HS 8. Closes with K2, not K1 - SH-12."
 J3,20,RLY_K14_PUMP2,LS,OUT (LS),S-20,Fuse box relay K14 · coil,0.5,20,,Grey,3-1447221-4,yes,—,Z2,0.5,LS 6. Coolant pump 2 (FDU loop).
 J3,21,RLY_K15_PUMP3,LS,OUT (LS),S-21,Fuse box relay K15 · coil,0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,LS 7. Coolant pump 3 (battery loop).
-J3,22,SPARE_LS8,SPARE,,,,,,,,cavity plug,,,,,
-J3,23,SPARE_LS9,SPARE,,,,,,,,cavity plug,,,,,
+J3,22,RLY_K10_RAD_FAN,LS,OUT (LS),S-16,Fuse box relay K10 · coil (86),0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,"LS 8. Radiator fan. Moved from J3.12 2026-09-30: Eaton 4E = +12 V, VCU sinks every coil."
+J3,23,RLY_K11_COND_FAN,LS,OUT (LS),S-17,Fuse box relay K11 · coil (86),0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,"LS 9. Condenser fan. Moved from J3.13 2026-09-30: Eaton 4E = +12 V, VCU sinks every coil."
 J3,24,EPB_SWITCH_CMD,LS,OUT (LS),S-30,E-Stopp module · switch input,0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,LS 10. Parallels the billet button.
 J3,25,RLY_K18_BMS_IMD,LS,OUT (LS),S-28,Fuse box relay K18 · coil,0.5,20,,Grey,3-1447221-4,,—,Z2,0.5,LS 11. BMS + IMD switched supply.
 J3,26,SPARE_LS12,SPARE,,,,,,,,cavity plug,yes,,,,
