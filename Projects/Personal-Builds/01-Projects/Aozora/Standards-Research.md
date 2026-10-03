@@ -1,0 +1,160 @@
+# aoZora Standards Research
+
+Standards, training and liability research for aoZora's PCB and wiring harness work.
+
+> Status: **draft.** Confirm each standard's current revision and applicability before citing it to
+> a client. **Core** = needed now for PCBs and harnesses; **Growth** = EV / high-voltage work, the
+> likely next step; **Later** = only if the business expands into that area.
+
+---
+
+## 1. Business Reality
+
+Design skill is not the bottleneck. **Niche choice, tooling capital and liability** decide whether
+this is a business.
+
+- **OEM supply is closed to a newcomer.** Yazaki, Sumitomo and a few other giants own it on thin
+  margins. Entry requires **IATF 16949** certification and **PPAP** approval.
+- **Real entry points are low-volume niches:** motorsport, restomod, engine-swap harnesses, EV
+  conversions, specialty-vehicle upfitting, prototypes. Each uses different wire, connectors and
+  standards.
+- **Assembly is commodity labor.** Margin comes from a harness or board designed once and sold
+  repeatedly, or from scarce expertise such as high-voltage EV work.
+
+---
+
+## 2. Chosen Niche
+
+**Custom PCBs and wiring harnesses** (for now).
+
+- Low-volume, design-led work: aoZora designs and documents, and sells the engineering, not
+  commodity assembly.
+- PCBs and harnesses pair naturally: interface boards, breakout / adapter boards and the harnesses
+  that connect them.
+- Repeatable product path: a harness or board designed once and sold as a kit.
+- Proof exists: the Porsche 997 EV harness (VCU+, Eaton relay box and pump, HV/LV wiring).
+- **Growth path:** EV / high-voltage integration (scarce expertise, higher margin) once the core
+  business is running. See the Growth-tagged standards.
+
+_Open: which end markets to sell harnesses and boards into first (motorsport, restomod, engine
+swap, EV conversion, upfitting, prototypes)? That sets which connector families to tool up for._
+
+---
+
+## 3. What to Learn (in order)
+
+1. **Circuit design:** wire sizing by current and voltage drop, derating, fusing (fuses protect the
+   wire, not the device), grounding, CAN bus.
+2. **Components and crimping:** wire types, connector families, plating, sealing. Crimps are the
+   most common failure point. Tooling per terminal family is the hidden capital cost.
+3. **Routing:** strain relief, bend radius, abrasion and heat protection.
+4. **PCB design:** trace width and spacing for current and voltage, layout for automotive
+   environments (vibration, temperature, transients), connector selection at the board edge,
+   design for manufacture with the chosen fab / assembly house.
+5. **Documentation:** schematic, wire list, formboard drawing, BOM, PCB fab and assembly packages.
+6. **Standards:** see Section 4.
+7. **Growth:** HV safety (isolation, HVIL, contactors and precharge, safe work practices) before
+   taking customer EV work.
+
+**Free and high value:** connector makers' application specs (TE, Amphenol, Deutsch, Molex, Aptiv)
+beat most courses.
+
+---
+
+## 4. Standards
+
+### 4.1 Harness workmanship, wire and connectors
+
+| Standard | Covers | Priority | Status |
+|----------|--------|----------|--------|
+| IPC/WHMA-A-620 | Acceptability of cable and wire harness assemblies | Core | To get certified |
+| SAE J1128 | Low-voltage primary cable | Core | To review |
+| USCAR-2 | Automotive connector performance | Core | To review |
+| USCAR-21 | Crimp terminations performance | Core | To review |
+| ISO 6722 / ISO 19642 | Road vehicle cables (international) | Later | To review |
+
+### 4.2 PCBs and electronics
+
+| Standard | Covers | Priority | Status |
+|----------|--------|----------|--------|
+| IPC-2221 / IPC-2222 | Generic / rigid PCB design rules | Core | To review |
+| IPC-A-600 | Acceptability of bare printed boards | Core | To review |
+| IPC-A-610 | Acceptability of electronic assemblies | Core | To review |
+| IPC J-STD-001 | Soldering requirements | Core | To review |
+| IPC-7351 | Land pattern (footprint) design | Core | To review |
+| AEC-Q100 / Q200 | Automotive IC / passive qualification | Later | To review |
+| ISO 16750 (series) | Environmental conditions for vehicle electronics | Later | To review |
+
+### 4.3 Communications
+
+| Standard | Covers | Priority | Status |
+|----------|--------|----------|--------|
+| ISO 11898 | CAN bus | Core | To review |
+| SAE J1939 | Heavy-vehicle CAN protocol | Later | To review |
+
+### 4.4 EMC
+
+| Standard | Covers | Priority | Status |
+|----------|--------|----------|--------|
+| ISO 7637 (series) | Supply line transients | Later | To review |
+| CISPR 25 | Component emissions | Later | To review |
+| ISO 11452 (series) | Component immunity | Later | To review |
+
+### 4.5 EV / high-voltage (growth path)
+
+| Standard | Covers | Priority | Status |
+|----------|--------|----------|--------|
+| SAE J1654 | High-voltage primary cable | Growth | To review |
+| SAE J1673 | High-voltage automotive wiring assembly design | Growth | To review |
+| ISO 6469 (series) | Electrically propelled vehicles: safety, isolation, shock protection | Growth | To review |
+| FMVSS 305 | Electrolyte spillage and electric shock protection (US) | Growth | To review |
+| NFPA 70E | Electrical safety in the workplace | Growth | To review |
+| SAE J1772 | Conductive charging coupler | Growth | To review |
+| UNECE R100 | Electric powertrain safety (EU / UNECE type approval) | Later | To review |
+| ISO 26262 | Functional safety | Later (awareness) | To review |
+
+### 4.6 OEM supply (not a near-term target)
+
+| Standard | Covers | Notes |
+|----------|--------|-------|
+| IATF 16949 | Automotive quality management | Barrier to OEM supply; not pursued now |
+| AIAG PPAP | Production part approval | Barrier to OEM supply; not pursued now |
+
+---
+
+## 5. Liability
+
+A fault can burn a car.
+
+- **Test every harness and board:** continuity, pin-out verification, insulation resistance;
+  functional test for boards.
+- **Keep build records:** serial number, drawing / wire list revision, crimp tool and die used,
+  PCB revision and fab lot, test results.
+- **Carry product liability insurance.** _Open: get quotes._
+- _Open: terms of sale, disclaimers, installer vs end-user responsibility._
+
+---
+
+## 6. Where to Spend
+
+| Item | Why | Est. cost | Status |
+|------|-----|-----------|--------|
+| IPC/WHMA-A-620 certification | Recognised harness workmanship credential | _TBD_ | |
+| IPC-A-610 certification | Recognised board assembly credential | _TBD_ | |
+| Correct crimp tools per terminal family | Crimps are the #1 failure point | _TBD_ | |
+| Harness test equipment | Continuity / pin-out testing on every build | _TBD_ | |
+| Bench hours | Skill only comes from building | Time | |
+| Standards documents | See Section 4 | _TBD_ | |
+
+---
+
+## 7. Open Questions
+
+- Which end markets first, and which connector families to tool up for?
+- In-house PCB assembly, or design only with a contract fab / assembly house?
+- Which standards to buy outright vs read through a library / IHS / SAE Mobilus access?
+- Insurance requirements and cost?
+
+## 8. Sources
+
+- _TBD_
