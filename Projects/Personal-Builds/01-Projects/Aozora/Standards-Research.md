@@ -61,64 +61,88 @@ beat most courses.
 
 ---
 
-## 4. Standards
+## 4. Standards (by publisher)
 
-### 4.1 Harness workmanship, wire and connectors
+Category key: **Harness** = wire, connectors, workmanship; **PCB** = board design and assembly;
+**Comms** = vehicle networks; **EMC** = electromagnetic compatibility; **EV** = high-voltage safety;
+**Quality** = OEM supply quality systems.
 
-| Standard | Covers | Priority | Status |
-|----------|--------|----------|--------|
-| IPC/WHMA-A-620 | Acceptability of cable and wire harness assemblies | Core | To get certified |
-| SAE J1128 | Low-voltage primary cable | Core | To review |
-| USCAR-2 | Automotive connector performance | Core | To review |
-| USCAR-21 | Crimp terminations performance | Core | To review |
-| ISO 6722 / ISO 19642 | Road vehicle cables (international) | Later | To review |
+### 4.1 IPC (Association Connecting Electronics Industries)
 
-### 4.2 PCBs and electronics
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| IPC/WHMA-A-620 | Acceptability of cable and wire harness assemblies (joint with WHMA) | Harness | Core | To get certified |
+| IPC-2221 / IPC-2222 | Generic / rigid PCB design rules | PCB | Core | To review |
+| IPC-7351 | Land pattern (footprint) design | PCB | Core | To review |
+| IPC-A-600 | Acceptability of bare printed boards | PCB | Core | To review |
+| IPC-A-610 | Acceptability of electronic assemblies | PCB | Core | To review |
+| IPC J-STD-001 | Soldering requirements | PCB | Core | To review |
 
-| Standard | Covers | Priority | Status |
-|----------|--------|----------|--------|
-| IPC-2221 / IPC-2222 | Generic / rigid PCB design rules | Core | To review |
-| IPC-A-600 | Acceptability of bare printed boards | Core | To review |
-| IPC-A-610 | Acceptability of electronic assemblies | Core | To review |
-| IPC J-STD-001 | Soldering requirements | Core | To review |
-| IPC-7351 | Land pattern (footprint) design | Core | To review |
-| AEC-Q100 / Q200 | Automotive IC / passive qualification | Later | To review |
-| ISO 16750 (series) | Environmental conditions for vehicle electronics | Later | To review |
+### 4.2 SAE International
 
-### 4.3 Communications
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| SAE J1128 | Low-voltage primary cable | Harness | Core | Owned: AUG2025 rev, [PDF](Low%20Voltage%20Primary%20Cable.pdf) |
+| SAE J1654 | High-voltage primary cable | EV | Growth | To review |
+| SAE J1673 | High-voltage automotive wiring assembly design | EV | Growth | To review |
+| SAE J1772 | Conductive charging coupler | EV | Growth | To review |
+| SAE J1939 | Heavy-vehicle CAN protocol | Comms | Later | To review |
 
-| Standard | Covers | Priority | Status |
-|----------|--------|----------|--------|
-| ISO 11898 | CAN bus | Core | To review |
-| SAE J1939 | Heavy-vehicle CAN protocol | Later | To review |
+### 4.3 USCAR (US Council for Automotive Research; distributed through SAE)
 
-### 4.4 EMC
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| USCAR-2 | Automotive connector performance | Harness | Core | To review |
+| USCAR-21 | Crimp terminations performance | Harness | Core | To review |
 
-| Standard | Covers | Priority | Status |
-|----------|--------|----------|--------|
-| ISO 7637 (series) | Supply line transients | Later | To review |
-| CISPR 25 | Component emissions | Later | To review |
-| ISO 11452 (series) | Component immunity | Later | To review |
+### 4.4 ISO (International Organization for Standardization)
 
-### 4.5 EV / high-voltage (growth path)
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| ISO 11898 | CAN bus | Comms | Core | To review |
+| ISO 6722 / ISO 19642 | Road vehicle cables (international) | Harness | Later | To review |
+| ISO 16750 (series) | Environmental conditions for vehicle electronics | PCB | Later | To review |
+| ISO 7637 (series) | Supply line transients | EMC | Later | To review |
+| ISO 11452 (series) | Component immunity | EMC | Later | To review |
+| ISO 6469 (series) | Electrically propelled vehicles: safety, isolation, shock protection | EV | Growth | To review |
+| ISO 26262 | Functional safety | EV | Later (awareness) | To review |
 
-| Standard | Covers | Priority | Status |
-|----------|--------|----------|--------|
-| SAE J1654 | High-voltage primary cable | Growth | To review |
-| SAE J1673 | High-voltage automotive wiring assembly design | Growth | To review |
-| ISO 6469 (series) | Electrically propelled vehicles: safety, isolation, shock protection | Growth | To review |
-| FMVSS 305 | Electrolyte spillage and electric shock protection (US) | Growth | To review |
-| NFPA 70E | Electrical safety in the workplace | Growth | To review |
-| SAE J1772 | Conductive charging coupler | Growth | To review |
-| UNECE R100 | Electric powertrain safety (EU / UNECE type approval) | Later | To review |
-| ISO 26262 | Functional safety | Later (awareness) | To review |
+### 4.5 IEC / CISPR (International Electrotechnical Commission)
 
-### 4.6 OEM supply (not a near-term target)
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| CISPR 25 | Component emissions | EMC | Later | To review |
 
-| Standard | Covers | Notes |
-|----------|--------|-------|
-| IATF 16949 | Automotive quality management | Barrier to OEM supply; not pursued now |
-| AIAG PPAP | Production part approval | Barrier to OEM supply; not pursued now |
+### 4.6 AEC (Automotive Electronics Council)
+
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| AEC-Q100 / Q200 | Automotive IC / passive qualification | PCB | Later | To review |
+
+### 4.7 NFPA (National Fire Protection Association)
+
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| NFPA 70E | Electrical safety in the workplace | EV | Growth | To review |
+
+### 4.8 NHTSA (US Department of Transportation)
+
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| FMVSS 305 | Electrolyte spillage and electric shock protection (US) | EV | Growth | To review |
+
+### 4.9 UNECE (UN Economic Commission for Europe)
+
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| UNECE R100 | Electric powertrain safety (EU / UNECE type approval) | EV | Later | To review |
+
+### 4.10 IATF and AIAG (OEM supply; not a near-term target)
+
+| Standard | Publisher | Covers | Category | Priority |
+|----------|-----------|--------|----------|----------|
+| IATF 16949 | IATF (International Automotive Task Force) | Automotive quality management | Quality | Not pursued now |
+| PPAP | AIAG (Automotive Industry Action Group) | Production part approval | Quality | Not pursued now |
 
 ---
 
