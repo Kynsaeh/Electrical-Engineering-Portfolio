@@ -31,6 +31,8 @@ NOT_LINKED = (".claude/",)
 NAME_EXCEPTIONS = re.compile(r"^(src|blackmoon_[a-z0-9_]+|360training)$")
 WORD = r"([0-9]+[A-Za-z]*|[A-Z][a-z0-9]*|[A-Z0-9]{2,}[a-z]?|SolidWorks|MathWorks|xTool|3D)"
 FOLDER_NAME = re.compile(rf"^{WORD}(-({WORD}|and))*$")  # joining words stay lowercase
+# Library/README.md names each part folder `<part number>_<description>`.
+PART_FOLDER = re.compile(rf"^[0-9A-Z]+_{WORD}(-({WORD}|and))*$")
 
 # Folders whose direct children are projects that must carry a README.md.
 PROJECT_PARENTS = [
@@ -107,6 +109,8 @@ for f in FILES:
 for d in sorted(DIRS):
     name = d.rsplit("/", 1)[-1]
     if d.startswith(".") or NAME_EXCEPTIONS.match(name):
+        continue
+    if d.rsplit("/", 1)[0] == "Library/Parts" and PART_FOLDER.match(name):
         continue
     if not FOLDER_NAME.match(name):
         report("WARN", d + "/", "folder name breaks the root README naming rule")
