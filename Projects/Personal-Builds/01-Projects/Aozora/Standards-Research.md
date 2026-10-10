@@ -1,6 +1,6 @@
-# aoZora Standards Research
+# Aozora Standards Research
 
-Standards, training and liability research for aoZora's PCB and wiring harness work.
+Standards, training and liability research for Aozora's PCB and wiring harness work.
 
 > Status: **draft.** Confirm each standard's current revision and applicability before citing it to
 > a client. **Core** = needed now for PCBs and harnesses; **Growth** = EV / high-voltage work, the
@@ -27,7 +27,7 @@ this is a business.
 
 **Custom PCBs and wiring harnesses** (for now).
 
-- Low-volume, design-led work: aoZora designs and documents, and sells the engineering, not
+- Low-volume, design-led work: Aozora designs and documents, and sells the engineering, not
   commodity assembly.
 - PCBs and harnesses pair naturally: interface boards, breakout / adapter boards and the harnesses
   that connect them.

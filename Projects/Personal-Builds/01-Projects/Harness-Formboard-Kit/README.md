@@ -11,7 +11,7 @@ Replace with: ![Harness Formboard Kit](Media/hero.jpg) -->
 
 ## Overview
 
-A harness is built flat on a formboard: a board with the drawing pinned to it and fixtures that hold connectors and wire bundles in position while the wires are routed, taped and loomed. Commercial formboard fixtures are sold per connector family at prices that only make sense for production lines. For the low-volume harness work aoZora targets, printed fixtures on standard pegboard do the same job for the cost of filament, and a new fixture for a new connector is a CAD change, not a purchase.
+A harness is built flat on a formboard: a board with the drawing pinned to it and fixtures that hold connectors and wire bundles in position while the wires are routed, taped and loomed. Commercial formboard fixtures are sold per connector family at prices that only make sense for production lines. For the low-volume harness work Aozora targets, printed fixtures on standard pegboard do the same job for the cost of filament, and a new fixture for a new connector is a CAD change, not a purchase.
 
 The project doubles as a structured SolidWorks course. Each module is a real part the bench needs, chosen so that together they cover the features a CSWP candidate is expected to know: configurations and design tables, imported vendor models, in-context assembly design, drawings with BOMs, and the fit tolerances that make a printed part work the first time. [`Docs/SolidWorks-Skill-Map.md`](Docs/SolidWorks-Skill-Map.md) lists which features each module teaches.
 

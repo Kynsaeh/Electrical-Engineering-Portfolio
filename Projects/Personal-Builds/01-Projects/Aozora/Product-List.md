@@ -1,6 +1,6 @@
-# aoZora Product List
+# Aozora Product List
 
-Products and product ideas for aoZora, an electrical engineering firm.
+Products and product ideas for Aozora, an electrical engineering firm.
 
 | Status | Meaning |
 |--------|---------|

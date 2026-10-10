@@ -1,6 +1,6 @@
-# aoZora Design Principles
+# Aozora Design Principles
 
-The ten principles of good design by Dieter Rams. Every aoZora product, harness and
+The ten principles of good design by Dieter Rams. Every Aozora product, harness and
 board is held to them.
 
 ---

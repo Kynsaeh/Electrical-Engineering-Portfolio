@@ -61,7 +61,7 @@ A pegboard-mounted pocket that holds a Deutsch DT housing with the wire-entry fa
 **Design**
 - Start from the TE Connectivity STEP model of each housing, stored in `Library/Parts/`.
 - The pocket is the housing's outline plus the coupon's clearance, with a thumb notch to lift it out.
-- One cradle per housing size in the DT family that aoZora stocks. Start with the sizes used on the Porsche 997 harness.
+- One cradle per housing size in the DT family that Aozora stocks. Start with the sizes used on the Porsche 997 harness.
 
 **SolidWorks practice**
 - Importing and repairing a vendor STEP.

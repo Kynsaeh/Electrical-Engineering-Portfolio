@@ -1,6 +1,6 @@
-# aoZora Company Outline
+# Aozora Company Outline
 
-Conclusions reached so far on what aoZora is, what it does, and how it grows.
+Conclusions reached so far on what Aozora is, what it does, and how it grows.
 
 ---
 
@@ -8,9 +8,9 @@ Conclusions reached so far on what aoZora is, what it does, and how it grows.
 
 | | |
 |---|---|
-| **Name** | aoZora (青空, "blue sky": clean air, open sky, clean energy) |
+| **Name** | Aozora (青空, "blue sky": clean air, open sky, clean energy) |
 | **What we are** | An electrical engineering firm |
-| **One-line intro** | "aoZora is an electrical engineering firm. We design wiring harnesses, custom PCBs and EV systems." |
+| **One-line intro** | "Aozora is an electrical engineering firm. We design wiring harnesses, custom PCBs and EV systems." |
 
 **Why "Electrical Engineering Firm"**
 - Defines the company by its discipline, not a single deliverable, so harnesses, PCBs,
