@@ -1,8 +1,8 @@
-# ThunderStruck GFM v2 insulation monitor — working notes
+# Thunderstruck GFM v2 insulation monitor — working notes
 
 ## Sources
 
-- `ThunderStruck-GFMv2-Pinout.xlsx`, from the ThunderStruck GFM V2 Manual
+- `ThunderStruck-GFMv2-Pinout.xlsx`, from the Thunderstruck GFM V2 Manual
   v1.0 (1 February 2024). Not measured.
 
 ## What it is
