@@ -82,7 +82,7 @@ Category key: **Harness** = wire, connectors, workmanship; **PCB** = board desig
 
 | Standard | Covers | Category | Priority | Status |
 |----------|--------|----------|----------|--------|
-| SAE J1128 | Low-voltage primary cable | Harness | Core | Owned: AUG2025 rev, [PDF](Low%20Voltage%20Primary%20Cable.pdf) |
+| SAE J1128 | Low-voltage primary cable | Harness | Core | Owned: AUG2025 rev (licensed copy, kept out of the public repo) |
 | SAE J1654 | High-voltage primary cable | EV | Growth | To review |
 | SAE J1673 | High-voltage automotive wiring assembly design | EV | Growth | To review |
 | SAE J1772 | Conductive charging coupler | EV | Growth | To review |

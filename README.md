@@ -20,19 +20,20 @@ board-level bring-up.
 ├── Library/                                  # shared parts, datasheets, and design guides
 └── Projects/
     ├── Professional-Projects/
-    │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 6 numbered subsystems
+    │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 7 numbered subsystems
     │   └── Blackmoon/                        # EV supercar conversion: ESP32 PRND shifter node
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and practice
     │   ├── 01-Projects/                      # personal builds
     │   └── 02-Archive/                       # retired work
     └── Academic-Work/
-        └── CSWP-Practice/                    # SolidWorks CSWP practice parts
+        ├── CSWP-Practice/                    # SolidWorks CSWP practice parts
+        └── Siemens-Capital-Essentials-Practice/  # Siemens Capital Essentials harness-schematic practice
 ```
 
 - **`Projects/`** is grouped by context (professional, personal, academic), then by project.
 - **`Library/`** holds a folder per purchased part (3D model + datasheet) and the design guides every build follows.
-- **Numbered prefixes** set the reading order: subsystems `01`–`06`, personal folders `00-Sandbox` → `02-Archive`.
+- **Numbered prefixes** set the reading order: subsystems `01`–`07`, personal folders `00-Sandbox` → `02-Archive`.
 
 ### Inside each project
 
