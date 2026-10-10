@@ -1,0 +1,11 @@
+# Aozora
+
+Planning documents for Aozora, an electrical engineering firm designing wiring
+harnesses, custom PCBs and EV systems.
+
+| Document | Covers |
+|----------|--------|
+| [Company Outline](Company-Outline.md) | Identity, positioning and growth |
+| [Design Principles](Design-Principles.md) | Dieter Rams' ten principles, applied to every product |
+| [Product List](Product-List.md) | Product ideas and their status |
+| [Standards Research](Standards-Research.md) | Standards, training and liability for PCB and harness work (draft) |
