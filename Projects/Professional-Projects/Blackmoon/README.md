@@ -3,9 +3,10 @@
 Electric Supercar's Wingho Concordia II EV conversion, built around an AEM
 VCU275. This folder holds the parts of that program I am responsible for.
 
-**Status:** One subsystem so far, the PRND shifter node. The stage 1 panel
-(v0.7) runs on the bench board and is verified by eye; the stage 0 sniffer is
-flashed and listening on an idle bus. Neither stage is signed off yet. A bench
+**Status:** One subsystem so far, the PRND shifter node. The stage 1 panel was
+verified by eye on the bench through v0.5; v0.7 is flashed and banner-confirmed,
+with its new LED rule still to check by eye. The stage 0 sniffer is flashed and
+listening on an idle bus. Neither stage is signed off yet. A bench
 relay exerciser (v0.7) clicks the relays with the terminals empty. Stage 3
 (relays live) is gated on bench test 2.
 
