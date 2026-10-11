@@ -9,3 +9,4 @@ harnesses, custom PCBs and EV systems.
 | [Design Principles](Design-Principles.md) | Dieter Rams' ten principles, applied to every product |
 | [Product List](Product-List.md) | Product ideas and their status |
 | [Standards Research](Standards-Research.md) | Standards, training and liability for PCB and harness work (draft) |
+| [Embedded UI Research](Embedded-UI-Research.md) | Qt / QML and in-vehicle display software for dashes and custom boards (draft) |
