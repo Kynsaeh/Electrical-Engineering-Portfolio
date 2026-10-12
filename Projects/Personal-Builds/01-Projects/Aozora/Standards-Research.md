@@ -59,6 +59,57 @@ swap, EV conversion, upfitting, prototypes)? That sets which connector families 
 **Free and high value:** connector makers' application specs (TE, Amphenol, Deutsch, Molex, Aptiv)
 beat most courses.
 
+### Where EE coursework applies
+
+School teaches the physics; the automotive specifics come from standards, supplier data and the
+job.
+
+| EE coursework | Harness and EV application |
+|---------------|----------------------------|
+| Circuits (Ohm's law, power) | Voltage drop and wire sizing |
+| Electromagnetics | EMC, shielding, loop area, CISPR 36 |
+| Power electronics | Inverter noise, precharge, contactors |
+| Heat transfer and materials | Wire ampacity, temperature derating, insulation ratings |
+| Signals and communications | CAN bus, termination, noise immunity |
+
+### Circuits study plan (MathAndScience.com, Jason Gibson)
+
+Stop after DC Vols 1-5 and AC Vols 1-3, then start Signals and Systems. Watch the rest alongside
+the next subjects, not before them.
+
+**Must watch before moving on**
+
+| Volume | Why |
+|--------|-----|
+| DC 1-3 (Ohm's law, node / mesh, Thevenin) | The foundation of everything |
+| DC 4-5 (capacitors, inductors, RC / RL response) | Signals and Systems starts here; EV precharge is an RC step response |
+| AC 1-2 (phasors, AC node / mesh / Thevenin) | Signals and Systems builds on phasors and frequency |
+| AC 3 (real and reactive power) | Power electronics, chargers, power factor |
+
+**Watch for power electronics**
+
+| Volume | Why |
+|--------|-----|
+| AC 7 (mutual inductance, magnetic circuits) | Inductors and coupling; also helps with EMC |
+| AC 8 (transformers) | DC-DC converters and on-board chargers |
+| AC 4 (three-phase, part 1) | EV motors and inverters are three-phase |
+
+**Optional, when needed**
+
+| Volume | When |
+|--------|------|
+| DC 6-7 (op-amps) | Sensor interface boards (PCB work) |
+| AC 5-6 (three-phase, parts 2-3) | Leans toward grid power; skim for EV work |
+
+If a volume on RLC (second-order) circuits exists, it is must-watch: it bridges to Laplace
+transforms, filters and resonance.
+
+**Ready for Signals and Systems when, by hand, you can:**
+
+1. Find a capacitor's voltage over time as it charges through a resistor (RC step response).
+2. Solve an AC circuit with phasors and find its Thevenin equivalent.
+3. Calculate real, reactive and apparent power for a load.
+
 ---
 
 ## 4. Standards (by publisher)
@@ -87,6 +138,7 @@ Category key: **Harness** = wire, connectors, workmanship; **PCB** = board desig
 | SAE J1673 | High-voltage automotive wiring assembly design | EV | Growth | To review |
 | SAE J1772 | Conductive charging coupler | EV | Growth | To review |
 | SAE J1939 | Heavy-vehicle CAN protocol | Comms | Later | To review |
+| SAE J551-5 | Vehicle-level magnetic and electric field emissions from EVs (US) | EMC | Not pursued | Superseded: SAE's page calls it redundant and outdated next to CISPR 36. Don't buy |
 
 ### 4.3 USCAR (US Council for Automotive Research; distributed through SAE)
 
@@ -112,6 +164,13 @@ Category key: **Harness** = wire, connectors, workmanship; **PCB** = board desig
 | Standard | Covers | Category | Priority | Status |
 |----------|--------|----------|----------|--------|
 | CISPR 25 | Component emissions | EMC | Later | To review |
+| CISPR 36:2020 | Whole-vehicle EV emissions, 150 kHz to 30 MHz, protecting off-board receivers (limits at 3 m, sized to protect receivers at 10 m); replaces SAE J551-5 | EMC | Later | To review |
+
+### 4.5a SAC (Standardization Administration of China)
+
+| Standard | Covers | Category | Priority | Status |
+|----------|--------|----------|----------|--------|
+| GB/T 18387-2017 | Vehicle-level magnetic and electric field emissions from EVs (China); stricter than CISPR 36 on magnetic field tests | EMC | Later (only if selling into China) | To review |
 
 ### 4.6 AEC (Automotive Electronics Council)
 

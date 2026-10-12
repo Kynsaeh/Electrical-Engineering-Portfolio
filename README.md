@@ -28,6 +28,7 @@ board-level bring-up.
     │   └── 02-Archive/                       # retired work
     └── Academic-Work/
         ├── CSWP-Practice/                    # SolidWorks CSWP practice parts
+        ├── IEEE-PCB-Workshop/                # IEEE workshop: NFC luggage tag PCB in Altium
         └── Siemens-Capital-Essentials-Practice/  # Siemens Capital Essentials harness-schematic practice
 ```
 
