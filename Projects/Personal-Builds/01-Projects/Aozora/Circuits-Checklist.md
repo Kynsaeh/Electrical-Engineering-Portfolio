@@ -44,7 +44,7 @@ player shows a different list, it wins.
 
 ### Engineering Circuit Analysis: Vol 2 (Node Voltage, Mesh Current) - 18 lessons
 
-- [ ] 1. Introduction to the Node Voltage Method
+- [x] 1. Introduction to the Node Voltage Method
 - [ ] 2. Node Voltage Problems - Part 1
 - [ ] 3. Node Voltage Problems - Part 2
 - [ ] 4. Node Voltage Problems - Part 3
