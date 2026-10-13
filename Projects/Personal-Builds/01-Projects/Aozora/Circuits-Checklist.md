@@ -37,10 +37,10 @@ player shows a different list, it wins.
 - [x] 14. Solving Circuits with Dependent Current Sources - Part 1
 - [x] 15. Solving Circuits with Dependent Current Sources - Part 2
 - [x] 16. Resistors in Series and Parallel - Part 1
-- [ ] 17. Resistors in Series and Parallel - Part 2
-- [ ] 18. Voltage Divider Circuits - Part 1
-- [ ] 19. Voltage Divider Circuits - Part 2
-- [ ] 20. Current Divider Circuits
+- [x] 17. Resistors in Series and Parallel - Part 2
+- [x] 18. Voltage Divider Circuits - Part 1
+- [x] 19. Voltage Divider Circuits - Part 2
+- [x] 20. Current Divider Circuits
 
 ### Engineering Circuit Analysis: Vol 2 (Node Voltage, Mesh Current) - 18 lessons
 
