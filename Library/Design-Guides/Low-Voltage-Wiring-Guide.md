@@ -132,6 +132,8 @@ Inlet pigtail colors vary by maker. Map each pigtail wire to the colors below at
 | Cabin | Black fleece or cloth tape | Stops rattles |
 | Near motor, inverter or brakes | Heat sleeve over the loom | |
 
+Reading conduit colors on a donor car, which do not always match these rules: [Conduit Color Reference](../../Projects/Personal-Builds/01-Projects/Aozora/Conduit-Color-Reference.md).
+
 ## Tracers, wire spec and gauge
 
 - **Naming:** base color first, then tracer, e.g. VIO/RED. Abbreviations: BLK, BRN, RED, PNK, YEL, GRN, LT GRN, DK GRN, LT BLU, DK BLU, VIO, GRY, TAN, WHT.

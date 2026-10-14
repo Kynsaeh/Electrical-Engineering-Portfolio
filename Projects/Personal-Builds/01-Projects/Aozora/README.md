@@ -17,6 +17,7 @@ designing wiring harnesses, custom PCBs and EV systems.
 |----------|--------|
 | [Wire Gauge Reference](Wire-Gauge-Reference.md) | Aozora 12 V wire size table in AWG and mm², with the supplier charts it was checked against |
 | [Fuse Reference](Fuse-Reference.md) | Blade fuse colors by family, fuse-to-minimum-wire pairing, and how to pick a fuse |
+| [Conduit Color Reference](Conduit-Color-Reference.md) | What OEM conduit colors mean on a donor car, and the covering Aozora uses |
 | [Standards Research](Standards-Research.md) | Standards, training and liability for PCB and harness work (draft) |
 | [Embedded UI Research](Embedded-UI-Research.md) | Qt / QML and in-vehicle display software for dashes and custom boards (draft) |
 
