@@ -5,7 +5,8 @@ design; confirm the final size against the voltage-drop rule in the
 [Low-Voltage Wiring Guide](../../../../Library/Design-Guides/Low-Voltage-Wiring-Guide.md)
 (3% on power circuits) and the wire's own ampacity rating from SAE J1128.
 
-Original chart: [Wire-Gauge-12V-Table.jpg](Wire-Gauge-12V-Table.jpg). Source of the chart is
+Original charts: [Wire-Gauge-12V-Table.jpg](Wire-Gauge-12V-Table.jpg) and
+[Wire-Gauge-Metric-AWG-Table.jpg](Wire-Gauge-Metric-AWG-Table.jpg). Source of the charts is
 not recorded; add it here when known, and note whether "length" means one-way or round trip.
 
 ## 12 V recommended wire gauge (AWG) by length in feet
@@ -29,6 +30,30 @@ not recorded; add it here when known, and note whether "length" means one-way or
 | 200 | 10 | 8 | 8 | 6 | 4 | 4 | 2 |
 
 When mechanical strength is a factor, use the next larger wire gauge.
+
+## Metric cable size to AWG
+
+Automotive cable from European and Japanese suppliers is sold by nominal conductor area in
+mm² (ISO 6722 / ISO 19642 sizes). This is the usual cross-reference to the nearest AWG.
+
+| Metric size (mm²) | AWG |
+|------------------:|----:|
+| 0.5 | 20 |
+| 0.8 | 18 |
+| 1.0 | 16 |
+| 2.0 | 14 |
+| 3.0 | 12 |
+| 5.0 | 10 |
+| 8.0 | 8 |
+| 13.0 | 6 |
+| 19.0 | 4 |
+| 32.0 | 2 |
+| 52.0 | 0 |
+
+These are nearest equivalents, not exact conversions. Most metric sizes are a little smaller
+than the AWG they map to (16 AWG is 1.31 mm², 4 AWG is 21.2 mm²), so when a metric cable
+replaces an AWG one on a circuit near its current limit, check the ampacity from the cable's
+own datasheet rather than assuming the AWG figure. The 20 AWG house minimum is 0.5 mm².
 
 ## How to use it
 
