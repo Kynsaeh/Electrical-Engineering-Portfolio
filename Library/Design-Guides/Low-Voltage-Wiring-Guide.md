@@ -138,7 +138,7 @@ Inlet pigtail colors vary by maker. Map each pigtail wire to the colors below at
 - **Tracers:** use contrasting tracers (no YEL/WHT). Never reuse a color combination for a different circuit.
 - **Wire type:** SAE J1128 TXL by default; GXL where abrasion is a concern. No PVC hookup wire (GPT).
 - **Gauge:** voltage drop ≤ 3% on power circuits and < 0.1 V on sensor grounds. No wire smaller than 20 AWG (0.5 mm²), except 22 AWG where a sealed connector requires it. First-pass sizing by current and run length: [Wire Gauge Reference](../../Projects/Personal-Builds/01-Projects/Aozora/Wire-Gauge-Reference.md).
-- **Fusing:** fuse rating at or below the wire's ampacity.
+- **Fusing:** fuse rating at or below the wire's ampacity. Colors, families and the fuse-to-wire pairing: [Fuse Reference](../../Projects/Personal-Builds/01-Projects/Aozora/Fuse-Reference.md).
 
 ## Labeling and documentation
 
