@@ -67,8 +67,8 @@ plus return when both are wires, feed only when the return is the chassis.
 ## 2. Supplier charts (reference only)
 
 Source of these charts is not recorded; add it here when known. Originals:
-[Wire-Gauge-12V-Table.jpg](Wire-Gauge-12V-Table.jpg) and
-[Wire-Gauge-Metric-AWG-Table.jpg](Wire-Gauge-Metric-AWG-Table.jpg).
+[Wire-Gauge-12V-Table.jpg](Source-Charts/Wire-Gauge-12V-Table.jpg) and
+[Wire-Gauge-Metric-AWG-Table.jpg](Source-Charts/Wire-Gauge-Metric-AWG-Table.jpg).
 
 ### 12 V recommended wire gauge (AWG) by length in feet
 

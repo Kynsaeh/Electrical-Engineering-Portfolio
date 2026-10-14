@@ -1,14 +1,30 @@
 # Aozora
 
-Planning documents for Aozora, an electrical engineering firm designing wiring
-harnesses, custom PCBs and EV systems.
+Planning documents and engineering references for Aozora, an electrical engineering firm
+designing wiring harnesses, custom PCBs and EV systems.
+
+## Company
 
 | Document | Covers |
 |----------|--------|
 | [Company Outline](Company-Outline.md) | Identity, positioning and growth |
 | [Design Principles](Design-Principles.md) | Dieter Rams' ten principles, applied to every product |
 | [Product List](Product-List.md) | Product ideas and their status |
-| [Standards Research](Standards-Research.md) | Standards, training and liability for PCB and harness work (draft) |
-| [Circuits Checklist](Circuits-Checklist.md) | Lesson-by-lesson progress through the DC and AC circuits courses |
-| [Embedded UI Research](Embedded-UI-Research.md) | Qt / QML and in-vehicle display software for dashes and custom boards (draft) |
+
+## Engineering references
+
+| Document | Covers |
+|----------|--------|
 | [Wire Gauge Reference](Wire-Gauge-Reference.md) | Aozora 12 V wire size table in AWG and mm², with the supplier charts it was checked against |
+| [Fuse Reference](Fuse-Reference.md) | Blade fuse colors by family, fuse-to-minimum-wire pairing, and how to pick a fuse |
+| [Standards Research](Standards-Research.md) | Standards, training and liability for PCB and harness work (draft) |
+| [Embedded UI Research](Embedded-UI-Research.md) | Qt / QML and in-vehicle display software for dashes and custom boards (draft) |
+
+## Study
+
+| Document | Covers |
+|----------|--------|
+| [Circuits Checklist](Circuits-Checklist.md) | Lesson-by-lesson progress through the DC and AC circuits courses |
+
+[`Source-Charts/`](Source-Charts) holds the original chart images the references were
+transcribed from.
