@@ -11,4 +11,4 @@ harnesses, custom PCBs and EV systems.
 | [Standards Research](Standards-Research.md) | Standards, training and liability for PCB and harness work (draft) |
 | [Circuits Checklist](Circuits-Checklist.md) | Lesson-by-lesson progress through the DC and AC circuits courses |
 | [Embedded UI Research](Embedded-UI-Research.md) | Qt / QML and in-vehicle display software for dashes and custom boards (draft) |
-| [Wire Gauge Reference](Wire-Gauge-Reference.md) | 12 V wire gauge by current and run length, with how to apply it |
+| [Wire Gauge Reference](Wire-Gauge-Reference.md) | Aozora 12 V wire size table in AWG and mm², with the supplier charts it was checked against |
