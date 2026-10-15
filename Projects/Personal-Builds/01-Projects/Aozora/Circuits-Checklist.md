@@ -45,12 +45,12 @@ player shows a different list, it wins.
 ### Engineering Circuit Analysis: Vol 2 (Node Voltage, Mesh Current) - 18 lessons
 
 - [x] 1. Introduction to the Node Voltage Method
-- [ ] 2. Node Voltage Problems - Part 1
-- [ ] 3. Node Voltage Problems - Part 2
-- [ ] 4. Node Voltage Problems - Part 3
-- [ ] 5. Node Voltage Problems - Part 4
-- [ ] 6. Node Voltage Problems - Part 5
-- [ ] 7. Node Voltage Problems with Dependent Sources - Part 1
+- [x] 2. Node Voltage Problems - Part 1
+- [x] 3. Node Voltage Problems - Part 2
+- [x] 4. Node Voltage Problems - Part 3
+- [x] 5. Node Voltage Problems - Part 4
+- [x] 6. Node Voltage Problems - Part 5
+- [x] 7. Node Voltage Problems with Dependent Sources - Part 1
 - [ ] 8. Node Voltage Problems with Dependent Sources - Part 2
 - [ ] 9. Node Voltage Problems with Dependent Sources - Part 3
 - [ ] 10. Introduction to the Mesh Current Solution Method
