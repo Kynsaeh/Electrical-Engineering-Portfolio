@@ -64,6 +64,11 @@ Each board, harness, or part gets its own subfolder, such as `Mechanical/Hose-Cl
 - Tool-dictated names are exempt: `src` (PlatformIO), Arduino sketch folders like `blackmoon_sniffer_v0_2`
 - Applies to folders only; files keep their tool or part-number names
 
+### Units
+
+- Metric (SI) everywhere, no matter what: drawings, docs, scripts, BOMs and calculations.
+- Imperial values are always converted to metric when recorded, whether they come from a measurement, a vendor or an old reference.
+
 ---
 
 ## Certifications
