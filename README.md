@@ -20,6 +20,7 @@ board-level bring-up.
 ├── Library/                                  # shared parts, datasheets, and design guides
 └── Projects/
     ├── Professional-Projects/
+    │   ├── 1937-Buick-Special-EV-Conversion/ # EV conversion, original dash driven by an ESP32
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 7 numbered subsystems
     │   └── Blackmoon/                        # EV supercar conversion: ESP32 PRND shifter node
     ├── Personal-Builds/
