@@ -8,16 +8,17 @@ horizontal: a = 0 is 9 o'clock, 90 is 12 o'clock, 180 is 3 o'clock.
 Everything is scaled to mm from PLATE_W_MM, the plate's cut width. PLATE_H_MM
 only resizes the plate outline: the artwork inside keeps the traced proportions.
 
-Usage:  python gen_faceplate.py mm faceplate_v4.svg
+Usage:  python gen_faceplate.py mm faceplate_v8.svg
         python gen_faceplate.py overlay out.svgfrag   (body only, in photo pixels,
                                                        for laying over the reference photo)
 Written for Illustrator: no paint-order, xlink:href on text paths, one named
 top-level group per layer.
 """
 import math
+import re
 import sys
 
-VERSION = "v4"              # every draft is kept: faceplate_v1.svg, faceplate_v2.svg, ...
+VERSION = "v8"     # every draft is kept: faceplate_v1.svg, faceplate_v2.svg, ...
 PLATE_W_MM = 250.0            # plate cut size, set by the user 2026-10-29
 PLATE_H_MM = 137.5            # (face measured on the car: 250.8 x 136.5)
 MODE = sys.argv[1] if len(sys.argv) > 1 else "mm"   # "mm" or "overlay"
@@ -46,14 +47,17 @@ WIN = {
     "power":   (157.0, 180.0),
 }
 SCALE_DOTS = {   # (angle, radius, big?)
-    "motor":  [(3.65, 413, 1), (6.45, 413, 0), (8.85, 413, 0), (11.7, 413, 1),
+    # Motor °C 0 / 60 / 120 (v5) on the original water-gauge dots: the two halves differ in
+    # length, so the needle is mapped per half
+    "motor":  [(3.65, 413, 1),(6.45, 413, 0), (8.85, 413, 0), (11.7, 413, 1),
                (13.5, 413, 0), (15.3, 413, 0), (18.05, 413, 1)],
     "charge": [(40.0, 407, 1), (43.15, 407, 0), (46.3, 407, 1), (49.45, 407, 0), (52.6, 407, 1)],
     "battc":  [(140.0, 407, 1), (136.85, 407, 0), (133.7, 407, 1), (130.55, 407, 0), (127.4, 407, 1)],
-    # 0 kW on the old centre dot, 25 kW steps up to 75 kW (the 1937 engine's 100 hp) on the
-    # old "+" mark at 159.3; the regen end sits on the old "-" mark at 173.3 (v4)
-    "power":  [(159.3, 401, 1), (161.53, 401, 0), (163.77, 401, 0), (166.0, 401, 1),
-               (169.65, 401, 0), (173.3, 401, 1)],
+    # 0 kW in the middle of the window, 25 kW steps up to 75 kW (the 1937 engine's 100 hp)
+    # and the same steps mirrored for regen, which starts at 0; 7 deg a side, about the
+    # old ammeter's +/- spread (v5)
+    "power":  [(161.5, 401, 1), (163.83, 401, 0), (166.17, 401, 0), (168.5, 401, 1),
+               (170.83, 401, 0), (173.17, 401, 0), (175.5, 401, 1)],
 }
 
 ODO_TOTAL = (-65.5, -70.2, 131.0, 28.3, 5)     # x, y, w, h, cells
@@ -70,15 +74,22 @@ PREVIEW_GEAR = "D"                             # lit in the preview; the other g
 R_MSG = 379.5                                  # text baseline, as SAFETY FIRST on the original
 MSG_WIN = (75.5, 104.5, 372.0, 404.0)          # a1, a2, r inner, r outer
 MSG_STEP = 32.0                                # keeps the neighbouring words hidden
-MESSAGES = [("SAFETY FIRST", "red"), ("READY", "green"), ("CHARGING", "green"),
+MESSAGES = [("SAFETY FIRST", "red"), ("READY", "green"), ("CHARGING", "yellow"),
             ("POWER LIMITED", "amber"), ("SERVICE", "red")]
 PREVIEW_MSG = 0                                # index shown through the window in the draft
+
+# modes sheet (added v7): the dash in each message-ring state, drawn below the notes.
+# (title, MESSAGES index, lit gear or None). Gears are spread so every letter shows lit
+# somewhere (v8). Needles stay put.
+DASH_STATES = [("Off", 0, "P"), ("Ready", 1, "P"), ("Charging", 2, "N"),
+               ("Power limited", 3, "D"), ("Service", 4, "R")]
+STATES_K = 0.48                                # scale of each copy, two to a row
 # ---- palette (factory-new, sampled from the photo and cleaned up) ----------
 FACE, DIAL, WINDOW = "#B8B39E", "#8E8D74", "#8C8763"
 LINE, CREAM, RED, DARK = "#ECE9DC", "#EFEBDD", "#A8332B", "#3B362D"
 LETTER = "#4A463C"
 GLOW = {"white": ("#FFC768", "#FFF6E0")}      # (halo, core)
-MSG_INK = {"red": RED, "green": "#3D7A45", "amber": "#B87418"}
+MSG_INK = {"red": RED, "green": "#3D7A45", "yellow": "#EBC026", "amber": "#D9641A"}
 
 # Bodoni MT Black, narrowed, is the closest installed match to the 1937 lettering.
 # Convert all text to outlines before sending the file out.
@@ -231,18 +242,18 @@ def layer_face():
     o.append(deco_text(-261.5, -388, "F", W, font=DECO_FONT, sx=WORD_SX))
     o.append(deco_text(-328.5, -334, "1/2", 26, sx=0.8))
     o.append(deco_text(-375, -267, "E", W, font=DECO_FONT, sx=WORD_SX))
-    o.append(deco_text(-458, -198.5, "Motor", W, font=DECO_FONT, sx=WORD_SX))
-    o.append(deco_text(-444, -162.5, "212", W))
-    o.append(deco_text(-456.5, -89, "180", W))
-    o.append(deco_text(-460.7, -11, "100", W))
+    o.append(deco_text(-458, -198.5, "Motor °C", W, font=DECO_FONT, sx=WORD_SX))
+    o.append(deco_text(-444, -162.5, "120", W))
+    o.append(deco_text(-456.5, -89, "60", W))
+    o.append(deco_text(-460.7, -11, "0", W))
     o.append(deco_text(257, -388, "60", W))
     o.append(deco_text(291, -396, "Battery °C", W, font=DECO_FONT, sx=WORD_SX, anchor="start"))
     o.append(deco_text(328.5, -334, "20", W))
     o.append(deco_text(378, -267, "−20", W))
-    o.append(deco_text(458, -198.5, "Power", W, font=DECO_FONT, sx=WORD_SX))
-    o.append(deco_text(452, -162.5, "75 kW", W, font=DECO_FONT, sx=WORD_SX))
-    o.append(deco_text(456.5, -89, "0", W))
-    o.append(deco_text(478, -11, "Regen", W, font=DECO_FONT, sx=WORD_SX))
+    o.append(deco_text(458, -198.5, "Regen kW", W, font=DECO_FONT, sx=WORD_SX))
+    o.append(deco_text(444, -162.5, "75", W))
+    o.append(deco_text(456.5, -80, "0", W))
+    o.append(deco_text(460.7, -11, "75", W))
     # backlit gear letters, unlit: they read like the printed BRIGHT LIGHTS
     o.append('<g id="Lit_legends">')
     o += [lit_text(x, y, s, fs, font, sx, ls, [f'fill="{LETTER}"'])
@@ -262,19 +273,19 @@ def layer_cut():
     return "\n".join(o)
 
 
-def layer_preview():
+def layer_preview(gear=PREVIEW_GEAR):
     """Not printed: needles, cap, odometer drums and lit gear so the draft reads like the dash."""
     o = []
-    # glow over each gear letter; only PREVIEW_GEAR shows, the rest are display="none"
+    # glow over each gear letter; only gear shows, the rest are display="none"
     for x, y, s, fs, font, sx, ls, c in lit_legends():
         halo, core = GLOW[c]
-        hide = "" if s == PREVIEW_GEAR else ' display="none"'
+        hide = "" if s == gear else ' display="none"'
         o.append(f'<g id="lit_{s.replace(" ", "_")}"{hide}>' + lit_text(x, y, s, fs, font, sx, ls, [
             f'fill="none" stroke="{halo}" stroke-width="{f(0.6 * fs)}" stroke-linejoin="round" opacity="0.15"',
             f'fill="{halo}" stroke="{halo}" stroke-width="{f(0.3 * fs)}" stroke-linejoin="round" opacity="0.55"',
             f'fill="{core}"']) + '</g>')
     # small needles at mid-scale, drawn radial (real pivots are still open)
-    for name, a in (("motor", 11.7), ("charge", 46.3), ("battc", 133.7), ("power", 166.0)):
+    for name, a in (("motor", 11.7), ("charge", 46.3), ("battc", 133.7), ("power", 168.5)):
         x1, y1 = P(a, R_OB_I - 2)
         x2, y2 = P(a, R_OB_O - 6)
         o.append(f'<line x1="{f(x1)}" y1="{f(y1)}" x2="{f(x2)}" y2="{f(y2)}" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/>')
@@ -294,8 +305,8 @@ def layer_preview():
     return "\n".join(o)
 
 
-def layer_message_ring():
-    """Behind everything: the ring of words, turned so PREVIEW_MSG shows through the window.
+def layer_message_ring(msg=PREVIEW_MSG):
+    """Behind everything: the ring of words, turned so MESSAGES[msg] shows through the window.
     Clipped to the plate in the drawing; the real ring runs on behind the dash below it."""
     ri, ro = MSG_WIN[2] - 8, MSG_WIN[3] + 8
     o = [f'<path d="{circle_path(0, 0, ro)} {circle_path(0, 0, ri)}" fill="{FACE}" fill-rule="evenodd"/>']
@@ -306,7 +317,7 @@ def layer_message_ring():
         o.append(f'<text font-family="{SANS_FONT}" font-size="22" letter-spacing="1.5" fill="{MSG_INK[ink]}">'
                  f'<textPath xlink:href="#msgArc{i}" startOffset="50%" text-anchor="middle">{s}</textPath></text>')
     return (f'<clipPath id="plateClip"><path d="{plate_outline()}"/></clipPath>\n'
-            f'<g clip-path="url(#plateClip)"><g transform="rotate({f(PREVIEW_MSG * MSG_STEP)})">\n'
+            f'<g clip-path="url(#plateClip)"><g transform="rotate({f(msg * MSG_STEP)})">\n'
             + "\n".join(o) + "\n</g></g>")
 
 
@@ -337,6 +348,40 @@ def notes(y0):
         f'font-size="{f(4.2 * mm)}" fill="#333">{t}</text>' for i, t in enumerate(lines))
 
 
+def suffix_ids(svg, sfx):
+    """Rename every id and reference in an SVG fragment so several copies can share one file."""
+    svg = re.sub(r'id="([^"]+)"', rf'id="\1_{sfx}"', svg)
+    svg = re.sub(r'url\(#([^)]+)\)', rf'url(#\1_{sfx})', svg)
+    return re.sub(r'href="#([^"]+)"', rf'href="#\1_{sfx}"', svg)
+
+
+def layer_states(y0):
+    """Not printed: a scaled copy of the dash per DASH_STATES entry, two to a row with the
+    last one centred if it is alone. Returns (svg, height used)."""
+    mm, k = 1 / S, STATES_K
+    w, h = 2 * OPEN_X * k, (OPEN_BOT - OPEN_TOP) * k
+    gap = 2 * OPEN_X - 2 * w
+    row = h + 14 * mm
+    txt = f'font-family="Arial, sans-serif" fill="#333"'
+    o = [f'<text x="{f(-OPEN_X)}" y="{f(y0)}" {txt} font-size="{f(5 * mm)}">'
+         f'Modes: message ring and gear letter in each state (preview, not printed, {k * 100:.0f} % scale)</text>']
+    for i, (title, msg, gear) in enumerate(DASH_STATES):
+        col, r = i % 2, i // 2
+        alone = col == 0 and i == len(DASH_STATES) - 1
+        x = -w / 2 if alone else -OPEN_X + col * (w + gap)
+        y = y0 + 6 * mm + r * row
+        body = "\n".join(f'<g id="{n}">\n{c}\n</g>' for n, c in (
+            ("Message_ring", layer_message_ring(msg)), ("Scale_plates", layer_back()),
+            ("Face_print", layer_face()), ("Preview_not_printed", layer_preview(gear))))
+        o.append(f'<g transform="translate({f(x + OPEN_X * k)},{f(y - OPEN_TOP * k)}) scale({k})">\n'
+                 f'{suffix_ids(body, f"s{i + 1}")}\n</g>')
+        lit = f"{gear} lit" if gear else "no gear lit"
+        o.append(f'<text x="{f(x)}" y="{f(y + h + 6 * mm)}" {txt} font-size="{f(4.2 * mm)}">'
+                 f'{i + 1}. {title}: {MESSAGES[msg][0]}, {lit}</text>')
+    rows = (len(DASH_STATES) + 1) // 2
+    return "\n".join(o), 6 * mm + rows * row
+
+
 def build():
     layers = [
         ("Message_ring", layer_message_ring()),
@@ -353,8 +398,11 @@ def build():
     x0, y0 = -OPEN_X - pad, OPEN_TOP - pad
     w = 2 * (OPEN_X + pad)
     note_y = OPEN_BOT + 12 / S
-    h = note_y + 55 / S - y0
+    states_y = note_y + 62 / S
+    states, states_h = layer_states(states_y)
+    h = states_y + states_h - y0
     body += f'\n<g id="Notes">\n{notes(note_y)}\n</g>'
+    body += f'\n<g id="Modes_not_printed">\n{states}\n</g>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" '
             f'xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'width="{w * S:.2f}mm" height="{h * S:.2f}mm" viewBox="{f(x0)} {f(y0)} {f(w)} {f(h)}">\n'
