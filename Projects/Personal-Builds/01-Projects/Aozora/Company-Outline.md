@@ -102,6 +102,7 @@ Roughly $700–1,000, covering most harness, PCB and EV work:
 - Heat gun
 - Fluke CAT III/IV multimeter
 - Hakko FX-888D soldering station
+- Rigol DP832 bench power supply
 - 1000V insulated hand tool set
 
 Later, as HV work grows: hydraulic lug crimper, insulation resistance tester, torque tools,
