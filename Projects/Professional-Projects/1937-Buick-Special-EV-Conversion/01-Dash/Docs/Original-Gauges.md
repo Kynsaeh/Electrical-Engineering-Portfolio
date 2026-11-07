@@ -5,7 +5,7 @@
 | Status | In progress, started 2026-11-05 |
 | Purpose | Find out how each original instrument works, as input to the old-vs-new decision. The PRD ([`PRD.md`](PRD.md), v0.3) still assumes all-new movements. |
 | Cluster | Out of the car (2026-11-05) |
-| Equipment | Multimeter; bench supply (lowest setting 1 V; maximum current and current limit not yet known); DeWalt 20 V drill |
+| Equipment | Multimeter; bench supply (lowest setting 1 V; maximum current and current limit not yet known); DeWalt DCD793 20 V drill |
 
 **Measured** means read on the bench. **Inferred** means worked out from measurements. Neither has been confirmed by a manual or a part number yet. Original dial legends are quoted as printed (°F, psi); all test values are SI.
 
@@ -17,7 +17,7 @@
 | Water | Not started |
 | Oil | Not started |
 | Battery (ammeter) | Not started |
-| Speedometer / odometer | AC head; forward direction found; spun to 120 MPH with a drill; turns per mile next |
+| Speedometer / odometer | AC head; forward direction found; spun to 120 MPH with a drill; odometer and trip meter don't work |
 | Lamps | Not started |
 
 ## Gas
@@ -94,17 +94,35 @@ The maximum draw is about 0.2 A (0.20 A at 6.3 V). A 0.3 A supply current limit 
 - Polarity sensitivity: reverse the feed once at low current to check for a permanent magnet.
 - The bench supply's maximum current and current-limit option.
 
+## Small-gauge needles (Gas, Water, Oil, Battery)
+
+### Needles (measured in place, not pulled, 2026-11-06)
+
+- Length: about 24 mm. **All four needles are the same length** (owner, 2026-11-06).
+- Thickness: about 0.2 mm.
+- Width at the hub: 0.5 mm.
+- Not magnetic, so brass, nickel silver or aluminium; which one is not known.
+- Tip: rounded with a small point, too small to measure with calipers.
+
 ## Speedometer / odometer
 
 Current plan (owner, 2026-11-06, not final): keep the original head, spun by a motor behind the dash.
 
+Odometer and trip meter: left broken for now, until a repair is approved (owner, 2026-11-06).
+
+Room behind the cluster in the car: plenty, no issues for a motor behind the head (owner, 2026-11-06; not measured).
+
 ### Identification and layout (measured, 2026-11-06)
 
-- **Maker:** stamped "AC Spark Plug Co., Flint, Mich., Made in U.S.A." on the back of the can. A number stamped above "MADE IN U.S.A." is only partly legible; not yet recorded.
+- **Maker:** stamped "AC Spark Plug Co., Flint, Mich., Made in U.S.A." on the back of the can. A number stamped above "MADE IN U.S.A." is only partly legible; not recorded.
 - **Odometer:** 71,313 miles, read after the drill test below. **Trip meter:** reset to 0 on 2026-11-06.
+- **Odometer and trip meter: both don't work** (owner, found while experimenting with them, 2026-11-06). The owner's test shows they were **already broken before the car came to the shop**, not damaged by the bench work. **The drums don't move at all** when the input turns (owner, 2026-11-06).
+- **Inferred:** 71,313 is where the odometer stopped, so it is probably not the car's true mileage.
+- **Inferred:** the input still turns while the drums stay still, so the drive between the input and the drums is broken or disengaged somewhere. A seized drum stack with its drive intact would lock the input instead. So a torque test on this head measures the needle without the odometer's load.
 - **Input:** a threaded boss pointing straight back from near the centre of the can, with a brass bushing at its tip. The original cable's nut screws onto the outside of this boss; the cable runs in a metal outer sleeve.
-- **Trip reset:** knurled, spring-loaded knob on the back of the head, lower left seen from the back (lower right seen from the front). From the photos, it sticks out rearward about as far as the input boss.
-- **Space:** about 28 mm (owner). What it was measured between is not confirmed.
+- **Trip reset:** knurled, spring-loaded knob on the back of the head, lower left seen from the back (lower right seen from the front). It sticks out **28.02 mm** rearward from the can's back face to the end of the knob (calipers, 2026-11-06). From the photos, the input boss sticks out about as far; boss length not measured.
+- **Dial (read from the owner's photo, 2026-11-06):** the head has its own olive dial plate, separate from the glass, carrying the speed dots, BRIGHT LIGHTS and both odometer windows. Printed "MILES" at lower left and **1562867** at lower right.
+- **Behind the dial (owner's photos with the dial off, 2026-11-06):** the bright-lights lamp tube at the top, the movement in the upper centre, and the total (5 drums) and trip (4 drums) counters below it with a steel bracket across between them. Drums are cream with black digits; the trip meter's tenths drum is dark with a light digit.
 
 ### Input rotation (measured, 2026-11-06)
 
@@ -114,33 +132,30 @@ Current plan (owner, 2026-11-06, not final): keep the original head, spun by a m
 
 ### Drill spin test (measured, 2026-11-06)
 
-- Drill: DeWalt 20 V brushless, 4 Ah battery, speed 2 (high), clutch setting 15. Model number not recorded.
-- Bit: T25 Torx in the input socket. The owner measured the bit at 5 mm across.
+- Drill: DeWalt **DCD793** Type 1, 20 V brushless, 4 Ah battery, speed 2 (high), clutch setting 15. Label rating: no-load 0–450 rpm (speed 1) and 0–1,650 rpm (speed 2) (read from the drill's label, owner photo, 2026-11-06).
+- Bit: T25 Torx, jammed into the boss and only partway in; not a proper fit (owner, 2026-11-06). The owner measured the bit at 5 mm across.
 - Result: the needle reached 120 MPH (full scale). The clutch did not slip. Trigger position not known.
 - Odometer and trip readings before and after: not recorded.
 
 ### What the drill test shows (inferred)
 
-- **Speed bound:** the drill's top speed in speed 2 is the most the input needed for 120 MPH; less trigger only means fewer rpm. DeWalt 20 V two-speed drills are rated roughly 1,650–2,000 rpm in speed 2 (not yet checked against this drill's model). So 120 MPH needs at most about 2,000 rpm at the input, which means the needle is calibrated for at most about 1,000 turns per mile (60 × rpm ÷ MPH).
+- **Speed bound:** the drill's top speed in speed 2 is the most the input needed for 120 MPH; less trigger only means fewer rpm. This drill is rated 1,650 rpm no-load in speed 2. So 120 MPH needs at most about 1,650 rpm at the input, which means the needle is calibrated for at most about 825 turns per mile (60 × rpm ÷ MPH). The trigger position wasn't known, so the real figures may be lower.
 - This bounds the needle only. The odometer's own ratio still needs the turns-per-mile count.
 - **No torque figure:** a drill clutch slips far above the input torque that matters here (tens of mNm).
-- **How the bit engaged:** not known. A T25 is about 4.4 mm across its points, too big for the 2.65 mm square measured on the original cable (below).
-- Every run adds distance to the original odometer and trip meter: about 2 miles per minute at 120 MPH.
+- **How the bit engaged:** jammed into the boss (owner, see above). A T25 is about 4.4 mm across its points, too big to seat in the 2.65 mm square measured on the original cable (below), so it drove the input by wedging near the entrance (inferred).
+- A working odometer and trip meter would gain about 2 miles per minute at 120 MPH. Both currently don't work (above).
 
 ### Original cable tip (measured, 2026-11-06)
 
 - Square tip of the original speedometer cable core: about 2.65 mm across the flats. Measured with gunk on it, so the clean size is 2.65 mm or slightly less.
-- Which end was measured (head end or gearbox end): not confirmed.
-- **Inferred:** this matches the modern US standard square tip, 2.64 mm (Auto Meter cable spec). If the head end is the same size, a standard square fits the head input.
+- Measured at the head end, the end that goes into the speedometer (owner, 2026-11-06).
+- **Inferred:** this matches the modern US standard square tip, 2.64 mm (Auto Meter cable spec), so a standard square should fit the head input. To be confirmed by a clean re-measure.
 
 ### Open items
 
-- Turns per mile: count the input turns for one tenth on the trip meter, then multiply by 10. Do it at least twice.
-- Drill model number, to pin down the rpm bound above.
-- Input torque: tape a ruler, balanced at its midpoint, to the T25 bit in the input; add coins 100 mm out until the input starts to turn forward. Grams at 100 mm ≈ mNm. Repeat during an odometer drum rollover and once cold.
+- Turns per mile: count the input turns for one tenth on the trip meter, then multiply by 10. Do it at least twice. Blocked while the trip meter doesn't work.
+- Input torque: tape a ruler, balanced at its midpoint, to the T25 bit in the input; add coins 100 mm out until the input starts to turn forward. Grams at 100 mm ≈ mNm. Repeat once cold. If the odometer is repaired later, repeat the whole test afterwards, since the drums add load.
 - Head diameter and depth, for fitting it inside the message ring.
-- Square drive: clean the cable tip and re-measure across the flats at both ends, plus the length of the square part. Confirm which end goes in the head, and how the T25 bit engaged the input.
+- Square drive: clean the head end of the cable tip and re-measure across the flats, plus the length of the square part.
 - Cable-nut thread: outside diameter and pitch of the thread on the input boss (calipers across 10 threads ÷ 10).
-- What the 28 mm space was measured between.
-- The stamped number above "MADE IN U.S.A.", and any small numbers printed on the dial face (part or calibration number).
 - Needle reading vs input rpm (drill test), after turns per mile is known.

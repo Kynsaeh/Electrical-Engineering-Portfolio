@@ -1,22 +1,87 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420mm" height="297mm" viewBox="0 0 420 297">
 <title>1937 Buick Special gear indicator options</title>
 <defs>
-<clipPath id="clip_1"><rect x="147.00" y="54.00" width="55.00" height="61.00"/></clipPath>
-<clipPath id="clip_2"><rect x="344.00" y="54.00" width="55.00" height="61.00"/></clipPath>
-<clipPath id="clip_3"><rect x="147.00" y="138.00" width="55.00" height="61.00"/></clipPath>
-<clipPath id="clip_4"><rect x="344.00" y="138.00" width="55.00" height="61.00"/></clipPath>
-<clipPath id="clip_5"><rect x="245.50" y="222.00" width="55.00" height="61.00"/></clipPath>
+<clipPath id="clip_1"><rect x="158.00" y="30.00" width="50.00" height="61.00"/></clipPath>
+<clipPath id="clip_2"><rect x="354.00" y="30.00" width="50.00" height="61.00"/></clipPath>
+<clipPath id="clip_3"><rect x="158.00" y="117.00" width="50.00" height="61.00"/></clipPath>
+<clipPath id="clip_4"><rect x="354.00" y="117.00" width="50.00" height="61.00"/></clipPath>
+<clipPath id="clip_5"><rect x="158.00" y="204.00" width="50.00" height="61.00"/></clipPath>
 </defs>
 <rect id="Background" width="420" height="297" fill="#FFFFFF"/>
-<g id="Title">
-<text x="21.00" y="20.00" font-family="Arial, sans-serif" font-size="7.00" fill="#333333" font-weight="bold">1937 Buick Special dash: gear indicator options</text>
-<text x="21.00" y="27.50" font-family="Arial, sans-serif" font-size="3.60" fill="#333333" >Front views of five ways to show P R N D. The car is in D in every view. Full dash at 48 %, details at actual size (printed on A3).</text>
-<text x="399.00" y="20" font-family="Arial, sans-serif" font-size="3.6" fill="#333333" text-anchor="end">Draft, 2026-11-06</text>
+<g id="Frame">
+<rect x="20.00" y="10.00" width="390.00" height="277.00" fill="none" stroke="#1A1A1A" stroke-width="0.7"/>
+<line x1="68.75" y1="10.00" x2="68.75" y2="5.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="68.75" y1="287.00" x2="68.75" y2="292.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="117.50" y1="10.00" x2="117.50" y2="5.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="117.50" y1="287.00" x2="117.50" y2="292.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="166.25" y1="10.00" x2="166.25" y2="5.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="166.25" y1="287.00" x2="166.25" y2="292.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="215.00" y1="10.00" x2="215.00" y2="3.00" stroke="#1A1A1A" stroke-width="0.7"/>
+<line x1="215.00" y1="287.00" x2="215.00" y2="294.00" stroke="#1A1A1A" stroke-width="0.7"/>
+<line x1="263.75" y1="10.00" x2="263.75" y2="5.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="263.75" y1="287.00" x2="263.75" y2="292.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="312.50" y1="10.00" x2="312.50" y2="5.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="312.50" y1="287.00" x2="312.50" y2="292.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="361.25" y1="10.00" x2="361.25" y2="5.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="361.25" y1="287.00" x2="361.25" y2="292.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="20.00" y1="56.17" x2="15.00" y2="56.17" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="410.00" y1="56.17" x2="415.00" y2="56.17" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="20.00" y1="102.33" x2="15.00" y2="102.33" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="410.00" y1="102.33" x2="415.00" y2="102.33" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="20.00" y1="148.50" x2="13.00" y2="148.50" stroke="#1A1A1A" stroke-width="0.7"/>
+<line x1="410.00" y1="148.50" x2="417.00" y2="148.50" stroke="#1A1A1A" stroke-width="0.7"/>
+<line x1="20.00" y1="194.67" x2="15.00" y2="194.67" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="410.00" y1="194.67" x2="415.00" y2="194.67" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="20.00" y1="240.83" x2="15.00" y2="240.83" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="410.00" y1="240.83" x2="415.00" y2="240.83" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="44.38" y="6.40" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">1</text>
+<text x="44.38" y="293.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">1</text>
+<text x="93.12" y="6.40" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">2</text>
+<text x="93.12" y="293.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">2</text>
+<text x="141.88" y="6.40" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">3</text>
+<text x="141.88" y="293.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">3</text>
+<text x="190.62" y="6.40" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">4</text>
+<text x="190.62" y="293.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">4</text>
+<text x="239.38" y="6.40" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">5</text>
+<text x="239.38" y="293.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">5</text>
+<text x="288.12" y="6.40" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">6</text>
+<text x="288.12" y="293.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">6</text>
+<text x="336.88" y="6.40" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">7</text>
+<text x="336.88" y="293.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">7</text>
+<text x="385.62" y="6.40" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">8</text>
+<text x="385.62" y="293.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">8</text>
+<text x="16.00" y="34.18" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">A</text>
+<text x="414.00" y="34.18" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">A</text>
+<text x="16.00" y="80.35" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">B</text>
+<text x="414.00" y="80.35" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">B</text>
+<text x="16.00" y="126.52" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">C</text>
+<text x="414.00" y="126.52" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">C</text>
+<text x="16.00" y="172.68" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">D</text>
+<text x="414.00" y="172.68" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">D</text>
+<text x="16.00" y="218.85" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">E</text>
+<text x="414.00" y="218.85" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">E</text>
+<text x="16.00" y="265.02" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">F</text>
+<text x="414.00" y="265.02" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">F</text>
+</g>
+<g id="Revisions">
+<rect x="280.00" y="10.00" width="130.00" height="15.00" fill="none" stroke="#1A1A1A" stroke-width="0.5"/>
+<line x1="280.00" y1="15.00" x2="410.00" y2="15.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<line x1="280.00" y1="20.00" x2="410.00" y2="20.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="345.00" y="13.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">REVISIONS</text>
+<text x="286.00" y="18.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.20" fill="#1A1A1A" text-anchor="middle">REV</text>
+<text x="286.00" y="23.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">A</text>
+<line x1="292.00" y1="15.00" x2="292.00" y2="25.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="330.00" y="18.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.20" fill="#1A1A1A" text-anchor="middle">DESCRIPTION</text>
+<text x="330.00" y="23.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">FIRST ISSUE FOR CUSTOMER REVIEW</text>
+<line x1="368.00" y1="15.00" x2="368.00" y2="25.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="381.00" y="18.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.20" fill="#1A1A1A" text-anchor="middle">DATE</text>
+<text x="381.00" y="23.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">2026-11-06</text>
+<line x1="394.00" y1="15.00" x2="394.00" y2="25.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="402.00" y="18.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.20" fill="#1A1A1A" text-anchor="middle">BY</text>
+<text x="402.00" y="23.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">BL</text>
 </g>
 <g id="Panel_1">
-<text x="21.00" y="42.50" font-family="Arial, sans-serif" font-size="4.20" fill="#333333" font-weight="bold">1  A small gauge becomes the gear indicator</text>
-<text x="21.00" y="47.30" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" fill-opacity="0.85">Shown in place of Regen kW as an example.</text>
-<g id="Dash_1" transform="translate(81.00,101.26) scale(0.110092)">
+<g id="View_1" transform="translate(88.50,84.44) scale(0.114679)">
 <g id="Scale_plates_p1">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -141,10 +206,12 @@
 <rect x="-104" y="-8.5" width="72" height="17" rx="8.5" fill="none" stroke="#EFEBDD" stroke-width="4.5"/>
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
-<rect x="302.10" y="-226.98" width="239.80" height="265.96" fill="none" stroke="#333333" stroke-width="2.72" stroke-dasharray="10.90 7.27"/>
+<rect x="313.00" y="-226.98" width="218.00" height="265.96" fill="none" stroke="#1A1A1A" stroke-width="3.05"/>
+<text x="313.00" y="-235.70" font-family="'Century Gothic', Arial, sans-serif" font-size="30.52" fill="#1A1A1A">A</text>
 </g>
-<text x="147.00" y="52.40" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" >Actual size</text>
-<g id="Detail_1" clip-path="url(#clip_1)"><rect x="147.00" y="54.00" width="55.00" height="61.00" fill="#F4F2EC"/><g transform="translate(77.71,106.06) scale(0.229358)">
+<text x="88.50" y="103.75" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">OPTION 1: SMALL GAUGE AS GEAR INDICATOR</text>
+<text x="88.50" y="107.75" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:2   (RECOMMENDED OPTION)</text>
+<g id="Detail_1" clip-path="url(#clip_1)"><rect x="158.00" y="30.00" width="50.00" height="61.00" fill="#FFFFFF"/><g transform="translate(86.21,82.06) scale(0.229358)">
 <g id="Scale_plates_d1">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -270,13 +337,12 @@
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
 </g></g>
-<rect x="147.00" y="54.00" width="55.00" height="61.00" fill="none" stroke="#333333" stroke-width="0.25"/>
-<rect x="18.00" y="35.50" width="187.00" height="82.00" rx="2" fill="none" stroke="#3D7A45" stroke-width="0.8"/>
-<text x="202.00" y="42.50" font-family="Arial, sans-serif" font-size="3.6" font-weight="bold" fill="#3D7A45" text-anchor="end">Our recommendation</text>
+<rect x="158.00" y="30.00" width="50.00" height="61.00" fill="none" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="183.00" y="96.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">DETAIL A</text>
+<text x="183.00" y="100.00" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:1</text>
 </g>
 <g id="Panel_2">
-<text x="218.00" y="42.50" font-family="Arial, sans-serif" font-size="4.20" fill="#333333" font-weight="bold">2  New printed plate behind the glass</text>
-<g id="Dash_2" transform="translate(278.00,101.26) scale(0.110092)">
+<g id="View_2" transform="translate(284.50,84.44) scale(0.114679)">
 <g id="Scale_plates_p2">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -408,10 +474,12 @@
 <rect x="-104" y="-8.5" width="72" height="17" rx="8.5" fill="none" stroke="#EFEBDD" stroke-width="4.5"/>
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
-<rect x="-119.90" y="-202.68" width="239.80" height="265.96" fill="none" stroke="#333333" stroke-width="2.72" stroke-dasharray="10.90 7.27"/>
+<rect x="-109.00" y="-202.68" width="218.00" height="265.96" fill="none" stroke="#1A1A1A" stroke-width="3.05"/>
+<text x="-109.00" y="-211.40" font-family="'Century Gothic', Arial, sans-serif" font-size="30.52" fill="#1A1A1A">B</text>
 </g>
-<text x="344.00" y="52.40" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" >Actual size</text>
-<g id="Detail_2" clip-path="url(#clip_2)"><rect x="344.00" y="54.00" width="55.00" height="61.00" fill="#F4F2EC"/><g transform="translate(371.50,100.49) scale(0.229358)">
+<text x="284.50" y="103.75" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">OPTION 2: NEW PRINTED PLATE BEHIND GLASS</text>
+<text x="284.50" y="107.75" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:2</text>
+<g id="Detail_2" clip-path="url(#clip_2)"><rect x="354.00" y="30.00" width="50.00" height="61.00" fill="#FFFFFF"/><g transform="translate(379.00,76.49) scale(0.229358)">
 <g id="Scale_plates_d2">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -544,12 +612,12 @@
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
 </g></g>
-<rect x="344.00" y="54.00" width="55.00" height="61.00" fill="none" stroke="#333333" stroke-width="0.25"/>
+<rect x="354.00" y="30.00" width="50.00" height="61.00" fill="none" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="379.00" y="96.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">DETAIL B</text>
+<text x="379.00" y="100.00" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:1</text>
 </g>
 <g id="Panel_3">
-<text x="21.00" y="126.50" font-family="Arial, sans-serif" font-size="4.20" fill="#333333" font-weight="bold">3  Gear letters in the open space above Charge and Battery °C</text>
-<text x="21.00" y="131.30" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" fill-opacity="0.85">P R above Charge, N D above Battery °C: stick-on letters on the glass, lit by LEDs in the open space behind them.</text>
-<g id="Dash_3" transform="translate(81.00,185.26) scale(0.110092)">
+<g id="View_3" transform="translate(88.50,171.44) scale(0.114679)">
 <g id="Scale_plates_p3">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -681,10 +749,12 @@
 <rect x="-104" y="-8.5" width="72" height="17" rx="8.5" fill="none" stroke="#EFEBDD" stroke-width="4.5"/>
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
-<rect x="210.10" y="-472.98" width="239.80" height="265.96" fill="none" stroke="#333333" stroke-width="2.72" stroke-dasharray="10.90 7.27"/>
+<rect x="226.00" y="-472.98" width="218.00" height="265.96" fill="none" stroke="#1A1A1A" stroke-width="3.05"/>
+<text x="226.00" y="-481.70" font-family="'Century Gothic', Arial, sans-serif" font-size="30.52" fill="#1A1A1A">C</text>
 </g>
-<text x="147.00" y="136.40" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" >Actual size</text>
-<g id="Detail_3" clip-path="url(#clip_3)"><rect x="147.00" y="138.00" width="55.00" height="61.00" fill="#F4F2EC"/><g transform="translate(98.81,246.48) scale(0.229358)">
+<text x="88.50" y="190.75" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">OPTION 3: GEAR LETTERS ABOVE CHARGE AND BATTERY °C</text>
+<text x="88.50" y="194.75" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:2</text>
+<g id="Detail_3" clip-path="url(#clip_3)"><rect x="158.00" y="117.00" width="50.00" height="61.00" fill="#FFFFFF"/><g transform="translate(106.17,225.48) scale(0.229358)">
 <g id="Scale_plates_d3">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -817,12 +887,12 @@
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
 </g></g>
-<rect x="147.00" y="138.00" width="55.00" height="61.00" fill="none" stroke="#333333" stroke-width="0.25"/>
+<rect x="158.00" y="117.00" width="50.00" height="61.00" fill="none" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="183.00" y="183.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">DETAIL C</text>
+<text x="183.00" y="187.00" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:1</text>
 </g>
 <g id="Panel_4">
-<text x="218.00" y="126.50" font-family="Arial, sans-serif" font-size="4.20" fill="#333333" font-weight="bold">4  Gear light on the gear selector</text>
-<text x="218.00" y="131.30" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" fill-opacity="0.85">No gear letters on the dash. Generic selector shown; the selector is not chosen yet.</text>
-<g id="Dash_4" transform="translate(278.00,185.26) scale(0.110092)">
+<g id="View_4" transform="translate(284.50,171.44) scale(0.114679)">
 <g id="Scale_plates_p4">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -950,8 +1020,9 @@
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
 </g>
-<text x="344.00" y="136.40" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" >Gear selector, generic</text>
-<g id="Detail_4" clip-path="url(#clip_4)"><rect x="344.00" y="138.00" width="55.00" height="61.00" fill="#F4F2EC"/><g transform="translate(371.50,168.50) scale(0.229358)">
+<text x="284.50" y="190.75" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">OPTION 4: GEAR LIGHT ON GEAR SELECTOR</text>
+<text x="284.50" y="194.75" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:2</text>
+<g id="Detail_4" clip-path="url(#clip_4)"><rect x="354.00" y="117.00" width="50.00" height="61.00" fill="#FFFFFF"/><g transform="translate(379.00,147.50) scale(0.229358)">
 <path d="M-41.00,-115.00 H41.00 A14.00,14.00 0 0 1 55.00,-101.00 V101.00 A14.00,14.00 0 0 1 41.00,115.00 H-41.00 A14.00,14.00 0 0 1 -55.00,101.00 V-101.00 A14.00,14.00 0 0 1 -41.00,-115.00 Z" fill="#B8B39E" stroke="#3B362D" stroke-width="2"/>
 <path d="M22.00,-78.00 H22.00 A8.00,8.00 0 0 1 30.00,-70.00 V70.00 A8.00,8.00 0 0 1 22.00,78.00 H22.00 A8.00,8.00 0 0 1 14.00,70.00 V-70.00 A8.00,8.00 0 0 1 22.00,-78.00 Z" fill="#1E1C18"/>
 <g transform="translate(-18.00,-54.44) scale(0.85,1)"><text font-family="'Bodoni MT Black', 'Bodoni Moda', serif" font-size="34.00" letter-spacing="0" text-anchor="middle" fill="#4A463C">P</text></g>
@@ -961,12 +1032,12 @@
 <g transform="translate(-18.00,77.56) scale(0.85,1)"><text font-family="'Bodoni MT Black', 'Bodoni Moda', serif" font-size="34.00" letter-spacing="0" text-anchor="middle" fill="none" stroke="#FFC768" stroke-width="20.40" stroke-linejoin="round" opacity="0.15">D</text><text font-family="'Bodoni MT Black', 'Bodoni Moda', serif" font-size="34.00" letter-spacing="0" text-anchor="middle" fill="#FFC768" stroke="#FFC768" stroke-width="10.20" stroke-linejoin="round" opacity="0.55">D</text><text font-family="'Bodoni MT Black', 'Bodoni Moda', serif" font-size="34.00" letter-spacing="0" text-anchor="middle" fill="#FFF6E0">D</text></g>
 <circle cx="22" cy="66.00" r="17" fill="#EFEBDD" stroke="#3B362D" stroke-width="2"/>
 </g></g>
-<rect x="344.00" y="138.00" width="55.00" height="61.00" fill="none" stroke="#333333" stroke-width="0.25"/>
+<rect x="354.00" y="117.00" width="50.00" height="61.00" fill="none" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="379.00" y="183.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">VIEW D</text>
+<text x="379.00" y="187.00" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">GENERIC, NOT TO SCALE</text>
 </g>
 <g id="Panel_5">
-<text x="119.50" y="210.50" font-family="Arial, sans-serif" font-size="4.20" fill="#333333" font-weight="bold">5  Gear slots in the trip-meter window</text>
-<text x="119.50" y="215.30" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" fill-opacity="0.85">The trip meter goes; its four slots show P R N D in black on white, like the odometer. The selected one is lit.</text>
-<g id="Dash_5" transform="translate(179.50,269.26) scale(0.110092)">
+<g id="View_5" transform="translate(88.50,258.44) scale(0.114679)">
 <g id="Scale_plates_p5">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -1094,10 +1165,12 @@
 <rect x="-104" y="-8.5" width="72" height="17" rx="8.5" fill="none" stroke="#EFEBDD" stroke-width="4.5"/>
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
-<rect x="-119.90" y="-202.68" width="239.80" height="265.96" fill="none" stroke="#333333" stroke-width="2.72" stroke-dasharray="10.90 7.27"/>
+<rect x="-109.00" y="-202.68" width="218.00" height="265.96" fill="none" stroke="#1A1A1A" stroke-width="3.05"/>
+<text x="-109.00" y="-211.40" font-family="'Century Gothic', Arial, sans-serif" font-size="30.52" fill="#1A1A1A">E</text>
 </g>
-<text x="245.50" y="220.40" font-family="Arial, sans-serif" font-size="3.00" fill="#333333" >Actual size</text>
-<g id="Detail_5" clip-path="url(#clip_5)"><rect x="245.50" y="222.00" width="55.00" height="61.00" fill="#F4F2EC"/><g transform="translate(273.00,268.49) scale(0.229358)">
+<text x="88.50" y="277.75" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">OPTION 5: GEAR SLOTS IN TRIP-METER WINDOW</text>
+<text x="88.50" y="281.75" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:2</text>
+<g id="Detail_5" clip-path="url(#clip_5)"><rect x="158.00" y="204.00" width="50.00" height="61.00" fill="#FFFFFF"/><g transform="translate(183.00,250.49) scale(0.229358)">
 <g id="Scale_plates_d5">
 <path d="M-432.41,22.66 A433.00,433.00 0 0 1 -389.18,-189.81 L-310.98,-151.68 A346.00,346.00 0 0 0 -345.53,18.11 Z" fill="#8C8763"/>
 <circle cx="-410.59" cy="-24.72" r="5.60" fill="#A8332B" opacity="0.75"/><circle cx="-412.16" cy="-26.29" r="5.60" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.5"/>
@@ -1226,6 +1299,60 @@
 <circle r="32.5" fill="#EFEBDD" stroke="#3B362D" stroke-width="0.8"/><circle r="25" fill="#A6443B"/>
 </g>
 </g></g>
-<rect x="245.50" y="222.00" width="55.00" height="61.00" fill="none" stroke="#333333" stroke-width="0.25"/>
+<rect x="158.00" y="204.00" width="50.00" height="61.00" fill="none" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="183.00" y="270.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" text-anchor="middle">DETAIL E</text>
+<text x="183.00" y="274.00" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" text-anchor="middle">SCALE 1:1</text>
+</g>
+<g id="Notes">
+<text x="230.00" y="208.00" font-family="'Century Gothic', Arial, sans-serif" font-size="3.00" fill="#1A1A1A" >NOTES:</text>
+<text x="230.00" y="213.50" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >1.</text>
+<text x="236.00" y="213.50" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >CONCEPT RENDERINGS ONLY. COLOURS, LETTERING AND POSITIONS ARE INDICATIVE.</text>
+<text x="230.00" y="217.80" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >2.</text>
+<text x="236.00" y="217.80" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >VEHICLE SHOWN IN D IN ALL VIEWS; LIT LETTER, SLOT OR NEEDLE SHOWS SELECTED GEAR.</text>
+<text x="230.00" y="222.10" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >3.</text>
+<text x="236.00" y="222.10" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >PRINT ON A3 AT 100 %. DETAILS A, B, C AND E ARE THEN FULL SIZE.</text>
+<text x="230.00" y="226.40" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >4.</text>
+<text x="236.00" y="226.40" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >OPTION 1: SHOWN IN PLACE OF REGEN kW AS AN EXAMPLE.</text>
+<text x="230.00" y="230.70" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >5.</text>
+<text x="236.00" y="230.70" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >OPTION 3: STICK-ON LETTERS ON THE GLASS, ONE LED BEHIND EACH LETTER.</text>
+<text x="230.00" y="235.00" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >6.</text>
+<text x="236.00" y="235.00" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >OPTION 4: GEAR SELECTOR NOT YET CHOSEN; GENERIC SELECTOR SHOWN.</text>
+<text x="230.00" y="239.30" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >7.</text>
+<text x="236.00" y="239.30" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >OPTION 5: TRIP METER REMOVED; SLOTS SHOW P R N D BLACK ON WHITE, AS THE ODOMETER.</text>
+<text x="230.00" y="243.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >8.</text>
+<text x="236.00" y="243.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >SCOPE OF EACH OPTION: SEE gear-indicator-options.docx.</text>
+</g>
+<g id="Title_block">
+<rect x="230.00" y="259.00" width="180.00" height="28.00" fill="#FFFFFF"/>
+<text x="231.50" y="261.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >PROJECT</text>
+<text x="231.50" y="265.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >1937 BUICK SPECIAL EV CONVERSION</text>
+<line x1="340.00" y1="259.00" x2="340.00" y2="267.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="341.50" y="261.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >ASSEMBLY</text>
+<text x="341.50" y="265.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >01 DASH, INSTRUMENT CLUSTER</text>
+<line x1="230.00" y1="267.00" x2="410.00" y2="267.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="231.50" y="269.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >TITLE</text>
+<text x="231.50" y="276.60" font-family="'Century Gothic', Arial, sans-serif" font-size="4.20" fill="#1A1A1A" >GEAR INDICATOR OPTIONS: DESIGN PROPOSAL</text>
+<line x1="230.00" y1="279.00" x2="410.00" y2="279.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="231.50" y="281.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >DRAWN</text>
+<text x="231.50" y="285.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >BRADLEY LIM</text>
+<line x1="264.00" y1="279.00" x2="264.00" y2="287.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="265.50" y="281.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >DATE</text>
+<text x="265.50" y="285.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >2026-11-06</text>
+<line x1="288.00" y1="279.00" x2="288.00" y2="287.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="289.50" y="281.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >SCALE</text>
+<text x="289.50" y="285.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >1:2 (DET. 1:1)</text>
+<line x1="318.00" y1="279.00" x2="318.00" y2="287.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="319.50" y="281.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >SIZE</text>
+<text x="319.50" y="285.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >A3</text>
+<line x1="330.00" y1="279.00" x2="330.00" y2="287.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="331.50" y="281.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >REV</text>
+<text x="331.50" y="285.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >A</text>
+<line x1="340.00" y1="279.00" x2="340.00" y2="287.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="341.50" y="281.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >SHEET</text>
+<text x="341.50" y="285.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >1 OF 1</text>
+<line x1="358.00" y1="279.00" x2="358.00" y2="287.00" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="359.50" y="281.60" font-family="'Century Gothic', Arial, sans-serif" font-size="1.80" fill="#1A1A1A" >STATUS</text>
+<text x="359.50" y="285.60" font-family="'Century Gothic', Arial, sans-serif" font-size="2.50" fill="#1A1A1A" >FOR CUSTOMER REVIEW</text>
+<rect x="230.00" y="259.00" width="180.00" height="28.00" fill="none" stroke="#1A1A1A" stroke-width="0.7"/>
 </g>
 </svg>
