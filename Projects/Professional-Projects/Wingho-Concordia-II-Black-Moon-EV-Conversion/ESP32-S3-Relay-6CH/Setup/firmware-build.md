@@ -29,14 +29,14 @@ $cli = "$env:USERPROFILE\arduino-cli\arduino-cli.exe"
 
 ```powershell
 & "$env:USERPROFILE\arduino-cli\arduino-cli.exe" compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc --warnings more `
-  "Projects\Professional-Projects\Blackmoon\ESP32-S3-Relay-6CH\Stages\00-Sniffer\Output\blackmoon_sniffer_v0_2"
+  "Projects\Professional-Projects\Wingho-Concordia-II-Black-Moon-EV-Conversion\ESP32-S3-Relay-6CH\Stages\00-Sniffer\Output\blackmoon_sniffer_v0_2"
 ```
 
 Upload (board on native USB, port name from `arduino-cli board list`):
 
 ```powershell
 & "$env:USERPROFILE\arduino-cli\arduino-cli.exe" upload -p COM7 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc `
-  "Projects\Professional-Projects\Blackmoon\ESP32-S3-Relay-6CH\Stages\00-Sniffer\Output\blackmoon_sniffer_v0_2"
+  "Projects\Professional-Projects\Wingho-Concordia-II-Black-Moon-EV-Conversion\ESP32-S3-Relay-6CH\Stages\00-Sniffer\Output\blackmoon_sniffer_v0_2"
 ```
 
 Confirm which firmware is on the board by its boot banner, not the filename. Every sketch prints its name, version, and a stage line that says what it will never do.

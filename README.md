@@ -22,7 +22,7 @@ board-level bring-up.
     ├── Professional-Projects/
     │   ├── 1937-Buick-Special-EV-Conversion/ # EV conversion, original dash driven by an ESP32
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 7 numbered subsystems
-    │   └── Blackmoon/                        # EV supercar conversion: ESP32 PRND shifter node
+    │   └── Wingho-Concordia-II-Black-Moon-EV-Conversion/  # EV supercar conversion: ESP32 PRND shifter node
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and practice
     │   ├── 01-Projects/                      # personal builds
@@ -53,7 +53,7 @@ Folders are created ahead of the work, so the README is the source of truth for 
 
 Each board, harness, or part gets its own subfolder, such as `Mechanical/Hose-Clips/`.
 
-> **Exception:** Blackmoon's shifter firmware is organized as workflow stages
+> **Exception:** Black Moon's shifter firmware is organized as workflow stages
 > (`Stages/00-Sniffer` → `Stages/03-Relays-Live`), each with its own `CONTEXT.md`.
 
 ### Folder naming

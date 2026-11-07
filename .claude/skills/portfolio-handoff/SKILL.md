@@ -9,7 +9,7 @@ Write a handoff document so a fresh agent can continue this session's work in th
 
 ## Where it goes
 
-- Work inside a project that has a `Handoffs/` folder (e.g. Blackmoon `ESP32-S3-Relay-6CH/Handoffs/`): write it there as `YYYY-MM-DD-session-handoff.md`, adding `-2`, `-3` for later sessions the same day. Files there are immutable; newest wins.
+- Work inside a project that has a `Handoffs/` folder (e.g. Black Moon `ESP32-S3-Relay-6CH/Handoffs/`): write it there as `YYYY-MM-DD-session-handoff.md`, adding `-2`, `-3` for later sessions the same day. Files there are immutable; newest wins.
 - Anywhere else: write it to the OS temp directory, not the repo, and give the user the path.
 
 This repo is public and employer-facing. A handoff saved in the repo is published with it, so write it as engineering notes a hiring manager could read.
