@@ -116,7 +116,7 @@ def strip(tx0, x1, y0, y1, size_name, big, fields=None):
             base = y + h/2 + 0.9
             dx = mid                                 # lines up with the REV / SCALE / UNITS column
             o.append(label(L, base, key.upper(), LAB, GOLD_DEEP, ls=0.25))
-            if F.get(key): o.append(label(dx - 2, base, F[key], 2.0, NAVY, anchor="end"))
+            if F.get(key): o.append(label(dx - 1.5, base, F[key], 1.4, NAVY, anchor="end"))  # small, so a full name clears the label
             vl(dx, y, y + h, 0.12)
             o.append(label(dx + 2, base, "DATE", LAB, GOLD_DEEP, ls=0.25))
             if F.get(key + "_date"): o.append(label(R, base, F[key + "_date"], 2.0, NAVY, anchor="end"))

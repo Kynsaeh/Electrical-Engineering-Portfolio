@@ -67,11 +67,18 @@ wrapper. The module carries the drafting toolkit for the field: `note`, `notes`,
 `leader`, `dim_h`, `dim_v`, `heading` and `table`, all in osifont so the notes read as drafting
 lettering next to the Bahnschrift fields.
 
-Worked examples: the Black Moon dash
-(`Projects/Professional-Projects/Blackmoon/Dash-Design/tools/make_dash_sketches.py`,
-`AZR-BMOON-TS-001` to `-003`) and the Buick speedometer drive
-(`Projects/Personal-Builds/01-Projects/Buick-Dash/tools/make_speedo_sketches.py`,
-`AZR-BUICK-TS-001` and `-002`).
+One drawing number per concept; a concept that runs to several sheets uses `SHEET n OF m`,
+and the file names carry the sheet after the number (`AZR-BUICK-TS-001-2_...`). The sheets
+and their script live beside the source files in the project, and the Brand Kit's register
+lists every issued number.
+
+Worked examples, all in `Projects/Professional-Projects/`:
+
+| Drawing | Script | What it does |
+|---|---|---|
+| `AZR-BMOON-TS-001` (3 sheets) | `Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/tools/make_dash_sketches.py` | Draws the AEM CD-7 dash design from its pixel geometry |
+| `AZR-BUICK-TS-001` (2 sheets) | `1937-Buick-Special-EV-Conversion/01-Dash/Docs/make_gear_indicator_sheets.py` | Lifts an existing drawing (`gear-indicator-options.svg`) onto the sheet and sets its scope text as sheet 2 |
+| `AZR-BUICK-TS-002` (2 sheets) | `1937-Buick-Special-EV-Conversion/01-Dash/Electrical/make_speedometer_drive_sheets.py` | Draws a mechanism side view, a block diagram and trade-study tables |
 
 Regenerate the blank templates with `python Brand/tools/make_sketch_sheet.py .` from the
 Aozora folder, then print the HTML wrappers to PDF (see the Brand Kit, section 6) and delete

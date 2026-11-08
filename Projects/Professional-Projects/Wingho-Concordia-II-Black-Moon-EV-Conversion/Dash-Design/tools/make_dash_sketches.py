@@ -1,16 +1,17 @@
 """Black Moon dash concept sketches on the Aozora Technical Sketch sheet (ISO A3).
 
-Three sheets, AZR-BMOON-TS-001 to -003:
-  001  Main EV page: the whole 800 x 480 AEM CD-7 screen with the five-window strip lit.
-  002  Windows and MODE selections: each window on its own, then the five MODE states.
-  003  Lit states and alarm page: power bar drive / regen / limit, charge normal / low /
-       charging, HV READY off / on, and the alarm takeover.
+Drawing AZR-BMOON-TS-001, three sheets:
+  sheet 1  Main EV page: the whole 800 x 480 AEM CD-7 screen with the five-window strip lit.
+  sheet 2  Windows and MODE selections: each window on its own, then the five MODE states.
+  sheet 3  Lit states and alarm page: power bar drive / regen / limit, charge normal / low /
+           charging, HV READY off / on, and the alarm takeover.
 
 Geometry, colours and type come from the Black Moon dash design (tokens and component notes,
 October 2026). The sheet, strip and fonts come from the Aozora brand kit; this script imports
 Brand/tools/make_sketch_sheet.py and only draws the content.
 
-Run from anywhere:  python "Projects/Professional-Projects/Blackmoon/Dash-Design/tools/make_dash_sketches.py"
+Run from anywhere:
+  python "Projects/Professional-Projects/Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/tools/make_dash_sketches.py"
 Then print the HTML wrappers to PDF with headless Edge (see the Aozora Brand Kit, section 6).
 """
 import os, sys, importlib.util
@@ -149,9 +150,10 @@ note, notes, balloon, leader, dim_h, dim_v, heading = sk.note, sk.notes, sk.ball
 
 # ---- the three sheets ----------------------------------------------------------------------
 def common_fields(no, title, sheet_no):
+    # One drawing number for the dash concept; its three sheets are 1 OF 3 to 3 OF 3.
     return dict(project="BLACK MOON EV", subproject="WINGHO CONCORDIA II CONVERSION", title=title,
-                client="Electric Supercar", dwg=f"BMOON-TS-{no:03d}", date="2026-11-08", rev="A", scale="NTS",
-                sheet=f"{sheet_no} OF 3", units="mm", drawn="Saejihro", drawn_date="2026-11-08")
+                client="Electric Supercar", dwg="BMOON-TS-001", date="2026-11-08", rev="A", scale="NTS",
+                sheet=f"{sheet_no} OF 3", units="mm", drawn="Bradley Lim", drawn_date="2026-11-08")
 
 def sheet_001():
     s = 0.36; X, Y = 22, 34; W, H = 800 * s, 480 * s
@@ -207,7 +209,7 @@ def sheet_001():
     o.append(notes(gx, gy3 + 3.4, ["Vehicle speed, gear, motor kW (negative = regen), SOC %, HV ready,",
                                     "charging, pack V, highest cell °F, motor °F, 12 V battery."], 1.6, 2.9, INK2))
     f = common_fields(1, "DASH · MAIN EV PAGE", 1)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BMOON-TS-001_Dash-Main-EV-Page_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BMOON-TS-001-1_Dash-Main-EV-Page_A3"
 
 def caption(x, y, head, coords):
     return note(x, y, head, 2.0, NAVY, ls=0.3) + note(x, y + 3.2, coords, 1.5, INK2)
@@ -249,7 +251,7 @@ def sheet_002():
         o.append(tile(w_mode(m, v), x, 237, s3, BBOX["mode"]))
         o.append(note(x, 237 + 152 * s3 + 6.5, cap, 1.6, INK2))
     f = common_fields(2, "DASH · WINDOWS & MODES", 2)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BMOON-TS-002_Dash-Windows-and-Modes_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BMOON-TS-001-2_Dash-Windows-and-Modes_A3"
 
 def sheet_003():
     s = 0.5
@@ -285,7 +287,7 @@ def sheet_003():
                               "Speed stays visible below. Fill flashes at 2 Hz for 3 s, then holds.",
                               "MODE button acknowledges and returns to the main page."], 1.6, 3.0, INK2))
     f = common_fields(3, "DASH · STATES AND ALARM", 3)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BMOON-TS-003_Dash-States-and-Alarm_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BMOON-TS-001-3_Dash-States-and-Alarm_A3"
 
 if __name__ == "__main__":
     for fn in (sheet_001, sheet_002, sheet_003):

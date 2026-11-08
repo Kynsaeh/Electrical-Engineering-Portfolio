@@ -116,6 +116,11 @@ Numbering:
 AZR-<PROJECT>-<TYPE>-<NNN>   e.g. AZR-BMOON-TS-004   (Black Moon, Technical Sketch no. 4)
 ```
 
+One number per concept or document. A concept that runs to several sheets keeps one number
+and uses `SHEET n OF m`; the files carry the sheet after the number
+(`AZR-BUICK-TS-001-2_Gear-Indicator-Options-Scope_A3.pdf`). The sheets live in the project,
+beside their source files, with the script that draws them.
+
 | Type code | Document | Template |
 |---|---|---|
 | `TS` | Technical Sketch (concept, not for manufacture) | [`../Templates/Technical-Sketch/`](../Templates/Technical-Sketch) |
@@ -125,6 +130,15 @@ AZR-<PROJECT>-<TYPE>-<NNN>   e.g. AZR-BMOON-TS-004   (Black Moon, Technical Sket
 | `RP` | Report, memo, capability statement | planned |
 
 Revisions: letters before release (A, B, C), numbers after release (1, 2, 3).
+
+**Register of issued drawings.** Add a row when a number is issued; never reuse a number.
+Project codes so far: `BMOON` (Wingho Concordia II "Black Moon"), `BUICK` (1937 Buick Special).
+
+| Drawing | Sheets | Rev | Date | Title | Where (under `Projects/Professional-Projects/`) |
+|---|---|---|---|---|---|
+| `AZR-BMOON-TS-001` | 3 | A | 2026-11-08 | Dash: main EV page; windows and MODE selections; lit states and alarm page | `Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/Sketches/` |
+| `AZR-BUICK-TS-001` | 2 | A | 2026-11-08 | Gear indicator options: the five options; what each entails (first issued 2026-11-06 on a generic sheet) | `1937-Buick-Special-EV-Conversion/01-Dash/Docs/` |
+| `AZR-BUICK-TS-002` | 2 | A | 2026-11-08 | Speedometer drive: stepper on the head; trade study, gate and parts | `1937-Buick-Special-EV-Conversion/01-Dash/Electrical/` |
 
 ---
 

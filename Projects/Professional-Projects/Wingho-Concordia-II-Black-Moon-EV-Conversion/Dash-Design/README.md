@@ -9,15 +9,17 @@ and regen, state of charge, HV ready, and range.
 **Status:** concept, REV A, not for manufacture. CHECKED and APPROVED are blank on every
 sheet. Nothing has been built in DashDesign yet.
 
-## Sketch set (Aozora Technical Sketch, ISO A3)
+## Drawing AZR-BMOON-TS-001 (Aozora Technical Sketch, ISO A3, 3 sheets)
 
-| Drawing | Title | Shows |
+| Sheet | Title | Shows |
 |---|---|---|
-| `AZR-BMOON-TS-001` | Dash · Main EV page | The whole 800 × 480 screen with the five-window strip lit, dimensioned in pixels, with a key to each window |
-| `AZR-BMOON-TS-002` | Dash · Windows & modes | Each window on its own with its pixel geometry, what it carries, then the MODE window in its five states (RANGE, PACK, CELL, MOTOR, 12V) |
-| `AZR-BMOON-TS-003` | Dash · States & alarm | Power bar drive / regen / power limit, charge normal / low / charging, HV READY off / on, and the alarm takeover page |
+| 1 OF 3 | Dash · Main EV page | The whole 800 × 480 screen with the five-window strip lit, dimensioned in pixels, with a key to each window |
+| 2 OF 3 | Dash · Windows & modes | Each window on its own with its pixel geometry, what it carries, then the MODE window in its five states (RANGE, PACK, CELL, MOTOR, 12V) |
+| 3 OF 3 | Dash · States & alarm | Power bar drive / regen / power limit, charge normal / low / charging, HV READY off / on, and the alarm takeover page |
 
-Each sheet is in [`Sketches/`](Sketches) as PDF (print), PNG (300 dpi) and SVG (master).
+Each sheet is in [`Sketches/`](Sketches) as PDF (print), PNG (300 dpi) and SVG (master), named
+`AZR-BMOON-TS-001-<sheet>_<title>_A3`. Numbering follows the Aozora Brand Kit, which keeps the
+register of issued drawings.
 
 ## Folder
 
@@ -48,7 +50,7 @@ Each sheet is in [`Sketches/`](Sketches) as PDF (print), PNG (300 dpi) and SVG (
 ## Regenerating the sheets
 
 ```
-python "Projects/Professional-Projects/Blackmoon/Dash-Design/tools/make_dash_sketches.py"
+python "Projects/Professional-Projects/Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/tools/make_dash_sketches.py"
 ```
 
 Then print each HTML wrapper to PDF with headless Edge (Aozora Brand Kit, section 6) and delete
