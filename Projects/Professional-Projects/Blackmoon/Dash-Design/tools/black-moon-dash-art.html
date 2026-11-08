@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Moon Dash Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Share+Tech+Mono&display=swap">
+<style>
+/* Layout: one column workbench — live 800×480 preview on top, then controls, export, placement sheet. Single dark look by choice: it is the dash. */
+:root{
+  --bg:#0b0907; --surface:#14100b; --line:#3a2a10; --fg:#f3e6c8; --muted:#b9a684;
+  --amber:#ffb000; --trim:#e8b42c; --legend:#ff5a36; --warn:#ff5a36;
+  --display:"Michroma","Eurostile Extended",sans-serif; --mono:"Share Tech Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:28px 48px}
+.wrap{max-width:880px;margin:0 auto;display:grid;gap:28px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(20px,4vw,28px);letter-spacing:2px;color:var(--trim);margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--legend);margin:0 0 10px}
+p{margin:0;max-width:65ch;color:var(--muted)}
+.lede{display:grid;gap:10px}
+.screen{border:1px solid var(--line);background:#000;line-height:0}
+.screen canvas{width:100%;height:auto;display:block}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px}
+label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+input[type=range]{accent-color:var(--amber);width:100%;display:block;margin-top:6px}
+label select{display:block;margin-top:6px;width:100%}
+select{background:var(--surface);color:var(--fg);border:1px solid var(--line);padding:6px 8px;font:inherit}
+.check{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px}
+.export{display:grid;gap:12px;padding:18px;border:2px solid var(--trim);border-radius:14px;background:var(--surface)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;font-family:var(--display);font-size:12px;letter-spacing:2px;text-transform:uppercase;background:var(--amber);color:#000;border:0;padding:12px 18px;border-radius:6px;cursor:pointer}
+button.secondary{background:transparent;color:var(--amber);border:1px solid var(--amber)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.status{font-size:13px;color:var(--muted);min-height:1.5em}
+.status.bad{color:var(--warn)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--display);font-weight:400;font-size:11px;letter-spacing:1px;color:var(--legend)}
+td:first-child{color:var(--trim)}
+.note{font-size:13px}
+</style>
+</head><body>
+
+<div class="wrap">
+  <header class="lede">
+    <h1>Black Moon Dash Art</h1>
+    <p>Electric-drivetrain dash art for the AEM CD-7. DashDesign can't load Michroma or Share Tech Mono, so every piece of lettering is drawn here in the real fonts and exported as PNG images at exact screen pixels. Load the background once, then switch the lit layers by channel.</p>
+  </header>
+
+  <section>
+    <h2>Preview · 800 × 480</h2>
+    <div class="screen"><canvas id="preview" width="800" height="480" aria-label="Dash preview"></canvas></div>
+  </section>
+
+  <section class="controls" aria-label="Preview values">
+    <label for="speed">Speed <span id="speedv">64</span> mph<input id="speed" type="range" min="0" max="199" value="64"></label>
+    <label for="kw">Motor power <span id="kwv">90</span> kW<input id="kw" type="range" min="-60" max="200" value="90"></label>
+    <label for="soc">Charge <span id="socv">78</span>%<input id="soc" type="range" min="0" max="100" value="78"></label>
+    <label for="gear">Gear<select id="gear"><option>P</option><option>R</option><option>N</option><option selected>D</option></select></label>
+    <label for="mode">Mode<select id="mode"><option>RANGE</option><option>PACK</option><option>CELL</option><option>MOTOR</option><option>12V</option></select></label>
+    <label class="check" for="ready"><input id="ready" type="checkbox" checked> HV ready</label>
+    <label class="check" for="charging"><input id="charging" type="checkbox"> Charging</label>
+  </section>
+
+  <section class="export">
+    <h2>Export</h2>
+    <label class="check" for="transparent"><input id="transparent" type="checkbox"> Transparent backgrounds on lit layers (leave off unless DashDesign shows PNG transparency correctly)</label>
+    <label class="check" for="modeghost"><input id="modeghost" type="checkbox"> Bake “888” ghost digits behind the MODE value into the background</label>
+    <div class="row">
+      <button id="zip" disabled>Download full pack (.zip)</button>
+      <button id="bg" class="secondary" disabled>Background only (.png)</button>
+    </div>
+    <div class="status" id="status" role="status">Loading fonts…</div>
+  </section>
+
+  <section>
+    <h2>What's in the pack</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>FILES</th><th>COUNT</th><th>X</th><th>Y</th><th>W × H</th><th>SHOW WHEN</th></tr></thead>
+      <tbody id="sheet"></tbody>
+    </table></div>
+    <p class="note" style="margin-top:12px">The MODE value (RANGE, PACK, CELL…) changes format by mode, so it stays a DashDesign numeric field, right-aligned at x 660, baseline y 246, in amber #ffb000. Pick the closest font in DashDesign's library for it. Everything else is image-only.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const C={void:'#000000',ty:'#e8b42c',lr:'#ff5a36',amber:'#ffb000',dim:'#b87a00',ghost:'#2a1a00',rule:'#4a3000',red:'#ff3b1f',rdeep:'#5a0a03',hot:'#fff1cc',cyan:'#38e1ff'};
+const P={
+  mph:'M68,164 H190 Q204,164 204,178 V302 Q204,316 190,316 H28 Z',
+  bar:'M228,164 H312 Q324,176 336,164 H418 Q430,176 442,164 H512 A31,31 0 0 1 512,226 H442 Q430,214 418,226 H336 Q324,214 312,226 H228 Q214,226 214,212 V178 Q214,164 228,164 Z',
+  mode:'M567,164 H732 L772,316 H567 Q553,316 553,302 V178 Q553,164 567,164 Z'
+};
+const MODES=[['RANGE',190],['PACK',216],['CELL',242],['MOTOR',268],['12V',294]];
+const UNITS={RANGE:'MI',PACK:'V',CELL:'°F',MOTOR:'°F','12V':'V'};
+const GEARS='PRND', GX=[154,166,178,190];
+const SEGS=31, RED_FROM=26;
+const LEG='12px Michroma', SPD='84px "Share Tech Mono"', RD='48px "Share Tech Mono"', RDS='36px "Share Tech Mono"', PR='16px "Share Tech Mono"', ST='13px "Share Tech Mono"';
+const modeEdge=y=>732+(y-164)*40/152-12;
+const BOX={
+  speed:{x:56,y:228,w:144,h:84},
+  gear:{x:146,y:172,w:54,h:22},
+  bar:{x:230,y:173,w:284,h:44},
+  soc:{x:222,y:268,w:244,h:44},
+  ready:{x:490,y:288,w:47,h:22},
+  unit:{x:596,y:252,w:64,h:18},
+};
+function pipRect(name,y){const ex=modeEdge(y);return {x:Math.round(ex-name.length*12-14)-4,y:y-13,w:14,h:14};}
+function txt(ctx,s,x,y,font,color,align='left',ls='0px'){ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.letterSpacing=ls;ctx.fillText(s,x,y);}
+function glow(ctx,color,blur,fn){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=blur;fn();ctx.restore();}
+
+function drawBackground(ctx,opt={}){
+  ctx.fillStyle=C.void;ctx.fillRect(0,0,800,480);
+  ctx.save();ctx.strokeStyle=C.ty;ctx.lineWidth=4;ctx.lineJoin='round';
+  ctx.stroke(new Path2D(P.mph));ctx.stroke(new Path2D(P.bar));ctx.stroke(new Path2D(P.mode));
+  ctx.beginPath();ctx.roundRect(214,236,260,80,14);ctx.stroke();
+  ctx.beginPath();ctx.roundRect(484,262,59,54,12);ctx.stroke();ctx.restore();
+  txt(ctx,'MPH',78,186,LEG,C.lr,'left','1px');
+  txt(ctx,'CHARGE',226,256,LEG,C.lr,'left','1px');
+  txt(ctx,'HV',513,281,LEG,C.lr,'center','1px');
+  txt(ctx,'MODE',565,302,LEG,C.lr,'left','1px');
+  for(const [n,y] of MODES) txt(ctx,n,modeEdge(y),y,LEG,C.lr,'right','1px');
+  txt(ctx,'0',224,200,LEG,C.ty,'center');txt(ctx,'kW',524,200,LEG,C.ty,'center');
+  ctx.save();ctx.strokeStyle=C.rule;ctx.lineWidth=2;ctx.beginPath();ctx.arc(628,297,8,0,Math.PI*2);ctx.stroke();ctx.restore();
+  drawGear(ctx,null);drawBar(ctx,0,'drive');drawSoc(ctx,null);drawReady(ctx,false);
+  txt(ctx,'888',194,302,SPD,C.ghost,'right','-1px');
+  if(opt.modeGhost) txt(ctx,'888',660,246,RD,C.ghost,'right');
+}
+function drawSpeed(ctx,v){txt(ctx,'888',194,302,SPD,C.ghost,'right','-1px');glow(ctx,C.amber,8,()=>txt(ctx,String(v),194,302,SPD,C.amber,'right','-1px'));}
+function drawGear(ctx,g){for(let k=0;k<4;k++){const on=GEARS[k]===g;const f=()=>txt(ctx,GEARS[k],GX[k],188,PR,on?C.amber:C.ghost,'center');on?glow(ctx,C.amber,5,f):f();}}
+function drawBar(ctx,lit,kind){ // kind: drive | regen | limit
+  for(let i=0;i<SEGS;i++){
+    const x=234+i*9, on=i<lit, red=i>=RED_FROM;
+    if(!on){ctx.fillStyle=red?C.rdeep:C.ghost;ctx.fillRect(x,175,6,40);continue;}
+    let col=C.amber,g=C.amber;
+    if(kind==='regen'){col=C.cyan;g=C.cyan;}
+    else if(kind==='limit'||red){col=C.red;g=C.red;}
+    else if(i===lit-1) col=C.hot;
+    glow(ctx,g,5,()=>{ctx.fillStyle=col;ctx.fillRect(x,175,6,40);});
+  }
+}
+function drawSoc(ctx,v,charging){
+  const n=v==null?0:Math.round(v/10), low=v!=null&&v<20, col=charging?C.cyan:(low?C.red:C.amber);
+  for(let i=0;i<10;i++){const x=226+i*13;if(i<n)glow(ctx,col,5,()=>{ctx.fillStyle=col;ctx.fillRect(x,276,10,20);});else{ctx.fillStyle=C.ghost;ctx.fillRect(x,276,10,20);}}
+  txt(ctx,'888',428,304,RDS,C.ghost,'right');
+  if(v!=null)glow(ctx,col,6,()=>txt(ctx,String(v),428,304,RDS,low&&!charging?C.red:C.amber,'right'));
+  txt(ctx,'%',434,304,LEG,C.dim,'left','1px');
+}
+function drawReady(ctx,on){const f=()=>txt(ctx,'READY',513,303,ST,on?C.cyan:C.ghost,'center');on?glow(ctx,C.cyan,6,f):f();}
+function drawUnit(ctx,u){txt(ctx,u,600,266,LEG,C.dim,'left','1px');}
+function drawPip(ctx,name,y){const r=pipRect(name,y);glow(ctx,C.amber,4,()=>{ctx.fillStyle=C.amber;ctx.fillRect(r.x+4,r.y+4,6,6);});}
+
+const pv=document.getElementById('preview').getContext('2d');
+const el=id=>document.getElementById(id);
+function render(){
+  const speed=+el('speed').value, kw=+el('kw').value, soc=+el('soc').value, mode=el('mode').value, gear=el('gear').value;
+  const ready=el('ready').checked, charging=el('charging').checked;
+  el('speedv').textContent=speed;el('kwv').textContent=kw;el('socv').textContent=soc;
+  drawBackground(pv,{modeGhost:el('modeghost').checked});
+  drawSpeed(pv,speed);drawGear(pv,gear);
+  if(kw<0)drawBar(pv,Math.round(-kw/60*SEGS),'regen');else drawBar(pv,Math.round(kw/200*SEGS),kw>=190?'limit':'drive');
+  drawSoc(pv,soc,charging);drawReady(pv,ready);
+  const y=MODES.find(m=>m[0]===mode)[1];drawPip(pv,mode,y);drawUnit(pv,UNITS[mode]);
+  const sample={RANGE:String(Math.max(0,Math.floor(soc/100*40000/300)-10)),PACK:'352',CELL:'88',MOTOR:'142','12V':'13.8'}[mode];
+  glow(pv,C.amber,6,()=>txt(pv,sample,660,246,RD,C.amber,'right'));
+}
+['speed','kw','soc','mode','gear','ready','charging','modeghost'].forEach(id=>el(id).addEventListener('input',render));
+
+function layerBlob(box,draw,transparent){
+  const full=document.createElement('canvas');full.width=800;full.height=480;const f=full.getContext('2d');
+  if(!transparent){f.fillStyle=C.void;f.fillRect(0,0,800,480);}
+  draw(f);
+  const c=document.createElement('canvas');c.width=box.w;c.height=box.h;
+  c.getContext('2d').drawImage(full,box.x,box.y,box.w,box.h,0,0,box.w,box.h);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+function bgBlob(){const c=document.createElement('canvas');c.width=800;c.height=480;drawBackground(c.getContext('2d'),{modeGhost:el('modeghost').checked});return new Promise(r=>c.toBlob(r,'image/png'));}
+const pad=(n,w)=>String(n).padStart(w,'0');
+const sz=b=>`${b.w} × ${b.h}`;
+const SHEET=[
+  ['background.png',1,0,0,'800 × 480','Always (bottom layer)'],
+  ['speed/speed_000 … speed_199.png',200,BOX.speed.x,BOX.speed.y,sz(BOX.speed),'Speed = file number'],
+  ['gear/gear_P, _R, _N, _D.png',4,BOX.gear.x,BOX.gear.y,sz(BOX.gear),'Gear = letter'],
+  ['power/power_00 … power_31.png',32,BOX.bar.x,BOX.bar.y,sz(BOX.bar),'Power ≥ 0: segments = kW ÷ peak kW × 31'],
+  ['power/regen_01 … regen_31.png',31,BOX.bar.x,BOX.bar.y,sz(BOX.bar),'Power < 0: segments = |kW| ÷ peak regen kW × 31'],
+  ['power/limit_01 … limit_31.png',31,BOX.bar.x,BOX.bar.y,sz(BOX.bar),'Controller derating'],
+  ['charge/soc_000 … soc_100.png',101,BOX.soc.x,BOX.soc.y,sz(BOX.soc),'SOC % = file number'],
+  ['charge/charging_000 … charging_100.png',101,BOX.soc.x,BOX.soc.y,sz(BOX.soc),'Same, while charging'],
+  ['charge/ready_on.png',1,BOX.ready.x,BOX.ready.y,sz(BOX.ready),'HV ready'],
+  ...MODES.map(([n,y])=>{const r=pipRect(n,y);return [`mode/pip_${n}.png`,1,r.x,r.y,sz(r),`MODE = ${n}`];}),
+  ...Object.entries(UNITS).map(([m,u])=>[`mode/unit_${m}.png`,1,BOX.unit.x,BOX.unit.y,sz(BOX.unit),`MODE = ${m} (${u})`]),
+];
+el('sheet').innerHTML=SHEET.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+function readme(){
+  const lines=['BLACK MOON DASH ART (EV) — AEM CD-7 / CD-7L, 800 x 480','',
+  'Fonts are baked into every image. Place each image at X, Y (top-left corner, screen pixels).','',
+  'FILE | COUNT | X | Y | SIZE | SHOW WHEN'];
+  SHEET.forEach(r=>lines.push(r.join(' | ')));
+  lines.push('','MODE value: DashDesign numeric field, right-aligned at x 660, baseline y 246, colour #FFB000.',
+  'Background already shows every unlit state (ghost digits, unlit segments, READY unlit), so a missing channel looks like the car is off.',
+  'Lit layers have solid black backgrounds unless exported with the transparent option.');
+  return lines.join('\r\n');
+}
+let downloads=null, fontsOK=false;
+function setStatus(s,bad){const st=el('status');st.textContent=s;st.classList.toggle('bad',!!bad);}
+async function save(filename,data){
+  if(!downloads){
+    if(window.claude){setStatus('Downloads aren’t available in this view.',true);return;}
+    const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);setStatus('Saved '+filename+'.');return;
+  }
+  try{await downloads.save({filename,data});setStatus('Saved '+filename+'.');}
+  catch(e){setStatus(e&&e.code==='declined'?'Download cancelled.':'Download failed: '+(e&&e.message||'unknown error'),e&&e.code!=='declined');}
+}
+el('bg').addEventListener('click',async()=>{save('background.png',await bgBlob());});
+el('zip').addEventListener('click',async()=>{
+  const b=el('zip');b.disabled=true;const tr=el('transparent').checked;
+  try{
+    const zip=new JSZip();
+    zip.file('background.png',await bgBlob());
+    for(let v=0;v<200;v++){zip.file(`speed/speed_${pad(v,3)}.png`,await layerBlob(BOX.speed,c=>drawSpeed(c,v),tr));if(v%25===0)setStatus(`Drawing speed ${v}/199…`);}
+    for(const g of GEARS)zip.file(`gear/gear_${g}.png`,await layerBlob(BOX.gear,c=>drawGear(c,g),tr));
+    setStatus('Drawing power bar…');
+    for(let n=0;n<=SEGS;n++)zip.file(`power/power_${pad(n,2)}.png`,await layerBlob(BOX.bar,c=>drawBar(c,n,'drive'),tr));
+    for(let n=1;n<=SEGS;n++)zip.file(`power/regen_${pad(n,2)}.png`,await layerBlob(BOX.bar,c=>drawBar(c,n,'regen'),tr));
+    for(let n=1;n<=SEGS;n++)zip.file(`power/limit_${pad(n,2)}.png`,await layerBlob(BOX.bar,c=>drawBar(c,n,'limit'),tr));
+    setStatus('Drawing charge…');
+    for(let v=0;v<=100;v++){zip.file(`charge/soc_${pad(v,3)}.png`,await layerBlob(BOX.soc,c=>drawSoc(c,v,false),tr));zip.file(`charge/charging_${pad(v,3)}.png`,await layerBlob(BOX.soc,c=>drawSoc(c,v,true),tr));}
+    zip.file('charge/ready_on.png',await layerBlob(BOX.ready,c=>drawReady(c,true),tr));
+    for(const [n,y] of MODES){const r=pipRect(n,y);zip.file(`mode/pip_${n}.png`,await layerBlob(r,c=>drawPip(c,n,y),tr));}
+    for(const [m,u] of Object.entries(UNITS))zip.file(`mode/unit_${m}.png`,await layerBlob(BOX.unit,c=>drawUnit(c,u),tr));
+    zip.file('README.txt',readme());
+    setStatus('Compressing…');
+    await save('black-moon-dash-ev-art.zip',await zip.generateAsync({type:'blob'}));
+  }catch(e){setStatus('Export failed: '+(e&&e.message||e),true);}
+  b.disabled=!fontsOK;
+});
+(async()=>{
+  render();
+  try{
+    await Promise.all([document.fonts.load('84px "Share Tech Mono"'),document.fonts.load('12px Michroma')]);
+    const loaded=n=>[...document.fonts].some(f=>f.family.replace(/["']/g,'')===n&&f.status==='loaded');
+    fontsOK=loaded('Share Tech Mono')&&loaded('Michroma');
+  }catch(e){fontsOK=false;}
+  render();
+  try{downloads=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){downloads=null;}
+  el('zip').disabled=!fontsOK;el('bg').disabled=!fontsOK;
+  if(!fontsOK)setStatus('The fonts didn’t load, so export is off to avoid baking in substitutes. Reload to try again.',true);
+  else if(!downloads&&window.claude)setStatus('Fonts loaded. Downloads aren’t available in this view.',true);
+  else setStatus('Fonts loaded. Ready to export.');
+})();
+</script>
+
+</body></html>

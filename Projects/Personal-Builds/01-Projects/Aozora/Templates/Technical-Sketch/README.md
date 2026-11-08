@@ -56,5 +56,23 @@ When a concept is ticked **Selected**, it moves to an engineering drawing (`DW`)
 real title block and dimensions. The sketch stays in the project folder as the record of
 where the idea came from.
 
-Regenerate with `python Brand/tools/make_sketch_sheet.py .` from the Aozora folder, then
-print the HTML wrappers to PDF (see the Brand Kit, section 6).
+## Filled sheets from code
+
+A concept that already exists as geometry (a screen layout, a mechanism, a trade table) can be
+drawn straight onto the sheet instead of by hand. Import `Brand/tools/make_sketch_sheet.py`,
+draw the content in sheet millimetres (the A3 sketch field is x 7–363, y 7–290) and call
+`sheet(420, 297, False, "A3", body, fields)` with the title-block values (project, title,
+client, drawing number, date, rev, sheet, drawn), then `render()` for the SVG, PNG and print
+wrapper. The module carries the drafting toolkit for the field: `note`, `notes`, `balloon`,
+`leader`, `dim_h`, `dim_v`, `heading` and `table`, all in osifont so the notes read as drafting
+lettering next to the Bahnschrift fields.
+
+Worked examples: the Black Moon dash
+(`Projects/Professional-Projects/Blackmoon/Dash-Design/tools/make_dash_sketches.py`,
+`AZR-BMOON-TS-001` to `-003`) and the Buick speedometer drive
+(`Projects/Personal-Builds/01-Projects/Buick-Dash/tools/make_speedo_sketches.py`,
+`AZR-BUICK-TS-001` and `-002`).
+
+Regenerate the blank templates with `python Brand/tools/make_sketch_sheet.py .` from the
+Aozora folder, then print the HTML wrappers to PDF (see the Brand Kit, section 6) and delete
+the wrappers.
