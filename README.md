@@ -21,7 +21,7 @@ board-level bring-up.
 └── Projects/
     ├── Professional-Projects/
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 7 numbered subsystems
-    │   └── Blackmoon/                        # EV supercar conversion: ESP32 PRND shifter node
+    │   └── Blackmoon/                        # EV supercar conversion: ESP32 PRND shifter node, AEM CD-7 dash design
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and practice
     │   ├── 01-Projects/                      # personal builds
