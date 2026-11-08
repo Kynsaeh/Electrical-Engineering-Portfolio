@@ -11,6 +11,13 @@ designing wiring harnesses, custom PCBs and EV systems.
 | [Design Principles](Design-Principles.md) | Dieter Rams' ten principles, applied to every product |
 | [Product List](Product-List.md) | Product ideas and their status |
 
+## Brand and templates
+
+| Document | Covers |
+|----------|--------|
+| [Brand Kit](Brand/Brand-Kit.md) | Logo files, print and screen colour palettes, fonts, document numbering |
+| [Technical Sketch Template](Templates/Technical-Sketch/README.md) | Branded concept-sketch sheets (ISO A3 and A1, blank) as PDF, PNG and SVG |
+
 ## Engineering references
 
 | Document | Covers |
