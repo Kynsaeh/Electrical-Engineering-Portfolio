@@ -20,8 +20,9 @@ board-level bring-up.
 ├── Library/                                  # shared parts, datasheets, and design guides
 └── Projects/
     ├── Professional-Projects/
+    │   ├── 1937-Buick-Special-EV-Conversion/ # EV conversion, original dash driven by an ESP32
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 7 numbered subsystems
-    │   └── Blackmoon/                        # EV supercar conversion: ESP32 PRND shifter node, AEM CD-7 dash design
+    │   └── Wingho-Concordia-II-Black-Moon-EV-Conversion/  # EV supercar conversion: ESP32 PRND shifter node, AEM CD-7 dash design
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and practice
     │   ├── 01-Projects/                      # personal builds
@@ -52,7 +53,7 @@ Folders are created ahead of the work, so the README is the source of truth for 
 
 Each board, harness, or part gets its own subfolder, such as `Mechanical/Hose-Clips/`.
 
-> **Exception:** Blackmoon's shifter firmware is organized as workflow stages
+> **Exception:** Black Moon's shifter firmware is organized as workflow stages
 > (`Stages/00-Sniffer` → `Stages/03-Relays-Live`), each with its own `CONTEXT.md`.
 
 ### Folder naming
@@ -62,6 +63,11 @@ Each board, harness, or part gets its own subfolder, such as `Mechanical/Hose-Cl
 - Acronyms and brand names keep their spelling: `CAN-Gateway`, `SolidWorks`, `xTool-Files`
 - Tool-dictated names are exempt: `src` (PlatformIO), Arduino sketch folders like `blackmoon_sniffer_v0_2`
 - Applies to folders only; files keep their tool or part-number names
+
+### Units
+
+- Metric (SI) everywhere, no matter what: drawings, docs, scripts, BOMs and calculations.
+- Imperial values are always converted to metric when recorded, whether they come from a measurement, a vendor or an old reference.
 
 ---
 
