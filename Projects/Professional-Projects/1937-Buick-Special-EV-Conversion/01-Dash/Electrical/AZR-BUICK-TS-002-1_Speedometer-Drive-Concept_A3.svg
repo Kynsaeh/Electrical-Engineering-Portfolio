@@ -37,15 +37,14 @@
 <line x1="363.00" y1="45.76" x2="413.00" y2="45.76" stroke="#0a1628" stroke-width="0.35"/>
 <line x1="363.00" y1="196.00" x2="413.00" y2="196.00" stroke="#0a1628" stroke-width="0.35"/>
 <text x="365.00" y="198.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.143" fill="#8c7150" letter-spacing="0.25" text-anchor="start">PROJECT / TITLE</text>
-<text x="365.00" y="204.60" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="3.429" fill="#0a1628" letter-spacing="0.00" text-anchor="start">BUICK DASH</text>
-<text x="365.00" y="208.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.286" fill="#5a6b84" letter-spacing="0.15" text-anchor="start">AC SPEEDOMETER HEAD ON CAN</text>
+<text x="365.00" y="204.60" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="3.429" fill="#0a1628" letter-spacing="0.00" text-anchor="start">1937 BUICK SPECIAL EV</text>
+<text x="365.00" y="208.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.286" fill="#5a6b84" letter-spacing="0.15" text-anchor="start">01 DASH · SPEEDOMETER DRIVE</text>
 <text x="365.00" y="217.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="3.714" fill="#0a1628" letter-spacing="0.00" text-anchor="start">SPEEDO DRIVE · CONCEPT</text>
 <line x1="363.00" y1="220.00" x2="413.00" y2="220.00" stroke="#0a1628" stroke-width="0.35"/>
 <text x="365.00" y="222.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.143" fill="#8c7150" letter-spacing="0.25" text-anchor="start">CLIENT</text>
-<text x="365.00" y="228.30" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="3.571" fill="#0a1628" letter-spacing="0.00" text-anchor="start">Aozora</text>
 <line x1="363.00" y1="230.00" x2="413.00" y2="230.00" stroke="#0a1628" stroke-width="0.18"/>
 <text x="365.00" y="234.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.143" fill="#8c7150" letter-spacing="0.25" text-anchor="start">DWG NO.</text>
-<text x="380.00" y="234.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="3.143" fill="#0a1628" letter-spacing="0.00" text-anchor="start">AZR-BUICK-TS-001</text>
+<text x="380.00" y="234.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="3.143" fill="#0a1628" letter-spacing="0.00" text-anchor="start">AZR-BUICK-TS-002</text>
 <line x1="363.00" y1="237.00" x2="413.00" y2="237.00" stroke="#0a1628" stroke-width="0.35"/>
 <line x1="388.00" y1="237.00" x2="388.00" y2="243.00" stroke="#0a1628" stroke-width="0.18"/>
 <text x="365.00" y="240.90" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.143" fill="#8c7150" letter-spacing="0.25" text-anchor="start">DATE</text>
@@ -66,7 +65,7 @@
 <text x="411.00" y="252.90" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.857" fill="#0a1628" letter-spacing="0.00" text-anchor="end">mm</text>
 <line x1="363.00" y1="255.00" x2="413.00" y2="255.00" stroke="#0a1628" stroke-width="0.35"/>
 <text x="365.00" y="259.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.143" fill="#8c7150" letter-spacing="0.25" text-anchor="start">DRAWN</text>
-<text x="386.00" y="259.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.857" fill="#0a1628" letter-spacing="0.00" text-anchor="end">Saejihro</text>
+<text x="386.50" y="259.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.000" fill="#0a1628" letter-spacing="0.00" text-anchor="end">Bradley Lim</text>
 <line x1="388.00" y1="255.00" x2="388.00" y2="262.00" stroke="#0a1628" stroke-width="0.12"/>
 <text x="390.00" y="259.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.143" fill="#8c7150" letter-spacing="0.25" text-anchor="start">DATE</text>
 <text x="411.00" y="259.40" font-family="Bahnschrift, 'Bahnschrift Light', Arial, sans-serif" font-size="2.857" fill="#0a1628" letter-spacing="0.00" text-anchor="end">2026-11-08</text>

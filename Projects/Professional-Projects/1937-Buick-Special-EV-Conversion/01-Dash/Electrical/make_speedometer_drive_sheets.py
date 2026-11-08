@@ -1,15 +1,17 @@
-"""Buick dash: speedometer-drive concept sketches on the Aozora Technical Sketch sheet (ISO A3).
+"""1937 Buick Special, 01-Dash: speedometer-drive concept on the Aozora Technical Sketch sheet (ISO A3).
 
-Two sheets, AZR-BUICK-TS-001 and -002, drawn from Docs/Speedometer-Drive-Recommendation.md:
-  001  Drive concept: the stepper on the head's input boss (side view, schematic, dims in mm),
-       the control block diagram, firmware behaviour, calibration and support parts.
-  002  Trade study: the options table, torque and speed check, the coin-test gate, the parts
-       list with prices, and the open items before ordering.
+Drawing AZR-BUICK-TS-002, two sheets, drawn from ../Docs/Speedometer-Drive-Recommendation.md and
+Speedometer-Drive-Parts-List.md in this folder:
+  sheet 1  Drive concept: the stepper on the head's input boss (side view, schematic, dims in mm),
+           the control block diagram, firmware behaviour, calibration and support parts.
+  sheet 2  Trade study: the options table, torque and speed check, the coin-test gate, the parts
+           list with prices, and the open items before ordering.
 
 The sheet, strip and fonts come from the Aozora brand kit; this script imports
-Brand/tools/make_sketch_sheet.py and only draws the content.
+Brand/tools/make_sketch_sheet.py and only draws the content. Outputs land beside this script.
 
-Run from anywhere:  python "Projects/Personal-Builds/01-Projects/Buick-Dash/tools/make_speedo_sketches.py"
+Run from anywhere:
+  python "Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash/Electrical/make_speedometer_drive_sheets.py"
 Then print the HTML wrappers to PDF with headless Edge (see the Aozora Brand Kit, section 6).
 """
 import os, importlib.util
@@ -17,8 +19,7 @@ import os, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORTFOLIO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 AOZORA = os.path.join(PORTFOLIO, "Projects", "Personal-Builds", "01-Projects", "Aozora")
-OUT = os.path.abspath(os.path.join(HERE, "..", "Sketches"))
-os.makedirs(OUT, exist_ok=True)
+OUT = HERE
 
 spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "tools", "make_sketch_sheet.py"))
 sk = importlib.util.module_from_spec(spec); spec.loader.exec_module(sk)
@@ -30,9 +31,10 @@ STEEL = "#dfe5ee"        # bought parts
 FILL = "#f4f6f9"         # the head itself
 
 def common_fields(no, title, sheet_no):
-    return dict(project="BUICK DASH", subproject="AC SPEEDOMETER HEAD ON CAN", title=title,
-                client="Aozora", dwg=f"BUICK-TS-{no:03d}", date="2026-11-08", rev="A", scale="NTS",
-                sheet=f"{sheet_no} OF 2", units="mm", drawn="Saejihro", drawn_date="2026-11-08")
+    # One drawing number for the concept; the two sheets are 1 OF 2 and 2 OF 2. Client left blank until named.
+    return dict(project="1937 BUICK SPECIAL EV", subproject="01 DASH · SPEEDOMETER DRIVE", title=title,
+                dwg="BUICK-TS-002", date="2026-11-08", rev="A", scale="NTS",
+                sheet=f"{sheet_no} OF 2", units="mm", drawn="Bradley Lim", drawn_date="2026-11-08")
 
 def rect(x, y, w, h, fill, sw=0.25, c=NAVY, rx=0):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{c}" stroke-width="{sw}"/>'
@@ -157,7 +159,7 @@ def sheet_001():
     o.append(note(rx + 2, gy, "GATE BEFORE ORDERING", 1.9, NAVY, ls=0.3))
     o.append(notes(rx + 2, gy + 3.2, ["Coin torque test about 20 g or less at 100 mm (20 mNm): at least 2x margin at 1,650 rpm on 12 V."], 1.4, 2.6, NAVY, width=100))
     f = common_fields(1, "SPEEDO DRIVE · CONCEPT", 1)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BUICK-TS-001_Speedometer-Drive-Concept_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BUICK-TS-002-1_Speedometer-Drive-Concept_A3"
 
 # ---- sheet 2: trade study, gate, parts -----------------------------------------------------
 def sheet_002():
@@ -220,7 +222,7 @@ def sheet_002():
     o.append(notes(14, y + 3.4, items[:3], 1.5, 2.8, INK2, width=164))
     o.append(notes(186, y + 3.4, items[3:], 1.5, 2.8, INK2, width=168))
     f = common_fields(2, "SPEEDO DRIVE · OPTIONS", 2)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BUICK-TS-002_Speedometer-Drive-Trade-Study_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BUICK-TS-002-2_Speedometer-Drive-Trade-Study_A3"
 
 if __name__ == "__main__":
     for fn in (sheet_001, sheet_002):

@@ -53,6 +53,13 @@ Folders are created ahead of the work, so the README is the source of truth for 
 
 Each board, harness, or part gets its own subfolder, such as `Mechanical/Hose-Clips/`.
 
+Concept sketches, option boards and trade studies are drawn on the **Aozora Technical
+Sketch** sheet (ISO A3). Each concept gets one drawing number, `AZR-<PROJECT>-TS-<NNN>`,
+with several sheets as `SHEET n OF m`; the sheets live beside their source files in the
+subsystem folder, with the script that draws them next to them. The template, the
+numbering rules and the register of issued numbers are in the
+[Aozora Brand Kit](Projects/Personal-Builds/01-Projects/Aozora/Brand/Brand-Kit.md).
+
 > **Exception:** Black Moon's shifter firmware is organized as workflow stages
 > (`Stages/00-Sniffer` → `Stages/03-Relays-Live`), each with its own `CONTEXT.md`.
 
