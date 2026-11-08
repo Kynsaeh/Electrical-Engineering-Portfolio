@@ -1,9 +1,9 @@
 """Generate Aozora logo SVGs.
 
-The mark is the founder's "A" glyph (source: Brand/Logo/source/aozora-mark-source.png,
+The mark is the founder's "A" glyph (source: Brand/Logo/Source/aozora-mark-source.png,
 vector path below, a serif glyph rotated 180 degrees). The wordmark is "Aozora" in
 DM Serif Display, converted to outlines. ENGINEERING is Bahnschrift, 青空 is
-Zen Kaku Gothic New. Run: python Brand/tools/make_logo.py Brand/Logo
+Zen Kaku Gothic New. Run: python Brand/Tools/make_logo.py Brand/Logo
 """
 import os, sys
 from fontTools.ttLib import TTFont

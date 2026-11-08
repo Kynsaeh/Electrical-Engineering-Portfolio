@@ -8,7 +8,7 @@ Speedometer-Drive-Parts-List.md in this folder:
            list with prices, and the open items before ordering.
 
 The sheet, strip and fonts come from the Aozora brand kit; this script imports
-Brand/tools/make_sketch_sheet.py and only draws the content. Outputs land beside this script.
+Brand/Tools/make_sketch_sheet.py and only draws the content. Outputs land beside this script.
 
 Run from anywhere:
   python "Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash/Electrical/make_speedometer_drive_sheets.py"
@@ -21,7 +21,7 @@ PORTFOLIO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 AOZORA = os.path.join(PORTFOLIO, "Projects", "Personal-Builds", "01-Projects", "Aozora")
 OUT = HERE
 
-spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "tools", "make_sketch_sheet.py"))
+spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "Tools", "make_sketch_sheet.py"))
 sk = importlib.util.module_from_spec(spec); spec.loader.exec_module(sk)
 NAVY, INK2, GOLD_DEEP, GOLD, LIGHT, line = sk.NAVY, sk.INK2, sk.GOLD_DEEP, sk.GOLD, sk.LIGHT, sk.line
 note, notes, balloon, leader, dim_h, dim_v, heading, table = sk.note, sk.notes, sk.balloon, sk.leader, sk.dim_h, sk.dim_v, sk.heading, sk.table

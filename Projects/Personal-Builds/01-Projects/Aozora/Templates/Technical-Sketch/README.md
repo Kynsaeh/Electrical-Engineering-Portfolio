@@ -33,7 +33,7 @@ engineering before anything is dimensioned. Every new concept starts on one of t
   whole strip reads as one voice. It ships with Windows 10 and 11, so the SVG masters open with
   the right font on any Windows PC. The document band (TECHNICAL SKETCH · NOT FOR MANUFACTURE) and the
   small property line under the border are set in osifont, the ISO 3098 drafting face
-  (`Brand/fonts/osifont.ttf`), so the sheet's own notes read differently from the fields.
+  (`Brand/Fonts/osifont.ttf`), so the sheet's own notes read differently from the fields.
 
 ## Filling it in
 
@@ -59,7 +59,7 @@ where the idea came from.
 ## Filled sheets from code
 
 A concept that already exists as geometry (a screen layout, a mechanism, a trade table) can be
-drawn straight onto the sheet instead of by hand. Import `Brand/tools/make_sketch_sheet.py`,
+drawn straight onto the sheet instead of by hand. Import `Brand/Tools/make_sketch_sheet.py`,
 draw the content in sheet millimetres (the A3 sketch field is x 7–363, y 7–290) and call
 `sheet(420, 297, False, "A3", body, fields)` with the title-block values (project, title,
 client, drawing number, date, rev, sheet, drawn), then `render()` for the SVG, PNG and print
@@ -76,10 +76,10 @@ Worked examples, all in `Projects/Professional-Projects/`:
 
 | Drawing | Script | What it does |
 |---|---|---|
-| `AZR-BMOON-TS-001` (3 sheets) | `Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/tools/make_dash_sketches.py` | Draws the AEM CD-7 dash design from its pixel geometry |
+| `AZR-BMOON-TS-001` (3 sheets) | `Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/Tools/make_dash_sketches.py` | Draws the AEM CD-7 dash design from its pixel geometry |
 | `AZR-BUICK-TS-001` (2 sheets) | `1937-Buick-Special-EV-Conversion/01-Dash/Docs/make_gear_indicator_sheets.py` | Lifts an existing drawing (`gear-indicator-options.svg`) onto the sheet and sets its scope text as sheet 2 |
 | `AZR-BUICK-TS-002` (2 sheets) | `1937-Buick-Special-EV-Conversion/01-Dash/Electrical/make_speedometer_drive_sheets.py` | Draws a mechanism side view, a block diagram and trade-study tables |
 
-Regenerate the blank templates with `python Brand/tools/make_sketch_sheet.py .` from the
+Regenerate the blank templates with `python Brand/Tools/make_sketch_sheet.py .` from the
 Aozora folder, then print the HTML wrappers to PDF (see the Brand Kit, section 6) and delete
 the wrappers.

@@ -20,11 +20,11 @@ specific to the engineering firm.
 ## 2. Logo
 
 The mark is the founder's "A": a serif glyph with no crossbar, apex up. The original
-file is `Logo/source/aozora-mark-source.png` (1024 px, white on navy, from the founder's
+file is `Logo/Source/aozora-mark-source.png` (1024 px, white on navy, from the founder's
 phone). The vector in the SVGs is the same glyph as the aozora.ai favicon, rotated 180
 degrees, so it is exact rather than traced.
 
-Files live in [`Logo/`](Logo). SVG is the master; `Logo/png/` holds 600 px and 2400 px
+Files live in [`Logo/`](Logo). SVG is the master; `Logo/PNG/` holds 600 px and 2400 px
 exports for Word, PowerPoint and email.
 
 | File | Use |
@@ -87,7 +87,7 @@ Contrast on white: `navy` 17.4:1, `ink-2` 5.6:1, `gold-deep` 4.9:1, `electric` 5
 |---|---|---|
 | Wordmark | **DM Serif Display** Regular | The brand face. Logo only, already converted to outlines in the SVGs |
 | Title blocks, drawing lettering, headings and body in reports | **Bahnschrift** | Built into Windows 10/11, DIN-style, the same face as ENGINEERING in the logo. Light for labels, SemiBold for headings |
-| Sheet notes: document band and property line | **osifont** (`fonts/osifont.ttf`) | Free ISO 3098 drafting typeface. Marks text that belongs to the sheet rather than to the fields |
+| Sheet notes: document band and property line | **osifont** (`Fonts/osifont.ttf`) | Free ISO 3098 drafting typeface. Marks text that belongs to the sheet rather than to the fields |
 | Numbers, part numbers, code | **Consolas** | Fixed-width digits that line up in tables |
 | Japanese | **Zen Kaku Gothic New** | For 青空 in the stacked lockup |
 
@@ -145,12 +145,12 @@ Project codes so far: `BMOON` (Wingho Concordia II "Black Moon"), `BUICK` (1937 
 ## 6. Regenerating the files
 
 The logos and sheets are generated, not hand-drawn, so a colour or wording change is one
-edit and a rerun. Scripts in [`tools/`](tools) need Python with `fonttools` and
+edit and a rerun. Scripts in [`Tools/`](Tools) need Python with `fonttools` and
 `resvg-py`. Run from the Aozora folder:
 
 ```
-python Brand/tools/make_logo.py Brand/Logo
-python Brand/tools/make_sketch_sheet.py .
+python Brand/Tools/make_logo.py Brand/Logo
+python Brand/Tools/make_sketch_sheet.py .
 ```
 
 PDFs are printed from the generated HTML wrappers with headless Edge:

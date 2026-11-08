@@ -28,8 +28,8 @@ register of issued drawings.
 ├── Design-System/          # the dash design itself
 │   ├── README.md           # brand book: the five windows, principles, colour roles, geometry on the canvas, building it in DashDesign
 │   ├── tokens.json         # colours, type, spacing, radii, glows, strokes and screen geometry
-│   └── components/         # one folder per window: README.md (rules) and preview.html (SVG rendering)
-└── tools/
+│   └── Components/         # one folder per window: README.md (rules) and preview.html (SVG rendering)
+└── Tools/
     ├── make_dash_sketches.py     # draws the three sheets on the Aozora Technical Sketch template
     └── black-moon-dash-art.html  # exporter: bakes every lettering and lit layer into PNGs at screen pixels for AEM DashDesign
 ```
@@ -50,7 +50,7 @@ register of issued drawings.
 ## Regenerating the sheets
 
 ```
-python "Projects/Professional-Projects/Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/tools/make_dash_sketches.py"
+python "Projects/Professional-Projects/Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/Tools/make_dash_sketches.py"
 ```
 
 Then print each HTML wrapper to PDF with headless Edge (Aozora Brand Kit, section 6) and delete

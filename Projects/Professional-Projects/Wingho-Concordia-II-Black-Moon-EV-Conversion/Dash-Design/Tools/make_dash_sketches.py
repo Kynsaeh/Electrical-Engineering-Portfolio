@@ -8,10 +8,10 @@ Drawing AZR-BMOON-TS-001, three sheets:
 
 Geometry, colours and type come from the Black Moon dash design (tokens and component notes,
 October 2026). The sheet, strip and fonts come from the Aozora brand kit; this script imports
-Brand/tools/make_sketch_sheet.py and only draws the content.
+Brand/Tools/make_sketch_sheet.py and only draws the content.
 
 Run from anywhere:
-  python "Projects/Professional-Projects/Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/tools/make_dash_sketches.py"
+  python "Projects/Professional-Projects/Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/Tools/make_dash_sketches.py"
 Then print the HTML wrappers to PDF with headless Edge (see the Aozora Brand Kit, section 6).
 """
 import os, sys, importlib.util
@@ -22,7 +22,7 @@ AOZORA = os.path.join(PORTFOLIO, "Projects", "Personal-Builds", "01-Projects", "
 OUT = os.path.abspath(os.path.join(HERE, "..", "Sketches"))
 os.makedirs(OUT, exist_ok=True)
 
-spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "tools", "make_sketch_sheet.py"))
+spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "Tools", "make_sketch_sheet.py"))
 sk = importlib.util.module_from_spec(spec); spec.loader.exec_module(sk)
 NAVY, INK2, GOLD_DEEP, esc, label, line = sk.NAVY, sk.INK2, sk.GOLD_DEEP, sk.esc, sk.label, sk.line
 NOTE = sk.DRAFT_FONT                                   # osifont: the sheet's own drafting lettering

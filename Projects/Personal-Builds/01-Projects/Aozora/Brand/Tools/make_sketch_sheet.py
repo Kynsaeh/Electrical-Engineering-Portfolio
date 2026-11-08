@@ -6,7 +6,7 @@ CLIENT, DATE, DWG NO., REV, SIZE, SCALE, SHEET, UNITS, DRAWN / CHECKED / APPROVE
 Lettering in Bahnschrift, the same face as ENGINEERING in the logo.
 
 Outputs SVG masters, PNGs and HTML wrappers for printing to PDF.
-Run from the Aozora folder: python Brand/tools/make_sketch_sheet.py .
+Run from the Aozora folder: python Brand/Tools/make_sketch_sheet.py .
 
 Other scripts import this module to draw a filled sheet: `sheet(W, H, grid, name, body, fields)`
 takes extra SVG for the sketch field (`body`, in mm) and a dict of title-block values
@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 AOZORA = os.path.abspath(os.path.join(HERE, "..", ".."))                  # the Aozora folder
 ROOT = os.path.abspath(sys.argv[1]) if (__name__ == "__main__" and len(sys.argv) > 1) else AOZORA
 LOGO_DIR = os.path.join(ROOT, "Brand", "Logo")
-FONT_FILE = os.path.join(ROOT, "Brand", "fonts", "osifont.ttf")
+FONT_FILE = os.path.join(ROOT, "Brand", "Fonts", "osifont.ttf")
 OUT = os.path.join(ROOT, "Templates", "Technical-Sketch")
 
 NAVY = "#0a1628"; GOLD = "#c4a882"; GOLD_DEEP = "#8c7150"; GRID = "#b9c8dd"; INK2 = "#5a6b84"; PAPER = "#ffffff"
