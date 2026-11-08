@@ -9,7 +9,7 @@ Drawing AZR-BUICK-TS-001, two sheets:
   sheet 2  What each option is and what it entails, set from gear-indicator-options.docx.
 
 The sheet, strip and fonts come from the Aozora brand kit; this script imports
-Brand/tools/make_sketch_sheet.py. Outputs land beside this script.
+Brand/Tools/make_sketch_sheet.py. Outputs land beside this script.
 
 Run from anywhere:
   python "Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash/Docs/make_gear_indicator_sheets.py"
@@ -22,7 +22,7 @@ PORTFOLIO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 AOZORA = os.path.join(PORTFOLIO, "Projects", "Personal-Builds", "01-Projects", "Aozora")
 SRC = os.path.join(HERE, "gear-indicator-options.svg")
 
-spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "tools", "make_sketch_sheet.py"))
+spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "Tools", "make_sketch_sheet.py"))
 sk = importlib.util.module_from_spec(spec); spec.loader.exec_module(sk)
 NAVY, INK2, GOLD_DEEP, LIGHT = sk.NAVY, sk.INK2, sk.GOLD_DEEP, sk.LIGHT
 note, notes, heading, wrap = sk.note, sk.notes, sk.heading, sk.wrap

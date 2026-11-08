@@ -29,6 +29,11 @@ NOT_LINKED = (".claude/",)
 
 # Folder names the root README allows outside the Capitalized-Hyphen rule.
 NAME_EXCEPTIONS = re.compile(r"^(src|blackmoon_[a-z0-9_]+|360training)$")
+# Whole trees whose folder names a tool dictates (root README, "Folder naming").
+NAME_EXEMPT_TREES = (
+    "Projects/Academic-Work/IEEE-PCB-Workshop/Component_Library/",   # Altium library path the project resolves by name
+    "Projects/Personal-Builds/00-Sandbox/Qt/HelloUser/",             # Qt Creator project folders
+)
 WORD = r"([0-9]+[A-Za-z]*|[A-Z][a-z0-9]*|[A-Z0-9]{2,}[a-z]?|SolidWorks|MathWorks|xTool|3D)"
 FOLDER_NAME = re.compile(rf"^{WORD}(-({WORD}|and))*$")  # joining words stay lowercase
 # Library/README.md names each part folder `<part number>_<description>`.
@@ -108,7 +113,7 @@ for f in FILES:
 # 2. Folder naming
 for d in sorted(DIRS):
     name = d.rsplit("/", 1)[-1]
-    if d.startswith(".") or NAME_EXCEPTIONS.match(name):
+    if d.startswith(".") or NAME_EXCEPTIONS.match(name) or (d + "/").startswith(NAME_EXEMPT_TREES):
         continue
     if d.rsplit("/", 1)[0] == "Library/Parts" and PART_FOLDER.match(name):
         continue

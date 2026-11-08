@@ -50,7 +50,7 @@ ESP32-S3-Relay-6CH/
   Shared/                   <- Layer 3: cross-stage reference
     Handoff/                <- the two source documents (copies)
     Decisions/              <- dated records of decisions that override the handoff documents
-    Hardware/               <- pin map, header pinout + board images, schematic, CAN decode, LED behavior, bench tests
+    Hardware/               <- pin map, header pinout + board images, schematic, CAN decode, LED behavior, bench tests, RapidHarness ICDs in Harness/
   Config/                   <- build settings and house rules
   Setup/
     questionnaire.md        <- open questions a human must answer

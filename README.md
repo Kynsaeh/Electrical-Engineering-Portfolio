@@ -24,8 +24,8 @@ board-level bring-up.
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 7 numbered subsystems
     │   └── Wingho-Concordia-II-Black-Moon-EV-Conversion/  # EV supercar conversion: ESP32 PRND shifter node, AEM CD-7 dash design
     ├── Personal-Builds/
-    │   ├── 00-Sandbox/                       # tool setup and practice
-    │   ├── 01-Projects/                      # personal builds
+    │   ├── 00-Sandbox/                       # tool setup and practice: Altium, ESP32-Blink, Qt, SolidWorks
+    │   ├── 01-Projects/                      # personal builds: Aozora, CAN-Gateway, Harness-Formboard-Kit, Tesla-Seat-Gaming-Chair, Rubiks-Cube
     │   └── 02-Archive/                       # retired work
     └── Academic-Work/
         ├── CSWP-Practice/                    # SolidWorks CSWP practice parts
@@ -68,7 +68,9 @@ numbering rules and the register of issued numbers are in the
 - Hyphens between words, no spaces or underscores: `Personal-Builds`, `Hose-Clips`
 - Capitalized words (`Docs`, not `DOCS`); short joining words stay lowercase: `04-Powertrain-and-Subframes`
 - Acronyms and brand names keep their spelling: `CAN-Gateway`, `SolidWorks`, `xTool-Files`
-- Tool-dictated names are exempt: `src` (PlatformIO), Arduino sketch folders like `blackmoon_sniffer_v0_2`
+- Tool-dictated names are exempt: `src` (PlatformIO), Arduino sketch folders like `blackmoon_sniffer_v0_2`,
+  the Qt Creator project under `00-Sandbox/Qt/`, and the IEEE workshop's `Component_Library/Altium/NFC_Luggage_Tag/`,
+  which the Altium project resolves by name
 - Applies to folders only; files keep their tool or part-number names
 
 ### Units
