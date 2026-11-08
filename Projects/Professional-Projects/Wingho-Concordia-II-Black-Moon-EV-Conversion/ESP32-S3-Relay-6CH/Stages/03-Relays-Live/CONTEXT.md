@@ -17,7 +17,7 @@
 5. Wheels-up: request every gear, confirm the VCU follows, confirm refusals show correctly, pull the node's power mid-Drive and confirm behavior matches bench test 2.
 
 ## Outputs
-- `Output/blackmoon_shifter_stage3_v0_1/blackmoon_shifter_stage3_v0_1.ino`
+- `Output/blackmoon_shifter_stage3_v0_1/blackmoon_shifter_stage3_v0_1.ino` (not yet written: blocked on bench test 2)
 - `Output/drive-test-<date>.md`: wheels-up results
 - Any change to relay wiring recorded back into `Shared/Hardware/pin-map.md`
 
