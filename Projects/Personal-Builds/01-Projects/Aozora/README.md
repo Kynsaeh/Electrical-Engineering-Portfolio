@@ -3,6 +3,8 @@
 Planning documents and engineering references for Aozora, an electrical engineering firm
 designing wiring harnesses, custom PCBs and EV systems.
 
+Aozora works in metric (SI) units only, following the portfolio [units rule](../../../../README.md#units).
+
 ## Company
 
 | Document | Covers |

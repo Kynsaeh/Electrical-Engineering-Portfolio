@@ -1,4 +1,4 @@
-# Blackmoon — Electric Supercar EV Conversion
+# Wingho Concordia II "Black Moon" — EV Conversion
 
 Electric Supercar's Wingho Concordia II EV conversion, built around an AEM
 VCU275. This folder holds the parts of that program I am responsible for.
