@@ -58,7 +58,7 @@ the dark theme carried over from the website, for slides, dashboards and the web
 | Token | Hex | Role |
 |---|---|---|
 | `navy` | `#0a1628` | Ink. Text, logo, border lines, title-block rules |
-| `ink-2` | `#5a6b84` | Secondary text, footer lines, fixed values such as NTS |
+| `ink-2` | `#5a6b84` | Secondary text, the notice and other sheet notes, fixed values such as NTS |
 | `gold` | `#c4a882` | Accent rule under headings and along the top of the title block. Never small text |
 | `gold-deep` | `#8c7150` | Field labels in title blocks (a gold that still passes 4.5:1 at small sizes) |
 | `electric` | `#2d6fd6` | Callouts, dimension leaders, links, "selected" highlights |
@@ -87,12 +87,20 @@ Contrast on white: `navy` 17.4:1, `ink-2` 5.6:1, `gold-deep` 4.9:1, `electric` 5
 |---|---|---|
 | Wordmark | **DM Serif Display** Regular | The brand face. Logo only, already converted to outlines in the SVGs |
 | Title blocks, drawing lettering, headings and body in reports | **Bahnschrift** | Built into Windows 10/11, DIN-style, the same face as ENGINEERING in the logo. Light for labels, SemiBold for headings |
-| Sheet notes: document band and property line | **osifont** (`Fonts/osifont.ttf`) | Free ISO 3098 drafting typeface. Marks text that belongs to the sheet rather than to the fields |
+| Sheet notes: document band and notice | **osifont** (`Fonts/osifont.ttf`) | Free ISO 3098 drafting typeface. Marks text that belongs to the sheet rather than to the fields |
 | Numbers, part numbers, code | **Consolas** | Fixed-width digits that line up in tables |
 | Japanese | **Zen Kaku Gothic New** | For 青空 in the stacked lockup |
 
-Title-block labels: Bahnschrift, 1.5 mm cap height, UPPERCASE, `gold-deep`. Values 2.0 to
-2.5 mm in `navy` (or `ink-2` for pre-filled defaults such as NTS and mm). Written by hand or typed.
+Title-block lettering uses two sizes, the two smallest ISO 3098 steps: labels in Bahnschrift at
+1.8 mm cap height, UPPERCASE, `gold-deep`; values at 2.5 mm in tall cells and 1.8 mm in one-line rows, in `navy` (or `ink-2` for pre-filled
+defaults such as NTS and mm), written by hand or typed. Tall cells (title, client, approvals) have the gold label at the top
+left and the value centred under it, with room to write by hand; the short fixed-format fields (drawing
+number, date and rev, size and scale, sheet and units) are one-line rows, label at the left and value at
+the right, both at the label size; the paired rows and the approvals share one vertical split a little right
+of centre. The block reads at arm's length. A filled value too long for its cell steps down
+towards 1.8 mm rather than overrunning. Regular weight throughout, no bold: Bahnschrift's
+weights are a variable-font axis the PNG renderer cannot select, so bold would differ between PDF and PNG.
+The notice text is osifont at 1.8 mm on A1 and 1.6 mm on A3; the document band is 2.5 mm over 1.8 mm.
 
 ---
 
@@ -107,9 +115,24 @@ written on the numbers, third-angle projection unless the drawing says otherwise
 
 **Title strip.** Every sheet carries a full-height strip down the right-hand edge (50 mm on
 A3, 60 mm on A1). Top: the wordmark, the gold bar, ENGINEERING, then the document type. Middle:
-open. Bottom: PROJECT / TITLE, CLIENT, DATE, DWG NO., REV and SIZE, SCALE and SHEET, UNITS,
+open. Bottom: the notice, then PROJECT / TITLE, CLIENT, DATE, DWG NO., REV and SIZE, SCALE and SHEET, UNITS,
 then DRAWN, CHECKED and APPROVED with name and date, and the seal: the mark alone, centred, at full ink, closing the strip. Drawings will add material, finish,
-tolerance and projection cells above the approvals.
+tolerance and projection cells above the approvals. Nothing is printed under the border.
+
+**Notices.** The title block opens with one of two notices, set as a gold heading over osifont
+text. Confidential is the default and goes on every sketch and drawing. Open is for reference
+sheets meant to be passed around (wire tables, colour codes, teaching sheets); it gives up what
+the other reserves and adds the warranty disclaimer that strangers using the sheet need.
+
+| Heading | Text | Use |
+|---|---|---|
+| CONFIDENTIAL | This document and the data disclosed herein or herewith are the property of Aozora and are confidential. They may not be copied, disclosed or used for manufacture, in whole or in part, without the written permission of Aozora. All rights reserved. | Every sketch and drawing (default) |
+| NOTICE | This document and the data disclosed herein or herewith are the property of Aozora and may be freely distributed in whole. No rights are reserved and no warranty, express or implied, is given. | Reference sheets for distribution |
+
+The Technical Sketch template ships in both versions, `_Confidential` and `_Open-Notice`, at both
+sizes. Both texts live in `Tools/make_sketch_sheet.py` (`NOTICE_CONFIDENTIAL`, `NOTICE_OPEN`); a filled
+sheet picks the open one with `sheet(..., notice=sk.NOTICE_OPEN)`.
+
 Numbering:
 
 ```
