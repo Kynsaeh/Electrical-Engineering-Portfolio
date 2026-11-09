@@ -16,7 +16,14 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
 os.chdir(ROOT)
-FILES = subprocess.check_output(["git", "ls-files"], text=True, encoding="utf-8").splitlines()
+
+
+def _ls_files(*args):
+    return subprocess.check_output(["git", "ls-files", *args], text=True, encoding="utf-8").splitlines()
+
+# A tracked file deleted in the working tree has nothing on disk to check; skip it rather than crash.
+DELETED = set(_ls_files("--deleted"))
+FILES = [f for f in _ls_files() if f not in DELETED]
 TRACKED = set(FILES)
 LOWER = {f.lower() for f in FILES}
 DIRS = set()
