@@ -138,7 +138,7 @@ Project codes so far: `BMOON` (Wingho Concordia II "Black Moon"), `BUICK` (1937 
 |---|---|---|---|---|---|
 | `AZR-BMOON-TS-001` | 3 | A | 2026-11-08 | Dash: main EV page; windows and MODE selections; lit states and alarm page | `Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/Sketches/` |
 | `AZR-BUICK-TS-001` | 2 | A | 2026-11-08 | Gear indicator options: the five options; what each entails (first issued 2026-11-06 on a generic sheet) | `1937-Buick-Special-EV-Conversion/01-Dash/Docs/` |
-| `AZR-BUICK-TS-002` | 2 | A | 2026-11-08 | Speedometer drive: stepper on the head; trade study, gate and parts | `1937-Buick-Special-EV-Conversion/01-Dash/Electrical/` |
+| `AZR-BUICK-TS-002` | 2 | A | 2026-11-08 | Speedometer drive: stepper on the head; trade study, gate and parts. Superseded 2026-11-11 (a bought cable drive box turns the head instead) | `1937-Buick-Special-EV-Conversion/01-Dash/Electrical/` |
 
 ---
 

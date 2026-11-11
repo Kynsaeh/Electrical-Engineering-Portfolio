@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | In progress, started 2026-11-05 |
-| Purpose | Find out how each original instrument works, as input to the old-vs-new decision. The PRD ([`PRD.md`](PRD.md), v0.3) still assumes all-new movements. |
+| Purpose | Find out how each original instrument works, as input to the old-vs-new decision. The PRD ([`PRD.md`](PRD.md), v0.4) reuses the original speedometer head and gives the four small gauges new movements. |
 | Cluster | Out of the car (2026-11-05) |
 | Equipment | Multimeter; bench supply (lowest setting 1 V; maximum current and current limit not yet known); DeWalt DCD793 20 V drill |
 
@@ -106,7 +106,7 @@ The maximum draw is about 0.2 A (0.20 A at 6.3 V). A 0.3 A supply current limit 
 
 ## Speedometer / odometer
 
-Current plan (owner, 2026-11-06, not final): keep the original head, spun by a motor behind the dash.
+Current plan (owner, 2026-11-11, decided): keep the original head, turned through a new cable by a bought cable drive box (Dakota Digital ECD-200BT-1). See PRD v0.4, FR-1. The plan on 2026-11-06 was a motor behind the dash.
 
 Odometer and trip meter: left broken for now, until a repair is approved (owner, 2026-11-06).
 
@@ -155,7 +155,7 @@ Room behind the cluster in the car: plenty, no issues for a motor behind the hea
 
 - Turns per mile: count the input turns for one tenth on the trip meter, then multiply by 10. Do it at least twice. Blocked while the trip meter doesn't work.
 - Input torque: tape a ruler, balanced at its midpoint, to the T25 bit in the input; add coins 100 mm out until the input starts to turn forward. Grams at 100 mm ≈ mNm. Repeat once cold. If the odometer is repaired later, repeat the whole test afterwards, since the drums add load.
-- Head diameter and depth, for fitting it inside the message ring.
+- Head diameter and depth, for the fit in the cluster housing (PRD NFR-4). First asked for the message ring, which was removed on 2026-11-06.
 - Square drive: clean the head end of the cable tip and re-measure across the flats, plus the length of the square part.
 - Cable-nut thread: outside diameter and pitch of the thread on the input boss (calipers across 10 threads ÷ 10).
 - Needle reading vs input rpm (drill test), after turns per mile is known.
