@@ -3,9 +3,10 @@
 The original 1937 dash stays in the car, with our own electronics behind it so it
 works as it did from the factory.
 
-**Status:** design. Nothing is built yet.
+**Status:** design. The dash itself isn't built yet; CAN bench testing started on 2026-11-12.
 - **Speedometer (owner, 2026-11-11):** the original head stays, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on our board. Our board also drives the four small-gauge steppers. Nothing ordered: gated on the coin torque test.
 - **Gear indicator (customer, 2026-11-11):** option 1. A small gauge, bottom right in Regen kW's place, becomes the gear gauge.
+- **CAN bench (2026-11-12):** `Firmware/Fake-VCU/` is an ESP32 program that pretends to be the Dynam VCU+. It sends the VCU's dash messages, plus our own battery message (ID 310), through a TJA1050 CAN transceiver. On the bench it runs in self-test mode, with 0 errors. `Electrical/Dash-Bench-Test-BOM.xlsx` lists the bench test parts.
 
 - `Docs/PRD.md` is the requirements draft (v0.4) for the electronics behind the faceplate.
 - `Docs/Original-Gauges.md` is the bench log characterising the original instruments.
@@ -13,9 +14,9 @@ works as it did from the factory.
 - `Electrical/Speedometer-Drive-All-In-One-Parts-List.md` and `Speedometer-Drive-All-In-One-BOM.xlsx` list the chosen speedometer drive: the Dakota box, its cable and the speed-pulse stage on our board.
 - **Superseded (2026-11-11), kept as the rejected alternative:** the make-our-own speedometer drive, a stepper on the head: `Docs/Speedometer-Drive-Recommendation.md`, `Electrical/Speedometer-Drive-Parts-List.md`, `Electrical/Speedometer-Drive-DigiKey-BOM.xlsx` and drawing `AZR-BUICK-TS-002`.
 - `Mechanical/Faceplate/` holds the faceplate drafts v1–v8, as SVGs for a 250 × 137.5 mm plate. Every draft is kept. It also holds `gen_faceplate.py`, which builds the newest draft.
-- `Docs/Vendor-Docs/` holds the Dynam Labs VCU+ Quick Start Guide and Plugin Reference Manual. The car uses this VCU, and the dash reads its CAN data.
+- `Docs/Vendor-Docs/` holds the Dynam Labs VCU+ Quick Start Guide, Plugin Reference Manual and CAN database (`dynam-VCU+.dbc`, version 1.0, from Dynam's public [vcu-dbc](https://github.com/dynamlabs/vcu-dbc) repository, 2026-11-12). The car uses this VCU, and the dash reads its CAN data.
 - `Media/` holds photos of the original dash, cluster and speedometer head.
-- **Next:** validate the speed-pulse stage, then one small-gauge stepper (simulation first); the coin torque test on the speedometer head; the open items in `Docs/Original-Gauges.md` and the open questions in the PRD (section 9).
+- **Next:** a second ESP32 as the dash reader, which receives and decodes the fake VCU's messages; validate the speed-pulse stage, then one small-gauge stepper (simulation first); the coin torque test on the speedometer head; the open items in `Docs/Original-Gauges.md` and the open questions in the PRD (section 9).
 
 ## Drawings
 
