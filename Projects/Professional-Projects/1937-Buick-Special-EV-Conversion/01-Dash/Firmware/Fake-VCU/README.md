@@ -3,11 +3,14 @@
 PlatformIO program for the dash bench: an ESP32 that pretends to be the Dynam VCU+ and
 sends its CAN messages, so the dash side can be tested without the car.
 
-It sends four messages:
+It sends five messages:
 
 - **102 `VCU_state`** every 50 ms: pedal, gear, vehicle state (Dynam DBC).
 - **200 `DI_state`** every 100 ms: motor rpm, torque, voltage (Dynam DBC).
 - **202 `DI_temperature`** every 100 ms: four inverter and motor temperatures (Dynam DBC).
+- **300 `BMS_info`** every 100 ms: pack voltage, lowest and highest cell voltage,
+  pre-charge state (Dynam DBC). The dash doesn't use it, but the real VCU+ sends it. The
+  values are test values, not tied to a real cell count.
 - **310 `Buick_battery`** every 100 ms: ours, not Dynam's. In the car a VCU+ plugin
   sends it. Layout chosen by the owner on 2026-11-12:
   - byte 0: usable charge %, scale 0.5 (raw 0–200 = 0–100 %);
@@ -36,7 +39,14 @@ Bytes checked by hand against the DBC:
 - −100 Nm: bytes 2–3 = `24 252`;
 - 350.0 V: bytes 4–5 = `172 13`;
 - 202 at 30 °C: `70`;
+- 300 at 380.00 V, cells 3.900 and 3.920 V, pre-charge done: `112 148 60 15 80 15 2 0`;
 - 310 at 50 % and 20 °C: `100 60`.
+
+Not sent, because Dynam's documents leave too much open:
+
+- 201 and 203, the second drive unit (the Buick has one motor);
+- 400 `VCU_gps`: the DBC marks longitude unsigned and doesn't say how frames are sent;
+- 500 `VCU_error`: the DBC gives no send rate.
 
 **Self-test.** `SELF_TEST = true` in `src/main.cpp` uses TWAI No-ACK mode: with only
 this board on the bus, nobody has to acknowledge, and it hears each message back.
@@ -51,8 +61,10 @@ CAN board, powered from the ESP32's 5 V pin.
   GPIO22 to GND. The TJA1050 outputs 5 V and the ESP32 pins are 3.3 V only.
 - GPIO22 measured 3.29 V on the bench.
 
-**Bit rate:** 500 kbit/s, a bench choice. The car's rate isn't in the DBC; get it from
-Dynam before the car test.
+**Bit rate:** 500 kbit/s. Dynam's [Pulse Getting Started](https://dynamlabs.com/documentation/pulse/getting-started)
+page (rev Sep 22, 2026) says "Bitrate is usually 500 kbps". "Usually", so confirm the
+car's rate before the car test. The same page says the VCU+ (firmware v2.0.19-beta.6 or
+newer) broadcasts on CAN2 or CAN3.
 
 **Build and flash** from PowerShell. This board doesn't enter download mode by itself:
 
