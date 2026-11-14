@@ -4,10 +4,11 @@
 //   TXD on the CAN board <- GPIO21 (straight wire)
 //   RXD on the CAN board -> 10k/20k divider -> GPIO22 (5 V down to 3.3 V)
 //
-// Sends four messages:
+// Sends five messages:
 //   102 VCU_state       every 50 ms   (Dynam DBC)
 //   200 DI_state        every 100 ms  (Dynam DBC)
 //   202 DI_temperature  every 100 ms  (Dynam DBC)
+//   300 BMS_info        every 100 ms  (Dynam DBC; the dash doesn't use it, the real VCU+ sends it)
 //   310 Buick_battery   every 100 ms  (ours: a VCU+ plugin sends it in the car)
 //
 // Dynam's layouts are copied by hand from 01-Dash/Docs/Vendor-Docs/dynam-VCU+.dbc.
@@ -39,6 +40,10 @@ int         hsTempC       = 25;     // DI_hsTemp
 int         inletTempC    = 25;     // DI_inletTemp
 int         statorTempC   = 25;     // DI_statorTemp: the Motor °C gauge
 int         inverterTempC = 25;     // DI_inverterTemp
+float       battVolts     = 380;    // BMS_battV: pack voltage from the BMS
+float       cellMinVolts  = 3.90;   // BMS_cellMin: lowest cell
+float       cellMaxVolts  = 3.92;   // BMS_cellMax: highest cell
+uint8_t     precharge     = 2;      // BMS_precharge: 0 unknown, 1 waiting, 2 done, 3 fail
 float       chargePct     = 50;     // ours, 310: usable state of charge (Charge gauge)
 int         hottestCellC  = 20;     // ours, 310: hottest cell (Battery °C gauge)
 const char *phaseName     = "park";
@@ -95,6 +100,15 @@ void updateScenario(uint32_t nowMs) {
   // Charge gauge is 0-100 %. Battery °C gauge is -20 .. 60 °C: sweep -30 .. 70.
   chargePct    = triangle(t, 80, 0, 100);
   hottestCellC = (int)lroundf(triangle(t, 70, -30, 70));
+
+  // 300 BMS_info: test values only, not tied to a real cell count. The pack
+  // voltage follows DI_voltage (after pre-charge the two are the same bus), the
+  // cells follow the charge sweep (3.30 V empty to 4.20 V full), and pre-charge
+  // stays "done" because the drive cycle never powers down.
+  battVolts    = packVolts;
+  cellMaxVolts = 3.30f + 0.90f * chargePct / 100.0f;
+  cellMinVolts = cellMaxVolts - 0.02f;
+  precharge    = 2;
 }
 
 // ---- Building each message ----
@@ -141,6 +155,22 @@ void build202(twai_message_t &m) {
   m.data[3] = tempRaw(inverterTempC);
 }
 
+// 300 BMS_info, 8 bytes, every 100 ms.
+//   BMS_battV     0|16  unsigned, scale 0.01 V
+//   BMS_cellMin   16|16 unsigned, scale 0.001 V
+//   BMS_cellMax   32|16 unsigned, scale 0.001 V
+//   BMS_precharge 48|8  0 unknown, 1 waiting, 2 done, 3 fail
+//   byte 7 isn't used by the DBC; sent as 0.
+void build300(twai_message_t &m) {
+  m.identifier = 300;
+  m.data_length_code = 8;
+  putU16(&m.data[0], (uint16_t)lroundf(constrain(battVolts, 0.0f, 655.35f) / 0.01f));
+  putU16(&m.data[2], (uint16_t)lroundf(constrain(cellMinVolts, 0.0f, 65.535f) / 0.001f));
+  putU16(&m.data[4], (uint16_t)lroundf(constrain(cellMaxVolts, 0.0f, 65.535f) / 0.001f));
+  m.data[6] = precharge;
+  m.data[7] = 0;
+}
+
 // 310 Buick_battery, ours (not in Dynam's DBC), 2 bytes, every 100 ms.
 // Layout chosen by the owner, 2026-11-12:
 //   byte 0  charge %, usable SOC, scale 0.5 (raw 0-200 = 0-100 %)
@@ -166,6 +196,7 @@ Tracked msgs[] = {
   {102, 50,  build102},
   {200, 100, build200},
   {202, 100, build202},
+  {300, 100, build300},
   {310, 100, build310},
 };
 
@@ -225,8 +256,10 @@ void report(uint32_t now) {
   printTail(msgs[1]);
   Serial.printf("202 DI_temperature  hs %d, inlet %d, stator %d, inverter %d C", hsTempC, inletTempC, statorTempC, inverterTempC);
   printTail(msgs[2]);
-  Serial.printf("310 Buick_battery   charge %.1f %%, hottest cell %d C", chargePct, hottestCellC);
+  Serial.printf("300 BMS_info        %.2f V, cells %.3f-%.3f V, precharge %u", battVolts, cellMinVolts, cellMaxVolts, precharge);
   printTail(msgs[3]);
+  Serial.printf("310 Buick_battery   charge %.1f %%, hottest cell %d C", chargePct, hottestCellC);
+  printTail(msgs[4]);
 
   for (Tracked &t : msgs) { t.sent = t.failed = t.heard = 0; }
 
@@ -241,14 +274,16 @@ void setup() {
   Serial.begin(115200);
   delay(500);
   Serial.println();
-  Serial.printf("Fake VCU: messages 102, 200, 202, 310 (%s)\n",
+  Serial.printf("Fake VCU: messages 102, 200, 202, 300, 310 (%s)\n",
                 SELF_TEST ? "self-test, No-ACK" : "normal mode");
 
   twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT(
       CAN_TX_PIN, CAN_RX_PIN, SELF_TEST ? TWAI_MODE_NO_ACK : TWAI_MODE_NORMAL);
   g.tx_queue_len = 10;
   g.rx_queue_len = 20;
-  twai_timing_config_t t = TWAI_TIMING_CONFIG_500KBITS();   // bench choice; confirm the car's rate with Dynam
+  // Dynam: "Bitrate is usually 500 kbps" (Pulse Getting Started, rev Sep 22, 2026).
+  // "Usually", so confirm the car's rate before the car test.
+  twai_timing_config_t t = TWAI_TIMING_CONFIG_500KBITS();
   twai_filter_config_t f = TWAI_FILTER_CONFIG_ACCEPT_ALL();
 
   if (twai_driver_install(&g, &t, &f) != ESP_OK) {
