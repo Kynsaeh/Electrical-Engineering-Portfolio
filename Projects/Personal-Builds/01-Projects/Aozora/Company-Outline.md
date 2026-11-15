@@ -91,7 +91,18 @@ Tracked in [Product-List.md](Product-List.md).
 
 ---
 
-## 8. Starter Tool Kit
+## 8. Future Ventures
+
+Ideas for Aozora that wait until the firm is bigger are tracked in
+[Future-Ideas.md](Future-Ideas.md).
+
+| # | Idea | Status |
+|---|------|--------|
+| 01 | Buy-Once Work Clothing: a lifetime-warranty work clothing brand in one-off, exclusive pieces | Parked |
+
+---
+
+## 9. Starter Tool Kit
 
 Roughly $700–1,000, covering most harness, PCB and EV work:
 
@@ -110,7 +121,7 @@ label printer.
 
 ---
 
-## 9. Open Items
+## 10. Open Items
 
 - [ ] **State licensing:** confirm "Engineering" / "Engineering Firm" can be used in the name
       without a PE license or firm Certificate of Authorization

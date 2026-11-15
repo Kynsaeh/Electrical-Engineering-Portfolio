@@ -12,6 +12,7 @@ Aozora works in metric (SI) units only, following the portfolio [units rule](../
 | [Company Outline](Company-Outline.md) | Identity, positioning and growth |
 | [Design Principles](Design-Principles.md) | Dieter Rams' ten principles, applied to every product |
 | [Product List](Product-List.md) | Product ideas and their status |
+| [Future Ideas](Future-Ideas.md) | Ideas parked until the firm is bigger, starting with a buy-once work clothing brand |
 
 ## Brand and templates
 
