@@ -159,7 +159,7 @@ def sheet_001():
     o.append(note(rx + 2, gy, "GATE BEFORE ORDERING", 1.9, NAVY, ls=0.3))
     o.append(notes(rx + 2, gy + 3.2, ["Coin torque test about 20 g or less at 100 mm (20 mNm): at least 2x margin at 1,650 rpm on 12 V."], 1.4, 2.6, NAVY, width=100))
     f = common_fields(1, "SPEEDO DRIVE · CONCEPT", 1)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BUICK-TS-002-1_Speedometer-Drive-Concept_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f, notice=sk.NOTICE_OPEN), "AZR-BUICK-TS-002-1_Speedometer-Drive-Concept_A3"
 
 # ---- sheet 2: trade study, gate, parts -----------------------------------------------------
 def sheet_002():
@@ -222,7 +222,7 @@ def sheet_002():
     o.append(notes(14, y + 3.4, items[:3], 1.5, 2.8, INK2, width=164))
     o.append(notes(186, y + 3.4, items[3:], 1.5, 2.8, INK2, width=168))
     f = common_fields(2, "SPEEDO DRIVE · OPTIONS", 2)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f), "AZR-BUICK-TS-002-2_Speedometer-Drive-Trade-Study_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f, notice=sk.NOTICE_OPEN), "AZR-BUICK-TS-002-2_Speedometer-Drive-Trade-Study_A3"
 
 if __name__ == "__main__":
     for fn in (sheet_001, sheet_002):
