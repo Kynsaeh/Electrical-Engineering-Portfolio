@@ -5,10 +5,14 @@ engineering before anything is dimensioned. Every new concept starts on one of t
 
 ## Files
 
+Four sheets: two sizes, each with both title-block notices, as PDF, PNG and SVG.
+
 | File | Use |
 |---|---|
-| `*_A3-420x297.pdf` | Print on A3. The everyday sketch sheet |
-| `*_A1-841x594.pdf` | A1 for full-vehicle layouts: whole-car harness routing, HV and LV runs, big cars |
+| `*_A3-420x297_*.pdf` | Print on A3. The everyday sketch sheet |
+| `*_A1-841x594_*.pdf` | A1 for full-vehicle layouts: whole-car harness routing, HV and LV runs, big cars |
+| `*_Confidential.*` | The confidential notice. Client work and anything that goes to a shop or supplier |
+| `*_Open-Notice.*` | The open notice: free to distribute in whole, no rights reserved, no warranty. Reference and teaching sheets |
 | `*.png` | Import as a page template in Concepts, Procreate, OneNote or GoodNotes (A3 at 300 dpi, A1 at 150 dpi) |
 | `*.svg` | Master. Open in Illustrator, Inkscape or Figma to sketch digitally or to edit the sheet |
 
@@ -22,18 +26,43 @@ engineering before anything is dimensioned. Every new concept starts on one of t
   - Top: the Aozora wordmark, the gold bar, then ENGINEERING (no mark); below it the
     document type, TECHNICAL SKETCH · NOT FOR MANUFACTURE.
   - Middle: open. Use it for notes, callouts or a key, or leave it empty.
-  - Bottom, the title-block fields, sized by how much they hold: PROJECT / TITLE (largest),
-    CLIENT, DWG NO. (pre-filled `AZR-`), then slim paired rows for DATE and REV (A), SIZE
-    (A3 or A1) and SCALE (NTS), SHEET (1 OF 1) and UNITS (mm), then DRAWN, CHECKED and
-    APPROVED, each with NAME and DATE, and finally the seal: the Aozora mark alone, centred, at
-    full ink.
-- Under the border at the right: "Property of Aozora. Concept sketch for internal review."
-  Nothing in the bottom-left margin.
+  - Bottom, the title block. It opens with the notice: CONFIDENTIAL as a gold heading, then the
+    statement in osifont wrapped to the strip (see Notice below). Under it the fields. PROJECT /
+    TITLE, CLIENT and the DRAWN, CHECKED and APPROVED rows (each with a DATE cell beside it) are
+    tall cells with the gold label at the top left, the value centred under it and room to write by
+    hand. DWG NO. (pre-filled `AZR-`, the rest written after it), DATE and REV (A), SIZE (A3 or A1)
+    and SCALE (NTS), SHEET (1 OF 1) and UNITS (mm) are one-line rows, label at the left and value
+    at the right, both at the label size. The paired rows and the approvals share one vertical
+    split, a little right of centre so a date fits beside its label. Then the seal: the Aozora
+    mark alone, centred, at full ink.
+- Nothing under the border. The margins carry only the centring marks.
 - **Lettering** is Bahnschrift, the same DIN-style face as ENGINEERING in the logo, so the
-  whole strip reads as one voice. It ships with Windows 10 and 11, so the SVG masters open with
+  whole strip reads as one voice. Two sizes only in the title block, the two smallest ISO 3098
+  steps: 1.8 mm for labels and for the values in the one-line rows, 2.5 mm for the values in the
+  tall cells, all regular weight, so nothing needs squinting at. A filled value too long for its
+  cell steps down towards 1.8 mm instead of running over the rule. It ships with Windows 10 and 11, so the SVG masters open with
   the right font on any Windows PC. The document band (TECHNICAL SKETCH · NOT FOR MANUFACTURE) and the
-  small property line under the border are set in osifont, the ISO 3098 drafting face
-  (`Brand/Fonts/osifont.ttf`), so the sheet's own notes read differently from the fields.
+  notice are set in osifont, the ISO 3098 drafting face (`Brand/Fonts/osifont.ttf`), so the
+  sheet's own notes read differently from the fields.
+
+## Notice
+
+Every sketch carries the confidential notice at the head of the title block:
+
+> **CONFIDENTIAL.** This document and the data disclosed herein or herewith are the property of
+> Aozora and are confidential. They may not be copied, disclosed or used for manufacture, in
+> whole or in part, without the written permission of Aozora. All rights reserved.
+
+A second, open notice exists for reference sheets that are meant to be passed around (wire
+tables, colour codes, teaching sheets). It gives up what the other reserves:
+
+> **NOTICE.** This document and the data disclosed herein or herewith are the property of
+> Aozora and may be freely distributed in whole. No rights are reserved and no warranty,
+> express or implied, is given.
+
+The blank templates come in both versions, named `_Confidential` and `_Open-Notice`. A filled
+sheet from code gets the confidential notice unless it passes `notice=sk.NOTICE_OPEN`. Both texts
+live in `Brand/Tools/make_sketch_sheet.py` and in the Brand Kit, section 5.
 
 ## Filling it in
 
