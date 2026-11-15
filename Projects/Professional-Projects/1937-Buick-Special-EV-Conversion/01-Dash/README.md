@@ -7,6 +7,7 @@ works as it did from the factory.
 - **Speedometer (owner, 2026-11-11):** the original head stays, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on our board. Our board also drives the four small-gauge steppers. Nothing ordered: gated on the coin torque test.
 - **Gear indicator (customer, 2026-11-11):** option 1. A small gauge, bottom right in Regen kW's place, becomes the gear gauge.
 - **CAN bench (2026-11-12):** `Firmware/Fake-VCU/` is an ESP32 program that pretends to be the Dynam VCU+. It sends the VCU's dash messages, plus our own battery message (ID 310), through a TJA1050 CAN transceiver. On the bench it runs in self-test mode, with 0 errors. `Electrical/Dash-Bench-Test-BOM.xlsx` lists the bench test parts.
+- **Dash brain (2026-11-13):** `Firmware/Dash-Brain/` runs on a second ESP32. It receives and decodes those messages and works out where each needle should point. No motors yet. Flashed and running alone on the bus, with 0 receive errors; not yet tested with the Fake VCU connected.
 
 - `Docs/PRD.md` is the requirements draft (v0.4) for the electronics behind the faceplate.
 - `Docs/Original-Gauges.md` is the bench log characterising the original instruments.
@@ -16,7 +17,7 @@ works as it did from the factory.
 - `Mechanical/Faceplate/` holds the faceplate drafts v1–v8, as SVGs for a 250 × 137.5 mm plate. Every draft is kept. It also holds `gen_faceplate.py`, which builds the newest draft.
 - `Docs/Vendor-Docs/` holds the Dynam Labs VCU+ Quick Start Guide, Plugin Reference Manual and CAN database (`dynam-VCU+.dbc`, version 1.0, from Dynam's public [vcu-dbc](https://github.com/dynamlabs/vcu-dbc) repository, 2026-11-12). The car uses this VCU, and the dash reads its CAN data.
 - `Media/` holds photos of the original dash, cluster and speedometer head.
-- **Next:** a second ESP32 as the dash reader, which receives and decodes the fake VCU's messages; validate the speed-pulse stage, then one small-gauge stepper (simulation first); the coin torque test on the speedometer head; the open items in `Docs/Original-Gauges.md` and the open questions in the PRD (section 9).
+- **Next:** connect the Fake VCU and the dash brain on one CAN bus and check the decoded values; validate the speed-pulse stage, then one small-gauge stepper (simulation first); the coin torque test on the speedometer head; the open items in `Docs/Original-Gauges.md` and the open questions in the PRD (section 9).
 
 ## Drawings
 
