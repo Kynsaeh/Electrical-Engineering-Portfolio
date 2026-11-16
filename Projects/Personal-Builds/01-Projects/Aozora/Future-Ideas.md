@@ -16,6 +16,7 @@ roadmap yet; this file exists so the ideas are not lost.
 | # | Idea | Area | Status |
 |---|------|------|--------|
 | 01 | [Buy-Once Work Clothing](#01-buy-once-work-clothing) | Clothing | Parked |
+| 02 | [Mobile DJ Backpack](#02-mobile-dj-backpack) | Audio | Parked |
 
 ---
 
@@ -68,3 +69,20 @@ The idea is the [Design Principles](Design-Principles.md) applied to clothing:
 
 - None until the firm is bigger. Revisit when the Company Outline roadmap reaches
   the "Later" phase.
+
+---
+
+### 02. Mobile DJ Backpack
+
+**Status:** Parked (captured 2026-11-15)
+
+**The idea, as written**
+
+> a mobile dj back pack AriaaAtHome
+
+Captured verbatim. No details beyond the line above have been worked out yet.
+
+**Next steps**
+
+- None yet. Flesh out what the backpack does and what "AriaaAtHome" refers to when
+  the idea is revisited.
