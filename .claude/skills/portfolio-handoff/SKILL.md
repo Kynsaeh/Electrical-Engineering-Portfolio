@@ -2,7 +2,6 @@
 name: portfolio-handoff
 description: Write a session handoff for this portfolio so a fresh session can pick up the work.
 argument-hint: "What will the next session be used for?"
-disable-model-invocation: true
 ---
 
 Write a handoff document so a fresh agent can continue this session's work in the portfolio repo. If the user passed arguments, treat them as the focus of the next session and tailor the document to it.
