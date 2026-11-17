@@ -1,14 +1,17 @@
 // Dash brain: the ESP32 behind the 1937 Buick dash.
 //
-// Step 1 (this program): hear the VCU's CAN messages, decode them, work out where
-// each needle should point, and print it all once a second. No motors yet: the
-// X27 steppers and the DRV8908 board haven't arrived.
+// Step 1: hear the VCU's CAN messages, decode them, work out where each needle should
+// point, and print it all once a second.
+// Step 2 (PRD milestone M1, this version): one X27 on the bench follows one gauge,
+// through the DRV8908-Q1EVM (x27.h). The other gauges are still only printed.
 //
 // Board: classic ESP32 (ESP32-D0WD-V3 rev 3.1) clone dev board, CP2102,
 //        MAC 58:2a:bd:d3:b9:e8, plus a TJA1050 CAN board powered from the 5V pin.
 //   TXD on the CAN board <- GPIO21
 //   RXD on the CAN board -> 10k -> GPIO22, with 10k + 2k + 1k from GPIO22 to GND
 //                           (the 5 V logic high divided down to about 2.8 V)
+//   DRV8908-Q1EVM J8: nSCS GPIO5, SCLK GPIO18, SDI GPIO23, SDO GPIO19, nSLEEP GPIO27,
+//                     nFAULT GPIO26 (pins in x27.cpp)
 //
 // Messages, decoded from 01-Dash/Docs/Vendor-Docs/dynam-VCU+.dbc. This file was
 // written from the DBC, not copied from the Fake-VCU code, so a mistake at one end
@@ -21,7 +24,9 @@
 // All signals are Intel byte order (low byte first). value = raw * scale + offset.
 
 #include <Arduino.h>
+#include <math.h>
 #include "driver/twai.h"
+#include "x27.h"
 
 constexpr gpio_num_t CAN_TX_PIN = GPIO_NUM_21;  // to TXD on the CAN board
 constexpr gpio_num_t CAN_RX_PIN = GPIO_NUM_22;  // from RXD, through the divider
@@ -148,7 +153,7 @@ void receiveAll() {
   }
 }
 
-// ---- Where each needle should point (no motors yet, so it's only printed) ----
+// ---- Where each needle should point (printed; the bench motor follows one of them) ----
 
 // FR-24: the gear needle shows P unless there's a live, valid gear with the car on.
 // When it falls back to P, *why says the reason.
@@ -175,6 +180,154 @@ void printGauge(const char *name, bool live, float value, float lo, float hi, co
   float shown = constrain(value, lo, hi);
   Serial.printf("%s %.1f %s", name, shown, unit);
   if (shown != value) Serial.print(" (held at end)");
+}
+
+// ---- The bench motor: one X27 follows one gauge (M1) ----
+
+// FULL_SWEEP isn't a gauge: a bench test that swings the needle over the whole scale.
+enum Gauge : uint8_t { MOTOR, CHARGE, BATTERY, GEAR, FULL_SWEEP };
+const char *const GAUGE_NAME[] = {"Motor C", "Charge", "Battery C", "Gear", "full-scale sweep test (5 times)"};
+Gauge benchGauge = MOTOR;  // change it live with m, c, b or g
+
+// BENCH PLACEHOLDERS, not measured: how far each needle swings on its own pivot hasn't
+// been taken from the dials yet. These are calibration values (NFR-7).
+constexpr float SPAN_DEG      = 90;  // bottom to top of every small-gauge scale
+constexpr float MOTOR_60C_DEG = 45;  // FR-10: the 0-60 and 60-120 halves are mapped on their own
+
+// FR-30 damping, as a time constant per gauge (proposed values, not in the PRD): the
+// temperature needles move slowly like the originals; the gear needle only has the
+// motor's own acceleration limit.
+const float TAU_S[] = {2.0f, 1.0f, 2.0f, 0.0f, 0.0f};
+
+constexpr uint32_t SWEEP_COUNT = 5;  // full-scale sweeps per f, then the needle stays at rest
+uint32_t sweepStartMs = 0;
+
+// Needle angle in degrees from rest, by the same rules as the printed needles:
+// stale goes to rest at the bottom of the scale (FR-26, FR-28), past either end holds at
+// that end (FR-12), and the gear needle shows P unless there's a live gear (FR-24).
+float gaugeAngle(Gauge g, uint32_t now) {
+  switch (g) {
+    case MOTOR: {
+      if (!fresh(rx202, now)) return 0;
+      float t = constrain((float)sig.statorTempC, 0.0f, 120.0f);
+      return t <= 60 ? t / 60 * MOTOR_60C_DEG : MOTOR_60C_DEG + (t - 60) / 60 * (SPAN_DEG - MOTOR_60C_DEG);
+    }
+    case CHARGE:
+      if (!fresh(rx310, now)) return 0;
+      return constrain(sig.chargePct, 0.0f, 100.0f) / 100 * SPAN_DEG;
+    case BATTERY:
+      if (!fresh(rx310, now)) return 0;
+      return (constrain((float)sig.hottestCellC, -20.0f, 60.0f) + 20) / 80 * SPAN_DEG;
+    case GEAR: {
+      const char *why;
+      switch (gearNeedle(now, &why)) {  // P R N D evenly over the span (placeholder)
+        case 'R': return SPAN_DEG / 3;
+        case 'N': return SPAN_DEG * 2 / 3;
+        case 'D': return SPAN_DEG;
+        default:  return 0;
+      }
+    }
+    case FULL_SWEEP: {  // 5 times: top of the scale, then rest, 1 s each, at the motor's full speed
+      uint32_t k = (now - sweepStartMs) / 1000;
+      return (k < 2 * SWEEP_COUNT && k % 2 == 0) ? SPAN_DEG : 0;
+    }
+  }
+  return 0;
+}
+
+// FR-30: at least 50 updates a second. Until the motor is tracking, the damped angle
+// stays at rest, so after homing the needle rises to its reading (FR-27).
+float dampedDeg = 0;
+void updateNeedle(uint32_t now) {
+  static uint32_t lastMs = 0;
+  if (now - lastMs < 20) return;
+  float dt = (now - lastMs) / 1000.0f;
+  lastMs = now;
+  if (x27::currentState() != x27::State::Tracking) { dampedDeg = 0; return; }
+  float want = gaugeAngle(benchGauge, now);
+  float tau  = TAU_S[benchGauge];
+  dampedDeg  = (tau > 0) ? dampedDeg + (want - dampedDeg) * (1 - expf(-dt / tau)) : want;
+  x27::setTarget(dampedDeg);
+}
+
+// ---- Bench simulator: this board alone, nothing else on the bus ----
+//
+// Builds the messages a VCU would send and hands them to the same decoders and
+// bookkeeping as received frames. That exercises decoding, the stale checks, the gauge
+// maps, damping and the motor; only the CAN wire is skipped. Because the bytes are made
+// here, it can't catch a layout mistake: the two-board test with the Fake VCU does that.
+// Short sweeps, so the needle can be watched:
+//   Motor C   -10 .. 130 C every 20 s   (past both ends of 0-120, to see the hold)
+//   Charge    0 .. 100 % every 20 s
+//   Battery C -30 .. 70 C every 20 s    (past both ends of -20..60)
+//   Gear      P, R, N, D, then invalid, 2 s each (invalid shows P and flashes the lamp)
+bool simOn = false;
+
+float triangle(float tS, float periodS, float lo, float hi) {
+  float phase = fmodf(tS, periodS) / periodS;  // 0 .. 1
+  float up = phase < 0.5f ? phase * 2 : 2 - phase * 2;
+  return lo + (hi - lo) * up;
+}
+
+uint8_t tempRaw(float c) { return (uint8_t)constrain(lroundf(c) + 40, 0L, 255L); }
+
+void feed(Rx &r, const uint8_t *d) {
+  r.decode(d);
+  r.seen = true;
+  r.lastMs = millis();
+  r.perSecond++;
+}
+
+void simulate(uint32_t now) {
+  static uint32_t last102 = 0, last100ms = 0;
+  if (!simOn) return;
+  float t = now / 1000.0f;
+  if (now - last102 >= 50) {
+    last102 = now;
+    static const uint8_t GEARS[5] = {1, 2, 3, 4, 0};  // P R N D, then invalid
+    uint8_t gear  = GEARS[(now / 2000) % 5];
+    uint8_t state = (gear == 2 || gear == 4) ? 3 : 2;  // driving in R and D, running otherwise
+    uint8_t d[2]  = {0, (uint8_t)(gear | (state << 3))};
+    feed(rx102, d);
+  }
+  if (now - last100ms >= 100) {
+    last100ms = now;
+    float stator = triangle(t, 20, -10, 130);
+    uint8_t d200[6] = {0};  // 0 rpm, 0 Nm, 0 V: no gauge uses them
+    feed(rx200, d200);
+    uint8_t d202[4] = {tempRaw(stator - 15), tempRaw(20), tempRaw(stator), tempRaw(stator - 10)};
+    feed(rx202, d202);
+    uint8_t d310[2] = {(uint8_t)lroundf(triangle(t, 20, 0, 100) / 0.5f), tempRaw(triangle(t, 20, -30, 70))};
+    feed(rx310, d310);
+  }
+}
+
+void help() {
+  Serial.println("Bench motor follows: m Motor C, c Charge, b Battery C, g Gear. z homes it again, o turns it off.");
+  Serial.println("f swings the needle to the top of the scale and back 5 times, 1 s each way (bench test, no CAN needed).");
+  Serial.println("s turns the bench simulator on or off (this board makes its own messages).");
+}
+
+void readCommands() {
+  while (Serial.available()) {
+    char c = tolower(Serial.read());
+    switch (c) {
+      case 'm': benchGauge = MOTOR;   break;
+      case 'c': benchGauge = CHARGE;  break;
+      case 'b': benchGauge = BATTERY; break;
+      case 'g': benchGauge = GEAR;    break;
+      case 'f': benchGauge = FULL_SWEEP; sweepStartMs = millis(); break;
+      case 'z': x27::home(); Serial.println("> z: homing again"); continue;
+      case 'o': x27::off();  Serial.println("> o: motor off until z"); continue;
+      case 's':
+        simOn = !simOn;
+        Serial.println(simOn ? "> s: simulator ON" : "> s: simulator OFF: messages go stale, needles ease to rest");
+        continue;
+      case '?': help(); continue;
+      default:  continue;  // CR, LF, anything else
+    }
+    Serial.printf("> bench motor now follows %s\n", GAUGE_NAME[benchGauge]);
+  }
 }
 
 // ---- Warnings: the BRIGHT LIGHTS lamp flashes (PRD FR-34, FR-35) ----
@@ -246,6 +399,7 @@ void report(uint32_t now) {
                 (unsigned long)(now / 1000), bus, (unsigned long)s.rx_error_counter,
                 (unsigned long)s.bus_error_count, (unsigned long)s.rx_missed_count,
                 (unsigned long)otherFrames);
+  if (simOn) Serial.println("SIMULATOR ON: 102, 200, 202 and 310 below are made by this board (s turns it off)");
 
   printMessage(rx102, "VCU_state", now, [] {
     Serial.printf("gear %s, %s, pedal %.1f %%", gearName(sig.gear), stateName(sig.vehicleState), sig.pedalPct);
@@ -281,6 +435,14 @@ void report(uint32_t now) {
   if (w.length()) Serial.printf("Lamp: FLASHING (%s)\n", w.c_str());
   else            Serial.println("Lamp: no warning");
 
+  x27::Status m = x27::status();
+  Serial.printf("Bench motor: follows %s | %s", GAUGE_NAME[benchGauge], x27::stateName(m.state));
+  if (m.state == x27::State::Tracking) Serial.printf(", needle %.1f deg (aim %.1f)", m.needleDeg, m.targetDeg);
+  if (m.state == x27::State::Faulted)  Serial.printf(": %s, status byte 0x%02X, retry every 5 s", m.fault, m.lastStatus);
+  Serial.printf(" | SPI writes %lu, bad replies %lu, worst step %lu us late | nFAULT %s\n",
+                (unsigned long)m.writes, (unsigned long)m.badReplies, (unsigned long)m.worstLateUs,
+                m.nFaultLow ? "LOW (FAULT)" : "high");
+
   for (Rx *r : messages) { r->perSecond = 0; r->wrongLength = 0; }
   otherFrames = 0;
 
@@ -292,10 +454,13 @@ void report(uint32_t now) {
 // ---- Setup and main loop ----
 
 void setup() {
+  Serial.setTxBufferSize(4096);  // the report goes out in the background instead of stalling loop()
   Serial.begin(115200);
   delay(500);
   Serial.println();
   Serial.println("Dash brain: listening for 102, 200, 202, 310, 500");
+  help();
+  x27::begin();
 
   // Normal mode: this board acknowledges every frame it hears, as a real node does.
   twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT(CAN_TX_PIN, CAN_RX_PIN, TWAI_MODE_NORMAL);
@@ -319,6 +484,10 @@ uint32_t lastReportMs = 0;
 void loop() {
   receiveAll();
   uint32_t now = millis();  // read after receiving, so no lastMs is newer than now
+  readCommands();
+  simulate(now);
+  updateNeedle(now);
+  x27::service(now);
   if (now - lastReportMs >= 1000) {
     lastReportMs = now;
     report(now);
