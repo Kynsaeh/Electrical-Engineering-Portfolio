@@ -17,6 +17,7 @@
 //   200 DI_state        every 100 ms  Dynam
 //   202 DI_temperature  every 100 ms  Dynam
 //   310 Buick_battery   every 100 ms  ours (a VCU+ plugin sends it in the car)
+//   500 VCU_error       no rate given Dynam (only for the warning lamp)
 // All signals are Intel byte order (low byte first). value = raw * scale + offset.
 
 #include <Arduino.h>
@@ -27,6 +28,10 @@ constexpr gpio_num_t CAN_RX_PIN = GPIO_NUM_22;  // from RXD, through the divider
 
 // PRD FR-28 (proposed): a signal older than this is stale, and its needle goes to rest.
 constexpr uint32_t STALE_MS = 500;
+
+// PRD FR-35 (proposed): stale data isn't a warning in the first 2 s after key-on,
+// while the VCU starts (FR-27). On the bench, power-up stands in for key-on.
+constexpr uint32_t STARTUP_GRACE_MS = 2000;
 
 // ---- Decoded signals ----
 
@@ -47,6 +52,8 @@ struct Signals {
   // 310 Buick_battery (ours)
   float   chargePct     = 0;   // the Charge gauge (FR-9)
   int     hottestCellC  = 0;   // the Battery C gauge (FR-13)
+  // 500 VCU_error
+  uint32_t errorMatrix  = 0;   // any bit set flashes the lamp (FR-35)
 } sig;
 
 // Intel byte order: low byte first.
@@ -89,12 +96,20 @@ void decode310(const uint8_t *d) {
   sig.hottestCellC = d[1] - 40;
 }
 
+// 500 VCU_error, 4 bytes.
+//   VCU_errorMatrix  start bit 0, 32 bits, unsigned
+// The DBC names bits 0 to 19 (8 is bmsCommError, for example). Reading its value
+// table as bit numbers is our inference from the "ErrorBits" unit; Dynam doesn't say.
+void decode500(const uint8_t *d) {
+  sig.errorMatrix = (uint32_t)d[0] | ((uint32_t)d[1] << 8) | ((uint32_t)d[2] << 16) | ((uint32_t)d[3] << 24);
+}
+
 // ---- Per-message bookkeeping ----
 
 struct Rx {
   uint32_t id;
   uint8_t  length;       // bytes the DBC says it carries
-  uint32_t periodMs;     // DBC GenMsgCycleTime
+  uint32_t periodMs;     // DBC GenMsgCycleTime; 0 = the DBC gives none, so it's never stale
   void   (*decode)(const uint8_t *);
   bool     seen;         // received at least once since power-up
   uint32_t lastMs;       // millis() when the latest good one arrived
@@ -106,7 +121,8 @@ Rx rx102 = {102, 2, 50,  decode102};
 Rx rx200 = {200, 6, 100, decode200};
 Rx rx202 = {202, 4, 100, decode202};
 Rx rx310 = {310, 2, 100, decode310};
-Rx *const messages[] = {&rx102, &rx200, &rx202, &rx310};
+Rx rx500 = {500, 4, 0,   decode500};
+Rx *const messages[] = {&rx102, &rx200, &rx202, &rx310, &rx500};
 
 uint32_t otherFrames = 0;  // frames this program doesn't use, since the last report
 
@@ -161,6 +177,42 @@ void printGauge(const char *name, bool live, float value, float lo, float hi, co
   if (shown != value) Serial.print(" (held at end)");
 }
 
+// ---- Warnings: the BRIGHT LIGHTS lamp flashes (PRD FR-34, FR-35) ----
+
+// In the car the key comes from the ignition input (PRD 7.2). The bench has none, so
+// here the key counts as on unless a live 102 says the car is off.
+bool keyOn(uint32_t now) { return !(fresh(rx102, now) && sig.vehicleState == 1); }
+
+// The active warnings, comma-separated; empty means the lamp doesn't flash.
+// Warning 4 in FR-35, the 12 V check, needs a divider from the 12 V supply to an
+// analog pin. The bench has none, so it isn't here yet.
+String warnings(uint32_t now) {
+  String w;
+  if (!keyOn(now)) return w;
+
+  // 1. VCU fault: any bit set in the latest 500.
+  if (rx500.seen && sig.errorMatrix != 0) {
+    w += "VCU fault bits 0x";
+    w += String(sig.errorMatrix, HEX);
+    w += ", ";
+  }
+  // 2. Lost data: a message the dash uses is stale, once the start-up grace is over.
+  if (now >= STARTUP_GRACE_MS) {
+    for (Rx *r : messages) {
+      if (r->periodMs > 0 && !fresh(*r, now)) {
+        w += "stale ";
+        w += r->id;
+        w += ", ";
+      }
+    }
+  }
+  // 3. Gear fault: a live 102 with an invalid gear.
+  if (fresh(rx102, now) && (sig.gear < 1 || sig.gear > 4)) w += "gear invalid, ";
+
+  if (w.length()) w.remove(w.length() - 2);  // drop the last ", "
+  return w;
+}
+
 // ---- Once-a-second report ----
 
 const char *gearName(uint8_t g) {
@@ -174,10 +226,11 @@ const char *stateName(uint8_t s) {
 // One line per message: its values if live, otherwise why not, then how many arrived.
 void printMessage(const Rx &r, const char *name, uint32_t now, void (*values)()) {
   Serial.printf("%lu %-15s ", (unsigned long)r.id, name);
-  if (!r.seen)             Serial.print("never received");
-  else if (!fresh(r, now)) Serial.printf("STALE, last heard %lu ms ago", (unsigned long)(now - r.lastMs));
-  else                     values();
-  Serial.printf("  | %u/s (expect %lu)", r.perSecond, (unsigned long)(1000 / r.periodMs));
+  if (!r.seen)                          Serial.print("never received");
+  else if (r.periodMs && !fresh(r, now)) Serial.printf("STALE, last heard %lu ms ago", (unsigned long)(now - r.lastMs));
+  else                                  values();
+  if (r.periodMs) Serial.printf("  | %u/s (expect %lu)", r.perSecond, (unsigned long)(1000 / r.periodMs));
+  else            Serial.printf("  | %u/s (no rate in the DBC)", r.perSecond);
   if (r.wrongLength) Serial.printf(", %u wrong length", r.wrongLength);
   Serial.println();
 }
@@ -207,6 +260,9 @@ void report(uint32_t now) {
   printMessage(rx310, "Buick_battery", now, [] {
     Serial.printf("charge %.1f %%, hottest cell %d C", sig.chargePct, sig.hottestCellC);
   });
+  printMessage(rx500, "VCU_error", now, [] {
+    Serial.printf("error bits 0x%08lx", (unsigned long)sig.errorMatrix);
+  });
 
   const char *why;
   char gear = gearNeedle(now, &why);
@@ -219,6 +275,11 @@ void report(uint32_t now) {
   Serial.print(" | ");
   printGauge("Battery", fresh(rx310, now), sig.hottestCellC, -20, 60, "C");
   Serial.println();
+
+  // No high-beam input on the bench, so the lamp is either flashing or off.
+  String w = warnings(now);
+  if (w.length()) Serial.printf("Lamp: FLASHING (%s)\n", w.c_str());
+  else            Serial.println("Lamp: no warning");
 
   for (Rx *r : messages) { r->perSecond = 0; r->wrongLength = 0; }
   otherFrames = 0;
@@ -234,7 +295,7 @@ void setup() {
   Serial.begin(115200);
   delay(500);
   Serial.println();
-  Serial.println("Dash brain: listening for 102, 200, 202, 310");
+  Serial.println("Dash brain: listening for 102, 200, 202, 310, 500");
 
   // Normal mode: this board acknowledges every frame it hears, as a real node does.
   twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT(CAN_TX_PIN, CAN_RX_PIN, TWAI_MODE_NORMAL);

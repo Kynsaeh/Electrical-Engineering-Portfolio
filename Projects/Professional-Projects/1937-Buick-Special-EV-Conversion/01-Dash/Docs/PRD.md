@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.4** (2026-11-11), for review |
+| Status | **Draft v0.5** (2026-11-17), for review |
 | Scope | Electronics and firmware behind the new instrument faceplate |
 | Faceplate | [`../Mechanical/Faceplate/faceplate_v8.svg`](../Mechanical/Faceplate/faceplate_v8.svg), plate 250 × 137.5 mm. v8 predates v0.4: it still draws the P R N D letters and Regen kW. The gear gauge that replaces Regen kW is drawn on the options sheet, [`gear-indicator-options.svg`](gear-indicator-options.svg), option 1 and detail A |
 
@@ -13,7 +13,7 @@
 The 1937 Buick Special is being converted to electric drive, using a Tesla Model 3 motor. The original instrument cluster gets a new faceplate that looks factory 1937, with EV legends. Behind it, a custom board reads the EV system over CAN and drives the following:
 - the four small-gauge needles, through gauge steppers: Charge, Motor °C, Battery °C and the gear (P R N D);
 - a speed pulse to a bought cable drive box, which turns the original speedometer head and its odometer;
-- the BRIGHT LIGHTS lamp.
+- the BRIGHT LIGHTS lamp, which also flashes to warn the driver (FR-34).
 
 From the driver's seat it should look and behave like an original dash.
 
@@ -32,7 +32,7 @@ From the driver's seat it should look and behave like an original dash.
 - Screens, touch input or a range readout. Range was considered and not taken (decided).
 - Choosing the EV system. The VCU is the Dynam Labs VCU+, running a Tesla Model 3 rear drive unit (decided by the owner, 2026-11-06). The BMS belongs to the battery work; the dash adapts to it. See OQ-1.
 - A warning chime or buzzer. The original had none (decided, OQ-15).
-- A message ring behind the SAFETY FIRST spot (removed by the owner, 2026-11-06). Faceplate drafts v3–v8 still cut its window. How warnings show without it is OQ-18.
+- A message ring behind the SAFETY FIRST spot (removed by the owner, 2026-11-06). Faceplate drafts v3–v8 still cut its window. Warnings flash the BRIGHT LIGHTS lamp instead (FR-34, OQ-18).
 - Faceplate artwork and printing, which are covered by the faceplate drafts.
 
 ## 3. System context
@@ -109,13 +109,15 @@ From the driver's seat it should look and behave like an original dash.
 | ID | Requirement |
 |---|---|
 | FR-23 | Shows the gear the VCU confirms with a needle on a small gauge, pointing at P, R, N or D on that gauge's scale (decided by the customer, 2026-11-11: option 1 on the gear-indicator options sheet). The gear gauge takes Regen kW's place, bottom right, and looks as drawn on that sheet, [`gear-indicator-options.svg`](gear-indicator-options.svg), option 1 and detail A: legend "Gear", P at the top of the scale and D at the bottom (owner, 2026-11-11). Regen kW and its requirements (FR-14 to FR-16) are dropped. The backlit P R N D letters of v0.3, their LEDs and their light isolation are dropped, so OQ-16 is closed. |
-| FR-24 | The gear needle rests on P whenever it isn't showing a live gear: with the key off, including while charging, and when the gear is unknown or stale (decided by the owner, 2026-11-11, OQ-19; replaces v0.3's "no letter lit", OQ-9). With the key off the car is parked or charging. The VCU+ sleeps when ignition is removed and wakes only on ignition or a charging plug (Quick Start Guide, "Sleep Mode"), and it blocks gear engagement while a charging plug is detected (Quick Start Guide, "EVSE"). The board knows the key is off from its own ignition input (7.2), or from the VCU's going-to-sleep message (7.1) (proposed). P sits at the motor's stop end, so homing at power-up (FR-27) leaves the needle on P (proposed). With the key on, a gear the VCU reports as unknown, or no gear message at all, is a fault. Until OQ-18 decides how faults show, the needle shows P then (decided), so this one case falls short of goal 4. |
+| FR-24 | The gear needle rests on P whenever it isn't showing a live gear: with the key off, including while charging, and when the gear is unknown or stale (decided by the owner, 2026-11-11, OQ-19; replaces v0.3's "no letter lit", OQ-9). With the key off the car is parked or charging. The VCU+ sleeps when ignition is removed and wakes only on ignition or a charging plug (Quick Start Guide, "Sleep Mode"), and it blocks gear engagement while a charging plug is detected (Quick Start Guide, "EVSE"). The board knows the key is off from its own ignition input (7.2), or from the VCU's going-to-sleep message (7.1) (proposed). P sits at the motor's stop end, so homing at power-up (FR-27) leaves the needle on P (proposed). With the key on, a gear the VCU reports as unknown, or no gear message at all, is a fault. The needle shows P then (decided), and the BRIGHT LIGHTS lamp flashes (FR-34, FR-35), so the driver can tell a fault from a real P (goal 4). |
 
 ### 4.7 BRIGHT LIGHTS lamp
 
 | ID | Requirement |
 |---|---|
-| FR-25 | Lights when high beam is on, from a hard-wired 12 V high-beam input, as on the original. |
+| FR-25 | Lights steady when high beam is on, from a hard-wired 12 V high-beam input, as on the original. |
+| FR-34 | The same lamp warns the driver: with the key on, it flashes while any warning in FR-35 is active (decided by the owner, 2026-11-17, OQ-18). Flashing takes priority over high beam, and the lamp goes back to steady or off when the warning clears (decided). It flashes about twice a second, equal on and off (proposed). The lamp only says that something is wrong; which warning it is goes in the diagnostics log (NFR-8). There is no other warning light, and READY, CHARGING and POWER LIMITED aren't shown (owner, 2026-11-17, OQ-18). |
+| FR-35 | The warnings that flash the lamp (decided by the owner, 2026-11-17): **(1) VCU fault:** the latest Dynam message 500 `VCU_errorMatrix` has any bit set (7.1). Dynam's DBC gives no send rate for message 500, so the lamp follows the latest one received. **(2) Lost data:** any CAN message the dash uses is stale (FR-28), except in the first 2 s after key-on, while the VCU starts (FR-27) (proposed). **(3) Gear fault:** the VCU reports the gear as invalid (FR-24). **(4) 12 V not charging:** while message 300 reports pre-charge done (`BMS_precharge` = 2), so the traction pack is switched in, the board's own reading of its 12 V supply stays below 13.0 V for more than 30 s (threshold and time proposed, calibration values, NFR-7). That means the DC-DC isn't charging the 12 V battery (NFR-1). Set the threshold once the 12 V battery and the DC-DC are chosen. |
 
 ### 4.8 Night lighting
 
@@ -129,7 +131,7 @@ From the driver's seat it should look and behave like an original dash.
 |---|---|
 | FR-26 | The board is fed from permanent 12 V. It wakes on ignition/run, or on a hard-wired charge signal from the VCU or charger, such as plug present (decided). When both are off, it parks every small-gauge needle at rest, stops the speed pulse, turns off every light, and then sleeps. Rest is the bottom of each scale (decided by the owner, 2026-11-06), except the gear gauge, which rests on P (FR-24). |
 | FR-27 | At power-up it homes every small-gauge stepper against its stop. There is no needle sweep (decided, OQ-12): after homing, the needles rise to their readings as on an original dash. Live readings show within 2 s of ignition on (proposed). |
-| FR-28 | If a signal is stale for more than 500 ms (proposed), its needle eases back to rest. A needle never freezes on its last value. For the speedometer, the speed pulse ramps down to zero, which also stops the odometer. See OQ-21. |
+| FR-28 | If a signal is stale for more than 500 ms (proposed), its needle eases back to rest. A needle never freezes on its last value. For the speedometer, the speed pulse ramps down to zero, which also stops the odometer. See OQ-21. With the key on, stale data also flashes the BRIGHT LIGHTS lamp (FR-35). |
 | FR-29 | Sleep current is low enough not to drain the 12 V battery over weeks parked. The target is ≤ 1 mA (proposed). |
 
 ## 6. Needle behaviour
@@ -153,12 +155,10 @@ The source is the Dynam Labs VCU+ (OQ-1); its manuals are in [`Vendor-Docs/`](Ve
 | Hottest cell temperature | °C | Battery °C | FR-13 |
 | Confirmed gear | P/R/N/D, or unknown | Gear gauge | FR-23, FR-24. A VCU+ plugin reads `getSignal(Gear)` and sends it with `sendCAN`. `getSignal` returns nil when the signal is invalid; the plugin sends that as unknown (Plugin Reference Manual) |
 | VCU going to sleep | flag | Gear gauge | FR-24. Sent once from the plugin's `onSleep()` callback, which the VCU+ runs, and waits for, just before it sleeps (Plugin Reference Manual) (proposed) |
-| Ready to drive | flag | None yet | Was the message ring; see OQ-18 |
-| Charging active | flag | None yet | Was the message ring; see OQ-18 |
-| Power limit active | flag | None yet | Was the message ring; see OQ-18 |
-| Fault / service required | flag or code | None yet | Was the message ring; see OQ-18 |
+| VCU fault bits | 32-bit field | BRIGHT LIGHTS lamp (flashing) | FR-35 (1). Dynam message 500 `VCU_errorMatrix`. The DBC names bits 0 to 19 (for example `bmsCommError`, `bmsCellOverVoltageError`) and gives no send rate. Reading its value table as bit numbers is our inference from the "ErrorBits" unit |
+| Pre-charge state | status | 12 V check | FR-35 (4). Dynam message 300 `BMS_precharge`: 0 unknown, 1 waiting, 2 done, 3 fail (DBC) |
 
-Pack voltage and pack current (or pack power) are no longer needed: they fed Regen kW, which the gear gauge replaces (v0.4).
+Pack voltage and pack current (or pack power) are no longer needed: they fed Regen kW, which the gear gauge replaces (v0.4). Ready to drive, charging active and power limit active are no longer needed either: they fed the message ring, and they aren't shown on the dash (OQ-18, v0.5).
 
 ### 7.2 Discrete I/O
 
@@ -166,7 +166,7 @@ Every input below, and CAN, comes in through the one harness connector (NFR-5). 
 
 | Signal | Direction | Notes |
 |---|---|---|
-| 12 V permanent | in | Supply |
+| 12 V permanent | in | Supply. The board also measures it, through a resistor divider into an ESP32 analog input, for the 12 V check (FR-35) |
 | Ground | in | Supply return |
 | Ignition / run | in | Wake |
 | Charge wake | in | Wake while charging, from the VCU or charger (FR-26) |
@@ -204,7 +204,6 @@ Both stay hard-wired for now. Revisit the wake wires once the VCU is chosen.
 |---|---|---|---|
 | OQ-1 | Which VCU, inverter and BMS drive the Model 3 motor? This sets the CAN bus, bit rate and signals. | Owner | **VCU decided (2026-11-06):** Dynam Labs VCU+, the unit the firm used on the 997 EV. The VCU+ supports the Model 3 **rear** motor only, so the drive unit is a Model 3 rear (Quick Start Guide, "Drive Unit"). **BMS still open**, as part of the battery work; the VCU+ supports Orion, Fellten UBP, Vero or a custom plugin (Quick Start Guide, "Battery Management Systems"). Bench milestones M1–M4 use simulated CAN until the car's DBC and BMS are known. |
 | OQ-17 | Service link: with only one harness connector (NFR-5), how are configuration (NFR-7) and diagnostics (NFR-8) reached? Options: a USB port on the board, reachable only with the cluster out; the car's CAN bus, through the same connector; or the ESP32's built-in Bluetooth or Wi-Fi, with no cable at all. | Owner | **Open.** |
-| OQ-18 | Warnings without the message ring: the ring was the only place READY, CHARGING, POWER LIMITED and SERVICE showed, including faults, stale data (FR-28) and cold-battery limits. Since v0.4 it also covers a gear fault with the key on, which the gear needle shows as P (FR-24). Show them another way, or not at all? | Owner | **Open.** Opened when the ring was removed (v0.3). |
 | OQ-20 | Where does the cable drive box sit: on the cluster, or in the car? On the cluster, the one-cable rule (NFR-5) holds, but the box (about 140 × 89 × 51 mm) must fit the cluster housing (NFR-4) and takes its key-on 12 V from the board. In the car, the box's 914 mm cable to the head is a second link between the car and the cluster, and the speed pulse takes a ninth connector pin. | Owner | **Open** since 2026-11-06. Added in v0.4. Leaning toward in the car (owner, 2026-11-11: "probably sits somewhere in the car"). |
 | OQ-21 | Speedometer conflicts from reusing the head. The firmware sets one pulse rate, and the head turns both the needle and the odometer from it. (a) FR-3: accuracy also depends on the head, and bending the pulse rate to correct the needle at some speeds would make the odometer miscount. (b) FR-4: holding the needle at 120 MPH stops the odometer counting above 120 MPH. (c) FR-28: easing the needle to rest on stale data also stops the odometer while the car may still be moving. Which requirement wins in each case? | Owner | **Open.** First raised in chat on 2026-11-06. Added in v0.4. |
 
@@ -236,6 +235,12 @@ Both stay hard-wired for now. Revisit the wake wires once the VCU is chosen.
 
 Which small gauge gives way to the gear gauge was settled in the same revision: Regen kW, bottom right, as drawn on the options sheet (owner, 2026-11-11). It never had a question number.
 
+### 9.4 Answered in v0.5
+
+| # | Question | Answer | Where |
+|---|---|---|---|
+| OQ-18 | Warnings without the message ring | The BRIGHT LIGHTS lamp, the original high-beam lamp at the top of the speedometer head, flashes for a VCU fault, lost data, a gear fault or a 12 V battery that isn't being charged. Steady still means high beam. READY, CHARGING and POWER LIMITED aren't shown: the gauges cover them (owner, 2026-11-17) | FR-34, FR-35 |
+
 ## 10. Milestones (proposed)
 
 | # | Milestone | Done when |
@@ -255,3 +260,4 @@ Which small gauge gives way to the gear gauge was settled in the same revision: 
 | 0.2 | 2026-10-29 | Review with the owner: OQ-2 to OQ-15 answered, OQ-1 deferred. Adds the charge wake (FR-26), night lighting (FR-32), gear-letter light isolation (FR-23), the single harness connector on the back of the board (NFR-5), OQ-16 and OQ-17. |
 | 0.3 | 2026-11-06 | Message ring removed by the owner: FR-17 to FR-22 and the old M3 deleted, ring references taken out of FR-13, FR-26 to FR-28, FR-32, sections 3 and 7, and NFR-4. Adds OQ-18 (warnings without the ring) and the connector wire-count note in 7.2. Records the VCU in OQ-1 (Dynam Labs VCU+, Model 3 rear drive unit) and adds its manuals in `Docs/Vendor-Docs/`. |
 | 0.4 | 2026-11-11 | Owner's hybrid speedometer: the original head, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on the board, replaces the X27 speedometer, and the head's own odometer and trip meter replace the drum counters (FR-1, FR-3 to FR-8 rewritten, FR-33 added). Customer's gear-indicator pick, option 1: a needle on a small gauge replaces the lit P R N D letters (FR-23 and FR-24 rewritten, gear-letter dimming taken out of FR-32, OQ-16 closed). The owner put the gear gauge in Regen kW's place, as drawn on the options sheet: Regen kW deleted (FR-14 to FR-16, its CAN signals), and the gear gauge is now section 4.6, with BRIGHT LIGHTS and night lighting renumbered 4.7 and 4.8. The gear needle rests on P (FR-24, from the VCU+ sleep and charging behaviour in its manuals), with a going-to-sleep CAN message from a VCU+ plugin (7.1). Sections 1–3, 5–8 and the milestones changed to match. Records the owner's small-gauge rest rule of 2026-11-06 in FR-26. Adds OQ-19 to OQ-21; OQ-19 (gear needle rest) answered in the same revision. |
+| 0.5 | 2026-11-17 | OQ-18 answered by the owner: the BRIGHT LIGHTS lamp flashes for warnings (FR-34), and FR-35 lists them, including a new 12 V check measured by the board. FR-24, FR-25 and FR-28 point to the lamp. Section 1, the non-goals, 7.1 (Dynam messages 500 and 300 replace the four message-ring flags) and 7.2 (12 V measured by the board) changed to match. |
