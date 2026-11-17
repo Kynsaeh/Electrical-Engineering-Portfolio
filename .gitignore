@@ -55,6 +55,9 @@ Desktop.ini
 ~$*.xlsx
 ~$*.docx
 
+# --- Claude Code: each person's own auto-handoff on/off switch ---
+.claude/auto-handoff.local
+
 # --- Resume (kept out of the repo by choice; contains contact details) ---
 Resume/
 
