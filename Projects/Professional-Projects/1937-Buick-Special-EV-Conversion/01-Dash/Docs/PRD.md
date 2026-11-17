@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.5** (2026-11-17), for review |
+| Status | **Draft v0.6** (2026-11-17), for review |
 | Scope | Electronics and firmware behind the new instrument faceplate |
 | Faceplate | [`../Mechanical/Faceplate/faceplate_v8.svg`](../Mechanical/Faceplate/faceplate_v8.svg), plate 250 × 137.5 mm. v8 predates v0.4: it still draws the P R N D letters and Regen kW. The gear gauge that replaces Regen kW is drawn on the options sheet, [`gear-indicator-options.svg`](gear-indicator-options.svg), option 1 and detail A |
 
@@ -12,7 +12,7 @@
 
 The 1937 Buick Special is being converted to electric drive, using a Tesla Model 3 motor. The original instrument cluster gets a new faceplate that looks factory 1937, with EV legends. Behind it, a custom board reads the EV system over CAN and drives the following:
 - the four small-gauge needles, through gauge steppers: Charge, Motor °C, Battery °C and the gear (P R N D);
-- a speed pulse to a bought cable drive box, which turns the original speedometer head and its odometer;
+- a speed pulse to a bought cable drive box, which turns the original speedometer head's needle (its odometer and trip meter aren't used);
 - the BRIGHT LIGHTS lamp, which also flashes to warn the driver (FR-34).
 
 From the driver's seat it should look and behave like an original dash.
@@ -27,10 +27,10 @@ From the driver's seat it should look and behave like an original dash.
 5. Calibration (tyre size, ratio, scales) can change without new firmware.
 
 **Non-goals**
-- Reusing the original small-gauge movements, the senders or the original speedometer cable. These originals are preserved, not used (decided). The speedometer head is the exception: it is reused (decided, 2026-11-11; section 4.1).
+- Reusing the original small-gauge movements, the senders or the original speedometer cable. These originals are preserved, not used (decided). The speedometer head is the exception: it is reused (decided, 2026-11-11; section 4.1), for its needle only. Its odometer and trip meter aren't used (FR-5).
 - Our own speedometer drive motor. A bought box turns the head instead (decided, 2026-11-11). The make-our-own parts list is kept, marked superseded.
 - Screens, touch input or a range readout. Range was considered and not taken (decided).
-- Choosing the EV system. The VCU is the Dynam Labs VCU+, running a Tesla Model 3 rear drive unit (decided by the owner, 2026-11-06). The BMS belongs to the battery work; the dash adapts to it. See OQ-1.
+- Choosing the EV system. The VCU is the Dynam Labs VCU+, running a Tesla Model 3 rear drive unit (decided by the owner, 2026-11-06). The BMS is the Dynam Labs DL-BMS-1, with the VCU+ as pack master (owner, 2026-11-12). The dash listens only to the VCU+. See OQ-1.
 - A warning chime or buzzer. The original had none (decided, OQ-15).
 - A message ring behind the SAFETY FIRST spot (removed by the owner, 2026-11-06). Faceplate drafts v3–v8 still cut its window. Warnings flash the BRIGHT LIGHTS lamp instead (FR-34, OQ-18).
 - Faceplate artwork and printing, which are covered by the faceplate drafts.
@@ -38,7 +38,7 @@ From the driver's seat it should look and behave like an original dash.
 ## 3. System context
 
 ```
- EV system (Dynam Labs VCU+, Model 3 rear drive unit, BMS not yet chosen)
+ EV system (Dynam Labs VCU+, Model 3 rear drive unit, Dynam DL-BMS-1)
         │ CAN
         ▼
  ┌──────────────── dash board (behind faceplate) ────────────────┐
@@ -51,16 +51,17 @@ From the driver's seat it should look and behave like an original dash.
           │ speed pulse
           ▼
  cable drive box, bought: Dakota Digital ECD-200BT-1
- (on the cluster or in the car, OQ-20)
+ (in the car, OQ-20)
           │ new speedometer cable
           ▼
- original speedometer head: speed needle, odometer, trip meter
+ original speedometer head: speed needle
+ (odometer and trip meter not used, FR-5)
 ```
 
 - **Processor:** ESP32, with its built-in CAN controller and an external transceiver (proposed).
-- **Gauge steppers:** X27.168-type steppers for the four small gauges. They have an internal end stop for homing and fine steps (proposed; chosen over hobby servos).
+- **Gauge steppers:** Juken X27.569 steppers (front contacts, internal stop) for the four small gauges. The internal end stop is used for homing, and the steps are fine (decided, 2026-11-12; chosen over hobby servos).
 - **Speedometer drive:** the Dakota Digital ECD-200BT-1 cable drive box, bought outside DigiKey (decided, 2026-11-11). Parts and costs are in [`../Electrical/Speedometer-Drive-All-In-One-Parts-List.md`](../Electrical/Speedometer-Drive-All-In-One-Parts-List.md). The make-our-own drive, [`../Electrical/Speedometer-Drive-Parts-List.md`](../Electrical/Speedometer-Drive-Parts-List.md), is superseded.
-- **Harness:** one connector on the back of the board (NFR-5) carries CAN, 12 V permanent, ground, ignition/run, charge wake, high beam and panel lighting, plus the speed pulse if the box sits in the car (OQ-20).
+- **Harness:** one connector on the back of the board (NFR-5) carries CAN, 12 V permanent, ground, ignition/run, charge wake, high beam and panel lighting, plus the speed pulse to the box in the car (OQ-20).
 - **Firmware:** PlatformIO (proposed; already set up on the development PC).
 
 ## 4. Instruments: functional requirements
@@ -71,18 +72,15 @@ From the driver's seat it should look and behave like an original dash.
 |---|---|
 | FR-1 | Shows road speed on the original AC speedometer head, on its own 0–120 MPH dial (decided, 2026-11-11). A bought electronic cable drive box, the Dakota Digital ECD-200BT-1, turns the head through a new speedometer cable (decided, 2026-11-11). The board sends the box a speed pulse (FR-33). The legend stays MPH (decided). |
 | FR-2 | Speed is computed from the motor speed the inverter reports, divided by the drive unit's fixed reduction and multiplied by the tyre rolling circumference (decided, OQ-2). The reduction and circumference are calibration values. Wheelspin makes it read high and locked wheels briefly read low; no wheel-speed sensor is added. |
-| FR-3 | Never reads below true speed. Target accuracy is 0 to +2 MPH from 0 to 120 MPH (proposed). With the original head, the reading also depends on the head's own movement, which hasn't been checked against a known input yet. See OQ-21. |
-| FR-4 | Above 120 MPH the needle holds at 120. It never wraps or hits the stop hard. Holding it means capping the pulse rate, which also stops the odometer counting above 120 MPH. See OQ-21. |
+| FR-3 | Never reads below true speed. Target accuracy is 0 to +2 MPH from 0 to 120 MPH (proposed). With the original head, the reading also depends on the head's own movement, which hasn't been checked against a known input yet. Nothing else counts the pulses (FR-5), so the pulse rate can be bent to correct the head's error (OQ-21). |
+| FR-4 | Above 120 MPH the needle holds at 120. It never wraps or hits the stop hard. Holding it means capping the pulse rate. |
 | FR-33 | The board makes the speed pulse on one ESP32 output, at a rate proportional to road speed (FR-2). The box stays on one fixed pulses-per-mile preset. The firmware scales the pulse rate by the head's turns per mile, a calibration value (NFR-7), so the head is trimmed in firmware rather than with the box's own adjustment (proposed). The output stage and rates are in [`../Electrical/Speedometer-Drive-All-In-One-Parts-List.md`](../Electrical/Speedometer-Drive-All-In-One-Parts-List.md), section B. They are inferred until Dakota confirms what its speed input expects. |
 
 ### 4.2 Odometer and trip
 
 | ID | Requirement |
 |---|---|
-| FR-5 | Total distance and trip show on the original head's own odometer (5 drums) and trip meter (4 drums, the last one tenths), turned by the same cable as the needle (decided, 2026-11-11). The drum counters stepped by the ESP32 in v0.3 are dropped. Both of the head's counters were already broken when the car came in, and their repair isn't approved yet ([`Original-Gauges.md`](Original-Gauges.md)). |
-| FR-6 | The trip meter resets with a period-style knob under the dash, linked to the trip-reset knob on the back of the head (decided, OQ-11). Because the cluster must come out by undoing only its one connector (NFR-5), either the knob mounts on the cluster, or its linkage separates without tools. |
-| FR-7 | Distance comes from the same source as speed (FR-2): the head counts the cable's turns, so the pulse rate sets both. Both counters show miles, to match the MPH dial (decided, OQ-10); internal units are metres. |
-| FR-8 | The ESP32 also stores total distance in non-volatile memory, written in a wear-limited way, so the head's odometer can be checked against it. |
+| FR-5 | The original head's odometer (5 drums) and trip meter (4 drums, the last one tenths) aren't used. Both were already broken when the car came in, and they stay as they are, not repaired (decided by the owner, 2026-11-17, OQ-21; [`Original-Gauges.md`](Original-Gauges.md)). The dash shows no distance. The drum counters stepped by the ESP32 in v0.3 stay dropped. FR-6 to FR-8 (the trip-reset knob, distance from the cable, and distance stored by the ESP32) are deleted (owner, 2026-11-17). |
 
 ### 4.3 Charge (was Gas)
 
@@ -116,7 +114,7 @@ From the driver's seat it should look and behave like an original dash.
 | ID | Requirement |
 |---|---|
 | FR-25 | Lights steady when high beam is on, from a hard-wired 12 V high-beam input, as on the original. |
-| FR-34 | The same lamp warns the driver: with the key on, it flashes while any warning in FR-35 is active (decided by the owner, 2026-11-17, OQ-18). Flashing takes priority over high beam, and the lamp goes back to steady or off when the warning clears (decided). It flashes about twice a second, equal on and off (proposed). The lamp only says that something is wrong; which warning it is goes in the diagnostics log (NFR-8). There is no other warning light, and READY, CHARGING and POWER LIMITED aren't shown (owner, 2026-11-17, OQ-18). |
+| FR-34 | The same lamp warns the driver: with the key on, it flashes while any warning in FR-35 is active (decided by the owner, 2026-11-17, OQ-18). Flashing takes priority over high beam, and the lamp goes back to steady or off when the warning clears (decided). It flashes about twice a second, equal on and off (proposed). The lamp only says that something is wrong; which warning it is goes in the diagnostics log (NFR-8), read over the board's USB port (OQ-17). There is no other warning light, and READY, CHARGING and POWER LIMITED aren't shown (owner, 2026-11-17, OQ-18). |
 | FR-35 | The warnings that flash the lamp (decided by the owner, 2026-11-17): **(1) VCU fault:** the latest Dynam message 500 `VCU_errorMatrix` has any bit set (7.1). Dynam's DBC gives no send rate for message 500, so the lamp follows the latest one received. **(2) Lost data:** any CAN message the dash uses is stale (FR-28), except in the first 2 s after key-on, while the VCU starts (FR-27) (proposed). **(3) Gear fault:** the VCU reports the gear as invalid (FR-24). **(4) 12 V not charging:** while message 300 reports pre-charge done (`BMS_precharge` = 2), so the traction pack is switched in, the board's own reading of its 12 V supply stays below 13.0 V for more than 30 s (threshold and time proposed, calibration values, NFR-7). That means the DC-DC isn't charging the 12 V battery (NFR-1). Set the threshold once the 12 V battery and the DC-DC are chosen. |
 
 ### 4.8 Night lighting
@@ -131,7 +129,7 @@ From the driver's seat it should look and behave like an original dash.
 |---|---|
 | FR-26 | The board is fed from permanent 12 V. It wakes on ignition/run, or on a hard-wired charge signal from the VCU or charger, such as plug present (decided). When both are off, it parks every small-gauge needle at rest, stops the speed pulse, turns off every light, and then sleeps. Rest is the bottom of each scale (decided by the owner, 2026-11-06), except the gear gauge, which rests on P (FR-24). |
 | FR-27 | At power-up it homes every small-gauge stepper against its stop. There is no needle sweep (decided, OQ-12): after homing, the needles rise to their readings as on an original dash. Live readings show within 2 s of ignition on (proposed). |
-| FR-28 | If a signal is stale for more than 500 ms (proposed), its needle eases back to rest. A needle never freezes on its last value. For the speedometer, the speed pulse ramps down to zero, which also stops the odometer. See OQ-21. With the key on, stale data also flashes the BRIGHT LIGHTS lamp (FR-35). |
+| FR-28 | If a signal is stale for more than 500 ms (proposed), its needle eases back to rest. A needle never freezes on its last value. For the speedometer, the speed pulse ramps down to zero. With the key on, stale data also flashes the BRIGHT LIGHTS lamp (FR-35). |
 | FR-29 | Sleep current is low enough not to drain the 12 V battery over weeks parked. The target is ≤ 1 mA (proposed). |
 
 ## 6. Needle behaviour
@@ -145,24 +143,28 @@ From the driver's seat it should look and behave like an original dash.
 
 ### 7.1 CAN signals needed
 
-The source is the Dynam Labs VCU+ (OQ-1); its manuals are in [`Vendor-Docs/`](Vendor-Docs/). The bit rate and IDs come from Dynam's DBC file. The VCU+ must provide these signals on CAN. For any signal its standard messages lack, a VCU+ plugin can send a custom CAN message on CAN2 or CAN3 (Plugin Reference Manual, `sendCAN`).
+The source is the Dynam Labs VCU+ (OQ-1); its manuals and its DBC file, [`dynam-VCU+.dbc`](Vendor-Docs/dynam-VCU+.dbc), are in [`Vendor-Docs/`](Vendor-Docs/). Message IDs below are decimal, as in the DBC. The DBC gives no bit rate; Dynam says it "is usually 500 kbps" (Dynam Pulse getting-started page). The VCU+ must provide these signals on CAN. For any signal its standard messages lack, a VCU+ plugin can send a custom CAN message on CAN2 or CAN3 (Plugin Reference Manual, `sendCAN`).
 
 | Signal | Unit | Used by | Notes |
 |---|---|---|---|
-| Motor speed | rpm | Speed pulse (needle, odometer, trip) | ÷ fixed reduction × tyre circumference (FR-2, FR-33) |
-| State of charge, usable | % | Charge | FR-9 |
-| Stator temperature | °C | Motor °C | FR-11 |
-| Hottest cell temperature | °C | Battery °C | FR-13 |
-| Confirmed gear | P/R/N/D, or unknown | Gear gauge | FR-23, FR-24. A VCU+ plugin reads `getSignal(Gear)` and sends it with `sendCAN`. `getSignal` returns nil when the signal is invalid; the plugin sends that as unknown (Plugin Reference Manual) |
+| Motor speed | rpm | Speed pulse (speed needle) | ÷ fixed reduction × tyre circumference (FR-2, FR-33). Dynam message 200 `DI_state`, signal `DI_rpm` (DBC) |
+| State of charge, usable | % | Charge | FR-9. Our message 310, byte 0 (below). The DBC has no SOC |
+| Stator temperature | °C | Motor °C | FR-11. Dynam message 202 `DI_temperature`, signal `DI_statorTemp` (DBC) |
+| Hottest cell temperature | °C | Battery °C | FR-13. Our message 310, byte 1 (below). The DBC has no cell temperature |
+| Confirmed gear | P/R/N/D, or invalid | Gear gauge | FR-23, FR-24. Dynam message 102 `VCU_state`, signal `VCU_gearActual`: 1 P, 2 R, 3 N, 4 D, 0 invalid (DBC). No plugin needed |
 | VCU going to sleep | flag | Gear gauge | FR-24. Sent once from the plugin's `onSleep()` callback, which the VCU+ runs, and waits for, just before it sleeps (Plugin Reference Manual) (proposed) |
 | VCU fault bits | 32-bit field | BRIGHT LIGHTS lamp (flashing) | FR-35 (1). Dynam message 500 `VCU_errorMatrix`. The DBC names bits 0 to 19 (for example `bmsCommError`, `bmsCellOverVoltageError`) and gives no send rate. Reading its value table as bit numbers is our inference from the "ErrorBits" unit |
 | Pre-charge state | status | 12 V check | FR-35 (4). Dynam message 300 `BMS_precharge`: 0 unknown, 1 waiting, 2 done, 3 fail (DBC) |
+
+**Our message 310 `Buick_battery`** (layout decided by the owner, 2026-11-12): 2 bytes, every 100 ms, Intel byte order. A VCU+ plugin reads the battery signals with `getSignal` and sends them with `sendCAN`. The bench Fake VCU sends the same layout ([`../Firmware/Fake-VCU/`](../Firmware/Fake-VCU/)).
+- Byte 0: usable charge, 0.5 % per bit (raw 0–200 = 0–100 %).
+- Byte 1: hottest cell temperature, 1 °C per bit, offset −40 °C.
 
 Pack voltage and pack current (or pack power) are no longer needed: they fed Regen kW, which the gear gauge replaces (v0.4). Ready to drive, charging active and power limit active are no longer needed either: they fed the message ring, and they aren't shown on the dash (OQ-18, v0.5).
 
 ### 7.2 Discrete I/O
 
-Every input below, and CAN, comes in through the one harness connector (NFR-5). The outputs stay inside the cluster, except the speed pulse if the box sits in the car (OQ-20).
+Every input below, and CAN, comes in through the one harness connector (NFR-5). The outputs stay inside the cluster, except the speed pulse, which goes out through the same connector to the box in the car (OQ-20). The USB service port is on the board and isn't on the harness connector (OQ-17).
 
 | Signal | Direction | Notes |
 |---|---|---|
@@ -172,12 +174,11 @@ Every input below, and CAN, comes in through the one harness connector (NFR-5). 
 | Charge wake | in | Wake while charging, from the VCU or charger (FR-26) |
 | High beam | in | BRIGHT LIGHTS |
 | Panel lighting | in | From the parking/headlamp switch; feeds the panel LEDs (FR-32) |
-| Speed pulse | out | To the cable drive box (FR-33). On the harness connector only if the box sits in the car (OQ-20) |
+| Speed pulse | out | To the cable drive box in the car (FR-33, OQ-20), through the harness connector |
 | 4 small-gauge steppers, lamp LED | out | Inside the cluster; not on the harness connector |
+| USB service port | both | On the board, reached only with the cluster out; not on the harness connector. Carries configuration (NFR-7) and diagnostics (NFR-8) (decided, OQ-17) |
 
-The trip reset is mechanical (FR-6) and has no electrical input.
-
-**Note (2026-11-06):** the connector carries 8 wires, or 9 if the box sits in the car (OQ-20, added in v0.4). It could drop to 4 (CAN pair, 12 V, ground), or 5 with the speed pulse, with two changes:
+**Note (2026-11-06, updated in v0.6):** the connector carries 9 wires, the speed pulse included (OQ-20). It could drop to 5 (CAN pair, 12 V, ground, speed pulse) with two changes:
 - A CAN transceiver with wake-on-bus could replace the ignition and charge-wake wires. This only works if the chosen VCU (OQ-1) sends messages whenever the car is on and whenever it is charging.
 - High beam and panel lighting could come over CAN, but only if another module reads the light switch and sends its state; nothing in the current plan does that.
 
@@ -190,22 +191,17 @@ Both stay hard-wired for now. Revisit the wake wires once the VCU is chosen.
 | NFR-1 | **Supply:** 12 V nominal, working from 9 to 16 V, with reverse-polarity protection and automotive transient protection (proposed). The 12 V comes from a DC-DC on the traction pack that charges a small 12 V battery (decided, OQ-13). The battery keeps the permanent feed alive while the pack contactors are open. |
 | NFR-2 | **Temperature:** works in the cabin from −20 to +70 °C (proposed). |
 | NFR-3 | **Look:** nothing modern is visible from the driver's seat. Everything sits behind the faceplate and inside the cluster housing. |
-| NFR-4 | **Fit:** the board and mechanisms fit the cluster housing depth (to be measured). So does the cable drive box, if it sits on the cluster (OQ-20). |
-| NFR-5 | **Connector:** the cluster has exactly one cable to the car. Its single harness connector is mounted on the back of the PCB, so the cluster unplugs in one step (decided). CAN, power, ground and every discrete input in 7.2 go through it, and nothing else is wired between the cluster and the car. It is a sealed automotive connector (proposed). The harness is clamped to the car near the cluster, so the board doesn't carry the harness's weight (proposed). If the cable drive box sits in the car, its cable to the head is a second link, which breaks this rule (OQ-20). |
-| NFR-6 | **Units:** SI inside firmware and documentation. Converted for display only where the faceplate legend requires it (MPH, miles). |
-| NFR-7 | **Configuration:** calibration values (tyre circumference, ratio, the head's turns per mile, gauge maps, CAN IDs and scaling) live in non-volatile memory and can be changed without reflashing (proposed), over the service link (OQ-17). |
-| NFR-8 | **Diagnostics:** a log of received signals, states and faults over the service link (OQ-17) (proposed). |
+| NFR-4 | **Fit:** the board and mechanisms fit the cluster housing depth (to be measured). The cable drive box sits in the car, so it doesn't have to fit (OQ-20). |
+| NFR-5 | **Connector:** the cluster has exactly one cable to the car. Its single harness connector is mounted on the back of the PCB, so the cluster unplugs in one step (decided). CAN, power, ground, every discrete input in 7.2 and the speed pulse go through it, and nothing else is wired between the cluster and the car. It is a sealed automotive connector (proposed). The harness is clamped to the car near the cluster, so the board doesn't carry the harness's weight (proposed). **Exception:** the cable drive box sits in the car (OQ-20), so its cable to the head is a second link between the car and the cluster. The cable unscrews from the head's input, so the cluster still comes out (proposed). |
+| NFR-6 | **Units:** SI inside firmware and documentation. Converted for display only where the faceplate legend requires it (MPH). |
+| NFR-7 | **Configuration:** calibration values (tyre circumference, ratio, the head's turns per mile, gauge maps, CAN IDs and scaling) live in non-volatile memory and can be changed without reflashing (proposed), over the board's USB port, with the cluster out (decided, OQ-17). |
+| NFR-8 | **Diagnostics:** a log of received signals, states and faults (proposed), read over the board's USB port, with the cluster out (decided, OQ-17). |
 
 ## 9. Open questions
 
 ### 9.1 Open
 
-| # | Question | Owner | Status |
-|---|---|---|---|
-| OQ-1 | Which VCU, inverter and BMS drive the Model 3 motor? This sets the CAN bus, bit rate and signals. | Owner | **VCU decided (2026-11-06):** Dynam Labs VCU+, the unit the firm used on the 997 EV. The VCU+ supports the Model 3 **rear** motor only, so the drive unit is a Model 3 rear (Quick Start Guide, "Drive Unit"). **BMS still open**, as part of the battery work; the VCU+ supports Orion, Fellten UBP, Vero or a custom plugin (Quick Start Guide, "Battery Management Systems"). Bench milestones M1–M4 use simulated CAN until the car's DBC and BMS are known. |
-| OQ-17 | Service link: with only one harness connector (NFR-5), how are configuration (NFR-7) and diagnostics (NFR-8) reached? Options: a USB port on the board, reachable only with the cluster out; the car's CAN bus, through the same connector; or the ESP32's built-in Bluetooth or Wi-Fi, with no cable at all. | Owner | **Open.** |
-| OQ-20 | Where does the cable drive box sit: on the cluster, or in the car? On the cluster, the one-cable rule (NFR-5) holds, but the box (about 140 × 89 × 51 mm) must fit the cluster housing (NFR-4) and takes its key-on 12 V from the board. In the car, the box's 914 mm cable to the head is a second link between the car and the cluster, and the speed pulse takes a ninth connector pin. | Owner | **Open** since 2026-11-06. Added in v0.4. Leaning toward in the car (owner, 2026-11-11: "probably sits somewhere in the car"). |
-| OQ-21 | Speedometer conflicts from reusing the head. The firmware sets one pulse rate, and the head turns both the needle and the odometer from it. (a) FR-3: accuracy also depends on the head, and bending the pulse rate to correct the needle at some speeds would make the odometer miscount. (b) FR-4: holding the needle at 120 MPH stops the odometer counting above 120 MPH. (c) FR-28: easing the needle to rest on stale data also stops the odometer while the car may still be moving. Which requirement wins in each case? | Owner | **Open.** First raised in chat on 2026-11-06. Added in v0.4. |
+None. All open questions are answered as of v0.6.
 
 ### 9.2 Answered in v0.2
 
@@ -219,8 +215,8 @@ Both stay hard-wired for now. Revisit the wake wires once the VCU is chosen.
 | OQ-7 | Regen kW while charging | Shows charge power on the regen side | FR-16 (removed in v0.4 with Regen kW) |
 | OQ-8 | Message priority | SERVICE > CHARGING > POWER LIMITED > READY > SAFETY FIRST | FR-20 (removed in v0.3 with the ring) |
 | OQ-9 | Gear letter with the car off | None lit | FR-24 (replaced in v0.4: the gear needle rests on P, OQ-19) |
-| OQ-10 | Odometer unit | Miles | FR-7 |
-| OQ-11 | Trip reset | Period-style knob under the dash, on the counter's mechanical reset | FR-6 (the head's own reset knob, since v0.4) |
+| OQ-10 | Odometer unit | Miles | FR-7 (removed in v0.6 with the odometer, OQ-21) |
+| OQ-11 | Trip reset | Period-style knob under the dash, on the counter's mechanical reset | FR-6 (the head's own reset knob in v0.4; removed in v0.6 with the trip meter, OQ-21) |
 | OQ-12 | Needle sweep at start-up | No | FR-27 |
 | OQ-13 | 12 V source | DC-DC from the traction pack, charging a small 12 V battery | NFR-1 |
 | OQ-14 | Night lighting | On with the parking/headlamp switch, one night level, no dimmer | FR-32 |
@@ -241,14 +237,23 @@ Which small gauge gives way to the gear gauge was settled in the same revision: 
 |---|---|---|---|
 | OQ-18 | Warnings without the message ring | The BRIGHT LIGHTS lamp, the original high-beam lamp at the top of the speedometer head, flashes for a VCU fault, lost data, a gear fault or a 12 V battery that isn't being charged. Steady still means high beam. READY, CHARGING and POWER LIMITED aren't shown: the gauges cover them (owner, 2026-11-17) | FR-34, FR-35 |
 
+### 9.5 Answered in v0.6
+
+| # | Question | Answer | Where |
+|---|---|---|---|
+| OQ-1 | Which VCU, inverter and BMS drive the Model 3 motor | **VCU** (2026-11-06): Dynam Labs VCU+, the unit the firm used on the 997 EV. It supports the Model 3 **rear** motor only, so the drive unit is a Model 3 rear (Quick Start Guide, "Drive Unit"). **BMS** (owner, 2026-11-12): Dynam Labs DL-BMS-1, with the VCU+ as pack master, so the dash listens only to the VCU+. Dynam's BMS is in beta. The bench uses simulated CAN from the Fake VCU, built to Dynam's DBC | Sections 2, 3, 7.1 |
+| OQ-17 | Service link | A USB port on the board, reached with the cluster out. Configuration, diagnostics and which warning the lamp is flashing for are all read there. No Bluetooth, Wi-Fi or CAN service path is needed (owner, 2026-11-17) | NFR-7, NFR-8, FR-34, 7.2 |
+| OQ-20 | Where the cable drive box sits | In the car (owner, 2026-11-17: "in the confines of the car"). So the speed pulse takes the ninth harness-connector pin, the box's cable to the head is an exception to NFR-5, and the box no longer has to fit the cluster (NFR-4) or take its key-on 12 V from the board | Section 3, 7.2, NFR-4, NFR-5 |
+| OQ-21 | Speedometer conflicts from reusing the head | The head's odometer and trip meter aren't used: both were broken when the car came in, and they stay as they are, not repaired (owner, 2026-11-17). Nothing else counts the pulses, so the needle wins all three cases: (a) the pulse rate can be bent to correct the needle (FR-3), (b) the needle holds at 120 MPH (FR-4), (c) the pulse ramps to zero on stale data (FR-28). The board doesn't store distance either: FR-8 deleted (owner, 2026-11-17) | FR-3, FR-4, FR-5, FR-28 |
+
 ## 10. Milestones (proposed)
 
 | # | Milestone | Done when |
 |---|---|---|
 | M0 | PRD agreed | Open questions answered or deferred with an owner |
-| M1 | Bench needle | ESP32 + CAN transceiver + one X27.168 follows a simulated CAN signal smoothly |
+| M1 | Bench needle | ESP32 + CAN transceiver + one X27.569 follows a simulated CAN signal smoothly |
 | M2 | Bench dash | All four small-gauge needles (the gear gauge included), the lamp and the speed pulse run from replayed CAN data |
-| M3 | Speedometer and power | The board's speed pulse turns the original head through the cable drive box, and the needle follows the simulated speed (and the odometer, if it is repaired). Key-off parking works on hold-up power |
+| M3 | Speedometer and power | The board's speed pulse turns the original head through the cable drive box, and the needle follows the simulated speed. Key-off parking works on hold-up power |
 | M4 | PCB rev A | A board that fits the cluster housing passes the M2–M3 tests |
 | M5 | In car | Works against the real VCU, with speed checked against GPS |
 
@@ -261,3 +266,4 @@ Which small gauge gives way to the gear gauge was settled in the same revision: 
 | 0.3 | 2026-11-06 | Message ring removed by the owner: FR-17 to FR-22 and the old M3 deleted, ring references taken out of FR-13, FR-26 to FR-28, FR-32, sections 3 and 7, and NFR-4. Adds OQ-18 (warnings without the ring) and the connector wire-count note in 7.2. Records the VCU in OQ-1 (Dynam Labs VCU+, Model 3 rear drive unit) and adds its manuals in `Docs/Vendor-Docs/`. |
 | 0.4 | 2026-11-11 | Owner's hybrid speedometer: the original head, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on the board, replaces the X27 speedometer, and the head's own odometer and trip meter replace the drum counters (FR-1, FR-3 to FR-8 rewritten, FR-33 added). Customer's gear-indicator pick, option 1: a needle on a small gauge replaces the lit P R N D letters (FR-23 and FR-24 rewritten, gear-letter dimming taken out of FR-32, OQ-16 closed). The owner put the gear gauge in Regen kW's place, as drawn on the options sheet: Regen kW deleted (FR-14 to FR-16, its CAN signals), and the gear gauge is now section 4.6, with BRIGHT LIGHTS and night lighting renumbered 4.7 and 4.8. The gear needle rests on P (FR-24, from the VCU+ sleep and charging behaviour in its manuals), with a going-to-sleep CAN message from a VCU+ plugin (7.1). Sections 1–3, 5–8 and the milestones changed to match. Records the owner's small-gauge rest rule of 2026-11-06 in FR-26. Adds OQ-19 to OQ-21; OQ-19 (gear needle rest) answered in the same revision. |
 | 0.5 | 2026-11-17 | OQ-18 answered by the owner: the BRIGHT LIGHTS lamp flashes for warnings (FR-34), and FR-35 lists them, including a new 12 V check measured by the board. FR-24, FR-25 and FR-28 point to the lamp. Section 1, the non-goals, 7.1 (Dynam messages 500 and 300 replace the four message-ring flags) and 7.2 (12 V measured by the board) changed to match. |
+| 0.6 | 2026-11-17 | OQ-1, OQ-17, OQ-20 and OQ-21 answered, so no open questions remain. OQ-1: the BMS is the Dynam DL-BMS-1, with the VCU+ as master (sections 2 and 3). 7.1 now names each signal's message: Dynam's 102 (gear, no plugin needed), 200 and 202, and our 310 for charge and battery °C, sent by a VCU+ plugin. The bit-rate line now cites Dynam rather than the DBC, which has none. X27.168 changed to X27.569 (section 3, M1). OQ-17: configuration, diagnostics and the lamp's warning log go through a USB port on the board, reached with the cluster out (NFR-7, NFR-8, FR-34, 7.2). OQ-20: the cable drive box sits in the car, so the speed pulse is the ninth harness-connector pin (section 3, 7.2), the box drops out of NFR-4, and its cable to the head is an exception to NFR-5. OQ-21: the head's odometer and trip meter aren't used and stay broken, so the needle wins every conflict. FR-5 rewritten; FR-6 to FR-8 deleted (FR-8 by the owner). Odometer and trip wording taken out of sections 1–3, FR-3, FR-4, FR-28, 7.1, 7.2, NFR-6, 9.2 and M3. |
