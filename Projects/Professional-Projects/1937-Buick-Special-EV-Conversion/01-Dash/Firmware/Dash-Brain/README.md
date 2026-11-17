@@ -9,15 +9,19 @@ board haven't arrived, so no motor moves yet. Once a second it prints:
 
 - each message's decoded values, how many arrived in the last second, and how many the
   DBC cycle time says should have (20/s for 102, 10/s for the rest);
-- where each needle would point.
+- where each needle would point;
+- whether the BRIGHT LIGHTS lamp would be flashing for a warning, and why.
 
-It decodes four messages:
+It decodes five messages:
 
 - **102 `VCU_state`**: gear, vehicle state, pedal (Dynam DBC).
 - **200 `DI_state`**: motor rpm, torque, voltage (Dynam DBC).
 - **202 `DI_temperature`**: four temperatures; the stator one feeds the Motor °C gauge (Dynam DBC).
 - **310 `Buick_battery`**: ours. Usable charge % and hottest cell °C, the layout in the
   [Fake VCU README](../Fake-VCU/README.md).
+- **500 `VCU_error`**: the VCU's 32 fault bits, only for the warning lamp (Dynam DBC). The
+  DBC gives no send rate, so it's never counted as stale. The Fake VCU doesn't send it,
+  because Dynam doesn't say how often the VCU+ does.
 
 The decoding was written from
 [`../../Docs/Vendor-Docs/dynam-VCU+.dbc`](../../Docs/Vendor-Docs/dynam-VCU+.dbc), not
@@ -34,6 +38,18 @@ instead of being hidden by the same mistake at the other.
   rest at the bottom of the scale (FR-26, FR-28).
 - **Speed:** not computed yet. It needs the drive unit's reduction and the tyre's rolling
   circumference (FR-2).
+
+**Warning lamp (PRD FR-34, FR-35):** with the key on, the BRIGHT LIGHTS lamp flashes for:
+
+1. any fault bit set in the latest 500;
+2. a stale 102, 200, 202 or 310, after the first 2 s from power-up;
+3. a live 102 with an invalid gear.
+
+The bench has no ignition input, so the key counts as on unless a live 102 says the car
+is off. Warning 4, the 12 V check, needs a divider from the 12 V supply to an analog pin,
+which the bench doesn't have, so it isn't in this version. Nothing drives a lamp yet; the
+report only prints `Lamp: FLASHING (reasons)` or `Lamp: no warning`. Alone on the bus, it
+should print FLASHING with all four messages stale.
 
 **Hardware:** classic ESP32 (ESP32-D0WD-V3 rev 3.1, 40 MHz crystal, 4 MB flash) on a
 clone dev board with a CP2102 USB-to-UART bridge, MAC `58:2a:bd:d3:b9:e8`. TJA1050 CAN
