@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.6** (2026-11-17), for review |
+| Status | **Draft v0.10** (2026-11-18), for review |
 | Scope | Electronics and firmware behind the new instrument faceplate |
 | Faceplate | [`../Mechanical/Faceplate/faceplate_v8.svg`](../Mechanical/Faceplate/faceplate_v8.svg), plate 250 × 137.5 mm. v8 predates v0.4: it still draws the P R N D letters and Regen kW. The gear gauge that replaces Regen kW is drawn on the options sheet, [`gear-indicator-options.svg`](gear-indicator-options.svg), option 1 and detail A |
 
@@ -58,7 +58,11 @@ From the driver's seat it should look and behave like an original dash.
  (odometer and trip meter not used, FR-5)
 ```
 
-- **Processor:** ESP32, with its built-in CAN controller and an external transceiver (proposed).
+- **Processor:** the bare Espressif ESP32-S3 chip (QFN56, 7 × 7 mm) soldered straight onto the board, with no module and no DevKit (decided by the owner, 2026-11-18). It is rated −40 to 105 °C ambient, and −40 to 150 °C in storage (Espressif ESP32-S3 Series Datasheet v2.2, tables 1-1 and 5-1). DigiKey 1965-ESP32-S3-ND, in stock (the owner's read of the DigiKey US page, 2026-11-18).
+  - The chip has no flash or PSRAM inside, so the board carries the parts a module would: an SPI flash chip and a 40 MHz crystal, each rated for at least 105 °C (proposed, not chosen yet).
+  - The S3 has USB built in, so the USB service port (OQ-17) needs no USB-to-serial chip.
+  - The S3's built-in CAN controller is used, with an external transceiver (proposed).
+  - Why not a module: the only S3 modules rated 105 °C, the ESP32-S3-WROOM-1-H4 and WROOM-1U-H4, can't be bought (the WROOM-1U-H4 isn't in DigiKey stock, owner, 2026-11-18). Every other WROOM-1/1U and MINI-1/1U version is rated 85 °C or lower (WROOM-1/1U datasheet v1.8, tables 1-1 and 1-2; MINI-1/1U datasheet v1.7, table 1-1). The classic-ESP32 module chosen in v0.9, the ESP32-WROOM-32E-H4, was dropped by the owner.
 - **Gauge steppers:** Juken X27.569 steppers (front contacts, internal stop) for the four small gauges. The internal end stop is used for homing, and the steps are fine (decided, 2026-11-12; chosen over hobby servos).
 - **Speedometer drive:** the Dakota Digital ECD-200BT-1 cable drive box, bought outside DigiKey (decided, 2026-11-11). Parts and costs are in [`../Electrical/Speedometer-Drive-All-In-One-Parts-List.md`](../Electrical/Speedometer-Drive-All-In-One-Parts-List.md). The make-our-own drive, [`../Electrical/Speedometer-Drive-Parts-List.md`](../Electrical/Speedometer-Drive-Parts-List.md), is superseded.
 - **Harness:** one connector on the back of the board (NFR-5) carries CAN, 12 V permanent, ground, ignition/run, charge wake, high beam and panel lighting, plus the speed pulse to the box in the car (OQ-20).
@@ -127,7 +131,7 @@ From the driver's seat it should look and behave like an original dash.
 
 | ID | Requirement |
 |---|---|
-| FR-26 | The board is fed from permanent 12 V. It wakes on ignition/run, or on a hard-wired charge signal from the VCU or charger, such as plug present (decided). When both are off, it parks every small-gauge needle at rest, stops the speed pulse, turns off every light, and then sleeps. Rest is the bottom of each scale (decided by the owner, 2026-11-06), except the gear gauge, which rests on P (FR-24). |
+| FR-26 | The board is fed from permanent 12 V. It wakes on ignition/run, or on a hard-wired charge-wake signal (decided). The charge wake is one spare VCU+ high-side output (HS1–HS8, 1.5 A each, Quick Start Guide, J3), which a VCU+ plugin holds on whenever the VCU+ is awake: at key-on and while charging. The plugin sets it with `setOut` in `onTick()` and clears it with `clearOut` in `onSleep()` (Plugin Reference Manual) (decided by the owner, 2026-11-18). The VCU+'s high-side supply pins, J3-6 and J3-7, must be fed from permanent 12 V, or the output is dead while charging. Dynam doesn't state whether plugins run while charging; confirm that with Dynam or on a VCU+ before the harness is built. When both are off, it parks every small-gauge needle at rest, stops the speed pulse, turns off every light, and then sleeps. Rest is the bottom of each scale (decided by the owner, 2026-11-06), except the gear gauge, which rests on P (FR-24). |
 | FR-27 | At power-up it homes every small-gauge stepper against its stop. There is no needle sweep (decided, OQ-12): after homing, the needles rise to their readings as on an original dash. Live readings show within 2 s of ignition on (proposed). |
 | FR-28 | If a signal is stale for more than 500 ms (proposed), its needle eases back to rest. A needle never freezes on its last value. For the speedometer, the speed pulse ramps down to zero. With the key on, stale data also flashes the BRIGHT LIGHTS lamp (FR-35). |
 | FR-29 | Sleep current is low enough not to drain the 12 V battery over weeks parked. The target is ≤ 1 mA (proposed). |
@@ -171,18 +175,26 @@ Every input below, and CAN, comes in through the one harness connector (NFR-5). 
 | 12 V permanent | in | Supply. The board also measures it, through a resistor divider into an ESP32 analog input, for the 12 V check (FR-35) |
 | Ground | in | Supply return |
 | Ignition / run | in | Wake |
-| Charge wake | in | Wake while charging, from the VCU or charger (FR-26) |
+| Charge wake | in | Wake while charging. From a VCU+ high-side output that a plugin holds on while the VCU+ is awake, at key-on and while charging (FR-26) |
 | High beam | in | BRIGHT LIGHTS |
 | Panel lighting | in | From the parking/headlamp switch; feeds the panel LEDs (FR-32) |
 | Speed pulse | out | To the cable drive box in the car (FR-33, OQ-20), through the harness connector |
 | 4 small-gauge steppers, lamp LED | out | Inside the cluster; not on the harness connector |
 | USB service port | both | On the board, reached only with the cluster out; not on the harness connector. Carries configuration (NFR-7) and diagnostics (NFR-8) (decided, OQ-17) |
 
-**Note (2026-11-06, updated in v0.6):** the connector carries 9 wires, the speed pulse included (OQ-20). It could drop to 5 (CAN pair, 12 V, ground, speed pulse) with two changes:
-- A CAN transceiver with wake-on-bus could replace the ignition and charge-wake wires. This only works if the chosen VCU (OQ-1) sends messages whenever the car is on and whenever it is charging.
-- High beam and panel lighting could come over CAN, but only if another module reads the light switch and sends its state; nothing in the current plan does that.
+**Note (2026-11-06, updated in v0.7):** the connector carries 9 wires, the speed pulse included (OQ-20).
 
-Both stay hard-wired for now. Revisit the wake wires once the VCU is chosen.
+The wake wires stay hard-wired (decided by the owner, 2026-11-18, once the VCU+ was chosen). Two options with fewer wires were considered and not taken:
+- **Wake over CAN (7 wires):** a CAN transceiver that switches the board's supply on when it sees bus traffic would replace the ignition and charge-wake wires.
+- **One VCU+ wake wire (8 wires):** the charge-wake output above would replace the ignition wire.
+
+The reasons:
+- The harness connector doesn't get smaller.
+- With its own ignition wire, the board wakes at key-on even when the VCU+ is dead or the bus is broken, so the lost-data warning can flash (FR-35, goal 4). Woken only by the VCU+, the board would stay dark then, with every needle at rest, which looks like the car is off.
+- Dynam doesn't state that the VCU+ sends CAN while charging, or that it goes silent when it sleeps.
+- Any other node on the bus could wake the board, or keep waking it, and drain the 12 V battery.
+
+High beam and panel lighting could still come over CAN, but only if another module reads the light switch and sends its state. Nothing in the current plan does that, so they stay hard-wired too.
 
 ## 8. Non-functional requirements
 
@@ -192,7 +204,7 @@ Both stay hard-wired for now. Revisit the wake wires once the VCU is chosen.
 | NFR-2 | **Temperature:** works in the cabin from −20 to +70 °C (proposed). |
 | NFR-3 | **Look:** nothing modern is visible from the driver's seat. Everything sits behind the faceplate and inside the cluster housing. |
 | NFR-4 | **Fit:** the board and mechanisms fit the cluster housing depth (to be measured). The cable drive box sits in the car, so it doesn't have to fit (OQ-20). |
-| NFR-5 | **Connector:** the cluster has exactly one cable to the car. Its single harness connector is mounted on the back of the PCB, so the cluster unplugs in one step (decided). CAN, power, ground, every discrete input in 7.2 and the speed pulse go through it, and nothing else is wired between the cluster and the car. It is a sealed automotive connector (proposed). The harness is clamped to the car near the cluster, so the board doesn't carry the harness's weight (proposed). **Exception:** the cable drive box sits in the car (OQ-20), so its cable to the head is a second link between the car and the cluster. The cable unscrews from the head's input, so the cluster still comes out (proposed). |
+| NFR-5 | **Connector:** the cluster has exactly one cable to the car. Its single harness connector is mounted on the back of the PCB, so the cluster unplugs in one step (decided). CAN, power, ground, every discrete input in 7.2 and the speed pulse go through it, and nothing else is wired between the cluster and the car. It is a sealed automotive connector (proposed). The connector is a 12-pin pair in the Deutsch DTM size from Amphenol's ATM series. It is vertical, so the plug goes straight in from behind the cluster (decided by the owner, 2026-11-18). Header on the board: Amphenol ATM15-12PA-BM01 (DigiKey 889-3336-ND), with gold contacts, 30.20 mm tall above the board (DigiKey). Plug on the harness: Amphenol ATM06-12SA (DigiKey 889-1482-ND) or TE Deutsch DTM06-12SA, keyed A like the header. The plug's wedge lock, sockets and crimp tool are still to pick, once the wire sizes are known. The 12 pins carry the 9 wires in 7.2 and leave 3 spare. The harness is clamped to the car near the cluster, so the board doesn't carry the harness's weight (proposed). **Exception:** the cable drive box sits in the car (OQ-20), so its cable to the head is a second link between the car and the cluster. The cable unscrews from the head's input, so the cluster still comes out (proposed). |
 | NFR-6 | **Units:** SI inside firmware and documentation. Converted for display only where the faceplate legend requires it (MPH). |
 | NFR-7 | **Configuration:** calibration values (tyre circumference, ratio, the head's turns per mile, gauge maps, CAN IDs and scaling) live in non-volatile memory and can be changed without reflashing (proposed), over the board's USB port, with the cluster out (decided, OQ-17). |
 | NFR-8 | **Diagnostics:** a log of received signals, states and faults (proposed), read over the board's USB port, with the cluster out (decided, OQ-17). |
@@ -267,3 +279,7 @@ Which small gauge gives way to the gear gauge was settled in the same revision: 
 | 0.4 | 2026-11-11 | Owner's hybrid speedometer: the original head, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on the board, replaces the X27 speedometer, and the head's own odometer and trip meter replace the drum counters (FR-1, FR-3 to FR-8 rewritten, FR-33 added). Customer's gear-indicator pick, option 1: a needle on a small gauge replaces the lit P R N D letters (FR-23 and FR-24 rewritten, gear-letter dimming taken out of FR-32, OQ-16 closed). The owner put the gear gauge in Regen kW's place, as drawn on the options sheet: Regen kW deleted (FR-14 to FR-16, its CAN signals), and the gear gauge is now section 4.6, with BRIGHT LIGHTS and night lighting renumbered 4.7 and 4.8. The gear needle rests on P (FR-24, from the VCU+ sleep and charging behaviour in its manuals), with a going-to-sleep CAN message from a VCU+ plugin (7.1). Sections 1–3, 5–8 and the milestones changed to match. Records the owner's small-gauge rest rule of 2026-11-06 in FR-26. Adds OQ-19 to OQ-21; OQ-19 (gear needle rest) answered in the same revision. |
 | 0.5 | 2026-11-17 | OQ-18 answered by the owner: the BRIGHT LIGHTS lamp flashes for warnings (FR-34), and FR-35 lists them, including a new 12 V check measured by the board. FR-24, FR-25 and FR-28 point to the lamp. Section 1, the non-goals, 7.1 (Dynam messages 500 and 300 replace the four message-ring flags) and 7.2 (12 V measured by the board) changed to match. |
 | 0.6 | 2026-11-17 | OQ-1, OQ-17, OQ-20 and OQ-21 answered, so no open questions remain. OQ-1: the BMS is the Dynam DL-BMS-1, with the VCU+ as master (sections 2 and 3). 7.1 now names each signal's message: Dynam's 102 (gear, no plugin needed), 200 and 202, and our 310 for charge and battery °C, sent by a VCU+ plugin. The bit-rate line now cites Dynam rather than the DBC, which has none. X27.168 changed to X27.569 (section 3, M1). OQ-17: configuration, diagnostics and the lamp's warning log go through a USB port on the board, reached with the cluster out (NFR-7, NFR-8, FR-34, 7.2). OQ-20: the cable drive box sits in the car, so the speed pulse is the ninth harness-connector pin (section 3, 7.2), the box drops out of NFR-4, and its cable to the head is an exception to NFR-5. OQ-21: the head's odometer and trip meter aren't used and stay broken, so the needle wins every conflict. FR-5 rewritten; FR-6 to FR-8 deleted (FR-8 by the owner). Odometer and trip wording taken out of sections 1–3, FR-3, FR-4, FR-28, 7.1, 7.2, NFR-6, 9.2 and M3. |
+| 0.7 | 2026-11-18 | Wake wires decided by the owner, now that the VCU+ is chosen: they stay hard-wired, so the connector keeps 9 wires. The charge wake is a VCU+ high-side output that a plugin holds on while the VCU+ is awake (FR-26, 7.2). The 7.2 note records why wake over CAN and a single VCU+ wake wire weren't taken. |
+| 0.8 | 2026-11-18 | Harness connector chosen by the owner (NFR-5): a vertical 12-pin Amphenol ATM pair, header ATM15-12PA-BM01 on the board, plug ATM06-12SA or TE Deutsch DTM06-12SA on the harness. |
+| 0.9 | 2026-11-18 | ESP32 module chosen by the owner (section 3): the ESP32-WROOM-32E-H4, rated −40 to 105 °C, soldered onto the board, in DigiKey's own stock (1965-ESP32-WROOM-32E-H4CT-ND). It has the same chip as the bench board. The ESP32-S3-WROOM-1-H4, picked first, can't be bought. The service port needs a USB-to-serial chip. |
+| 0.10 | 2026-11-18 | Processor changed by the owner (section 3): the bare ESP32-S3 chip, rated −40 to 105 °C, soldered onto the board (DigiKey 1965-ESP32-S3-ND, in stock), replaces v0.9's ESP32-WROOM-32E-H4. The S3 has USB built in, so the USB-to-serial chip is no longer needed. The board adds an SPI flash chip and a 40 MHz crystal, each rated for at least 105 °C (proposed). |
