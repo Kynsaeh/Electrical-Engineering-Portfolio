@@ -14,6 +14,8 @@ One folder per purchased part, named `<part number>_<description>`.
 | [X27 Juken gauge stepper motor](Parts/X27_Juken-Gauge-Stepper-Motor) (spec SP-X27-e-C, whole X27 series) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 | [DRV8908-Q1 TI half-bridge motor driver](Parts/DRV8908_TI-Half-Bridge-Motor-Driver) (datasheet SLVSEC9C, Rev. C, covers the DRV8904/06/08/10/12-Q1 family) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 | [R-78E RECOM switching regulator](Parts/R78E_RECOM-Switching-Regulator) (datasheet REV. 9/2025, whole R-78E-0.5 series; the bench test uses the R-78E5.0-0.5) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
+| [ESP32-S3 Espressif microcontroller chip](Parts/ESP32-S3_Espressif-MCU) (ESP32-S3 Series Datasheet v2.2, covers the whole chip series; the board uses the bare ESP32-S3, DigiKey 1965-ESP32-S3-ND) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
+| [ESP32-S3-WROOM-1 Espressif module](Parts/ESP32-S3-WROOM-1_Espressif-MCU-Module) (datasheet v1.4, covers WROOM-1 and WROOM-1U; its module schematic is the reference for the bare ESP32-S3 chip on the board) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 
 ## Design Guides
 
