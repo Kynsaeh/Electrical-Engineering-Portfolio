@@ -108,6 +108,11 @@ board powered from the ESP32's 5V pin.
 - DRV8908-Q1EVM header J8: nSCS GPIO5, SCLK GPIO18, SDI GPIO23, SDO GPIO19, nSLEEP GPIO27,
   nFAULT GPIO26, GND. The EVM's MSP430 is held in reset (jumper J12.2 to J12.1), and VM
   is 5 V on J7. The X27 is on OUT1–OUT4, wired as in X27-SPI-Test.
+- Bench gear LEDs: P GPIO32, R GPIO33, N GPIO25, D GPIO13, each pin → 330 Ω → LED →
+  GND. The lit LED is the gear the needle shows, so P lights when 102 is stale, the car
+  is off or the gear is invalid (FR-24). These are only for the bench, to check the gear
+  against the [Fake VCU's](../Fake-VCU/README.md) gear buttons. In the car the gear is a
+  needle.
 
 **Bit rate:** 500 kbit/s, the same bench choice as the Fake VCU.
 

@@ -3,6 +3,8 @@
 // Board: ESP32-WROOM-32D dev board + TJA1050 CAN board.
 //   TXD on the CAN board <- GPIO21 (straight wire)
 //   RXD on the CAN board -> 10k/20k divider -> GPIO22 (5 V down to 3.3 V)
+//   Gear buttons (GEAR_FROM_BUTTONS): P GPIO32, R GPIO33, N GPIO25, D GPIO13,
+//     each a momentary push button from the pin to GND (internal pull-ups, no resistors)
 //
 // Sends five messages:
 //   102 VCU_state       every 50 ms   (Dynam DBC)
@@ -15,7 +17,8 @@
 // All signals are Intel byte order (low byte first). raw = (value - offset) / scale.
 //
 // The values move through a repeating drive cycle, so every gauge sweeps its
-// whole range, a bit past each end, plus an "unknown gear" phase.
+// whole range, a bit past each end, plus an "unknown gear" phase. With
+// GEAR_FROM_BUTTONS, the gear comes from four push buttons instead.
 
 #include <Arduino.h>
 #include <math.h>
@@ -28,6 +31,12 @@ constexpr gpio_num_t CAN_RX_PIN = GPIO_NUM_22;  // from RXD, through the divider
 //        "got it", and the board hears each of its own messages back.
 // false: the dash-reader board is on the bus and acknowledges the messages.
 constexpr bool SELF_TEST = true;
+
+// true:  bench gear test. The gear comes from four push buttons, one per gear, and
+//        the car sits "running" with the motor stopped. Temperatures and the battery
+//        still sweep.
+// false: the gear follows the 40 s drive cycle in updateScenario().
+constexpr bool GEAR_FROM_BUTTONS = true;
 
 // ---- What the fake VCU pretends the car is doing (set by updateScenario) ----
 uint8_t     gear          = 1;      // VCU_gearActual: 1 P, 2 R, 3 N, 4 D, 0 invalid
@@ -47,6 +56,40 @@ uint8_t     precharge     = 2;      // BMS_precharge: 0 unknown, 1 waiting, 2 do
 float       chargePct     = 50;     // ours, 310: usable state of charge (Charge gauge)
 int         hottestCellC  = 20;     // ours, 310: hottest cell (Battery °C gauge)
 const char *phaseName     = "park";
+
+// ---- Gear buttons (GEAR_FROM_BUTTONS) ----
+
+// One momentary push button per gear (Omron B3F style: springs back when let go),
+// each from its pin to GND. The internal pull-up holds the pin high, so a held button
+// reads low. The last button pressed sets the gear, like a push-button selector.
+// Pressing two or more at once sends gear 0 (invalid) until the next single press;
+// the dash should then show P and flash the lamp (FR-24, FR-34). It starts in P.
+constexpr uint8_t BUTTON_PIN[4] = {32, 33, 25, 13};  // P, R, N, D
+constexpr uint32_t DEBOUNCE_MS  = 30;                 // a pin must hold still this long
+bool    buttonDown[4] = {};                           // debounced: true = held
+uint8_t buttonGear    = 1;                            // 1 P, 2 R, 3 N, 4 D, 0 invalid
+
+void readButtons(uint32_t now) {
+  static bool     raw[4]       = {};
+  static uint32_t changedMs[4] = {};
+  bool pressed[4] = {};  // went down on this pass
+  int  held = 0;
+  for (int i = 0; i < 4; i++) {
+    bool r = digitalRead(BUTTON_PIN[i]) == LOW;
+    if (r != raw[i]) {
+      raw[i] = r;
+      changedMs[i] = now;
+    } else if (now - changedMs[i] >= DEBOUNCE_MS && r != buttonDown[i]) {
+      buttonDown[i] = r;
+      pressed[i]    = r;
+    }
+    held += buttonDown[i];
+  }
+  if (held >= 2) { buttonGear = 0; return; }
+  for (int i = 0; i < 4; i++) {
+    if (pressed[i]) buttonGear = i + 1;
+  }
+}
 
 // ---- The drive cycle ----
 
@@ -86,6 +129,14 @@ void updateScenario(uint32_t nowMs) {
     pedalPct = 0; rpm = 0; torqueNm = 0;
   } else {                           // 36-40 s: gear signal invalid (dash should show P, OQ-19)
     phaseName = "gear invalid"; gear = 0; vehicleState = 0;
+    pedalPct = 0; rpm = 0; torqueNm = 0;
+  }
+
+  // Bench gear test: the buttons set the gear. The car stays "running" whatever the
+  // gear, so only the gear signal changes, and an invalid gear is a fault, not "off".
+  if (GEAR_FROM_BUTTONS) {
+    phaseName = "gear from buttons";
+    gear = buttonGear; vehicleState = 2;
     pedalPct = 0; rpm = 0; torqueNm = 0;
   }
 
@@ -250,6 +301,13 @@ void report(uint32_t now) {
   Serial.printf("\n--- t %lu s, %s | CAN bus %s, tx errors %lu ---\n",
                 (unsigned long)(now / 1000), phaseName, bus, (unsigned long)s.tx_error_counter);
 
+  if (GEAR_FROM_BUTTONS) {
+    Serial.printf("Buttons held now: P %s, R %s, N %s, D %s | gear %s%s\n",
+                  buttonDown[0] ? "YES" : "no", buttonDown[1] ? "YES" : "no",
+                  buttonDown[2] ? "YES" : "no", buttonDown[3] ? "YES" : "no", gearName(gear),
+                  gear == 0 ? " (two pressed at once; press one to clear)" : " (last pressed)");
+  }
+
   Serial.printf("102 VCU_state       gear %s, %s, pedal %.1f %%", gearName(gear), stateName(vehicleState), pedalPct);
   printTail(msgs[0]);
   Serial.printf("200 DI_state        %d rpm, %.1f Nm, %.1f V", rpm, torqueNm, packVolts);
@@ -276,6 +334,11 @@ void setup() {
   Serial.println();
   Serial.printf("Fake VCU: messages 102, 200, 202, 300, 310 (%s)\n",
                 SELF_TEST ? "self-test, No-ACK" : "normal mode");
+  Serial.println(GEAR_FROM_BUTTONS ? "Gear from buttons: P GPIO32, R GPIO33, N GPIO25, D GPIO13"
+                                   : "Gear from the 40 s drive cycle");
+  if (GEAR_FROM_BUTTONS) {
+    for (uint8_t pin : BUTTON_PIN) pinMode(pin, INPUT_PULLUP);
+  }
 
   twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT(
       CAN_TX_PIN, CAN_RX_PIN, SELF_TEST ? TWAI_MODE_NO_ACK : TWAI_MODE_NORMAL);
@@ -301,6 +364,7 @@ uint32_t lastReportMs = 0;
 
 void loop() {
   uint32_t now = millis();
+  if (GEAR_FROM_BUTTONS) readButtons(now);
   updateScenario(now);
   for (Tracked &t : msgs) sendIfDue(t, now);
   countEchoes();
