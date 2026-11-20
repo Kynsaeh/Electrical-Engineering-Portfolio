@@ -29,6 +29,14 @@ gauge's ends:
 - charge 0 to 100 %;
 - hottest cell −30 to 70 °C (gauge −20 to 60).
 
+**Gear buttons.** With `GEAR_FROM_BUTTONS = true` in `src/main.cpp` (the current
+setting), four momentary push buttons set the gear instead of the drive cycle: one button
+each for P, R, N and D. The last button pressed sets the gear, and it starts in P.
+Pressing two or more at once sends gear 0 (invalid) until the next single press; the dash
+should show that as P with the warning lamp flashing. The car stays "running" with the
+motor stopped; the temperatures and the battery still sweep. Set it to `false` for the
+40 s drive cycle.
+
 Once a second it prints the phase, each message's values and raw bytes, and how many
 messages were sent, heard back and failed.
 
@@ -60,6 +68,10 @@ CAN board, powered from the ESP32's 5 V pin.
 - RXD on the CAN board → 10 kΩ → GPIO22, with 20 kΩ (two 10 kΩ in series) from
   GPIO22 to GND. The TJA1050 outputs 5 V and the ESP32 pins are 3.3 V only.
 - GPIO22 measured 3.29 V on the bench.
+- Gear buttons: P GPIO32, R GPIO33, N GPIO25, D GPIO13. Each button goes from its pin
+  to GND. The ESP32's internal pull-ups hold the pins high, so no resistors are needed,
+  and a held button reads low. The bench buttons are 4-lead tactile switches like the
+  Omron B3F (leads 1–2 joined, 3–4 joined); use two diagonally opposite leads.
 
 **Bit rate:** 500 kbit/s. Dynam's [Pulse Getting Started](https://dynamlabs.com/documentation/pulse/getting-started)
 page (rev Sep 22, 2026) says "Bitrate is usually 500 kbps". "Usually", so confirm the

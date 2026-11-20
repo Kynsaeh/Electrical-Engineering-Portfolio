@@ -12,6 +12,7 @@
 //                           (the 5 V logic high divided down to about 2.8 V)
 //   DRV8908-Q1EVM J8: nSCS GPIO5, SCLK GPIO18, SDI GPIO23, SDO GPIO19, nSLEEP GPIO27,
 //                     nFAULT GPIO26 (pins in x27.cpp)
+//   Bench gear LEDs: P GPIO32, R GPIO25, N GPIO33, D GPIO13, each pin -> 330 ohm -> LED -> GND
 //
 // Messages, decoded from 01-Dash/Docs/Vendor-Docs/dynam-VCU+.dbc. This file was
 // written from the DBC, not copied from the Fake-VCU code, so a mistake at one end
@@ -170,6 +171,25 @@ char gearNeedle(uint32_t now, const char **why) {
   }
 }
 
+// Bench gear LEDs, one per gear. The lit one is the gear the needle shows (FR-24), so
+// P lights when 102 is stale, the car is off or the gear is invalid. Bench only: in the
+// car the gear is a needle (customer's option 1).
+constexpr uint8_t GEAR_LED_PIN[4] = {32, 25, 33, 13};  // P red, R yellow, N white, D
+constexpr char    GEAR_LED_NAME[4] = {'P', 'R', 'N', 'D'};
+
+void setupGearLeds() {
+  for (uint8_t pin : GEAR_LED_PIN) {
+    pinMode(pin, OUTPUT);
+    digitalWrite(pin, LOW);
+  }
+}
+
+void updateGearLeds(uint32_t now) {
+  const char *why;
+  char shown = gearNeedle(now, &why);
+  for (int i = 0; i < 4; i++) digitalWrite(GEAR_LED_PIN[i], GEAR_LED_NAME[i] == shown ? HIGH : LOW);
+}
+
 // A small gauge. A live reading past either end of the scale is held at that end
 // (FR-12). A stale signal sends the needle to rest at the bottom of the scale (FR-26, FR-28).
 void printGauge(const char *name, bool live, float value, float lo, float hi, const char *unit) {
@@ -220,9 +240,9 @@ float gaugeAngle(Gauge g, uint32_t now) {
       return (constrain((float)sig.hottestCellC, -20.0f, 60.0f) + 20) / 80 * SPAN_DEG;
     case GEAR: {
       const char *why;
-      switch (gearNeedle(now, &why)) {  // P R N D evenly over the span (placeholder)
-        case 'R': return SPAN_DEG / 3;
-        case 'N': return SPAN_DEG * 2 / 3;
+      switch (gearNeedle(now, &why)) {  // P N R D evenly from rest (P) to the top (D) (owner, 2026-11-19; placeholder angles)
+        case 'N': return SPAN_DEG / 3;
+        case 'R': return SPAN_DEG * 2 / 3;
         case 'D': return SPAN_DEG;
         default:  return 0;
       }
@@ -460,6 +480,7 @@ void setup() {
   Serial.println();
   Serial.println("Dash brain: listening for 102, 200, 202, 310, 500");
   help();
+  setupGearLeds();
   x27::begin();
 
   // Normal mode: this board acknowledges every frame it hears, as a real node does.
@@ -487,6 +508,7 @@ void loop() {
   readCommands();
   simulate(now);
   updateNeedle(now);
+  updateGearLeds(now);
   x27::service(now);
   if (now - lastReportMs >= 1000) {
     lastReportMs = now;
