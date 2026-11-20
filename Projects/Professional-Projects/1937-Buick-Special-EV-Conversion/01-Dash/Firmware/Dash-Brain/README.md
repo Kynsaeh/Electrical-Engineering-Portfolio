@@ -70,8 +70,8 @@ check turns the outputs off and retries the set-up every 5 s.
 - **Updates:** the target is updated 50 times a second (FR-30), with damping per gauge.
   The time constants are proposed values, not in the PRD: 2 s for the temperatures, 1 s
   for Charge, none for Gear.
-- **Commands** (one key over the serial monitor): `m` Motor °C (the default), `c` Charge,
-  `b` Battery °C, `g` Gear. `z` homes again, `o` turns the motor off until `z`, `?`
+- **Commands** (one key over the serial monitor): `m` Motor °C, `c` Charge,
+  `b` Battery °C, `g` Gear (the default since 2026-11-20, owner). `z` homes again, `o` turns the motor off until `z`, `?`
   lists the commands.
 - **Bench tests without a second board:**
   - `f` swings the needle from rest to the top of the scale and back 5 times, 1 s each
