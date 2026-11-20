@@ -85,8 +85,10 @@ check turns the outputs off and retries the set-up every 5 s.
 
 **Placeholders, not measured:** each gauge's needle travel on its own pivot hasn't been
 taken from the dials. The bench uses 90 ° from the bottom to the top of every scale.
-Motor °C reaches 60 °C at 45 °, because FR-10 maps its two halves separately. P, R, N
-and D sit evenly over the 90 °. These are calibration values (NFR-7).
+Motor °C reaches 60 °C at 45 °, because FR-10 maps its two halves separately. The gear
+needle has P at rest, then N, R and D, evenly over the 90 ° (0, 30, 60 and 90 °), with D
+at the top (owner, 2026-11-19). That order differs from PRD FR-23 and the gear-indicator
+sheet, which put P at the top and D at the bottom. These are calibration values (NFR-7).
 
 **Not in this version:**
 
@@ -97,22 +99,28 @@ and D sit evenly over the 90 °. These are calibration values (NFR-7).
 Homing takes about 3.2 s at 100 °/s, longer than FR-27's proposed 2 s to live readings.
 
 **Hardware:** classic ESP32 (ESP32-D0WD-V3 rev 3.1, 40 MHz crystal, 4 MB flash) on a
-clone dev board with a CP2102 USB-to-UART bridge, MAC `58:2a:bd:d3:b9:e8`. TJA1050 CAN
-board powered from the ESP32's 5V pin.
+clone dev board with a CP2102 USB-to-UART bridge, MAC `58:2a:bd:d3:b9:e8`. A 3.3 V CAN
+transceiver board ("3.3V" printed on it, chip not identified yet), powered from the
+ESP32's **3V3** pin (since 2026-11-19; it replaced a TJA1050 board on 5 V).
 
+- 3.3V on the CAN board → ESP32 3V3, GND → GND. Not VIN/5V: on 5 V the board's RXD
+  puts 5 V on GPIO22, which is only rated to about 3.6 V.
 - GPIO21 → TXD on the CAN board.
-- RXD on the CAN board → 10 kΩ → GPIO22, with 10 kΩ + 2 kΩ + 1 kΩ in series from
-  GPIO22 to GND. That divides the TJA1050's 5 V logic high to about 2.8 V: under the
-  ESP32's 3.3 V supply and above its 2.475 V input-high threshold, even with every
-  resistor 5 % off in the worst direction.
+- RXD on the CAN board → GPIO22, straight. No divider: the board's RXD is already 3.3 V
+  logic, and the old divider would pull it below the ESP32's 2.475 V input-high threshold.
 - DRV8908-Q1EVM header J8: nSCS GPIO5, SCLK GPIO18, SDI GPIO23, SDO GPIO19, nSLEEP GPIO27,
   nFAULT GPIO26, GND. The EVM's MSP430 is held in reset (jumper J12.2 to J12.1), and VM
   is 5 V on J7. The X27 is on OUT1–OUT4, wired as in X27-SPI-Test.
-- Bench gear LEDs: P GPIO32, R GPIO33, N GPIO25, D GPIO13, each pin → 330 Ω → LED →
-  GND. The lit LED is the gear the needle shows, so P lights when 102 is stale, the car
-  is off or the gear is invalid (FR-24). These are only for the bench, to check the gear
-  against the [Fake VCU's](../Fake-VCU/README.md) gear buttons. In the car the gear is a
-  needle.
+- **The EVM's USB must be plugged in**, to the PC or any USB power source such as a
+  phone charger. Its 3.3 V regulator (U1), which feeds the DRV8908's VDD and the nFAULT
+  pull-up, ran only with USB plugged in (2026-11-19). Without USB, set-up fails every 5 s
+  with status byte 0x00 and nFAULT low.
+- Bench gear LEDs: P GPIO32 (red), R GPIO25 (yellow), N GPIO33 (white), D GPIO13, each
+  pin → 330 Ω → LED → GND. R and N are the other way round from the Fake VCU's buttons
+  (owner, 2026-11-19, to match the LED colours already on the breadboard). The lit LED is
+  the gear the needle shows, so P lights when 102 is stale, the car is off or the gear is
+  invalid (FR-24). These are only for the bench, to check the gear against the
+  [Fake VCU's](../Fake-VCU/README.md) gear buttons. In the car the gear is a needle.
 
 **Bit rate:** 500 kbit/s, the same bench choice as the Fake VCU.
 
@@ -123,10 +131,19 @@ is needed:
 2. Run `pio device monitor` (115200 baud).
 
 Close the monitor before the next upload. Both bench boards come up as COM8 when
-plugged in alone, because their CP2102s share the serial number `0001`. Before trusting
-an upload, check that esptool printed this board's MAC.
+plugged in alone, because their CP2102s share the serial number `0001`. With both
+plugged in, the second one gets COM9, and which board gets which can change after
+re-plugging. Before trusting an upload, check that esptool printed this board's MAC.
 
 **Bench results:**
 
 - 2026-11-13, alone on the bus: CAN running, 0 receive errors, every message "never
   received", every needle at rest. That's correct with no sender.
+- 2026-11-19, with the Fake VCU in gear-button mode: 102 at 19/s and 200, 202 and 310 at
+  10/s, with 0 receive and 0 bus errors, so the decoding is proven. P, R, N and D all
+  reach the brain and stay after the button is released (its report). The owner saw the
+  P and N LEDs follow the buttons. Two buttons at once show P with
+  `Lamp: FLASHING (gear invalid)`. The X27 follows the gear with `g`. Not run yet:
+  pulling the CAN wires (P within 500 ms expected).
+  - The brain's first 3.3 V CAN board had a dead receiver: no frames and no errors on
+    either ESP32, while the other board worked on both. It was set aside and replaced.
