@@ -206,7 +206,7 @@ void printGauge(const char *name, bool live, float value, float lo, float hi, co
 // FULL_SWEEP isn't a gauge: a bench test that swings the needle over the whole scale.
 enum Gauge : uint8_t { MOTOR, CHARGE, BATTERY, GEAR, FULL_SWEEP };
 const char *const GAUGE_NAME[] = {"Motor C", "Charge", "Battery C", "Gear", "full-scale sweep test (5 times)"};
-Gauge benchGauge = MOTOR;  // change it live with m, c, b or g
+Gauge benchGauge = GEAR;  // gear from power-up (owner, 2026-11-20); change it live with m, c, b or g
 
 // BENCH PLACEHOLDERS, not measured: how far each needle swings on its own pivot hasn't
 // been taken from the dials yet. These are calibration values (NFR-7).
