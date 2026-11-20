@@ -29,6 +29,14 @@ gauge's ends:
 - charge 0 to 100 %;
 - hottest cell −30 to 70 °C (gauge −20 to 60).
 
+**Gear buttons.** With `GEAR_FROM_BUTTONS = true` in `src/main.cpp` (the current
+setting), four momentary push buttons set the gear instead of the drive cycle: one button
+each for P, R, N and D. The last button pressed sets the gear, and it starts in P.
+Pressing two or more at once sends gear 0 (invalid) until the next single press; the dash
+should show that as P with the warning lamp flashing. The car stays "running" with the
+motor stopped; the temperatures and the battery still sweep. Set it to `false` for the
+40 s drive cycle.
+
 Once a second it prints the phase, each message's values and raw bytes, and how many
 messages were sent, heard back and failed.
 
@@ -53,13 +61,21 @@ this board on the bus, nobody has to acknowledge, and it hears each message back
 That proves TX, the transceiver and RX. Set it to `false` once the dash-reader board
 is on the bus.
 
-**Hardware:** ESP32-WROOM-32D dev board (`board = esp32dev`, CP2102, COM8) and a TJA1050
-CAN board, powered from the ESP32's 5 V pin.
+**Hardware:** ESP32-WROOM-32D dev board (`board = esp32dev`, CP2102, COM8 when plugged in
+alone) and a 3.3 V CAN transceiver board ("3.3V" printed on it, chip not identified yet),
+powered from the ESP32's **3V3** pin (since 2026-11-19; it replaced a TJA1050 board on 5 V).
 
+- 3.3V on the CAN board → ESP32 3V3, GND → GND. Not VIN/5V: on 5 V the board's RXD
+  puts 5 V on GPIO22, which is only rated to about 3.6 V. Measured 3.3 V on the board's
+  3.3V pin (2026-11-19).
 - GPIO21 → TXD on the CAN board.
-- RXD on the CAN board → 10 kΩ → GPIO22, with 20 kΩ (two 10 kΩ in series) from
-  GPIO22 to GND. The TJA1050 outputs 5 V and the ESP32 pins are 3.3 V only.
-- GPIO22 measured 3.29 V on the bench.
+- RXD on the CAN board → GPIO22, straight. No divider: the board's RXD is already 3.3 V
+  logic, and the old divider would pull it below the ESP32's 2.475 V input-high threshold.
+- Gear buttons: P GPIO32, R GPIO33, N GPIO25, D GPIO13. Each button goes from its pin
+  to GND. The ESP32's internal pull-ups hold the pins high, so no resistors are needed,
+  and a held button reads low. The bench buttons are 4-lead tactile switches like the
+  Omron B3F (leads 1–2 joined, 3–4 joined); use two diagonally opposite leads. The
+  Dash Brain's R and N LEDs are on GPIO25 and GPIO33, the other way round.
 
 **Bit rate:** 500 kbit/s. Dynam's [Pulse Getting Started](https://dynamlabs.com/documentation/pulse/getting-started)
 page (rev Sep 22, 2026) says "Bitrate is usually 500 kbps". "Usually", so confirm the

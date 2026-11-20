@@ -5,7 +5,7 @@
 | Status | In progress, started 2026-11-05 |
 | Purpose | Find out how each original instrument works, as input to the old-vs-new decision. The PRD ([`PRD.md`](PRD.md), v0.4) reuses the original speedometer head and gives the four small gauges new movements. |
 | Cluster | Out of the car (2026-11-05) |
-| Equipment | Multimeter; bench supply (lowest setting 1 V; maximum current and current limit not yet known); DeWalt DCD793 20 V drill |
+| Equipment | Multimeter; bench supply (lowest setting 1 V; has an adjustable current limit (owner, 2026-11-19); maximum current not yet known); DeWalt DCD793 20 V drill |
 
 **Measured** means read on the bench. **Inferred** means worked out from measurements. Neither has been confirmed by a manual or a part number yet. Original dial legends are quoted as printed (°F, psi); all test values are SI.
 
@@ -92,7 +92,7 @@ The maximum draw is about 0.2 A (0.20 A at 6.3 V). A 0.3 A supply current limit 
 - The sender resistance at E, ½ and F. The tank unit is still in the car.
 - Markings, unpowered rest position, tilt test.
 - Polarity sensitivity: reverse the feed once at low current to check for a permanent magnet.
-- The bench supply's maximum current and current-limit option.
+- The bench supply's maximum current.
 
 ## Small-gauge needles (Gas, Water, Oil, Battery)
 
