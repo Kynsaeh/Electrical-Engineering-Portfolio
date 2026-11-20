@@ -1,8 +1,8 @@
 // Fake VCU: pretends to be the Dynam VCU+ so the dash can be tested on the bench.
 //
-// Board: ESP32-WROOM-32D dev board + TJA1050 CAN board.
+// Board: ESP32-WROOM-32D dev board + 3.3 V CAN board powered from the 3V3 pin.
 //   TXD on the CAN board <- GPIO21 (straight wire)
-//   RXD on the CAN board -> 10k/20k divider -> GPIO22 (5 V down to 3.3 V)
+//   RXD on the CAN board -> GPIO22 (straight wire)
 //   Gear buttons (GEAR_FROM_BUTTONS): P GPIO32, R GPIO33, N GPIO25, D GPIO13,
 //     each a momentary push button from the pin to GND (internal pull-ups, no resistors)
 //
@@ -25,7 +25,7 @@
 #include "driver/twai.h"
 
 constexpr gpio_num_t CAN_TX_PIN = GPIO_NUM_21;  // to TXD on the CAN board
-constexpr gpio_num_t CAN_RX_PIN = GPIO_NUM_22;  // from RXD, through the divider
+constexpr gpio_num_t CAN_RX_PIN = GPIO_NUM_22;  // from RXD on the CAN board
 
 // true:  one board alone on the bench. No-ACK mode: nobody has to reply
 //        "got it", and the board hears each of its own messages back.

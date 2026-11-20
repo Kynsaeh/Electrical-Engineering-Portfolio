@@ -6,10 +6,9 @@
 // through the DRV8908-Q1EVM (x27.h). The other gauges are still only printed.
 //
 // Board: classic ESP32 (ESP32-D0WD-V3 rev 3.1) clone dev board, CP2102,
-//        MAC 58:2a:bd:d3:b9:e8, plus a TJA1050 CAN board powered from the 5V pin.
+//        MAC 58:2a:bd:d3:b9:e8, plus a 3.3 V CAN board powered from the 3V3 pin.
 //   TXD on the CAN board <- GPIO21
-//   RXD on the CAN board -> 10k -> GPIO22, with 10k + 2k + 1k from GPIO22 to GND
-//                           (the 5 V logic high divided down to about 2.8 V)
+//   RXD on the CAN board -> GPIO22 (straight wire)
 //   DRV8908-Q1EVM J8: nSCS GPIO5, SCLK GPIO18, SDI GPIO23, SDO GPIO19, nSLEEP GPIO27,
 //                     nFAULT GPIO26 (pins in x27.cpp)
 //   Bench gear LEDs: P GPIO32, R GPIO25, N GPIO33, D GPIO13, each pin -> 330 ohm -> LED -> GND
@@ -30,7 +29,7 @@
 #include "x27.h"
 
 constexpr gpio_num_t CAN_TX_PIN = GPIO_NUM_21;  // to TXD on the CAN board
-constexpr gpio_num_t CAN_RX_PIN = GPIO_NUM_22;  // from RXD, through the divider
+constexpr gpio_num_t CAN_RX_PIN = GPIO_NUM_22;  // from RXD on the CAN board
 
 // PRD FR-28 (proposed): a signal older than this is stale, and its needle goes to rest.
 constexpr uint32_t STALE_MS = 500;
