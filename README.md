@@ -86,6 +86,7 @@ Stored in [`Certifications/`](Certifications). Coursera entries are individual c
 
 | Certification | Issuer | Completed |
 |---------------|--------|-----------|
+| [Basic Printed Circuit Board Design](Certifications/Altium/Basic%20Printed%20Circuit%20Board%20Design.pdf) | Altium Certification & Training | Nov 2026 |
 | [NFPA 70E 2024: Standard for Electrical Safety in the Workplace](Certifications/360training/NFPA%2070E%202024.pdf) | 360training OSHAcampus | Sep 2026 |
 | [Claude Code in Action](Certifications/Anthropic/Claude%20Code%20in%20Action.pdf) | Anthropic Education | May 2026 |
 | [Introduction to Agent Skills](Certifications/Anthropic/Introduction%20to%20Agent%20Skills.pdf) | Anthropic Education | May 2026 |
