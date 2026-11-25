@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.12** (2026-11-23), for review |
+| Status | **Draft v0.13** (2026-11-24), for review |
 | Scope | Electronics and firmware behind the new instrument faceplate |
 | Faceplate | [`../Mechanical/Faceplate/faceplate_v8.svg`](../Mechanical/Faceplate/faceplate_v8.svg), plate 250 × 137.5 mm. v8 predates v0.4: it still draws the P R N D letters and Regen kW. The gear gauge that replaces Regen kW is drawn on the options sheet, [`gear-indicator-options.svg`](gear-indicator-options.svg), option 1 and detail A |
 
@@ -213,6 +213,7 @@ High beam and panel lighting could still come over CAN, but only if another modu
 | NFR-6 | **Units:** SI inside firmware and documentation. Converted for display only where the faceplate legend requires it (MPH). |
 | NFR-7 | **Configuration:** calibration values (tyre circumference, ratio, the head's turns per mile, gauge maps, CAN IDs and scaling) live in non-volatile memory and can be changed without reflashing (proposed), over the board's USB port, with the cluster out (decided, OQ-17). |
 | NFR-8 | **Diagnostics:** a log of received signals, states and faults (proposed), read over the board's USB port, with the cluster out (decided, OQ-17). |
+| NFR-9 | **Build class:** IPC Class 3, high-reliability (decided by the owner, 2026-11-24: "we will be creating a Class 3 product"). The bare board is made to IPC-6012 Class 3, the assembly is built and inspected to IPC-A-610 and J-STD-001 Class 3, and the harness side of the connector (NFR-5) is crimped to IPC/WHMA-A-620 Class 3 (proposed). The board house and the assembler are told the class when the board is ordered, and the Altium design rules, such as the annular ring with no via breakout, are set to match (proposed). Parts whose solder joints can be inspected after soldering are preferred, such as the 48-pin LQFPs in section 3 over leadless QFN packages (proposed). Class 3 covers how the board is made; part qualification is separate, AEC-Q100 for the processor (section 3). |
 
 ## 9. Open questions
 
@@ -294,3 +295,4 @@ Which small gauge gives way to the gear gauge was settled in the same revision: 
 | 0.10 | 2026-11-18 | Processor changed by the owner (section 3): the bare ESP32-S3 chip, rated −40 to 105 °C, soldered onto the board (DigiKey 1965-ESP32-S3-ND, in stock), replaces v0.9's ESP32-WROOM-32E-H4. The S3 has USB built in, so the USB-to-serial chip is no longer needed. The board adds an SPI flash chip and a 40 MHz crystal, each rated for at least 105 °C (proposed). |
 | 0.11 | 2026-11-18 | Processor changed by the owner after the MCU review (section 3): the TI MSPM0G3519-Q1 in a 48-pin LQFP (DigiKey M0G3519QPTRQ1, in stock), AEC-Q100 Grade 1, replaces v0.10's bare ESP32-S3, under the owner's new rule that the processor must be AEC-Q100 qualified. The chip has no USB, so the service port goes back to a USB-to-serial bridge (Microchip MCP2200T-E/SS, powered from the cable), accepted by the owner. The external SPI flash goes; the 40 MHz crystal stays, now as the CAN clock. Names the CAN transceiver (TCAN1042HGVDRQ1) and the board-regulator candidates (TPS7A1633-Q1 or LMR36503-Q1) in place of the bench TJA1050 and R-78E. NFR-2 widened to −40 to +105 °C. Firmware line rewritten: no PlatformIO or Arduino for the chip; the toolchain is open as OQ-22. FR-33, 7.2 and M1 no longer name the ESP32; M2 names the new chip. The review and its notes are filed as `MCU-Selection.md` and `MCU-Selection-Notes/`. |
 | 0.12 | 2026-11-23 | The owner keeps two processor candidates (section 3): the Renesas RL78/F24, set aside in v0.11, is back and is the owner's most likely pick, and the TI MSPM0G3519-Q1 stays as the other. The final pick is OQ-24, gated on finding the RL78/F24 in small quantities. Adds OQ-23, the owner's wish for one PCB that takes either chip. The section 3 diagram names both chips; the firmware line covers the RL78/F24 and keeps the gauge logic apart from each chip's drivers; the 64-pin TI fallback's second CAN-FD controller is noted; OQ-22 applies only if the TI chip is chosen; M2 names the chosen processor. This revision and v0.11 were brought onto the `buick-dash-brain-motors` branch from an uncommitted copy of the repository. |
+| 0.13 | 2026-11-24 | Adds NFR-9: the owner's IPC Class 3 build class, for the board, its assembly and the harness crimps. |
