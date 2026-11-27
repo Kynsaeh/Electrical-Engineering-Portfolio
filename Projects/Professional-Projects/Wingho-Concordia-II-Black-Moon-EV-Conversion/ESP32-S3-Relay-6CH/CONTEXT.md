@@ -3,7 +3,7 @@
 **Current stage:** `Stages/00-Sniffer` and `Stages/01-Panel-Bench` (both compile clean; stage 1 run and verified by eye on the bench 2026-09-22, sniffer flashed on an idle bus 2026-09-23; neither signed off, see each stage's Status)
 **Written ahead:** `Stages/02-CAN-Truth` sketch exists but cannot be signed off until 00 and 01 are
 **Blocked stage:** `Stages/03-Relays-Live`, blocked on bench test 2
-**Bench tool, not a stage:** `Tools/Relay-Exerciser` (PRD and sketch written and run on the bench 2026-09-23; results in bench test 7; current sketch v0.7, silent with no buzzer, whose Park-closes-two-relays map (CH1+CH3) is a bench demo and not the car map). Clicks CH1–4 with the terminals empty. Does not lift the stage 3 gate; see `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md`.
+**Bench tool, not a stage:** `Tools/Relay-Exerciser` (PRD and sketch written and run on the bench 2026-09-23; results in bench test 7; current sketch v0.7, silent with no buzzer, whose Park-closes-two-relays map (CH1+CH3) is a bench demo and not the car map). On the board since 2026-09-25, banner confirmed; the owner lets it stay there between bench sessions (decision condition 4 overruled). Clicks CH1–4 with the terminals empty. Does not lift the stage 3 gate; see `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md`.
 
 ## Stage sequence
 

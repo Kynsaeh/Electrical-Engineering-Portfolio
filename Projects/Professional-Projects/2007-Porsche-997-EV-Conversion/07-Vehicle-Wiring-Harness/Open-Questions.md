@@ -127,8 +127,8 @@ inspect on the car.
 |---|---|---|---|
 | HK-1 | BOM row 25: wire with a blank part number. Is TXL-20-BLK not refreshed? | Check | RapidHarness |
 | HK-2 | Delete the stray "20 AWG White-Violet" wire part (duplicate of TXL-20-VIO-WHT)? | You | RapidHarness |
-| HK-3 | Re-export `Wiring Harness Diagram (Rapid Harness).pdf` (the current one shows 8 wires). | You | harness folder |
-| HK-4 | Four wrong images in the harness root, an unnamed Library part, `DTM06-12SB`. What to do with each? | You | handoff 5 |
+| HK-3 | Re-export `Wiring Harness Diagram (Rapid Harness).pdf` (the current one shows 8 wires). | You | `Main-Harness/` |
+| HK-4 | An unnamed Library part, `DTM06-12SB`. What to do with each? (The four wrong images in the harness root were deleted 2026-11-26, owner.) | You | handoff 5 |
 | HK-5 | Commit the current work (run `/portfolio-audit` first; the repo is private now but will be made public later, so treat it as public)? | You | — |
 
 ## Answered

@@ -4,8 +4,8 @@
 
 - `Benling-DM34A1-G2901X-Pinout.xlsx`, from Benling assembly drawing
   335062E32901X version A (2021-09-01). Not measured.
-- No image yet. `AC Compressor.png` in the harness root is a copy of the
-  J1772 diagram, not the compressor (kept, not deleted).
+- No image yet. The harness root's `AC Compressor.png` was a copy of the
+  J1772 diagram, not the compressor; deleted 2026-11-26 (owner).
 
 ## Connectors: device side vs mate
 

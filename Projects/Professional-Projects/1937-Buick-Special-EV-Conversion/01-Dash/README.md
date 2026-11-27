@@ -3,7 +3,7 @@
 The original 1937 dash stays in the car, with our own electronics behind it so it
 works as it did from the factory.
 
-**Status:** design. The dash board isn't built yet; its processor is the Renesas RL78/D1A (PRD v0.16). On the bench, two ESP32s stand in for the car and the dash: the two-board CAN test passed on 2026-11-19, and one X27 gauge motor follows the gear since 2026-11-20.
+**Status:** design. The dash board isn't built yet; its processor is the Renesas RL78/D1A (chosen in PRD v0.16, current draft v0.18). On the bench, two ESP32s stand in for the car and the dash: the two-board CAN test passed on 2026-11-19, and one X27 gauge motor follows the gear since 2026-11-20.
 - **Speedometer (owner, 2026-11-11):** the original head stays, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on our board. Our board also drives the four small-gauge steppers. Nothing ordered: gated on the coin torque test.
 - **Gear indicator (customer, 2026-11-11):** option 1. A small gauge, bottom right in Regen kW's place, becomes the gear gauge.
 - **CAN bench (2026-11-12):** `Firmware/Fake-VCU/` is an ESP32 program that pretends to be the Dynam VCU+. It sends the VCU's dash messages, plus our own battery message (ID 310), through a TJA1050 CAN transceiver. On the bench it runs in self-test mode, with 0 errors. `Electrical/Dash-Bench-Test-BOM.xlsx` lists the bench test parts.
