@@ -7,7 +7,8 @@ segment readouts) but every window now shows what an EV driver needs: speed and 
 and regen, state of charge, HV ready, and range.
 
 **Status:** concept, REV A, not for manufacture. CHECKED and APPROVED are blank on every
-sheet. Nothing has been built in DashDesign yet.
+sheet. Nothing has been built in DashDesign yet. Front and back plate CAD, with test-print
+slices, is in `Mechanical/`.
 
 ## Drawing AZR-BMOON-TS-001 (Aozora Technical Sketch, ISO A3, 3 sheets)
 
@@ -29,6 +30,11 @@ register of issued drawings.
 │   ├── README.md           # brand book: the five windows, principles, colour roles, geometry on the canvas, building it in DashDesign
 │   ├── tokens.json         # colours, type, spacing, radii, glows, strokes and screen geometry
 │   └── Components/         # one folder per window: README.md (rules) and preview.html (SVG rendering)
+├── Mechanical/
+│   ├── 01-DASH-FRONT-PLATE/      # front plate: SolidWorks part, STEP exports, print slices
+│   ├── 02-DASH-BACK-PLATE/       # back plate: SolidWorks parts, STEP exports, print slices
+│   ├── DASH-ASSEMBLY.SLDASM      # the two plates assembled
+│   └── Assembly.3mf              # print slice of the assembly
 └── Tools/
     ├── make_dash_sketches.py     # draws the three sheets on the Aozora Technical Sketch template
     └── black-moon-dash-art.html  # exporter: bakes every lettering and lit layer into PNGs at screen pixels for AEM DashDesign

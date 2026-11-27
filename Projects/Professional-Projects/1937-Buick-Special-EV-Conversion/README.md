@@ -48,3 +48,4 @@ Each subproject is numbered and uses the repository's standard folders: `Docs/`,
 | 2026-11-23 | PRD v0.12: two processor candidates, the Renesas RL78/F24 and the TI MSPM0G3519-Q1 |
 | 2026-11-24 | PRD v0.13 (IPC Class 3 build, NFR-9) and v0.14 (TI MSPM0G3519-Q1 chosen, two gauge drivers) |
 | 2026-11-26 | PRD v0.15–v0.18: processor moved to Renesas, the RL78/D1A R5F10DMJCLFB#12, which drives the four X27s itself; one 5 V rail from an always-on buck. The processor review and its notes removed from the repository |
+| 2026-11-26 | Cluster case and dash assembly models refreshed; PCB baseplate (STEP and print slice) added in `01-Dash/Mechanical/SolidWorks/`; two photos of the wiring behind the cluster in `01-Dash/Docs/Service-Manual/` |
