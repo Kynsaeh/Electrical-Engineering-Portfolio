@@ -12,7 +12,7 @@ most of it waits on an Eaton relay or fuse choice or an open question. See
 
 | Item | Contents |
 |------|----------|
-| `Main-Harness/` | Harness drawing (PDF) and layout decisions |
+| `Main-Harness/` | Harness drawing (`997EV-MAIN-HARNESS.pdf`), an earlier one-page draft export, and layout decisions |
 | One folder per device | Pinout spreadsheet, interface control CSV, connector images and `notes.md` |
 | `997-EV-Harness-Device-List.xlsx` | Device list |
 | `Research/` | Tesla drive unit reference links |

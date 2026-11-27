@@ -7,7 +7,11 @@ would otherwise be two separate boxes.
 
 ![Charger unit test-fitted in the front bay](Docs/Charger%20Test%20Fit%20-%20Front%20Bay.jpg)
 
-**Status:** Scoping — vehicle-side measurements in progress. No unit selected yet.
+**Status:** Scoping — vehicle-side measurements in progress. The harness in
+[07](../07-Vehicle-Wiring-Harness/TC-Charger-CD-LWK02/notes.md) is drawn around a TC Charger
+CD-LWK02 2-in-1 unit, and its enclosure top and bottom plates are modeled in `Mechanical/`
+(with a hole-test version of the bottom plate, sliced for printing in `Manufacturing/`). The
+specification table and work stages below are not filled in yet.
 
 ---
 

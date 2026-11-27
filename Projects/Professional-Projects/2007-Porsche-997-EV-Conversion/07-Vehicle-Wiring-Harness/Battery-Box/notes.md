@@ -44,6 +44,5 @@ labels on the placed part match the proposed pinout above.
 ## Open
 
 - INV-1: the builders' connector part number and pinout.
-- Whether the IVT-S shunt (`../Battery Box Shunt.png`) is inside the box and
-  needs pins here.
+- Whether the IVT-S shunt is inside the box and needs pins here.
 - Coil return / feed wiring for K1–K6 (VCU-2 inrush, VCU-3 K4 driven twice).

@@ -4,7 +4,7 @@ Electric Supercar · Wingho Concordia II EV conversion · AEM VCU275
 
 A gear selector for a direct-drive EV. Four buttons request P/R/N/D, relays hold +12 V onto the VCU's gear inputs, and the ESP32 lights the LED for whatever gear the VCU *confirms* over CAN3. **The shifter requests, the VCU decides.**
 
-**Status:** on the bench; no stage is signed off yet. Stage 1 (panel) runs v0.7, flashed and banner-confirmed; the stage 0 sniffer listens on an idle bus; stage 3 (relays live) waits on bench test 2. `CONTEXT.md` has the details and the gates.
+**Status:** on the bench; no stage is signed off yet. Stage 1 (panel) is at v0.7, flashed and banner-confirmed 2026-09-23; the stage 0 sniffer listened on an idle bus; stage 3 (relays live) waits on bench test 2. Since 2026-09-25 the board holds the relay exerciser v0.7 (silent, terminals empty), and the car harness is at Rev B (`Shared/Hardware/Harness/`). `CONTEXT.md` has the details and the gates.
 
 ## Find what you need
 
