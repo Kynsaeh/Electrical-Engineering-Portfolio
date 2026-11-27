@@ -36,7 +36,7 @@ to be built in on purpose.
   lever made to look original.
 - Where the selector's electronics live: a small board of its own at the lever, or the dash
   board (a PRD scope change, above).
-- Whether this becomes its own subproject (for example `02-Gear-Selector/`) once the dash
+- Whether this becomes its own subproject (for example 02-Gear-Selector) once the dash
   is further along.
 
 **Status.** Wish recorded. Not in the PRD. Nothing designed.

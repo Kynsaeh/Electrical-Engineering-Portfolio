@@ -14,9 +14,9 @@ Electric conversion of a 1966 Chevrolet C10 pickup truck.
 ├── Firmware/
 ├── Manufacturing/
 ├── Mechanical/
-│   ├── Bed mounting brackets/
-│   │   └── Complication Bracket Dimensions/
-│   └── Cowel Vents/
+│   ├── Bed-Mounting-Brackets/
+│   │   └── Complication-Bracket-Dimensions/
+│   └── Cowel-Vents/
 │       ├── Cowel-Front-3D-Scans/
 │       ├── Cowel-Front-Solidwork-Files/
 │       ├── Cowel-Top-3D-Scans/
@@ -24,7 +24,7 @@ Electric conversion of a 1966 Chevrolet C10 pickup truck.
 └── Media/
 ```
 
-The project uses the repository's standard folders. `Mechanical/` is a copy of `\\ESC-NAS\Electric Supercar Shared\B-Folder\C10`, with the folder and file names left as they are on the NAS.
+The project uses the repository's standard folders. `Mechanical/` is a copy of `\\ESC-NAS\Electric Supercar Shared\B-Folder\C10`. The folder names were changed to the repository's naming rule on 2026-11-26; the file names are left as they are on the NAS.
 
 ## Build Log
 

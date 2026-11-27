@@ -87,8 +87,9 @@ check turns the outputs off and retries the set-up every 5 s.
 taken from the dials. The bench uses 90 ° from the bottom to the top of every scale.
 Motor °C reaches 60 °C at 45 °, because FR-10 maps its two halves separately. The gear
 needle has P at rest, then N, R and D, evenly over the 90 ° (0, 30, 60 and 90 °), with D
-at the top (owner, 2026-11-19). That order differs from PRD FR-23 and the gear-indicator
-sheet, which put P at the top and D at the bottom. These are calibration values (NFR-7).
+at the top (owner, 2026-11-19). PRD FR-23 takes this order (v0.18); the gear-indicator
+sheet still draws the earlier one, P at the top and D at the bottom. The angles are
+calibration values (NFR-7).
 
 **Not in this version:**
 
