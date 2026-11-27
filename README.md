@@ -20,17 +20,18 @@ board-level bring-up.
 ├── Library/                                  # shared parts, datasheets, and design guides
 └── Projects/
     ├── Professional-Projects/
-    │   ├── 1937-Buick-Special-EV-Conversion/ # EV conversion, original dash driven by an ESP32
+    │   ├── 1937-Buick-Special-EV-Conversion/ # EV conversion, original dash with our own electronics behind it
+    │   ├── 1966-Chevrolet-C10-EV-Conversion/ # EV conversion, bed bracket and cowl vent CAD
+    │   ├── 1993-Land-Rover-Defender-EV-Conversion/  # EV conversion, folder set up
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 7 numbered subsystems
     │   └── Wingho-Concordia-II-Black-Moon-EV-Conversion/  # EV supercar conversion: ESP32 PRND shifter node, AEM CD-7 dash design
     ├── Personal-Builds/
-    │   ├── 00-Sandbox/                       # tool setup and practice: Altium, ESP32-Blink, Qt, SolidWorks
+    │   ├── 00-Sandbox/                       # tool setup and practice: Altium, ESP32-Blink, Qt, Renesas, SolidWorks
     │   ├── 01-Projects/                      # personal builds: Aozora, CAN-Gateway, Harness-Formboard-Kit, Tesla-Seat-Gaming-Chair, Rubiks-Cube
     │   └── 02-Archive/                       # retired work
     └── Academic-Work/
         ├── CSWP-Practice/                    # SolidWorks CSWP practice parts
-        ├── IEEE-PCB-Workshop/                # IEEE workshop: NFC luggage tag PCB in Altium
-        └── Siemens-Capital-Essentials-Practice/  # Siemens Capital Essentials harness-schematic practice
+        └── IEEE-PCB-Workshop/                # IEEE workshop: NFC luggage tag PCB in Altium
 ```
 
 - **`Projects/`** is grouped by context (professional, personal, academic), then by project.

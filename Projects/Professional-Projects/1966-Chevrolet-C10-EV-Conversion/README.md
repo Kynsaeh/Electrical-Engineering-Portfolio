@@ -14,9 +14,9 @@ Electric conversion of a 1966 Chevrolet C10 pickup truck.
 ├── Firmware/
 ├── Manufacturing/
 ├── Mechanical/
-│   ├── Bed mounting brackets/
-│   │   └── Complication Bracket Dimensions/
-│   └── Cowel Vents/
+│   ├── Bed-Mounting-Brackets/
+│   │   └── Complication-Bracket-Dimensions/
+│   └── Cowel-Vents/
 │       ├── Cowel-Front-3D-Scans/
 │       ├── Cowel-Front-Solidwork-Files/
 │       ├── Cowel-Top-3D-Scans/
