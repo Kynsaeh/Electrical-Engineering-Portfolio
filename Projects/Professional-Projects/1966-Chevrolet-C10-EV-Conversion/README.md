@@ -31,3 +31,4 @@ The project uses the repository's standard folders. `Mechanical/` holds the bed 
 | Date | Notes |
 |------|-------|
 | 2026-11-26 | Project folder set up, bed mounting bracket and cowl vent files added |
+| 2026-11-26 | Refreshed: cowl top vent model added (`Cowel-Top-Vents.SLDPRT`, STEP export and print slice of the mid section) |
