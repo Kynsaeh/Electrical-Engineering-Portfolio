@@ -21,7 +21,7 @@ Slides, datasheets and the instructors' reference design are in the
 
 | Folder | Contents |
 |--------|----------|
-| `Electrical/NFC-Luggage-Tag/` | My Altium project: `NFC-Luggage-Tag.PrjPcb`, `TopLevel.SchDoc`, `Schlib1.SchLib` |
+| `Electrical/NFC-Luggage-Tag/` | My Altium project: `NFC-Luggage-Tag.PrjPcb`, `TopLevel.SchDoc`, `Sheet1.SchDoc`, `Schlib1.SchLib` |
 | `Component_Library/Altium/NFC_Luggage_Tag/` | Workshop symbol and footprint libraries the project links to (folder name kept so the project's library path resolves) |
 | `Media/` | (empty) schematic PDF, PCB layout render, photos of the assembled board |
 

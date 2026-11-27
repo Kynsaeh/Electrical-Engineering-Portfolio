@@ -17,7 +17,8 @@ works as it did from the factory.
 - **Superseded (2026-11-11), kept as the rejected alternative:** the make-our-own speedometer drive, a stepper on the head: `Docs/Speedometer-Drive-Recommendation.md`, `Electrical/Speedometer-Drive-Parts-List.md`, `Electrical/Speedometer-Drive-DigiKey-BOM.xlsx` and drawing `AZR-BUICK-TS-002`.
 - `Mechanical/Faceplate/` holds the faceplate drafts v1–v8, as SVGs for a 250 × 137.5 mm plate. Every draft is kept. It also holds `gen_faceplate.py`, which builds the newest draft.
 - `Docs/Vendor-Docs/` holds the Dynam Labs VCU+ Quick Start Guide, Plugin Reference Manual and CAN database (`dynam-VCU+.dbc`, version 1.0, from Dynam's public [vcu-dbc](https://github.com/dynamlabs/vcu-dbc) repository, 2026-11-12). The car uses this VCU, and the dash reads its CAN data.
-- `Mechanical/3D-Scans/` holds 3D scans (STL) of the cluster case and the speedometer head; `Mechanical/SolidWorks/` holds SolidWorks models of both and `DASH-ASSEMBLY.SLDASM`.
+- `Mechanical/3D-Scans/` holds 3D scans (STL) of the cluster case and the speedometer head; `Mechanical/SolidWorks/` holds SolidWorks models of both, `DASH-ASSEMBLY.SLDASM`, and a PCB baseplate (STEP, with a 3MF print slice).
+- `Docs/Service-Manual/` holds two photos of the wiring behind the cluster (2026-11-26).
 - `Media/` holds photos of the original dash, cluster and speedometer head.
 - **Next:** pull the CAN wires on the bench and check the needles fall back (P within 500 ms expected); validate the speed-pulse stage, then one small-gauge stepper (simulation first); the coin torque test on the speedometer head; the open items in `Docs/Original-Gauges.md` and the open questions in the PRD (section 9).
 
