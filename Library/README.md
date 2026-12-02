@@ -16,6 +16,7 @@ One folder per purchased part, named `<part number>_<description>`.
 | [R-78E RECOM switching regulator](Parts/R78E_RECOM-Switching-Regulator) (datasheet REV. 9/2025, whole R-78E-0.5 series; the bench test uses the R-78E5.0-0.5) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 | [ESP32-S3-WROOM-1 Espressif module](Parts/ESP32-S3-WROOM-1_Espressif-MCU-Module) (datasheet v1.4, covers WROOM-1 and WROOM-1U; the Waveshare ESP32-S3-Relay-6CH board carries the WROOM-1U) | [ESP32-S3-Relay-6CH (Black Moon)](../Projects/Professional-Projects/Wingho-Concordia-II-Black-Moon-EV-Conversion/ESP32-S3-Relay-6CH) |
 | [MCP2200 Microchip USB-to-UART bridge](Parts/MCP2200_Microchip-USB-UART-Bridge) (datasheet DS20002228; the board uses the MCP2200T-E/SS for the USB service port, PRD v0.11, kept in v0.18) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
+| [R5F10DMJCLFB Renesas RL78/D1A microcontroller](Parts/R5F10DMJCLFB_Renesas-RL78-D1A-MCU) (datasheet R01DS0463EJ0120, Rev. 1.20, cut to the 47 of 139 pages for our 80-pin, CAN, L-grade part; bookmarks give each page's original number; the dash board's processor since PRD v0.16) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 
 ## Design Guides
 
