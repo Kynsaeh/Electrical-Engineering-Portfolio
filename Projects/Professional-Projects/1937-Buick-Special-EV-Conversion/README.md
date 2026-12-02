@@ -10,6 +10,8 @@ internals so it works as it did from the factory.
 - Five gear-indicator options went to the customer on 2026-11-06 (`01-Dash/Docs/gear-indicator-options.*`), also issued as Aozora Technical Sketch `AZR-BUICK-TS-001`. The customer chose option 1 on 2026-11-11: a small gauge, in Regen kW's place, becomes the gear gauge.
 - Speedometer (owner, 2026-11-11): the original head stays, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on our board. Our board also drives the four small gauges. Parts and BOM are in `01-Dash/Electrical/`. The earlier stepper-on-the-head drive (`AZR-BUICK-TS-002`) is superseded. Nothing ordered: gated on the coin torque test.
 - CAN bench (2026-11-12): a fake VCU, an ESP32 with a CAN transceiver, sends the Dynam VCU+ dash messages on the bench (`01-Dash/Firmware/Fake-VCU/`). A second ESP32, the dash brain (`01-Dash/Firmware/Dash-Brain/`), decodes them with 0 errors (2026-11-19) and moves one X27 gauge motor to follow the gear (2026-11-20).
+- `02-Upper-Strut-Bracket` (2026-12-02): the upper strut bracket, a SolidWorks part. At 192 MB it is over GitHub's file limit, so it is kept outside the repository, which will keep its STEP export (not exported yet).
+- `03-ECD-Mount` (2026-12-02): a printed mount for the Dakota ECD-200BT-1 drive box. SolidWorks part, STEP exports, and a Bambu Studio slice of the test version.
 - **Next:** pull the CAN wires on the bench and check the needles fall back; validate the speed-pulse stage, then one small-gauge stepper (simulation first); run the coin torque test; settle the open questions in the PRD (section 9).
 
 Drawings follow the Aozora numbering (`AZR-BUICK-TS-<NNN>`, one number per concept, sheets
@@ -21,7 +23,9 @@ Drawings follow the Aozora numbering (`AZR-BUICK-TS-<NNN>`, one number per conce
 ## Directory Layout
 
 ```
-└── 01-Dash/    # original dash with our own electronics behind it
+├── 01-Dash/                 # original dash with our own electronics behind it
+├── 02-Upper-Strut-Bracket/  # upper strut bracket (SolidWorks part kept outside the repository, STEP here)
+└── 03-ECD-Mount/            # printed mount for the Dakota ECD-200BT-1 speedometer drive box
 ```
 
 Each subproject is numbered and uses the repository's standard folders: `Docs/`,
@@ -49,3 +53,4 @@ Each subproject is numbered and uses the repository's standard folders: `Docs/`,
 | 2026-11-24 | PRD v0.13 (IPC Class 3 build, NFR-9) and v0.14 (TI MSPM0G3519-Q1 chosen, two gauge drivers) |
 | 2026-11-26 | PRD v0.15–v0.18: processor moved to Renesas, the RL78/D1A R5F10DMJCLFB#12, which drives the four X27s itself; one 5 V rail from an always-on buck. The processor review and its notes removed from the repository |
 | 2026-11-26 | Cluster case and dash assembly models refreshed; PCB baseplate (STEP and print slice) added in `01-Dash/Mechanical/SolidWorks/`; two photos of the wiring behind the cluster in `01-Dash/Docs/Service-Manual/` |
+| 2026-12-02 | `02-Upper-Strut-Bracket/` and `03-ECD-Mount/` set up as separate subprojects. ECD mount: SolidWorks part, three STEP exports and the test-print slice. Strut bracket: README only, its 192 MB SolidWorks part stays outside the repository until a STEP export is added |
