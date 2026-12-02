@@ -20,7 +20,7 @@ board-level bring-up.
 ├── Library/                                  # shared parts, datasheets, and design guides
 └── Projects/
     ├── Professional-Projects/
-    │   ├── 1937-Buick-Special-EV-Conversion/ # EV conversion, original dash with our own electronics behind it
+    │   ├── 1937-Buick-Special-EV-Conversion/ # EV conversion, original dash with our own electronics behind it; strut bracket, ECD mount
     │   ├── 1966-Chevrolet-C10-EV-Conversion/ # EV conversion, bed bracket and cowl vent CAD
     │   ├── 1993-Land-Rover-Defender-EV-Conversion/  # EV conversion, folder set up
     │   ├── 2007-Porsche-997-EV-Conversion/   # one program, 7 numbered subsystems
