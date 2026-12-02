@@ -87,6 +87,7 @@ Stored in [`Certifications/`](Certifications). Coursera entries are individual c
 
 | Certification | Issuer | Completed |
 |---------------|--------|-----------|
+| [IPC-A-610J: Acceptability of Electronic Assemblies, Certified IPC Specialist](Certifications/IPC/IPC-A-610J.pdf) | IPC, via Salt Lake Community College | Dec 2026 |
 | [Basic Printed Circuit Board Design](Certifications/Altium/Basic%20Printed%20Circuit%20Board%20Design.pdf) | Altium Certification & Training | Nov 2026 |
 | [NFPA 70E 2024: Standard for Electrical Safety in the Workplace](Certifications/360training/NFPA%2070E%202024.pdf) | 360training OSHAcampus | Sep 2026 |
 | [Claude Code in Action](Certifications/Anthropic/Claude%20Code%20in%20Action.pdf) | Anthropic Education | May 2026 |
