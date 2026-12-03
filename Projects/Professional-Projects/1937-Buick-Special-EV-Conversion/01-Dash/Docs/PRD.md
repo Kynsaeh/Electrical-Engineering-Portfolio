@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.18** (2026-11-26), for review |
+| Status | **Draft v0.19** (2026-12-03), for review |
 | Scope | Electronics and firmware behind the new instrument faceplate |
 | Faceplate | [`../Mechanical/Faceplate/faceplate_v8.svg`](../Mechanical/Faceplate/faceplate_v8.svg), plate 250 × 137.5 mm. v8 still draws the P R N D letters, Regen kW and the message-ring window. The gear gauge that replaces Regen kW is drawn on the options sheet, [`gear-indicator-options.svg`](gear-indicator-options.svg), option 1 and detail A, in its earlier gear order (FR-23) |
 
@@ -24,7 +24,7 @@ From the driver's seat it should look and behave like an original dash.
 2. With the car off, the dash looks original. The needles rest and no modern parts are visible.
 3. Needles move like mechanical gauges: smooth and damped, never jumpy.
 4. Faults and stale data are visible to the driver and never shown as a valid reading.
-5. Calibration (tyre size, ratio, scales) can change without new firmware.
+5. Calibration (the speedometer head's turns per mile, gauge scales) can change without new firmware.
 
 **Non-goals**
 - Reusing the original small-gauge movements, the senders or the original speedometer cable. They are preserved, not used (decided). The speedometer head is the exception: it is reused for its needle only (decided, 2026-11-11; section 4.1).
@@ -38,7 +38,7 @@ From the driver's seat it should look and behave like an original dash.
 ## 3. System context
 
 ```
- EV system (Dynam Labs VCU+, Model 3 rear drive unit, Dynam DL-BMS-1)
+ EV system (Dynam Labs VCU+ with its GPS receiver, Model 3 rear drive unit, Dynam DL-BMS-1)
         │ CAN
         ▼
  ┌──────────────── dash board (behind faceplate) ────────────────┐
@@ -105,10 +105,11 @@ Requirement numbers stay fixed. FR-6 to FR-8 and FR-14 to FR-22 were retired wit
 | ID | Requirement |
 |---|---|
 | FR-1 | Shows road speed on the original AC speedometer head, on its own 0–120 MPH dial (decided, 2026-11-11). A bought electronic cable drive box, the Dakota Digital ECD-200BT-1, turns the head through a new speedometer cable (decided, 2026-11-11). The board sends the box a speed pulse (FR-33). The legend stays MPH (decided). |
-| FR-2 | Speed is computed from the motor speed the inverter reports, divided by the drive unit's fixed reduction and multiplied by the tyre rolling circumference (decided). The reduction and circumference are calibration values. Wheelspin makes it read high and locked wheels briefly read low; no wheel-speed sensor is added. |
+| FR-2 | Speed is the GPS ground speed from the VCU+'s own GPS receiver, sent on CAN in message 400 (7.1) (decided by the owner, 2026-12-03). It's true speed over the ground, so tyre size, wear and pressure, wheelspin and locked wheels don't affect it, and there is no tyre or ratio calibration. The motor speed (message 200) isn't used as the speed (decided, 2026-12-03); it only tells the board whether the car is standing still (FR-36). No wheel-speed sensor is added (decided). |
 | FR-3 | Never reads below true speed. Target accuracy is 0 to +2 MPH from 0 to 120 MPH (proposed). The reading also depends on the original head's own movement, which hasn't been checked against a known input yet. Nothing else counts the pulses (FR-5), so the pulse rate can be bent to correct the head's error. |
 | FR-4 | Above 120 MPH the needle holds at 120. It never wraps or hits the stop hard. Holding it means capping the pulse rate. |
 | FR-33 | The board makes the speed pulse on one timer output of the processor, at a rate proportional to road speed (FR-2). The box stays on one fixed pulses-per-mile preset. The firmware scales the pulse rate by the head's turns per mile, a calibration value (NFR-7), so the head is trimmed in firmware rather than with the box's own adjustment (proposed). The output stage and rates are in [`../Electrical/Speedometer-Drive-All-In-One-Parts-List.md`](../Electrical/Speedometer-Drive-All-In-One-Parts-List.md), section B. They are inferred until Dakota confirms what its speed input expects. |
+| FR-36 | Handling the GPS speed (proposed). **Valid:** ground-speed values in message 400 keep arriving and the VCU+ has a fix. The speed counts as stale after 1 s, longer than FR-28's 500 ms, because message 400 takes turns between four values. Dynam doesn't document how message 400 takes turns, or what it sends without a fix: to check with Dynam or on a VCU+. If the message carries no sign of the fix, a VCU+ plugin can send one, from `GPSFixAcquired()` (Plugin Reference Manual, VCU+ firmware v1.1.7 or later). **No fix:** after key-on until the receiver finds satellites, and in garages and tunnels, the speed pulse eases to zero (FR-28). **Standing still:** while the motor reads 0 rpm (message 200), the needle shows 0, so GPS drift doesn't move the needle of a parked car. **Warning:** losing the GPS speed while the motor is turning flashes the lamp after 5 s (FR-35); losing it at a standstill doesn't. **Known limits:** the needle reads 0 while the car moves without a fix, for example pulling out of a garage. It also lags the car: the receiver's update rate and time to first fix aren't documented, and message 400 may carry ground speed only every 400 ms (inferred). Both are measured at M5. |
 
 ### 4.2 Odometer and trip
 
@@ -149,7 +150,7 @@ Requirement numbers stay fixed. FR-6 to FR-8 and FR-14 to FR-22 were retired wit
 |---|---|
 | FR-25 | Lights steady when high beam is on, from a hard-wired 12 V high-beam input, as on the original. |
 | FR-34 | The same lamp warns the driver: with the key on, it flashes while any warning in FR-35 is active (decided by the owner, 2026-11-17). Flashing takes priority over high beam, and the lamp goes back to steady or off when the warning clears (decided). It flashes about twice a second, equal on and off (proposed). The lamp only says that something is wrong; which warning it is goes in the diagnostics log (NFR-8), read over the board's USB port (7.2). There is no other warning light, and READY, CHARGING and POWER LIMITED aren't shown (owner, 2026-11-17). |
-| FR-35 | The warnings that flash the lamp (decided by the owner, 2026-11-17): **(1) VCU fault:** the latest Dynam message 500 `VCU_errorMatrix` has any bit set (7.1). Dynam's DBC gives no send rate for message 500, so the lamp follows the latest one received. **(2) Lost data:** any CAN message the dash uses is stale (FR-28), except in the first 2 s after key-on, while the VCU starts (FR-27) (proposed). **(3) Gear fault:** the VCU reports the gear as invalid (FR-24). **(4) 12 V not charging:** while message 300 reports pre-charge done (`BMS_precharge` = 2), so the traction pack is switched in, the board's own reading of its 12 V supply stays below 13.0 V for more than 30 s (threshold and time proposed, calibration values, NFR-7). That means the DC-DC isn't charging the 12 V battery (NFR-1). Set the threshold once the 12 V battery and the DC-DC are chosen. |
+| FR-35 | The warnings that flash the lamp (decided by the owner, 2026-11-17): **(1) VCU fault:** the latest Dynam message 500 `VCU_errorMatrix` has any bit set (7.1). Dynam's DBC gives no send rate for message 500, so the lamp follows the latest one received. **(2) Lost data:** any CAN message the dash uses is stale (FR-28), except in the first 2 s after key-on, while the VCU starts (FR-27) (proposed). Message 400 (GPS) counts only while the motor is turning, and only after 5 s: no fix at a standstill, in a garage or just after key-on, doesn't flash the lamp (FR-36) (proposed). **(3) Gear fault:** the VCU reports the gear as invalid (FR-24). **(4) 12 V not charging:** while message 300 reports pre-charge done (`BMS_precharge` = 2), so the traction pack is switched in, the board's own reading of its 12 V supply stays below 13.0 V for more than 30 s (threshold and time proposed, calibration values, NFR-7). That means the DC-DC isn't charging the 12 V battery (NFR-1). Set the threshold once the 12 V battery and the DC-DC are chosen. |
 
 ### 4.8 Night lighting
 
@@ -163,7 +164,7 @@ Requirement numbers stay fixed. FR-6 to FR-8 and FR-14 to FR-22 were retired wit
 |---|---|
 | FR-26 | The board is fed from permanent 12 V. It wakes on ignition/run, or on a hard-wired charge-wake signal (decided). The charge wake is one spare VCU+ high-side output (HS1–HS8, 1.5 A each, Quick Start Guide, J3), which a VCU+ plugin holds on whenever the VCU+ is awake: at key-on and while charging. The plugin sets it with `setOut` in `onTick()` and clears it with `clearOut` in `onSleep()` (Plugin Reference Manual) (decided by the owner, 2026-11-18). The VCU+'s high-side supply pins, J3-6 and J3-7, must be fed from permanent 12 V, or the output is dead while charging. Dynam doesn't state whether plugins run while charging; confirm that with Dynam or on a VCU+ before the harness is built. When both are off, the board parks every small-gauge needle at rest, stops the speed pulse, turns off every light, and then sleeps. Rest is the bottom of each scale (decided by the owner, 2026-11-06), except the gear gauge, which rests on P (FR-24). |
 | FR-27 | At power-up it homes every small-gauge stepper against its stop. There is no needle sweep (decided): after homing, the needles rise to their readings as on an original dash. Live readings show within 2 s of ignition on (proposed). |
-| FR-28 | If a signal is stale for more than 500 ms (proposed), its needle eases back to rest. A needle never freezes on its last value. For the speedometer, the speed pulse ramps down to zero. With the key on, stale data also flashes the BRIGHT LIGHTS lamp (FR-35). |
+| FR-28 | If a signal is stale for more than 500 ms (proposed), its needle eases back to rest. A needle never freezes on its last value. For the speedometer, the speed pulse ramps down to zero, including when the GPS speed is lost (FR-36). With the key on, stale data also flashes the BRIGHT LIGHTS lamp (FR-35). |
 | FR-29 | Sleep current is low enough not to drain the 12 V battery over weeks parked. The target is ≤ 1 mA (proposed). |
 
 ## 6. Needle behaviour
@@ -181,7 +182,8 @@ The source is the Dynam Labs VCU+; its manuals and its DBC file, [`dynam-VCU+.db
 
 | Signal | Unit | Used by | Notes |
 |---|---|---|---|
-| Motor speed | rpm | Speed pulse (speed needle) | ÷ fixed reduction × tyre circumference (FR-2, FR-33). Dynam message 200 `DI_state`, signal `DI_rpm` (DBC) |
+| GPS ground speed | km/h | Speed pulse (speed needle) | FR-2, FR-36. Dynam message 400 `VCU_gps`, which is multiplexed: when byte 0 (`VCU_gpsIndex`) is 2, "GroundSpeed", bytes 1–2 are `VCU_gpsVelocity`, unsigned, 0.01 km/h per bit, Intel byte order (DBC). The DBC gives the message a 100 ms cycle but doesn't say how its four values (latitude, longitude, ground speed, heading) take turns, so ground speed may come only every 400 ms (inferred). Needs a GPS antenna on the VCU+'s J4, an RP-SMA connector (Quick Start Guide), where it can see the sky (to check with the owner: whether one is fitted, and where) |
+| Motor speed | rpm | Standing-still check and the lost-GPS warning only, not the speed | FR-36, FR-35 (proposed). Dynam message 200 `DI_state`, signal `DI_rpm`: signed, 1 rpm per bit, every 100 ms (DBC) |
 | State of charge, usable | % | Charge | FR-9. Our message 310, byte 0 (below). The DBC has no SOC |
 | Stator temperature | °C | Motor °C | FR-11. Dynam message 202 `DI_temperature`, signal `DI_statorTemp` (DBC) |
 | Hottest cell temperature | °C | Battery °C | FR-13. Our message 310, byte 1 (below). The DBC has no cell temperature |
@@ -222,7 +224,7 @@ The wake wires stay hard-wired (decided by the owner, 2026-11-18). With its own 
 | NFR-4 | **Fit:** the board and mechanisms fit the cluster housing depth (to be measured). The cable drive box sits in the car, so it doesn't have to fit. |
 | NFR-5 | **Connector:** the cluster has exactly one cable to the car. Its single harness connector is mounted on the back of the PCB, so the cluster unplugs in one step (decided). CAN, power, ground, every discrete input in 7.2 and the speed pulse go through it, and nothing else is wired between the cluster and the car. It is a sealed automotive connector (proposed): a vertical 12-pin pair in the Deutsch DTM size from Amphenol's ATM series, so the plug goes straight in from behind the cluster (decided by the owner, 2026-11-18). Header on the board: Amphenol ATM15-12PA-BM01 (DigiKey 889-3336-ND), gold contacts, 30.20 mm tall above the board. Plug on the harness: Amphenol ATM06-12SA (DigiKey 889-1482-ND) or TE Deutsch DTM06-12SA, keyed A like the header. The plug's wedge lock, sockets and crimp tool are still to pick, once the wire sizes are known. The 12 pins carry the 9 wires in 7.2 and leave 3 spare. The harness is clamped to the car near the cluster, so the board doesn't carry the harness's weight (proposed). **Exception:** the cable drive box sits in the car, so its cable to the head is a second link between the car and the cluster. The cable unscrews from the head's input, so the cluster still comes out (proposed). |
 | NFR-6 | **Units:** SI inside firmware and documentation. Converted for display only where the faceplate legend requires it (MPH). |
-| NFR-7 | **Configuration:** calibration values (tyre circumference, ratio, the head's turns per mile, gauge maps, CAN IDs and scaling) live in non-volatile memory and can be changed without reflashing (proposed), over the board's USB port, with the cluster out (decided, 2026-11-17). |
+| NFR-7 | **Configuration:** calibration values (the head's turns per mile, gauge maps, CAN IDs and scaling) live in non-volatile memory and can be changed without reflashing (proposed), over the board's USB port, with the cluster out (decided, 2026-11-17). |
 | NFR-8 | **Diagnostics:** a log of received signals, states and faults (proposed), read over the board's USB port, with the cluster out (decided, 2026-11-17). |
 | NFR-9 | **Build class:** IPC Class 3, high-reliability (decided by the owner, 2026-11-24: "we will be creating a Class 3 product"). The bare board is made to IPC-6012 Class 3, the assembly is built and inspected to IPC-A-610 and J-STD-001 Class 3, and the harness side of the connector (NFR-5) is crimped to IPC/WHMA-A-620 Class 3 (proposed). The board house and the assembler are told the class when the board is ordered, and the Altium design rules, such as the annular ring with no via breakout, are set to match (proposed). Parts whose solder joints can be inspected after soldering are preferred, such as the leaded LFQFP and HTSSOP packages in section 3 over leadless QFN packages (proposed). Class 3 covers how the board is made; part qualification is separate, AEC-Q100 for the processor (section 3). |
 
@@ -231,6 +233,7 @@ The wake wires stay hard-wired (decided by the owner, 2026-11-18). With its own 
 | # | Question | Options | Where |
 |---|---|---|---|
 | OQ-22 | Firmware toolchain for the RL78/D1A | Renesas' CC-RL compiler (optimization limited after a 60-day trial) or LLVM for RL78, in Renesas' e² studio either way. e² studio is listed for 64-bit Windows 10 and 11, so check whether it and the E2 Lite's USB driver run on the owner's ARM64 Surface, or use another PC. | Section 3 (Firmware), M2 |
+| OQ-23 | What the speed needle shows in reverse | (a) Reverse speed: GPS ground speed has no direction, so the needle shows it as it comes. (b) 0 while the confirmed gear is R (message 102, already read for the gear gauge). Inferred to be what the original did: a cable turning backwards holds the needle against its zero stop. | FR-36 |
 
 ## 10. Milestones (proposed)
 
@@ -241,7 +244,7 @@ The wake wires stay hard-wired (decided by the owner, 2026-11-18). With its own 
 | M2 | Bench dash | All four small-gauge needles (the gear gauge included), the lamp and the speed pulse run from replayed CAN data, on the RL78/D1A with the rewritten firmware (proposed) |
 | M3 | Speedometer and power | The board's speed pulse turns the original head through the cable drive box, and the needle follows the simulated speed. Key-off parking and sleep work (FR-26, FR-29) |
 | M4 | PCB rev A | A board that fits the cluster housing passes the M2–M3 tests |
-| M5 | In car | Works against the real VCU, with speed checked against GPS |
+| M5 | In car | Works against the real VCU. The speed is checked on the road against a separate GPS, such as a phone app, and the lag, the time to first fix after key-on and the dropouts are measured (FR-36) |
 
 ## Revision history
 
@@ -267,3 +270,4 @@ Each revision's full text is in the git history of this file.
 | 0.16 | 2026-11-26 | Renesas-first sourcing rule. Processor: Renesas RL78/D1A, which drives the four X27s itself; one 5 V rail |
 | 0.17 | 2026-11-26 | The buck runs all the time; the LDO is set aside |
 | 0.18 | 2026-11-26 | Rewritten to the current design. Set-aside processors and parts, superseded options, answered open questions and per-revision notes are removed; the MCU review and its research notes are removed from the repository. FR-23: the gear scale reads P, N, R, D from the rest end, D at the top (owner, 2026-11-26). Other requirements unchanged, except: M3 drops "hold-up power" (the buck now runs all the time), FR-11 no longer waits for a controller choice, and the R5F10DPLLFB#H2G fallback moves into the processor line |
+| 0.19 | 2026-12-03 | Speed source: GPS ground speed from the VCU+ (message 400), decided by the owner over motor speed (message 200). FR-2 rewritten; FR-36 added for no fix, standing still and the lost-GPS warning; FR-28, FR-35, 7.1, goal 5, NFR-7 and M5 updated; OQ-23 (speed in reverse) added |
