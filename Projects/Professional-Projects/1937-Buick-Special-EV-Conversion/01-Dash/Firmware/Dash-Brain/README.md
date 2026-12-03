@@ -38,8 +38,8 @@ instead of being hidden by the same mistake at the other.
   that end (FR-12). Scales: 0 to 120 °C, 0 to 100 %, −20 to 60 °C.
 - **Stale:** a message not heard for more than 500 ms is stale, and its needles go to
   rest at the bottom of the scale (FR-26, FR-28).
-- **Speed:** not computed yet. It needs the drive unit's reduction and the tyre's rolling
-  circumference (FR-2).
+- **Speed:** not decoded yet. It will be the GPS ground speed in message 400 (PRD v0.19,
+  FR-2 and FR-36), which the Fake VCU doesn't send yet.
 
 **Warning lamp (PRD FR-34, FR-35):** with the key on, the BRIGHT LIGHTS lamp flashes for:
 
