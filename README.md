@@ -70,8 +70,8 @@ numbering rules and the register of issued numbers are in the
 - Capitalized words (`Docs`, not `DOCS`); short joining words stay lowercase: `04-Powertrain-and-Subframes`
 - Acronyms and brand names keep their spelling: `CAN-Gateway`, `SolidWorks`, `xTool-Files`
 - Tool-dictated names are exempt: `src` (PlatformIO), Arduino sketch folders like `blackmoon_sniffer_v0_2`,
-  the Qt Creator project under `00-Sandbox/Qt/`, and the IEEE workshop's `Component_Library/Altium/NFC_Luggage_Tag/`,
-  which the Altium project resolves by name
+  the Qt Creator project under `00-Sandbox/Qt/`, the Renesas FSP projects under `00-Sandbox/Renesas/`,
+  and the IEEE workshop's `Component_Library/Altium/NFC_Luggage_Tag/`, which the Altium project resolves by name
 - Applies to folders only; files keep their tool or part-number names
 
 ### Units

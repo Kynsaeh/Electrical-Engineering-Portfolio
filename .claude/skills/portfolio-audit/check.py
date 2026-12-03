@@ -47,6 +47,7 @@ NAME_EXCEPTIONS = re.compile(r"^(src|blackmoon_[a-z0-9_]+|360training)$")
 NAME_EXEMPT_TREES = (
     "Projects/Academic-Work/IEEE-PCB-Workshop/Component_Library/",   # Altium library path the project resolves by name
     "Projects/Personal-Builds/00-Sandbox/Qt/HelloUser/",             # Qt Creator project folders
+    "Projects/Personal-Builds/00-Sandbox/Renesas/",                  # Renesas FSP project folders (ra/, ra_gen/, ...)
 )
 WORD = r"([0-9]+[A-Za-z]*|[A-Z][a-z0-9]*|[A-Z0-9]{2,}[a-z]?|SolidWorks|MathWorks|xTool|3D)"
 FOLDER_NAME = re.compile(rf"^{WORD}(-({WORD}|and))*$")  # joining words stay lowercase
