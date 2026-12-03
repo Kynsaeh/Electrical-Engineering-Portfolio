@@ -38,6 +38,8 @@ obj/
 *.exe
 *.o
 *.d
+# Copied into the project by VS Code CMake Tools on every configure; machine-specific paths
+compile_commands.json
 
 # --- Editor / IDE ---
 .vscode/
