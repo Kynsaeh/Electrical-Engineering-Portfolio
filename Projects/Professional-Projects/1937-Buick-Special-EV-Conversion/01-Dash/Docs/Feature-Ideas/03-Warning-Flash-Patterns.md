@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Proposed 2026-12-04, for the owner. Not in the PRD |
+| Status | **Decided by the owner, 2026-12-04:** the lamp's flash pattern tells the kind of warning, a fast flash for a fault and a slow pulse for take care. Moved into PRD v0.27: FR-34. The three new warnings below (low charge, power limited, lights left on) are not decided: OQ-27 |
 | Touches | PRD FR-34, FR-35, FR-26, FR-25 |
 | Hardware | None. Firmware only |
 

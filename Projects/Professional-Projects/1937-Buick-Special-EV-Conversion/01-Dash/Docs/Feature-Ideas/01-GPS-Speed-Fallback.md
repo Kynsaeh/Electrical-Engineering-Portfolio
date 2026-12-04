@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Proposed 2026-12-04, for the owner. Not in the PRD |
+| Status | **Decided by the owner, 2026-12-04:** motor speed is the backup while there is no GPS fix. Moved into PRD v0.27: FR-2, FR-36, FR-28, 7.1, NFR-7, M5. Whether a GPS loss still flashes the lamp is OQ-26 |
 | Touches | PRD FR-2 (decided), FR-36, FR-35 (2), NFR-7 |
 | Hardware | None. Firmware only |
 
