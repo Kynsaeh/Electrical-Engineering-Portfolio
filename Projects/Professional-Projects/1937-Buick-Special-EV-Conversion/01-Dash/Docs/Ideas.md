@@ -5,6 +5,9 @@ records the wish in the owner's words, what it would touch, and what is still op
 one is decided it moves into `PRD.md` (as a requirement or an open question) and the entry
 here says where it went.
 
+Dash features proposed on 2026-12-04, as opposed to the owner's own wishes, are in
+[`Feature-Ideas/`](Feature-Ideas/README.md), one document each.
+
 ## Gear selector: keep the old, springy feel (owner, 2026-11-19)
 
 **The wish.** The owner: "I would like to make the gear selector more springy so it retains
