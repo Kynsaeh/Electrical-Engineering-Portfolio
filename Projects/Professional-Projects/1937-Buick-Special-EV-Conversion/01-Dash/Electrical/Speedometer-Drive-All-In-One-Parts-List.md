@@ -114,7 +114,7 @@ The Dakota is the recommended box: it's the cheapest one with a cable included, 
 - [ ] Box mounting holes (C4)
 - [ ] Confirm the price on Speedway's page before ordering (A1 is a listing)
 - [ ] Re-quote the DigiKey parts if they're ordered after 2026-12-11, when the quote expires
-- [ ] Turns per mile, for the firmware pulse scaling (blocked while the trip meter is broken)
+- [ ] Turns per mile, for the firmware pulse scaling (unblocked: the owner repaired the trip meter, 2026-12-04)
 
 ## Sources
 
