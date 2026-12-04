@@ -40,8 +40,8 @@ The ESP32 makes a square wave whose rate follows CAN speed. A small MOSFET switc
 | B1 | N-channel MOSFET | onsemi 2N7002LT1G (SOT-23, 60 V, 115 mA), DigiKey 2N7002LT1GOSCT-ND | 5 (1 + 4 spare) | $0.26 | Confirmed (DigiKey quote 2026-11-11) | Switches the speed wire to ground. Open drain, so the ESP32 never sees 12 V |
 | B2 | Gate resistor | 100 Ω, 1 %, 0805: YAGEO RC0805FR-07100RL, DigiKey 311-100CRCT-ND | 10 (1 + 9 spare) | $0.038 | Confirmed (DigiKey quote 2026-11-11) | ESP32 pin to the gate |
 | B3 | Gate pull-down | 100 kΩ, 1 %, 0805: YAGEO RC0805FR-07100KL, DigiKey 311-100KCRCT-ND | 10 (1 + 9 spare) | $0.038 | Confirmed (DigiKey quote 2026-11-11) | Holds the output off while the ESP32 boots |
-| B4 | Pull-up to 12 V | 4.7 kΩ, 1 %, 0805: YAGEO RC0805FR-074K7L, DigiKey 311-4.70KCRCT-ND | 10 (1 + 9 spare) | $0.038 | Confirmed (DigiKey quote 2026-11-11) | From the drain to the protected 12 V. About 3 mA when on, and 44 mW at 14.4 V, inside an 0805's 125 mW |
-| B5 | Connector pin | One pin on the harness connector | 1 | — | — | If the box sits off the cluster, the pulse leaves through the PRD's one harness connector (NFR-5) |
+| B4 | Pull-up to the ignition feed | 4.7 kΩ, 1 %, 0805: YAGEO RC0805FR-074K7L, DigiKey 311-4.70KCRCT-ND | 10 (1 + 9 spare) | $0.038 | Confirmed (DigiKey quote 2026-11-11) | From the drain to the ignition feed through a signal diode, not to the permanent 12 V, so the box, powered only at key-on, gets nothing through it with the key off (owner, 2026-12-03; circuit design, 5.7). About 3 mA when on, and 44 mW at 14.4 V, inside an 0805's 125 mW |
+| B5 | Connector pins | Two pins on the harness connector | 2 | — | — | The box sits in the car, so the pulse leaves through the PRD's one harness connector (NFR-5), with a ground return twisted with it, as Dakota advises (J1 pins 9 and 10; owner, 2026-12-03) |
 
 **ESP32 pins used:** one output (LEDC or RMT peripheral). That's fewer than the make-our-own path, which needs UART TX/RX, enable and optional DIAG.
 
@@ -110,7 +110,7 @@ The Dakota is the recommended box: it's the cheapest one with a cable included, 
 - [ ] Coin torque test (the gate above)
 - [ ] Boss thread: outside diameter and pitch (decides A2)
 - [ ] Box on the cluster, or in the car (NFR-5; unanswered since 2026-11-06)
-- [ ] Dakota's speed input: input type and voltage levels (B1–B4), current draw (C2), maximum output rpm against about 1,650 rpm at 120 MPH, power-up and signal-loss behaviour. Ask Dakota tech support
+- [ ] Dakota's speed input: input type and voltage levels (B1–B4), current draw (C2), maximum output rpm against about 1,650 rpm at 120 MPH, power-up and signal-loss behaviour. Emailed to Dakota tech support by the owner on 2026-12-03; no reply yet
 - [ ] Box mounting holes (C4)
 - [ ] Confirm the price on Speedway's page before ordering (A1 is a listing)
 - [ ] Re-quote the DigiKey parts if they're ordered after 2026-12-11, when the quote expires
