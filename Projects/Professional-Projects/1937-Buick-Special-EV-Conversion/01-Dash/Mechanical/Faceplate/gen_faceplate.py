@@ -17,7 +17,12 @@ the modes section of v3-v8 are gone. The turn arrows sit in the upper corners, b
 Charge and Battery °C (owner, 2026-12-03); they are drawn on the sheet
 (make_faceplate_sheet.py), not here, until it's settled whether they cut the plate or the case.
 
-Usage:  python gen_faceplate.py mm faceplate_v9.svg
+v10 (2026-12-04) turns the gear scale over (owner, PRD v0.29, FR-23): P at the top, where the
+needle rests, then R, N and D at the bottom, as a shift lever reads. The preview's gear needle
+moves to D at the bottom. The odometer and trip meter work again (owner's repair, FR-5); the
+drums still show the readings last seen. Nothing else changes from v9.
+
+Usage:  python gen_faceplate.py mm faceplate_v10.svg
         python gen_faceplate.py overlay out.svgfrag   (body only, in photo pixels,
                                                        for laying over the reference photo)
 Written for Illustrator: no paint-order, xlink:href on text paths, one named
@@ -27,7 +32,7 @@ import math
 import re
 import sys
 
-VERSION = "v9"     # every draft is kept: faceplate_v1.svg, faceplate_v2.svg, ...
+VERSION = "v10"    # every draft is kept: faceplate_v1.svg, faceplate_v2.svg, ...
 PLATE_W_MM = 250.0            # plate cut size, set by the user 2026-10-29
 PLATE_H_MM = 137.5            # (face measured on the car: 250.8 x 136.5)
 MODE = sys.argv[1] if len(sys.argv) > 1 else "mm"   # "mm" or "overlay"
@@ -55,10 +60,11 @@ WIN = {
     "battc":   (121.5, 145.5),
     "gear":    (157.0, 180.0),      # Regen kW's window until v8
 }
-# gear marks, D at the top of the window to P at the bottom (PRD FR-23). P is where the
-# needle rests against the motor's stop (FR-24). Evenly spaced, as the Dash-Brain firmware
-# runs them (SPAN/3 apart), over the span v5-v8 gave Regen kW's dots.
-GEAR_MARKS = [("D", 161.5), ("R", 166.17), ("N", 170.83), ("P", 175.5)]
+# gear marks, P at the top of the window to D at the bottom, as a shift lever reads (owner,
+# 2026-12-04; PRD FR-23). P is where the needle rests against the motor's stop (FR-24).
+# Evenly spaced, as the Dash-Brain firmware runs them (SPAN/3 apart), over the span v5-v8
+# gave Regen kW's dots. (v9 had D at the top and P at the bottom.)
+GEAR_MARKS = [("P", 161.5), ("R", 166.17), ("N", 170.83), ("D", 175.5)]
 R_GEAR_TXT = 460.0                       # letters outside the window, as option 1 / detail A
 SCALE_DOTS = {   # (angle, radius, big?)
     # Motor °C 0 / 60 / 120 (v5) on the original water-gauge dots: the two halves differ in
@@ -73,14 +79,14 @@ SCALE_DOTS = {   # (angle, radius, big?)
 # On the head's own dial (existing, not printed): the odometer windows and the lamp lens
 ODO_TOTAL = (-65.5, -70.2, 131.0, 28.3, 5)     # x, y, w, h, cells
 ODO_TRIP = (-50.5, 32.5, 101.0, 25.1, 4)
-ODO_READ = ("71313", "0000")                   # frozen: both counters broken, unused (FR-5);
-                                               # trip reset to 0 on 2026-11-06
+ODO_READ = ("71313", "0000")                   # readings last seen; both counters work again
+                                               # since the owner's repair (FR-5, 2026-12-04)
 LAMP = (0.0, -192.7, 23.0, 10.5)               # bright-lights indicator lens
 
 R_SAFETY = 379.5                               # SAFETY FIRST baseline, as on the original
 
 # needles in the preview (not printed): the car in D, gauges mid-scale
-PREVIEW_NEEDLES = (("motor", 11.7), ("charge", 46.3), ("battc", 133.7), ("gear", 161.5))
+PREVIEW_NEEDLES = (("motor", 11.7), ("charge", 46.3), ("battc", 133.7), ("gear", dict(GEAR_MARKS)["D"]))
 
 # ---- palette (factory-new, sampled from the photo and cleaned up) ----------
 FACE, DIAL, WINDOW = "#B8B39E", "#8E8D74", "#8C8763"
@@ -187,7 +193,7 @@ def plate_outline():
 def layer_head_dial():
     """Not printed: the original AC head's own dial, an existing part seen through the plate's
     opening. Speed dots every 5 mph, BRIGHT LIGHTS and its lens, the odometer and trip windows
-    on their frozen drums. Its MILES and 1562867 sit below the opening, out of sight."""
+    on their drums. Its MILES and 1562867 sit below the opening, out of sight."""
     o = [f'<path d="{d_shape(R_DIAL + 6, Y_BAND + 6)}" fill="{DIAL}"/>']
     for i in range(25):                         # 1.5 deg per mph
         x, y = P(i * 7.5, R_DOTS)
@@ -298,7 +304,7 @@ def notes(y0):
         "Artwork traced from one angled photo; arcs assumed concentric on the speedometer pivot. Check on the car before cutting.",
         "Groups: Head dial (existing, not printed), Scale plates (behind windows), Face print, Preview (not printed), Cut lines (red), Construction (blue).",
         "The plate opens onto the original head's own dial: its dots, BRIGHT LIGHTS, lens and odometer windows are not printed.",
-        "SAFETY FIRST printed red. Gear gauge in Regen kW's place: P at the bottom (needle rest), D at the top (PRD FR-23, FR-24).",
+        "SAFETY FIRST printed red. Gear gauge in Regen kW's place: P at the top (needle rest), then R, N, and D at the bottom (PRD FR-23, FR-24).",
         "Text is live (Bodoni MT Black, Bahnschrift): convert to outlines before sending out.",
         "Open: small-needle pivot points, fit under the bezel. Turn arrows (FR-37): upper corners, drawn on AZR-BUICK-TS-003; plate or case cut open.",
     ]
