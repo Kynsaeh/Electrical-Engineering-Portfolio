@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.7** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2) |
-| Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port and harness connector |
-| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.33. Requirement numbers (FR-n, NFR-n) are the PRD's |
+| Status | **Draft v0.8** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32 |
+| Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port, board sensors and harness connector |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.35. Requirement numbers (FR-n, NFR-n) are the PRD's |
 
 **Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
 
@@ -15,6 +15,8 @@ Documents read for this draft (2026-12-02):
 - TI TCAN1042-Q1 datasheet SLLSES9D
 - Microchip MCP2200 datasheet DS20002228E
 - Juken X27 specification SP-X27-e-C
+
+Read for v0.8 (2026-12-04): Vishay NTCS0603E3 datasheet 29056 and TI HDC302x-Q1 datasheet SNAS817E (5.9).
 
 ## 1. Block diagram
 
@@ -36,7 +38,9 @@ Documents read for this draft (2026-12-02):
  +5V ── RL78/D1A R5F10DMJCLFB#12 (VDD = SMVDD0 = SMVDD1 = AVREFP)
           ├─ SM1x–SM4x ── 4 × Juken X27.569: Charge, Motor °C, Battery °C, Gear
           ├─ TO25 ── 2V7002 ── BRIGHT LIGHTS LED (in the speedometer head, J4)
-          ├─ P30  ── 2V7002 ── buck MODE (forced PWM awake, PFM asleep)
+          ├─ P32  ── 2V7002 ── buck MODE (forced PWM awake, PFM asleep)
+          ├─ P66 ── 4.7 kΩ ── ANI4 ── NTC thermistor: board temperature, next to the MCU
+          ├─ SCL11/SDA11 (P30/P31) ── HDC3021-Q1: cluster air humidity and temperature (I2C)
           ├─ LTxD0/LRxD0 ── MCP2200 USB-to-serial (powered from the cable) ── USB-C J2
           └─ TOOL0, RESET ── E2 emulator Lite header J3
 ```
@@ -47,7 +51,7 @@ Documents read for this draft (2026-12-02):
 |---|---|
 | (a) aFCAN clock from the crystal | **Settled; doesn't change the schematic.** PCKSEL.CANMCK0 feeds the aFCAN either fMAIN or fMP, the PLL clock (manual, Figure 14-25). The firmware selects the X1 crystal as fMAIN (or as the PLL's source), so the crystal times CAN. 8 MHz divides to 500 kbit/s at 16 time quanta, and 24 MHz from the PLL (8 MHz × 3) divides by 3 to the same. The manual's 1 Mbit/s maximum needs a CAN clock of at least 8 MHz (Table 14-1) |
 | (b) Motor-output drop at about 22 mA | **The 5 V rail stays.** For SMVDD from 4.0 to 5.5 V the stepper pins give VOH ≥ SMVDD − 0.5 V at −32 mA and VOL ≤ 0.5 V at 32 mA, up to 105 °C (datasheet §4.4.3). That is at most about 16 Ω per side. An X27 coil (about 260 Ω) then sees about 4.5 V of a 5.0 V rail, about 9 % less than an ideal 5 V source. Juken's own sheet assumes direct drive from a microcontroller "supplying 20 mA output current at Vdd of 5 volts" (SP-X27-e-C). The per-group limit is 96 mA at 105 °C at ≤ 70 % duty (§4.4.3), against at most 44 mA per motor. Confirm on the bench: no missed steps with the real needles, hot and cold |
-| (c) Stop current and wake | **FR-29 is met on paper:** about 0.23 mA typical and 0.46 mA worst (section 9). STOP mode is 0.4 µA typical and 120 µA maximum (§4.2.1, IDD3). Each wake input has its own INTP pin (section 4) |
+| (c) Stop current and wake | **FR-29 is met on paper:** about 0.23 mA typical and 0.47 mA worst (section 9). STOP mode is 0.4 µA typical and 120 µA maximum (§4.2.1, IDD3). Each wake input has its own INTP pin (section 4) |
 | (d) Pin assignment | **Done:** section 4. The 80-pin part has **no plain UART0**: the datasheet lists RxD0/TxD0 as "–" for 80 pins (§2.1.6), and the manual has UART0 on 128-pin parts only (Figure 4-75). So the USB bridge uses LIN-UART0 in UART mode. Each peripheral has its own pin-select bit (manual, Figures 4-75 and 4-76): STSEL1.SCAN0 = 1 moves aFCAN0 to P00/P01, and STSEL0.SUARTF0 = 0 keeps UARTF0 on P71/P70, so both pin choices hold together |
 | (e) Homing against the stop | **No hardware needed.** Zero-point detection uses each motor's SMk4 pin, the cosine − output, set as an input while it measures (manual §15.1.3 and Table 15-1). Homing by zero-point detection or by a fixed overdrive is a firmware choice |
 
@@ -63,8 +67,9 @@ Documents read for this draft (2026-12-02):
 | 6 Inputs | 4 × 12 V input stage | 5.6 |
 | 7 Outputs | Speed pulse, BRIGHT LIGHTS LED, panel LEDs, turn arrows, clicker | 5.7 |
 | 8 USB | USB-C, ESD, MCP2200, VBUS sense | 5.8 |
+| 9 Sensors | Board-temperature thermistor, humidity and air-temperature sensor | 5.9 |
 
-A four-layer board (signal, ground, power, signal) with one unbroken ground plane is proposed, for EMC and for the buck's thermal pad (FN8615 asks for 20 or more vias in it).
+A four-layer board (signal, ground, power, signal) with one unbroken ground plane is proposed, for EMC and for the buck's thermal pad (FN8615 asks for 20 or more vias in it). The one exception is a small cut-out in the planes under the humidity sensor, which TI asks for (5.9).
 
 ## 4. Processor pin map (R5F10DMJCLFB, 80-pin LFQFP)
 
@@ -72,7 +77,8 @@ Pin numbers are from the datasheet's 80-pin diagram (§1.4.6). Every port pin on
 
 | Pin | Port / function | Net | Notes |
 |---|---|---|---|
-| 1–4 | P27–P24 / ANI7–ANI4 | spare | Test points. One could take a board-temperature NTC later |
+| 1–3 | P27–P25 / ANI7–ANI5 | spare | Test points. Digital, since ADPC = 05H makes only ANI0–ANI4 analog (manual Figure 11-15) |
+| 4 | P24 / ANI4 | TEMP_SENSE | Board-temperature thermistor (5.9) |
 | 5 | P23 / ANI3 | VBUS_SENSE | USB cable present (5.8) |
 | 6 | P22 / ANI2 | V12_SENSE | 12 V check (FR-35 (4)) |
 | 7 | P21 / AVREFM | GND | Renesas recommends the AVREFP and AVREFM pins as the A/D reference (§4.7.1) |
@@ -90,7 +96,8 @@ Pin numbers are from the datasheet's 80-pin diagram (§1.4.6). Every port pin on
 | 21 | P60 / INTP1 | HIBEAM_N | Input stage; wake, for the BRIGHT LIGHTS lamp with the key off (FR-25, FR-26) |
 | 22 | P61 / INTP3 | CHGWAKE_N | Input stage; wake (FR-26) |
 | 23 | P65 / TO25 | LAMP_PWM | BRIGHT LIGHTS driver (5.7) |
-| 24–26 | P66, P10, P11 | spare | P10 is INTP4, P11 is INTPLR1 |
+| 24 | P66 | TEMP_FEED | Powers the thermistor divider only while it's read (5.9) |
+| 25, 26 | P10, P11 | spare | P10 is INTP4, P11 is INTPLR1 |
 | 27 | P12 / INTP2 | PANEL_N | Panel-lighting sense (5.6) |
 | 28 | P17 / INTP0 | IGN_N | Input stage; wake (FR-26) |
 | 34 | P16 / TO16 | SPEED_OUT | Speed-pulse driver (5.7, FR-33) |
@@ -98,14 +105,16 @@ Pin numbers are from the datasheet's 80-pin diagram (§1.4.6). Every port pin on
 | 40 | P02 | CAN_STB | TCAN1042 STB |
 | 41 | P01 / CRxD0 | CAN_RXD | Schmitt1 input available |
 | 42 | P00 / CTxD0 | CAN_TXD | CAN pins on P00/P01, so P70/P71 stay free for the UART |
-| 50 | P30 | BUCK_PWM | Gate of the MODE FET (5.2) |
+| 48 | P32 | BUCK_PWM | Gate of the MODE FET (5.2). Moved from P30 in v0.8, to free the I2C pins |
+| 49 | P31 / SDA11 | I2C_SDA | Humidity sensor (5.9). N-ch open drain (POM) |
+| 50 | P30 / SCL11 | I2C_SCL | Humidity sensor (5.9). N-ch open drain (POM) |
 | 61–64 | P97–P94 / SM44–SM41 (ZPD44 on 61) | M4 | Gear gauge |
 | 65, 66 | SMVSS1, SMVDD1 | GND, +5V | Motors 3 and 4 |
 | 67–70 | P93–P90 / SM34–SM31 (ZPD34 on 67) | M3 | Battery °C |
 | 71–74 | P87–P84 / SM24–SM21 (ZPD24 on 71) | M2 | Motor °C |
 | 75, 76 | SMVSS0, SMVDD0 | GND, +5V | Motors 1 and 2 |
 | 77–80 | P83–P80 / SM14–SM11 (ZPD14 on 77) | M1 | Charge |
-| 29–33, 35–38, 43–49, 51–56 | other ports | spare | Brought to test points where layout allows. Firmware sets them as outputs, which Table 2-7 allows to be left open |
+| 29–33, 35–38, 43–47, 51–56 | other ports | spare | Brought to test points where layout allows. Firmware sets them as outputs, which Table 2-7 allows to be left open |
 | 57–60 | COM3–COM0 | unused | LCD common outputs. Leave open (Table 2-7) |
 
 Which gauge sits on which motor channel is for layout: the channels are interchangeable.
@@ -138,7 +147,7 @@ Renesas ISL78201AVEZ-T7A (decided in the PRD), synchronous buck at 500 kHz. Rene
 | SS (10) | 10 nF | About 1.5 ms (EQ. 1: CSS in nF = 6.5 × tSS in ms). The rail then rises at about 3.3 V/ms, well under the RL78's 50 V/ms limit (§4.1) |
 | FB (11), COMP (12) | Upper 105 kΩ, lower 20.0 kΩ (1 %): VOUT = 0.8 V × (1 + 105/20) = **5.00 V**. Type III: 20 kΩ + 470 pF in series across the upper resistor; 15 kΩ + 150 pF in series from COMP to FB. FB filter: 1 kΩ + 470 pF to GND | Values from the FN8615 example. The example is at 2 A, and the compensation equations use the load resistance, so recheck at our 0.3 A with EQ. 28–36 and Renesas' ISL78200 iSim model (to check). With PFM, no capacitor goes straight from COMP to FB, and an FB filter of 499 Ω–1 kΩ with 470 pF is recommended (FN8615) |
 | ILIMIT (13) | 196 kΩ to SGND | About 1.5 A peak limit (EQ. 14), so the inductor can be small. The default 3.6 A needs a much larger inductor |
-| MODE (14) | Drain of a 2V7002LT1G; gate from P30 through 100 Ω, 100 kΩ gate pull-down | Low means forced PWM; floating means PFM. Awake, the MCU turns the FET on for quiet, fixed-frequency PWM. Asleep or in reset it's off, so PFM, which FR-29 needs: forced PWM alone draws 1.3 mA. The FET keeps the 5 V MCU pin off MODE, which is rated only to VCC + 0.3 V. **To check:** that MODE is read while running, not latched at start-up |
+| MODE (14) | Drain of a 2V7002LT1G; gate from P32 through 100 Ω, 100 kΩ gate pull-down | Low means forced PWM; floating means PFM. Awake, the MCU turns the FET on for quiet, fixed-frequency PWM. Asleep or in reset it's off, so PFM, which FR-29 needs: forced PWM alone draws 1.3 mA. The FET keeps the 5 V MCU pin off MODE, which is rated only to VCC + 0.3 V. **To check:** that MODE is read while running, not latched at start-up |
 | PGOOD (15) | 100 kΩ to VCC; test point | Open drain |
 | EXT_BOOST (18) | SGND | Below 200 mV at power-up latches buck mode |
 | SYNC (19) | Open | |
@@ -289,6 +298,51 @@ Four identical stages: ignition, charge wake, high beam, and panel-lighting sens
   - Hardware: two MCP2200 GPIOs, each through a 2V7002LT1G, pull RESET and TOOL0 low. Both FETs have gate pull-downs, so they stay off without a cable. Fit them as unpopulated footprints.
   - Use: the laptop software would have to speak Renesas' serial-programming protocol. Until it exists, the E2 Lite programs the board.
 
+### 5.9 Board sensors (sheet 9)
+
+The owner asked for two sensors on the board, so the dash records the conditions it lives in rather than leaving them to estimates (owner, 2026-12-04): a thermistor next to the processor, and a humidity sensor that also reads the air temperature in the cluster. Neither needs a harness pin; J1 is full (section 6).
+
+**Board temperature: thermistor.** The processor is rated −40 to +105 °C ambient (NFR-2). The thermistor reads the board beside it, so the margin is measured in the car.
+
+```
+ P66 (pin 24) ── 4.7 kΩ 1 % ──┬── P24 / ANI4 (pin 4)
+ TEMP_FEED                    ├── NTC 10 kΩ, Vishay NTCS0603E3103FLT ── GND
+                              └── 100 nF X7R ── GND
+```
+
+- **Part:** Vishay NTCS0603E3103FLT (proposed): 10 kΩ ±1 % at 25 °C, B25/85 = 3435 K ±1 %, 0603, glass-protected, AEC-Q200 qualified, −55 to +150 °C, dissipation factor 3.0 mW/K, thermal time constant under 4 s (Vishay datasheet 29056). The datasheet has no resistance table; Vishay's online R-T calculator gives the table the firmware uses. Renesas makes no thermistors. DigiKey showed about 89,800 in stock (search snippet, 2026-12-04, not read on DigiKey itself).
+- **Why P66 feeds it:** the ANI pins (pin group 2) can source only 0.1 mA (datasheet §4.4.2), too little for the divider. P66 is a pin-group-1 port, good for 5 mA (§4.4.1); the divider takes at most about 0.95 mA, at 125 °C. The ANI pins are analog from ANI0 upward without gaps (ADPC, manual Figure 11-15), so the sense pin is ANI4, next to the ones in use, and ADPC = 05H leaves P25–P27 digital.
+- **Draws nothing asleep:** P66 goes high only for a reading: about 5 ms for the 100 nF to settle (at most 4.6 kΩ, a 0.46 ms time constant), one conversion, then low. Between readings, and asleep, the divider draws nothing. Switching it also stops the thermistor heating itself: powered all the time it would take about 1.2 mW at 25 °C, about 0.4 °C of self-heating at 3.0 mW/K.
+- **Readings (calculated on the nominal B curve):** 25 °C gives about 3.40 V (count 697); 85 °C about 1.18 V (242); 105 °C about 0.78 V (161), with 3.3 counts per °C there, so about 0.3 °C per count.
+- **Accuracy near 105 °C (calculated):** thermistor ±1.4 °C (R25 and B tolerances), 4.7 kΩ ±0.4 °C, A/D ±1.1 °C (±3.5 LSB, §4.7.1): about ±2 °C combined, ±3 °C worst case. P66's own output drop can make it read up to about 1.5 °C lower still, extrapolated from VOH ≥ EVDD − 0.5 V at −3 mA (§4.4.1); at a typical drop it's far less. A bench check against a thermometer can store an offset with the calibration values (NFR-7) (proposed).
+- **Placement:** within a few millimetres of the D1A, on the same side of the board, so it reads what the processor's package sees. It reads the board, a little warmer than the air around it, so it errs on the safe side against the 105 °C ambient rating.
+
+**Humidity and air temperature: TI HDC3021QDEHRQ1 (proposed).** Renesas made humidity sensors (HS300x, HS40xx, HS41xx), but all are obsolete: end-of-life notice PLC250010 (15 April 2025), and every one of their Renesas pages reads "Obsolete" (checked 2026-12-04). So the sourcing rule takes another maker (PRD section 3). TI names its HDC302x as the replacement for Renesas' HS4x parts.
+
+- **The part:** AEC-Q100 Grade 1, −40 to +125 °C; 1.62 to 5.5 V, so it runs straight from +5V, with no regulator and no level shifter; I2C up to 1 MHz with a CRC on each result; ±0.5 %RH typical; temperature ±0.1 °C typical and ±0.3 °C maximum from −40 to 100 °C; 2.5 × 2.5 mm WSON-8 (TI datasheet SNAS817E). The humidity element is specified from −20 to +80 °C (recommended operating conditions). Above that the temperature reading still holds, and humidity readings are only a guide.
+- **Which version:** the HDC3021-Q1 has a polyimide tape over the sensor opening that protects it through reflow, board wash and conformal coating. **The tape must be peeled off after the last assembly step** (an assembly note, NFR-9). It's the version DigiKey showed in stock: about 3,324 (search snippet, 2026-12-04). The HDC3022QDEJRQ1, with a permanent IP67 filter, showed none and 12 weeks. The wettable-flank versions (HDC3021DEQRQ1, HDC3022DERRQ1), whose joints can be inspected from the side as NFR-9 prefers, weren't found at DigiKey.
+
+| Sensor pin | Connection | Why |
+|---|---|---|
+| 5 VDD | +5V, 0.1 µF X7R at the pin | TI's recommendation (SNAS817E §8.3) |
+| 4 SCL | P30 / SCL11 (pin 50), 4.7 kΩ to +5V | Simplified I2C on the serial array unit (IIC11). P30 and P31 are set to N-ch open drain (POM, manual §2.2.4) |
+| 1 SDA | P31 / SDA11 (pin 49), 4.7 kΩ to +5V | TI suggests pull-ups of about 5 kΩ (§8.2.1) |
+| 2 ADDR, 7 ADDR1 | GND | Address 0x44 (Table 5-1) |
+| 6 RESET | +5V | "If not used, connecting the nRESET pin to VDD is best" (§8.2.1) |
+| 3 ALERT | open | Must float when not used (Table 5-1) |
+| 9 thermal pad | a floating pad | TI's best practice (§8.4.1) |
+
+- **Pins:** SCL11/SDA11 sit only on P30/P31 or on P60/P61, and P60/P61 carry the high-beam and charge-wake inputs. So the buck's MODE drive moves from P30 to P32 (pin 48), a plain port with nothing else on it.
+- **Levels:** with pull-ups to +5V the sensor sees VIH 0.7 × VDD = 3.5 V (SNAS817E §6.5), and P31's normal Schmitt3 input needs 0.8 EVDD = 4.0 V (datasheet §4.4.1); both are met.
+- **Sleep:** it stays powered and sleeps between readings: 0.36 µA typical and 0.75 µA maximum at 25 °C, 14.5 µA maximum from −40 to 125 °C, in trigger-on-demand mode (SNAS817E §6.5). A reading takes at most 170 µA for at most 14.1 ms. TI asks for no more than one reading a second, so it doesn't heat itself.
+- **Placement and layout (SNAS817E §8.2.1 and §8.4.1):** away from every heat source, the processor included, ideally with only its bypass capacitor nearby; no copper planes under it, so the inner ground and power planes get a cut-out there; a slot or cut-out around it (TI's example is 6 mm across); and open to the cluster's air. Its temperature reading is then the air in the cluster, the ambient the 105 °C rating is about, beside the thermistor's board reading at the processor. The difference shows how much the board heats itself.
+
+**Firmware (proposed).**
+- Awake: the thermistor once a second, the humidity sensor every 10 s.
+- Asleep: the interval timer runs in STOP from the 15 kHz low-speed on-chip oscillator (manual chapter 8; WUTMMCK0 = 1) and wakes the processor; about every 5 minutes it reads both sensors and goes back to sleep. Parked in the sun is likely the hottest the dash gets, and the board is asleep then.
+- Kept in data flash with the calibration values (NFR-7) and the log (NFR-8), read over the USB port: the highest board temperature, the highest air temperature and the highest humidity ever read, each with whether the key was on and the key-on count at the time (the board has no clock); and how many times the air has reached 90 %RH, counted again only after it has dried below 80 %RH (thresholds proposed).
+- A record is rewritten only when a reading beats it by at least 1 °C or 1 %RH. The temperature records then change at most about 165 times in the board's life, against the data flash's 10,000 rewrites (datasheet §4.10).
+
 ## 6. Harness connector J1 (Amphenol ATM15-12PA-BM01, decided)
 
 | Pin | Signal | Notes |
@@ -323,6 +377,8 @@ All are other makers' parts, because Renesas makes none of them or only obsolete
 - the CAN ESD diode
 - the USB-C receptacle
 - the VBUS TVS
+- the board-temperature thermistor, Vishay NTCS0603E3103FLT (5.9; Renesas makes no thermistors)
+- the humidity sensor, TI HDC3021QDEHRQ1 (5.9; Renesas' humidity sensors are all obsolete)
 
 Still to choose from the PRD: the 12 MHz bridge clock and the passives.
 
@@ -339,6 +395,7 @@ The owner decided items 1 to 7 on 2026-12-03, in review of draft v0.3, and the c
 7. **CAN termination** footprints fitted but not populated, until the bus layout says where the ends are.
 8. **Turn arrows wired straight from the front turn-signal wires** (FR-37, 5.7), not through the MCU, on harness pins 11 and 12. That uses the last two spare pins.
 9. **Turn-signal clicker** (FR-38, 5.7): a relay on the board clicks with each flash, run from the two turn inputs through a diode each, not through the MCU. No new harness pin. Decided by the owner, 2026-12-03.
+10. **Board sensors** (5.9): a thermistor next to the processor and a humidity sensor that also reads the cluster's air temperature, so the dash keeps its own highest temperatures and humidity (owner, 2026-12-04). No new harness pin. The parts, pins and firmware are proposed; the PRD records the sensors in v0.35 (section 3, NFR-2, NFR-8).
 
 ## 9. Power budget
 
@@ -364,7 +421,9 @@ The dash only listens on CAN, so the transceiver's average draw is close to its 
 | 12 V divider at 14.4 V | 38 | 38 |
 | MCU STOP (0.4 / 120 µA) + CAN standby (12.5 / 22 µA) at 5 V, seen at 12 V through a buck about 50 % efficient at this load | 11 | 118 |
 | TVS, Zener and leakage | 1 | 5 |
-| **Total** | **about 0.23 mA** | **about 0.46 mA** |
+| Humidity sensor asleep (0.36 / 14.5 µA at 5 V, 5.9), seen at 12 V through the buck | 0.3 | 12 |
+| Sensor checks asleep: interval timer and a reading about every 5 minutes (5.9; estimated) | 1 | 1 |
+| **Total** | **about 0.23 mA** | **about 0.47 mA** |
 
 To measure on the bench at M3.
 
@@ -381,6 +440,9 @@ To measure on the bench at M3.
 - [ ] Clicker relay, on the bench: volume inside the closed case, must-operate voltage when hot, mechanical life, 105 °C rating.
 - [ ] CAN bus layout: is the dash at an end?
 - [ ] Part numbers and DigiKey stock for everything in section 7, Renesas first.
+- [ ] Layout for heat (5.7, 5.9): the buck, the three panel-LED regulators and the two turn-arrow regulators away from the processor and from both sensors; the thermistor within a few millimetres of the D1A; the humidity sensor away from every heat source, with no copper planes under it, a slot or cut-out around it, and open to the cluster's air.
+- [ ] Assembly note for the board house: peel the HDC3021-Q1's tape after the last assembly step. And how the Class 3 assembler inspects its leadless WSON joints (NFR-9), or the wettable-flank HDC3021DEQRQ1 if DigiKey lists it.
+- [ ] Thermistor: the R-T table from Vishay's calculator for the firmware, and a bench check against a thermometer.
 
 ## Sources
 
@@ -392,4 +454,8 @@ To measure on the bench at M3.
 - Juken X27 specification SP-X27-e-C: coil pin-out (Figure 7), drive from a microcontroller at 5 V and 20 mA.
 - Diodes DMTH6016LFDFWQ datasheet DS40959 Rev. 5-2 (August 2026; `Library/Parts/DMTH6016LFDFWQ_Diodes-60V-N-Channel-MOSFET/`): maximum ratings, electrical characteristics, ordering information.
 - Bourns SRP4020TA datasheet, REV. 07/20 (`Library/Parts/SRP4020TA_Bourns-Shielded-Power-Inductor/`): electrical specifications, general specifications, dimensions.
+- Vishay NTCS0603E3 datasheet, document 29056, revision 29-Sep-2026 (`Library/Parts/NTCS0603E3_Vishay-NTC-Thermistor/`): quick reference data, electrical data and ordering information.
+- TI HDC302x-Q1 datasheet SNAS817E (revised January 2026; `Library/Parts/HDC302x-Q1_TI-Humidity-Temperature-Sensor/`): §6.1, §6.3 and §6.5 ratings and electrical characteristics, Table 5-1 pin functions, §7.3 covers and wettable flanks, §8.2 to §8.4 application, power and layout.
+- Renesas end-of-life notice PLC250010 (15 April 2025) and the HS3001–HS3004, HS4001–HS4013 and HS4101–HS4113 product pages, each marked "Obsolete" (read 2026-12-04).
+- RL78/D1A datasheet §4.4.2 (pin group 2, ANI pins: 0.1 mA per pin) and §4.10 (data flash rewrites); manual Figure 11-15 (ADPC), chapter 8 (interval timer) and §2.2.4 (P30/P31 N-ch open drain, SCL11/SDA11).
 - [`Speedometer-Drive-All-In-One-Parts-List.md`](Speedometer-Drive-All-In-One-Parts-List.md), section B: the speed-pulse stage and rates.
