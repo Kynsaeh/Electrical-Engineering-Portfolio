@@ -24,9 +24,8 @@ to be built in on purpose.
   Reference Manual, `requestGear`). The VCU also inhibits gear engagement while a charging
   plug is detected and needs the brake switch for its shift lockout (Quick Start Guide).
 - The dash board only shows the gear the VCU confirms (`VCU_gearActual`, PRD FR-23,
-  FR-24). It doesn't read the lever today, and the PRD's scope (section 2) doesn't include
-  the selector. If the dash board is ever asked to send message 101 for the lever, that is a
-  scope change for the PRD.
+  FR-24). The selector's electronics stay off the dash board (owner, 2026-12-04; PRD
+  section 2, non-goals); its harness connector has no free pin anyway.
 - The feel itself is mechanical: a lever with a detent gate and a spring-loaded ball or
   roller gives the classic "click into each gear" feel; a return spring gives a springy
   lever; a short, deliberate throw with some weight makes it feel period. The position is
@@ -37,9 +36,9 @@ to be built in on purpose.
   goes here.
 - Which lever: the car's original lever and linkage, cut down to a detent gate, or a new
   lever made to look original.
-- Where the selector's electronics live: a small board of its own at the lever, or the dash
-  board (a PRD scope change, above).
-- Whether this becomes its own subproject (for example 02-Gear-Selector) once the dash
-  is further along.
+- Where the selector's electronics live, now that they're off the dash board: a small board
+  of their own at the lever, or switches wired straight to the VCU+'s inputs.
+- Whether this becomes its own numbered subproject once the dash is further along.
 
-**Status.** Wish recorded. Not in the PRD. Nothing designed.
+**Status.** Wish recorded. Decided so far: the electronics stay off the dash board (PRD
+v0.31, non-goals). Nothing designed.

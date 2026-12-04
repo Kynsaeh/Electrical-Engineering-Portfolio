@@ -33,7 +33,7 @@ The bought parts come to **$379.76**: $361.00 for the box (a listing) and $18.76
 
 ## B. Pulse output on the dash board
 
-The ESP32 makes a square wave whose rate follows CAN speed. A small MOSFET switches the box's speed wire between ground and 12 V. Dakota doesn't publish the brown wire's input levels. Its troubleshooting table only says to look for 1–20 V AC there with a magnetic sensor. A 0/12 V square wave is inside that range, but the stage is **inferred until Dakota confirms the input type**.
+The ESP32 makes a square wave whose rate follows CAN speed. A small MOSFET switches the box's speed wire between ground and 12 V. Dakota doesn't publish the brown wire's input levels. Its troubleshooting table only says to look for 1–20 V AC there with a magnetic sensor. A 0/12 V square wave is inside that range, but the stage is **inferred until the bench test (PRD M3) proves it**.
 
 | # | Part | Value / part number | Qty | Unit price | Price status | Notes |
 |---|---|---|---|---|---|---|
@@ -110,7 +110,7 @@ The Dakota is the recommended box: it's the cheapest one with a cable included, 
 - [ ] Coin torque test (the gate above)
 - [ ] Boss thread: outside diameter and pitch (decides A2)
 - [ ] Box on the cluster, or in the car (NFR-5; unanswered since 2026-11-06)
-- [ ] Dakota's speed input: input type and voltage levels (B1–B4), current draw (C2), maximum output rpm against about 1,650 rpm at 120 MPH, power-up and signal-loss behaviour. Emailed to Dakota tech support by the owner on 2026-12-03; no reply yet
+- [ ] Dakota's speed input: input type and voltage levels (B1–B4), current draw (C2), maximum output rpm against about 1,650 rpm at 120 MPH, power-up and signal-loss behaviour. Found on the bench (PRD M3)
 - [ ] Box mounting holes (C4)
 - [ ] Confirm the price on Speedway's page before ordering (A1 is a listing)
 - [ ] Re-quote the DigiKey parts if they're ordered after 2026-12-11, when the quote expires

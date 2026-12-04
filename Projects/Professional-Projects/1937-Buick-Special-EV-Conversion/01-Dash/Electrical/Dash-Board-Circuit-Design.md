@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.5** (2026-12-03). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03) |
+| Status | **Draft v0.6** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04) |
 | Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port and harness connector |
-| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.24. Requirement numbers (FR-n, NFR-n) are the PRD's |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.31. Requirement numbers (FR-n, NFR-n) are the PRD's |
 
 **Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
 
@@ -134,7 +134,7 @@ Renesas ISL78201AVEZ-T7A (decided in the PRD), synchronous buck at 500 kHz. Rene
 |---|---|---|
 | VIN (3, 4) | V12P; 1 µF and 0.1 µF ceramic at the pins | FN8615 |
 | EN (8) | 100 kΩ to VCC | Enabled high or floating, range 0 to 5.5 V; never tie it to 12 V |
-| FS (9) | SGND | Tied to GND, VCC or left open, it runs at 500 kHz. 2.2 MHz would clear the AM band, but the minimum on-time (225 ns maximum) rules it out at 16 V |
+| FS (9) | SGND | Tied to GND, VCC or left open, it runs at 500 kHz. The minimum on-time (225 ns maximum) rules out 2.2 MHz at 16 V |
 | SS (10) | 10 nF | About 1.5 ms (EQ. 1: CSS in nF = 6.5 × tSS in ms). The rail then rises at about 3.3 V/ms, well under the RL78's 50 V/ms limit (§4.1) |
 | FB (11), COMP (12) | Upper 105 kΩ, lower 20.0 kΩ (1 %): VOUT = 0.8 V × (1 + 105/20) = **5.00 V**. Type III: 20 kΩ + 470 pF in series across the upper resistor; 15 kΩ + 150 pF in series from COMP to FB. FB filter: 1 kΩ + 470 pF to GND | Values from the FN8615 example. The example is at 2 A, and the compensation equations use the load resistance, so recheck at our 0.3 A with EQ. 28–36 and Renesas' ISL78200 iSim model (to check). With PFM, no capacitor goes straight from COMP to FB, and an FB filter of 499 Ω–1 kΩ with 470 pF is recommended (FN8615) |
 | ILIMIT (13) | 196 kΩ to SGND | About 1.5 A peak limit (EQ. 14), so the inductor can be small. The default 3.6 A needs a much larger inductor |
@@ -219,7 +219,7 @@ Four identical stages: ignition, charge wake, high beam, and panel-lighting sens
 - Gate from P16 / TO16 through 100 Ω, with 100 kΩ gate to source. The drain goes to J1 SPEED.
 - The pull-up is 4.7 kΩ to the **ignition** input through a small AEC-Q101 signal diode, not to the permanent 12 V (decided, section 8). The Dakota box is powered only at key-on. A pull-up to the permanent 12 V would feed about 2.5 mA into its unpowered input with the key off: more than FR-29's whole 1 mA budget.
 - 1 nF C0G at J1. The rate is about 267 Hz at 120 MPH on the 8,000 pulses-per-mile preset (parts list, section B).
-- The input type is still inferred until Dakota confirms it.
+- The input type is inferred; the bench test at M3 proves it (PRD).
 
 **BRIGHT LIGHTS LED (FR-25, FR-34).** A low-side 2V7002LT1G, gate from P65 / TO25 (100 Ω, 100 kΩ). The LED runs from +5V through a resistor on the board. It sits in the head's lamp tube, wired to a 2-pin connector J4 inside the cluster.
 - Resistor = (5.0 V − Vf) ÷ about 10 mA: 300 Ω for a red LED, 200 Ω for white. Set it once the LED and the lens colour are chosen.
@@ -228,10 +228,10 @@ Four identical stages: ignition, charge wake, high beam, and panel-lighting sens
 
 **Panel LEDs (FR-32).** These run straight from the panel-lighting feed, not through the MCU (PRD).
 - The feed enters through a series diode (AEC-Q101, 1 A) and a 24 V unidirectional TVS (SMA).
-- It then drives n strings, each two warm-white LEDs plus a 20 mA constant-current regulator, for example onsemi's NSV45020 (the AEC-Q101 version; to confirm).
+- It then drives three strings, one per panel lamp (owner: three lamps, 2026-12-04), each two warm-white LEDs plus a 20 mA constant-current regulator, for example onsemi's NSV45020 (the AEC-Q101 version; to confirm).
 - **Headroom:** 0.7 V diode + 2 × about 2.9 V LEDs + about 1.8 V regulator is about 8.3 V, under the 9 V minimum. At −40 °C LED Vf rises and the lamps may dim near 9 V; one LED per string avoids that.
 - **Heat:** at 16 V the regulator dissipates about 0.19 W per string. Check its derating at 105 °C.
-- **Still open:** the string count and positions. The original lamps haven't been logged ([`../Docs/Original-Gauges.md`](../Docs/Original-Gauges.md), "Lamps: not started").
+- **Still open, for the layout:** the three lamps' positions. The original lamps haven't been logged ([`../Docs/Original-Gauges.md`](../Docs/Original-Gauges.md), "Lamps: not started").
 
 **Turn arrows (FR-37).** Two arrows cut into the cluster case, each lit by one LED in its own light cell. They run straight from the car's front turn-signal wires, not through the MCU (proposed). They follow the car's flasher, flash for the hazards with the key off and while the board sleeps, and don't depend on the firmware. The stage copies the panel-LED stage above, part for part.
 
@@ -352,7 +352,7 @@ The owner decided items 1 to 7 on 2026-12-03, in review of draft v0.3, and the c
 | BRIGHT LIGHTS LED + status LED + input pull-ups | 13 |
 | **Total** | **about 280 mA**, about 0.14 A from 12 V |
 
-The dash only listens on CAN, so the transceiver's average draw is close to its 2.5 mA recessive figure. The panel LEDs (n × 20 mA), the speed-pulse pull-up (3 mA), the turn arrows (20 mA each) and the clicker coil (about 30–40 mA) run from their own feeds; the arrows and the clicker only while a signal is on.
+The dash only listens on CAN, so the transceiver's average draw is close to its 2.5 mA recessive figure. The panel LEDs (3 × 20 mA), the speed-pulse pull-up (3 mA), the turn arrows (20 mA each) and the clicker coil (about 30–40 mA) run from their own feeds; the arrows and the clicker only while a signal is on.
 
 **Key off, high beam on (FR-25):** the board wakes only to light the lamp. With the needles parked and CAN in standby, that's the MCU, the lamp LED and the input stages, about 35 mA at most from +5V, under 20 mA from 12 V (calculated). That's small next to the headlamps the same switch has on, and it isn't sleep, so FR-29 doesn't apply.
 
@@ -374,12 +374,11 @@ To measure on the bench at M3.
 - [ ] The E2 emulator Lite 14-pin numbering for RL78 (R20UT1994).
 - [ ] Buck: recheck the compensation at 0.3 A (EQ. 28–36, iSim). Confirm that MODE can switch while running. Pick the low-side FET and inductor.
 - [ ] The MCP2200T-E/SS temperature range (PRD), and its 12 MHz clock part.
-- [ ] Dakota's speed input: type and levels (parts-list open item).
-- [ ] Panel lamp count and positions. BRIGHT LIGHTS LED and lens colour.
+- [x] Panel lamp count: three (owner, 2026-12-04). Their positions are for the layout.
+- [ ] BRIGHT LIGHTS LED and lens colour.
 - [ ] Turn arrows: green (owner, 2026-12-03). The LED part and current, and night dimming or not, from a lighting mock-up of one arrow cell. Positions: the upper corners, beside Charge and Battery °C (owner, 2026-12-03). Whether they're cut through the plate or the case there, and the case material (mechanical, later).
 - [ ] Clicker relay, on the bench: volume inside the closed case, must-operate voltage when hot, mechanical life, 105 °C rating.
 - [ ] CAN bus layout: is the dash at an end?
-- [ ] Does the car keep an AM radio? The buck's 500 kHz harmonics fall in the AM band. If it does, plan the π filter and the layout for it.
 - [ ] Part numbers and DigiKey stock for everything in section 7, Renesas first.
 
 ## Sources
