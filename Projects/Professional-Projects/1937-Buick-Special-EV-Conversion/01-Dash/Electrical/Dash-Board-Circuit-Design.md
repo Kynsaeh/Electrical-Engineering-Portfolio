@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.8** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32; the same day the owner accepted TI's humidity sensor in place of a Renesas one |
+| Status | **Draft v0.9** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32; the same day the owner accepted TI's humidity sensor in place of a Renesas one; v0.9 picks the parts of sheet 1, power in (5.1), and names the 12 V nets and J1's nets (section 6) |
 | Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port, board sensors and harness connector |
-| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.36. Requirement numbers (FR-n, NFR-n) are the PRD's |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.37. Requirement numbers (FR-n, NFR-n) are the PRD's |
 
 **Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
 
@@ -18,12 +18,14 @@ Documents read for this draft (2026-12-02):
 
 Read for v0.8 (2026-12-04): Vishay NTCS0603E3 datasheet 29056 and TI HDC302x-Q1 datasheet SNAS817E (5.9).
 
+Read for v0.9 (2026-12-04): Bourns SMBJ-Q datasheet REV. 10/20 and TI BZX84Cx-Q1 datasheet SLVSI70D (5.1).
+
 ## 1. Block diagram
 
 ```
  harness connector J1 (Amphenol ATM15-12PA-BM01, 12 pins)
    │
-   ├─ 12 V permanent ─ TVS ─ reverse-polarity P-FET ─ V12P ─ π filter ─ ISL78201 buck ─ +5V (always on)
+   ├─ 12 V permanent ─ TVS ─ reverse-polarity P-FET ─ V12P ─ π filter ─ V12F ─ ISL78201 buck ─ +5V (always on)
    │                                                  └─ divider ─ ANI2 (12 V check, FR-35)
    ├─ ignition ──────┐
    ├─ charge wake ───┤ 4 × 12 V input stages (inverting, pre-biased NPN) ─ INTP pins (wake, FR-26)
@@ -125,15 +127,21 @@ Ports sit as inputs after any reset and in flash-programming mode (manual §29.3
 
 ### 5.1 Power in (sheet 1)
 
+**Nets (proposed, v0.9):** `V12_IN` runs from J1 pin 1 to the reverse-polarity FET; `V12P` is after the FET; `V12F` is after the π filter and feeds the buck (5.2); `V12_SENSE` goes to ANI2 (sheet 3). J1 goes whole on this sheet, with every pin labelled by its net (section 6), so the connector is drawn in one place.
+
+**Passives (proposed):** resistors are Panasonic ERJ-3EKF, 0603, 1 %, thick film, AEC-Q200 (the 100 kΩ, ERJ-3EKF1003V, showed about 1.58 million at DigiKey, regional search snippet, 2026-12-04). Ceramic capacitors are Murata GCM, its automotive line.
+
 | Part | Value / part | Notes |
 |---|---|---|
-| TVS at J1 | 600 W SMB, 24 V stand-off, **bidirectional**, AEC-Q101 (for example Vishay TPSMB24CA; to confirm) | Bidirectional, so it also clamps negative pulses before they reach the P-FET. A typical 24 V SMB part clamps at about 39 V at full pulse current, inside the ISL78201's 40 V operating limit (FN8615, VIN pins). It doesn't conduct on a −14 V reverse battery |
-| Reverse-polarity FET | Renesas NP36P04SDG-E1-AY (decided in the PRD, −40 V) | Drain to the input, source to V12P, so the body diode conducts at power-up and blocks a reverse battery |
-| Gate resistor | 100 kΩ, gate to GND | |
-| Gate clamp | 15 V Zener, cathode to source, anode to gate (AEC-Q101, part to pick) | Keeps VGS inside ±20 V during transients. It draws nothing at 12–16 V |
-| π filter | 2.2 µH shielded inductor between two banks of 2 × 4.7 µF 50 V X7R 1210 (proposed) | For conducted EMI at 500 kHz. A 0 Ω link can replace the inductor until EMC testing asks for it |
-| Bulk | 47 µF 50 V hybrid polymer, AEC-Q200 | FN8615 says an aluminium capacitor is normally needed for a stable input and for EMC |
-| 12 V divider | 330 kΩ over 47 kΩ, 1 %, from V12P to ANI2, with 100 nF at the pin | Ratio 0.1247: 16 V gives 2.0 V; full scale is 40.1 V; 39 mV of 12 V per count; 38 µA drawn at 14.4 V. The 13.0 V threshold (FR-35) reads as count 332. Accuracy is about ±0.4 V worst case: ±1 % buck, two 1 % resistors, and the A/D's ±3.5 LSB total error (§4.7.1) |
+| Harness connector J1 | Amphenol ATM15-12PA-BM01 (decided), footprint from Amphenol's drawing | Pin 1 is `V12_IN`, pin 2 is `GND`; the other pins reach their sheets by net name (section 6). DigiKey's listing for the -BM01 wasn't confirmed by search (to check) |
+| TVS at J1 | **Bourns SMBJ24CA-Q** (proposed), `V12_IN` to `GND`: 600 W, **bidirectional**, AEC-Q101, VRWM 24 V, VBR 26.7–29.5 V, clamps at 38.9 V at 15.5 A (10/1000 µs), leakage ≤ 1 µA at 24 V, TJ −55 to +150 °C, DO-214AA (SMB) (Bourns SMBJ-Q datasheet, REV. 10/20). DigiKey about 9,500 (regional search snippets, 2026-12-04) | Bidirectional, so it also clamps negative pulses before they reach the P-FET. Its 38.9 V clamp is inside the ISL78201's 40 V operating limit (FN8615, VIN pins). It doesn't conduct on a −14 V reverse battery or a 24 V jump start. `-Q` is the 13-inch reel, `-QH` the 7-inch |
+| Reverse-polarity FET | Renesas NP36P04SDG-E1-AY (decided in the PRD, −40 V), TO-252 (DPAK) | Drain to `V12_IN`, source to `V12P`, so the body diode conducts at power-up and blocks a reverse battery |
+| Gate resistor | 100 kΩ, ERJ-3EKF1003V, gate to `GND` | |
+| Gate clamp | **TI BZX84C15VDBZRQ1** (proposed), cathode to source (`V12P`), anode to gate: 15 V ±5 % (14.25–15.75 V at 5 mA), AEC-Q101, −55 to +150 °C, SOT-23, pin 1 anode, pin 2 not connected, pin 3 cathode (TI SLVSI70D). DigiKey stock unclear: regional snippets show 0 to about 2,990 (2026-12-04, to check). Diodes' BZX84C15Q-7-F (AEC-Q101, datasheet not read) is the fallback | Keeps VGS inside ±20 V during transients. Leakage is at most 0.03 µA at 10.5 V. The datasheet gives no figure between there and 14.25 V, so at 14.4 V a part at the low end of its tolerance could pass a few µA through the 100 kΩ (inside section 9's 5 µA); at 16 V, up to about 18 µA |
+| π filter inductor | **Bourns SRP4020TA-2R2M** (proposed), `V12P` to `V12F`: 2.2 µH, shielded, AEC-Q200, Irms 4.0 A, Isat 6.0 A, DCR 61 mΩ maximum, the same 4020 footprint as the buck inductor (SRP4020TA datasheet, REV. 07/20). DigiKey about 14,000 to 43,000 (search snippets, to check) | For conducted EMI at 500 kHz. Fitted from the start (proposed). With the bulk capacitor on `V12F` the filter's corner is about 15 kHz, and its output impedance peaks at about 1.5 Ω at most, far below the buck's input impedance (about 50 Ω at 9 V and full load), so the filter can't make the buck unstable (calculated) |
+| π filter capacitors | 4 × 4.7 µF 50 V X7R 1210, **Murata GCM32ER71H475KA55L** (proposed; AEC-Q200, −55 to +125 °C): two on `V12P`, before the inductor, and two on `V12F`, after it. DigiKey about 110,000 (aggregator snippet, to check) | |
+| Bulk | 47 µF 50 V hybrid polymer, **Panasonic EEH-ZC1H470P** (proposed), on `V12F`: AEC-Q200, −55 to +125 °C, 4,000 h at 125 °C, 30 mΩ ESR, 1.25 A ripple at 100 kHz, case F, 8 × 10.2 mm. DigiKey about 680 to 960 (regional snippets, to check) | FN8615 says an aluminium capacitor is normally needed for a stable input and for EMC. At the buck's input it also damps the π filter. DigiKey also lists an EEH-ZC1H470V, 10.8 mm tall: whether that's Panasonic's vibration-proof version, which would suit a car, is to check |
+| 12 V divider | 330 kΩ over 47 kΩ, 1 %, ERJ-3EKF3303V and ERJ-3EKF4702V, from `V12P` to `V12_SENSE` (ANI2), with 100 nF 50 V X7R 0603, Murata GCM188R71H104KA57D (to check stock), at the pin | Ratio 0.1247: 16 V gives 2.0 V; full scale is 40.1 V; 39 mV of 12 V per count; 38 µA drawn at 14.4 V. The 13.0 V threshold (FR-35) reads as count 332. Accuracy is about ±0.4 V worst case: ±1 % buck, two 1 % resistors, and the A/D's ±3.5 LSB total error (§4.7.1) |
 
 ### 5.2 Buck: +5V, always on (sheet 2)
 
@@ -141,7 +149,7 @@ Renesas ISL78201AVEZ-T7A (decided in the PRD), synchronous buck at 500 kHz. Rene
 
 | Pin | Connection | Why |
 |---|---|---|
-| VIN (3, 4) | V12P; 1 µF and 0.1 µF ceramic at the pins | FN8615 |
+| VIN (3, 4) | `V12F`, after the π filter (5.1); 1 µF and 0.1 µF ceramic at the pins | FN8615 |
 | EN (8) | 100 kΩ to VCC | Enabled high or floating, range 0 to 5.5 V; never tie it to 12 V |
 | FS (9) | SGND | Tied to GND, VCC or left open, it runs at 500 kHz. The minimum on-time (225 ns maximum) rules out 2.2 MHz at 16 V |
 | SS (10) | 10 nF | About 1.5 ms (EQ. 1: CSS in nF = 6.5 × tSS in ms). The rail then rises at about 3.3 V/ms, well under the RL78's 50 V/ms limit (§4.1) |
@@ -345,29 +353,29 @@ The owner asked for two sensors on the board, so the dash records the conditions
 
 ## 6. Harness connector J1 (Amphenol ATM15-12PA-BM01, decided)
 
-| Pin | Signal | Notes |
-|---|---|---|
-| 1 | 12 V permanent | |
-| 2 | GND | |
-| 3 | Ignition / run | Wake; also feeds the speed-pulse pull-up |
-| 4 | Charge wake | VCU+ high-side output (FR-26) |
-| 5 | High beam | |
-| 6 | Panel lighting | Feeds the panel LEDs and the sense stage |
-| 7 | CAN H | Side by side with CAN L |
-| 8 | CAN L | |
-| 9 | Speed pulse | To the Dakota box |
-| 10 | Speed-pulse return (GND) | Decided (section 8): Dakota advises twisting the pulse wire with a ground |
-| 11 | Left front turn signal | Left arrow (5.7, FR-37) |
-| 12 | Right front turn signal | Right arrow (5.7, FR-37) |
+| Pin | Signal | Net (proposed, v0.9) | Notes |
+|---|---|---|---|
+| 1 | 12 V permanent | `V12_IN` | Sheet 1 (5.1) |
+| 2 | GND | `GND` | |
+| 3 | Ignition / run | `IGN_12V` | Wake; also feeds the speed-pulse pull-up |
+| 4 | Charge wake | `CHGWAKE_12V` | VCU+ high-side output (FR-26) |
+| 5 | High beam | `HIBEAM_12V` | |
+| 6 | Panel lighting | `PANEL_12V` | Feeds the panel LEDs and the sense stage |
+| 7 | CAN H | `CANH` | Side by side with CAN L |
+| 8 | CAN L | `CANL` | |
+| 9 | Speed pulse | `SPEED_PULSE` | To the Dakota box |
+| 10 | Speed-pulse return (GND) | `GND` | Decided (section 8): Dakota advises twisting the pulse wire with a ground |
+| 11 | Left front turn signal | `TURN_L_12V` | Left arrow (5.7, FR-37) |
+| 12 | Right front turn signal | `TURN_R_12V` | Right arrow (5.7, FR-37) |
 
-Pin numbers are logical. Place the pairs (CAN H with CAN L, the speed pulse with its return) on neighbouring cavities on the ATM15-12PA drawing.
+The 12 V input nets end in `_12V`; after their input stages the processor's side is `IGN_N`, `CHGWAKE_N`, `HIBEAM_N` and `PANEL_N` (section 4). Pin numbers are logical. Place the pairs (CAN H with CAN L, the speed pulse with its return) on neighbouring cavities on the ATM15-12PA drawing.
 
 **Every pin is used** (the owner kept the speed-pulse return, 2026-12-03). The ATM range stops at 12 pins, so another wire would need a second connector, against the PRD's single-connector rule (NFR-5).
 
 ## 7. Parts this draft adds to the PRD's list
 
 All are other makers' parts, because Renesas makes none of them or only obsolete ones; DigiKey stock is still to read:
-- the TVS diodes and the 15 V Zener
+- the panel and turn-feed TVS diodes (the input TVS and the 15 V Zener are chosen in v0.9: Bourns SMBJ24CA-Q and TI BZX84C15VDBZRQ1, 5.1)
 - the pre-biased NPNs
 - the 2V7002LT1G (now also used for the buck MODE and lamp drivers)
 - the signal diode
@@ -380,7 +388,7 @@ All are other makers' parts, because Renesas makes none of them or only obsolete
 - the board-temperature thermistor, Vishay NTCS0603E3103FLT (5.9; Renesas makes no thermistors)
 - the humidity sensor, TI HDC3021QDEHRQ1 (5.9; Renesas' humidity sensors are all obsolete)
 
-Still to choose from the PRD: the 12 MHz bridge clock and the passives.
+Still to choose from the PRD: the 12 MHz bridge clock and the passives of sheets 2 to 9 (sheet 1's are in 5.1).
 
 ## 8. Changes to the PRD, and the owner's decisions
 
@@ -440,6 +448,7 @@ To measure on the bench at M3.
 - [ ] Clicker relay, on the bench: volume inside the closed case, must-operate voltage when hot, mechanical life, 105 °C rating.
 - [ ] CAN bus layout: is the dash at an end?
 - [ ] Part numbers and DigiKey stock for everything in section 7, Renesas first.
+- [ ] Sheet 1 (5.1): read DigiKey stock for each part when ordering (digikey.com refuses automated reads, so the counts in 5.1 are search snippets), find J1's DigiKey listing, and choose the bulk capacitor's -P or -V version.
 - [ ] Layout for heat (5.7, 5.9): the buck, the three panel-LED regulators and the two turn-arrow regulators away from the processor and from both sensors; the thermistor within a few millimetres of the D1A; the humidity sensor away from every heat source, with no copper planes under it, a slot or cut-out around it, and open to the cluster's air.
 - [ ] Assembly note for the board house: peel the HDC3021-Q1's tape after the last assembly step. And how the Class 3 assembler inspects its leadless WSON joints (NFR-9), or the wettable-flank HDC3021DEQRQ1 if DigiKey lists it.
 - [ ] Thermistor: the R-T table from Vishay's calculator for the firmware, and a bench check against a thermometer.
@@ -459,3 +468,6 @@ To measure on the bench at M3.
 - Renesas end-of-life notice PLC250010 (15 April 2025) and the HS3001–HS3004, HS4001–HS4013 and HS4101–HS4113 product pages, each marked "Obsolete" (read 2026-12-04).
 - RL78/D1A datasheet §4.4.2 (pin group 2, ANI pins: 0.1 mA per pin) and §4.10 (data flash rewrites); manual Figure 11-15 (ADPC), chapter 8 (interval timer) and §2.2.4 (P30/P31 N-ch open drain, SCL11/SDA11).
 - [`Speedometer-Drive-All-In-One-Parts-List.md`](Speedometer-Drive-All-In-One-Parts-List.md), section B: the speed-pulse stage and rates.
+- Bourns SMBJ-Q datasheet, REV. 10/20 (`Library/Parts/SMBJ-Q_Bourns-Automotive-TVS-Diode/`): electrical characteristics, AEC-Q101 suffix, operating temperature.
+- TI BZX84Cx-Q1 datasheet SLVSI70D (revised March 2026; `Library/Parts/BZX84Cx-Q1_TI-Automotive-Zener-Diode/`): Table 5-1 pin functions, §6.1 to §6.4 ratings and electrical characteristics, packaging information.
+- Panasonic EEH-ZC1H470P, Murata GCM32ER71H475KA55L and GCM188R71H104KA57D, Panasonic ERJ-3EKF1003V: ratings from distributor and Panasonic product-page search snippets (2026-12-04); their datasheets aren't filed.
