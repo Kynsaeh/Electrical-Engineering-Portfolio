@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.6** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04) |
+| Status | **Draft v0.7** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2) |
 | Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port and harness connector |
-| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.31. Requirement numbers (FR-n, NFR-n) are the PRD's |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.33. Requirement numbers (FR-n, NFR-n) are the PRD's |
 
 **Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
 
@@ -145,8 +145,8 @@ Renesas ISL78201AVEZ-T7A (decided in the PRD), synchronous buck at 500 kHz. Rene
 | AUXVCC (7) | +5V | Cuts the no-load input current from 300 µA to 180 µA (12 V in, 5 V out) |
 | VCC (6) | 4.7 µF ceramic | The minimum FN8615 gives |
 | BOOT (2) – PHASE (16, 17) | 1 µF | |
-| LGATE (20) | Low-side N-MOSFET, with 5.1 kΩ LGATE to GND | Part not chosen: ≥ 60 V, fully on at 4.5 V gate drive, Qg ≤ 10 nC, AEC-Q101, Renesas first |
-| Inductor | 10 µH shielded, Isat ≥ 2 A, Irms ≥ 1 A, AEC-Q200 | Ripple 0.58 A peak to peak at 12 V and 0.69 A at 16 V. Peak about 0.65 A at 0.3 A load |
+| LGATE (20) | Low-side N-MOSFET Diodes DMTH6016LFDFWQ-7R (proposed), with 5.1 kΩ LGATE to GND | Needs ≥ 60 V, fully on at the gate drive, Qg ≤ 10 nC, AEC-Q101. LGATE swings to VCC, 4.2 to 4.8 V (FN8615), and the part is specified at 4.5 V: 27.5 mΩ maximum, 7.5 nC. 60 V, AEC-Q101, 175 °C junction, U-DFN2020-6 with plated sides for solder inspection (DS40959). `-7R` is the tape orientation DigiKey stocks; `-7` is the same part. Renesas' logic-level 60 V automotive MOSFET, the NP16N06YLL, is obsolete |
+| Inductor | Bourns SRP4020TA-100M (proposed): 10 µH shielded, AEC-Q200 | Needs Isat ≥ 2 A and Irms ≥ 1 A: it has 2.3 A (20 % drop) and 1.8 A, 243 mΩ maximum, −55 to +150 °C with its own heating, 4.45 × 4.06 × 1.8 mm (2.0 maximum) (Bourns SRP4020TA, REV. 07/20). About 20 mW lost in its winding at 0.28 A. Stocked by DigiKey, which the owner requires (2026-12-04). Ripple 0.58 A peak to peak at 12 V and 0.69 A at 16 V. Peak about 0.65 A at 0.3 A load |
 | Output | About 60 µF effective ceramic, for example 4 × 22 µF 16 V X7R 1210 | Check each capacitor's DC-bias curve at 5 V |
 | PAD (21) | GND plane, ≥ 20 vias | FN8615 layout notes |
 
@@ -324,7 +324,7 @@ All are other makers' parts, because Renesas makes none of them or only obsolete
 - the USB-C receptacle
 - the VBUS TVS
 
-Still to choose from the PRD: the buck's low-side MOSFET and inductor, the 12 MHz bridge clock, and the passives.
+Still to choose from the PRD: the 12 MHz bridge clock and the passives.
 
 ## 8. Changes to the PRD, and the owner's decisions
 
@@ -372,7 +372,8 @@ To measure on the bench at M3.
 
 - [x] RL78/D1A User's Manual: Hardware, filed in the Library on 2026-12-02. It settled the motor pin roles and ZPD coil, the aFCAN clock, the CAN and UART pin selection, unused pins, the LVD option byte, the TOOL0 and RESET pull-ups, and programming over the UART.
 - [ ] The E2 emulator Lite 14-pin numbering for RL78 (R20UT1994).
-- [ ] Buck: recheck the compensation at 0.3 A (EQ. 28–36, iSim). Confirm that MODE can switch while running. Pick the low-side FET and inductor.
+- [ ] Buck: recheck the compensation at 0.3 A (EQ. 28–36, iSim). Confirm that MODE can switch while running.
+- [x] Buck low-side FET and inductor: DMTH6016LFDFWQ-7R and SRP4020TA-100M (5.2, 2026-12-04).
 - [ ] The MCP2200T-E/SS temperature range (PRD), and its 12 MHz clock part.
 - [x] Panel lamp count: three (owner, 2026-12-04). Their positions are for the layout.
 - [ ] BRIGHT LIGHTS LED and lens colour.
@@ -385,8 +386,10 @@ To measure on the bench at M3.
 
 - Renesas RL78/D1A datasheet R01DS0463EJ0120, Rev. 1.20 (Library excerpt, `Library/Parts/R5F10DMJCLFB_Renesas-RL78-D1A-MCU/`): §1.4.6 pin-out, §2.1 pin functions and supplies, §4.1 absolute maximum ratings, §4.2 supply current, §4.4.1 and §4.4.3 port DC characteristics, §4.5.2 stepper driver, §4.7 A/D, ZPD, POR and LVD, §4.9 REGC.
 - Renesas RL78/D1A User's Manual: Hardware R01UH0317EJ0120, Rev. 1.20 (March 2026; `Library/Parts/R5F10DMJCLFB_Renesas-RL78-D1A-MCU/`): Table 2-7 unused pins, Figures 4-75 and 4-76 (STSEL0, STSEL1), Table 14-1 and Figure 14-25 (CAN clock), chapter 15 (stepper controller: Table 15-1, §15.1.3), chapter 25 and Figure 28-2 (LVD option byte), §29.2 and §29.3 (programming and board connections), §30.1 (on-chip debug).
-- Renesas ISL78201 datasheet FN8615, Rev. 2.00 (2016-08-15): pin descriptions, electrical specifications, EQ. 1, 13 and 14, the compensation example (12 V to 5 V, 500 kHz) and the PFM notes.
+- Renesas ISL78201 datasheet FN8615, Rev. 2.00 (2016-08-15; `Library/Parts/ISL78201_Renesas-Buck-Regulator/`): pin descriptions, electrical specifications, EQ. 1, 13 and 14, the compensation example (12 V to 5 V, 500 kHz) and the PFM notes.
 - TI TCAN1042-Q1 datasheet SLLSES9D (revised October 2021): §6 pin functions, §7.7 supply current and STB levels, §9.3.5 floating terminals.
 - Microchip MCP2200 datasheet DS20002228E: §1.6 power (VUSB capacitor), the oscillator section (12 MHz, ±0.25 %), DC characteristics (D041 VIH, VOH).
 - Juken X27 specification SP-X27-e-C: coil pin-out (Figure 7), drive from a microcontroller at 5 V and 20 mA.
+- Diodes DMTH6016LFDFWQ datasheet DS40959 Rev. 5-2 (August 2026; `Library/Parts/DMTH6016LFDFWQ_Diodes-60V-N-Channel-MOSFET/`): maximum ratings, electrical characteristics, ordering information.
+- Bourns SRP4020TA datasheet, REV. 07/20 (`Library/Parts/SRP4020TA_Bourns-Shielded-Power-Inductor/`): electrical specifications, general specifications, dimensions.
 - [`Speedometer-Drive-All-In-One-Parts-List.md`](Speedometer-Drive-All-In-One-Parts-List.md), section B: the speed-pulse stage and rates.
