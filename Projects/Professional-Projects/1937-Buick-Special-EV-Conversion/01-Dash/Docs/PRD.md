@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.24** (2026-12-03), for review |
+| Status | **Draft v0.25** (2026-12-04), for review |
 | Scope | Electronics and firmware behind the new instrument faceplate |
 | Faceplate | [`../Mechanical/Faceplate/faceplate_v9.svg`](../Mechanical/Faceplate/faceplate_v9.svg), plate 250 × 137.5 mm: option 1 with the original look, opening onto the speedometer head's own dial. Drawn at full size, with the green turn arrows beside Charge and Battery °C, on [`AZR-BUICK-TS-003`](../Mechanical/Faceplate/AZR-BUICK-TS-003_Dash-Face-As-Chosen_A3.pdf) |
 
@@ -12,7 +12,7 @@
 
 The 1937 Buick Special is being converted to electric drive, using a Tesla Model 3 motor. The original instrument cluster gets a new faceplate that looks factory 1937, with EV legends. Behind it, a custom board reads the EV system over CAN and drives the following:
 - the four small-gauge needles, through gauge steppers: Charge, Motor °C, Battery °C and the gear (P R N D);
-- a speed pulse to a bought cable drive box, which turns the original speedometer head's needle (its odometer and trip meter aren't used);
+- a speed pulse to a bought cable drive box, which turns the original speedometer head: its needle, and its odometer and trip meter, which the owner has repaired (FR-5);
 - the BRIGHT LIGHTS lamp, which also flashes to warn the driver (FR-34).
 
 The board also carries two turn-signal arrows in the cluster case and a relay that clicks with them, both run straight from the car's front turn-signal wires rather than by the processor (FR-37, FR-38).
@@ -59,7 +59,7 @@ From the driver's seat it should look and behave like an original dash.
           │ new speedometer cable
           ▼
  original speedometer head: speed needle
- (odometer and trip meter not used, FR-5)
+ (and its odometer and trip meter, FR-5)
 ```
 
 - **Sourcing:** every part is a Renesas part wherever Renesas makes one, bought from DigiKey (owner's rule, 2026-11-26). Where Renesas makes no such part, or only an obsolete one, it comes from another maker, still from DigiKey. The parts are listed by maker at the end of this section.
@@ -109,7 +109,7 @@ Requirement numbers stay fixed. FR-6 to FR-8 and FR-14 to FR-22 were retired wit
 |---|---|
 | FR-1 | Shows road speed on the original AC speedometer head, on its own 0–120 MPH dial (decided, 2026-11-11). A bought electronic cable drive box, the Dakota Digital ECD-200BT-1, turns the head through a new speedometer cable (decided, 2026-11-11). The board sends the box a speed pulse (FR-33). The legend stays MPH (decided). |
 | FR-2 | Speed is the GPS ground speed from the VCU+'s own GPS receiver, sent on CAN in message 400 (7.1) (decided by the owner, 2026-12-03). It's true speed over the ground, so tyre size, wear and pressure, wheelspin and locked wheels don't affect it, and there is no tyre or ratio calibration. The motor speed (message 200) isn't used as the speed (decided, 2026-12-03); it only tells the board whether the car is standing still (FR-36). No wheel-speed sensor is added (decided). |
-| FR-3 | Never reads below true speed. Target accuracy is 0 to +2 MPH from 0 to 120 MPH (proposed). The reading also depends on the original head's own movement, which hasn't been checked against a known input yet. Nothing else counts the pulses (FR-5), so the pulse rate can be bent to correct the head's error. |
+| FR-3 | Never reads below true speed. Target accuracy is 0 to +2 MPH from 0 to 120 MPH (proposed). The reading also depends on the original head's own movement, which hasn't been checked against a known input yet. The same cable turns the odometer and trip meter (FR-5), so the pulse rate can't correct the needle without moving the odometer by the same amount: the firmware sets the pulse rate from the head's measured turns per mile, and a needle error left over at that rate is OQ-25 (proposed). |
 | FR-4 | Above 120 MPH the needle holds at 120. It never wraps or hits the stop hard. Holding it means capping the pulse rate. |
 | FR-33 | The board makes the speed pulse on one timer output of the processor, at a rate proportional to road speed (FR-2). The box stays on one fixed pulses-per-mile preset. The firmware scales the pulse rate by the head's turns per mile, a calibration value (NFR-7), so the head is trimmed in firmware rather than with the box's own adjustment (proposed). The output stage is in the circuit design (5.7). Its pull-up comes from the ignition feed, not the permanent 12 V, so the box, powered only at key-on, draws nothing through it with the key off (decided by the owner, 2026-12-03). The rates are in [`../Electrical/Speedometer-Drive-All-In-One-Parts-List.md`](../Electrical/Speedometer-Drive-All-In-One-Parts-List.md), section B. Both are inferred until Dakota confirms what its speed input expects. The owner emailed Dakota tech support on 2026-12-03; no reply yet. |
 | FR-36 | Handling the GPS speed (proposed). **Valid:** ground-speed values in message 400 keep arriving and the VCU+ has a fix. The speed counts as stale after 1 s, longer than FR-28's 500 ms, because message 400 takes turns between four values. Dynam doesn't document how message 400 takes turns, or what it sends without a fix: to check with Dynam or on a VCU+. If the message carries no sign of the fix, a VCU+ plugin can send one, from `GPSFixAcquired()` (Plugin Reference Manual, VCU+ firmware v1.1.7 or later). **No fix:** after key-on until the receiver finds satellites, and in garages and tunnels, the speed pulse eases to zero (FR-28). **Standing still:** while the motor reads 0 rpm (message 200), the needle shows 0, so GPS drift doesn't move the needle of a parked car. **Reverse:** while the confirmed gear is R (message 102, already read for the gear gauge), the speed pulse stays at zero and the needle shows 0 (decided by the owner, 2026-12-03). GPS ground speed has no direction, and a cable turning backwards held the original needle against its zero stop (inferred). **Warning:** losing the GPS speed while the motor is turning flashes the lamp after 5 s (FR-35); losing it at a standstill doesn't. **Known limits:** the needle reads 0 while the car moves without a fix, for example pulling out of a garage. It also lags the car: the receiver's update rate and time to first fix aren't documented, and message 400 may carry ground speed only every 400 ms (inferred). Both are measured at M5. |
@@ -118,7 +118,7 @@ Requirement numbers stay fixed. FR-6 to FR-8 and FR-14 to FR-22 were retired wit
 
 | ID | Requirement |
 |---|---|
-| FR-5 | The original head's odometer (5 drums) and trip meter (4 drums, the last one tenths) aren't used. Both were already broken when the car came in, and they stay as they are, not repaired (decided by the owner, 2026-11-17; [`Original-Gauges.md`](Original-Gauges.md)). The dash shows no distance and stores none. |
+| FR-5 | The original head's odometer (5 drums) and trip meter (4 drums, the last one tenths) work: both were broken when the car came in, and the owner repaired them (2026-12-04; [`Original-Gauges.md`](Original-Gauges.md)). The cable from the drive box turns them with the needle, so they count whatever the box turns, as on the original; the dash board doesn't count, show or store distance (owner, 2026-12-04). The odometer reads right only if the pulse rate matches the head's turns per mile (FR-33), now measurable on the bench with the trip meter. |
 
 ### 4.3 Charge (was Gas)
 
@@ -247,6 +247,7 @@ The wake wires stay hard-wired (decided by the owner, 2026-11-18). With its own 
 |---|---|---|---|
 | OQ-22 | Firmware toolchain for the RL78/D1A | Renesas' CC-RL compiler (optimization limited after a 60-day trial) or LLVM for RL78, in Renesas' e² studio either way. e² studio is listed for 64-bit Windows 10 and 11, so check whether it and the E2 Lite's USB driver run on the owner's ARM64 Surface, or use another PC. | Section 3 (Firmware), M2 |
 | OQ-24 | Where the hazard switch goes | The owner plans a hazard switch in the car (2026-12-03). It isn't part of the dash board: through a hazard flasher it only has to feed both front turn-signal wires, so both arrows flash (FR-37). Options: built into the turn-signal switch, if the chosen switch has one; a separate switch under the dash; or one on the dash. Which turn-signal switch and flasher the car gets is also open. | FR-37 |
+| OQ-25 | If the needle still reads off once the pulse rate matches the head's turns per mile | Correct the needle in the pulse rate, so the odometer reads off by the same percentage; or keep the odometer right and accept the needle's error; or repair the head's movement. Known once the turns per mile is measured on the bench and the needle checked against a known input rpm ([`Original-Gauges.md`](Original-Gauges.md), open items). | FR-3, FR-5 |
 
 ## 10. Milestones (proposed)
 
@@ -289,3 +290,4 @@ Each revision's full text is in the git history of this file.
 | 0.22 | 2026-12-03 | Turn-signal click (owner): FR-38, a relay on the board run from the turn-signal inputs; the no-chime non-goal, 7.2, FR-26 and M4 updated. Clean-up: notes the circuit design draft (v0.3) has settled now say so: the pre-schematic checks, buck enable and mode, load and sleep current, USB levels, input protection, the speed-pulse stage. The rejected bench regulator, the duplicate harness wire list and the duplicate gear-order note are removed |
 | 0.23 | 2026-12-03 | Owner's review of the circuit design draft (section 8): the speed-pulse return wire is kept, so the harness has 12 wires and no spare pin (7.2, NFR-5). The high-beam input wakes the board, so the BRIGHT LIGHTS lamp lights with the key off (FR-25, FR-26, M3). Also decided: the speed-pulse pull-up from the ignition feed (FR-33), the processor reading the panel-lighting feed (7.2), the processor setting the buck's mode, a USB-C service port, and CAN termination as empty footprints (section 3) |
 | 0.24 | 2026-12-03 | Turn arrows light green and sit in the upper corners, beside Charge and Battery °C (owner; FR-37). Faceplate row points at faceplate v9 and drawing `AZR-BUICK-TS-003`, the dash face as chosen; FR-23 notes that v9 draws the current gear order |
+| 0.25 | 2026-12-04 | The owner repaired the head's odometer and trip meter, and both work; the drive box's cable turns them with the needle (FR-5, summary, system context). FR-3: the pulse rate no longer corrects the needle freely, since it moves the odometer too. OQ-25 added |

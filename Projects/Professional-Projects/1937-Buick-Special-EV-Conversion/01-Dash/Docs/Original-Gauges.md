@@ -17,7 +17,7 @@
 | Water | Not started |
 | Oil | Not started |
 | Battery (ammeter) | Not started |
-| Speedometer / odometer | AC head; forward direction found; spun to 120 MPH with a drill; odometer and trip meter don't work |
+| Speedometer / odometer | AC head; forward direction found; spun to 120 MPH with a drill; odometer and trip meter repaired by the owner and working (2026-12-04); turns per mile and torque next |
 | Lamps | Not started |
 
 ## Gas
@@ -108,7 +108,7 @@ The maximum draw is about 0.2 A (0.20 A at 6.3 V). A 0.3 A supply current limit 
 
 Current plan (owner, 2026-11-11, decided): keep the original head, turned through a new cable by a bought cable drive box (Dakota Digital ECD-200BT-1). See PRD v0.4, FR-1. The plan on 2026-11-06 was a motor behind the dash.
 
-Odometer and trip meter: left broken for now, until a repair is approved (owner, 2026-11-06).
+Odometer and trip meter: repaired by the owner, and both work as normal (2026-12-04). They were broken from 2026-11-06 until then (below). The same cable from the Dakota box turns the needle and both counters, so the counters follow whatever the box turns; the dash board has no part in them (owner, 2026-12-04).
 
 Room behind the cluster in the car: plenty, no issues for a motor behind the head (owner, 2026-11-06; not measured).
 
@@ -116,9 +116,9 @@ Room behind the cluster in the car: plenty, no issues for a motor behind the hea
 
 - **Maker:** stamped "AC Spark Plug Co., Flint, Mich., Made in U.S.A." on the back of the can. A number stamped above "MADE IN U.S.A." is only partly legible; not recorded.
 - **Odometer:** 71,313 miles, read after the drill test below. **Trip meter:** reset to 0 on 2026-11-06.
-- **Odometer and trip meter: both don't work** (owner, found while experimenting with them, 2026-11-06). The owner's test shows they were **already broken before the car came to the shop**, not damaged by the bench work. **The drums don't move at all** when the input turns (owner, 2026-11-06).
+- **Odometer and trip meter: both didn't work** (owner, found while experimenting with them, 2026-11-06; **repaired by the owner, both working, 2026-12-04**). The owner's test shows they were **already broken before the car came to the shop**, not damaged by the bench work. **The drums don't move at all** when the input turns (owner, 2026-11-06).
 - **Inferred:** 71,313 is where the odometer stopped, so it is probably not the car's true mileage.
-- **Inferred:** the input still turns while the drums stay still, so the drive between the input and the drums is broken or disengaged somewhere. A seized drum stack with its drive intact would lock the input instead. So a torque test on this head measures the needle without the odometer's load.
+- **Inferred (before the repair):** the input still turned while the drums stayed still, so the drive between the input and the drums was broken or disengaged somewhere. With the counters repaired, the drums load the input again, so the torque test now measures the needle and both counters together. What the fault was isn't recorded.
 - **Input:** a threaded boss pointing straight back from near the centre of the can, with a brass bushing at its tip. The original cable's nut screws onto the outside of this boss; the cable runs in a metal outer sleeve.
 - **Trip reset:** knurled, spring-loaded knob on the back of the head, lower left seen from the back (lower right seen from the front). It sticks out **28.02 mm** rearward from the can's back face to the end of the knob (calipers, 2026-11-06). From the photos, the input boss sticks out about as far; boss length not measured.
 - **Dial (read from the owner's photo, 2026-11-06):** the head has its own olive dial plate, separate from the glass, carrying the speed dots, BRIGHT LIGHTS and both odometer windows. Printed "MILES" at lower left and **1562867** at lower right.
@@ -143,7 +143,7 @@ Room behind the cluster in the car: plenty, no issues for a motor behind the hea
 - This bounds the needle only. The odometer's own ratio still needs the turns-per-mile count.
 - **No torque figure:** a drill clutch slips far above the input torque that matters here (tens of mNm).
 - **How the bit engaged:** jammed into the boss (owner, see above). A T25 is about 4.4 mm across its points, too big to seat in the 2.65 mm square measured on the original cable (below), so it drove the input by wedging near the entrance (inferred).
-- A working odometer and trip meter would gain about 2 miles per minute at 120 MPH. Both currently don't work (above).
+- The odometer and trip meter gain about 2 miles per minute at 120 MPH. Both work since the owner's repair (2026-12-04).
 
 ### Original cable tip (measured, 2026-11-06)
 
@@ -153,8 +153,8 @@ Room behind the cluster in the car: plenty, no issues for a motor behind the hea
 
 ### Open items
 
-- Turns per mile: count the input turns for one tenth on the trip meter, then multiply by 10. Do it at least twice. Blocked while the trip meter doesn't work.
-- Input torque: tape a ruler, balanced at its midpoint, to the T25 bit in the input; add coins 100 mm out until the input starts to turn forward. Grams at 100 mm ≈ mNm. Repeat once cold. If the odometer is repaired later, repeat the whole test afterwards, since the drums add load.
+- Turns per mile: count the input turns for one tenth on the trip meter, then multiply by 10. Do it at least twice. Unblocked: the trip meter works since 2026-12-04.
+- Input torque: tape a ruler, balanced at its midpoint, to the T25 bit in the input; add coins 100 mm out until the input starts to turn forward. Grams at 100 mm ≈ mNm. Repeat once cold. The counters are repaired (2026-12-04), so the drums are part of the load; test with them engaged, as they run in the car.
 - Head diameter and depth, for the fit in the cluster housing (PRD NFR-4). First asked for the message ring, which was removed on 2026-11-06.
 - Square drive: clean the head end of the cable tip and re-measure across the flats, plus the length of the square part.
 - Cable-nut thread: outside diameter and pitch of the thread on the input boss (calipers across 10 threads ÷ 10).
