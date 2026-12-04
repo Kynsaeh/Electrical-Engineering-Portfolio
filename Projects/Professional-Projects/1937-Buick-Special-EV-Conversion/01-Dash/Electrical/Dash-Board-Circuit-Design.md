@@ -133,7 +133,7 @@ Ports sit as inputs after any reset and in flash-programming mode (manual §29.3
 
 | Part | Value / part | Notes |
 |---|---|---|
-| Harness connector J1 | Amphenol ATM15-12PA-BM01 (decided), footprint from Amphenol's drawing | Pin 1 is `V12_IN`, pin 2 is `GND`; the other pins reach their sheets by net name (section 6). DigiKey's listing for the -BM01 wasn't confirmed by search (to check) |
+| Harness connector J1 | Amphenol ATM15-12PA-BM01 (decided), footprint from Amphenol's drawing | Pin 1 is `V12_IN`, pin 2 is `GND`; the other pins reach their sheets by net name (section 6). DigiKey 889-3336-ND (PRD NFR-5) |
 | TVS at J1 | **Bourns SMBJ24CA-Q** (proposed), `V12_IN` to `GND`: 600 W, **bidirectional**, AEC-Q101, VRWM 24 V, VBR 26.7–29.5 V, clamps at 38.9 V at 15.5 A (10/1000 µs), leakage ≤ 1 µA at 24 V, TJ −55 to +150 °C, DO-214AA (SMB) (Bourns SMBJ-Q datasheet, REV. 10/20). DigiKey about 9,500 (regional search snippets, 2026-12-04) | Bidirectional, so it also clamps negative pulses before they reach the P-FET. Its 38.9 V clamp is inside the ISL78201's 40 V operating limit (FN8615, VIN pins). It doesn't conduct on a −14 V reverse battery or a 24 V jump start. `-Q` is the 13-inch reel, `-QH` the 7-inch |
 | Reverse-polarity FET | Renesas NP36P04SDG-E1-AY (decided in the PRD, −40 V), TO-252 (DPAK) | Drain to `V12_IN`, source to `V12P`, so the body diode conducts at power-up and blocks a reverse battery |
 | Gate resistor | 100 kΩ, ERJ-3EKF1003V, gate to `GND` | |
@@ -448,7 +448,7 @@ To measure on the bench at M3.
 - [ ] Clicker relay, on the bench: volume inside the closed case, must-operate voltage when hot, mechanical life, 105 °C rating.
 - [ ] CAN bus layout: is the dash at an end?
 - [ ] Part numbers and DigiKey stock for everything in section 7, Renesas first.
-- [ ] Sheet 1 (5.1): read DigiKey stock for each part when ordering (digikey.com refuses automated reads, so the counts in 5.1 are search snippets), find J1's DigiKey listing, and choose the bulk capacitor's -P or -V version.
+- [ ] Sheet 1 (5.1): read DigiKey stock for each part when ordering (digikey.com refuses automated reads, so the counts in 5.1 are search snippets), and choose the bulk capacitor's -P or -V version.
 - [ ] Layout for heat (5.7, 5.9): the buck, the three panel-LED regulators and the two turn-arrow regulators away from the processor and from both sensors; the thermistor within a few millimetres of the D1A; the humidity sensor away from every heat source, with no copper planes under it, a slot or cut-out around it, and open to the cluster's air.
 - [ ] Assembly note for the board house: peel the HDC3021-Q1's tape after the last assembly step. And how the Class 3 assembler inspects its leadless WSON joints (NFR-9), or the wettable-flank HDC3021DEQRQ1 if DigiKey lists it.
 - [ ] Thermistor: the R-T table from Vishay's calculator for the firmware, and a bench check against a thermometer.
