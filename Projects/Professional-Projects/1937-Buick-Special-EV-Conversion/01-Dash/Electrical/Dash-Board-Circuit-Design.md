@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.4** (2026-12-03). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03) |
+| Status | **Draft v0.5** (2026-12-03). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03) |
 | Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port and harness connector |
-| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.23. Requirement numbers (FR-n, NFR-n) are the PRD's |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.24. Requirement numbers (FR-n, NFR-n) are the PRD's |
 
 **Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
 
@@ -245,7 +245,7 @@ Four identical stages: ignition, charge wake, high beam, and panel-lighting sens
 ```
 
 - **Each input:** a series diode (AEC-Q101, 1 A) and a 24 V unidirectional TVS (SMA), as on the panel-lighting feed. Then out through a 2-pin connector (J5 left, J6 right) to the arrow's LED, and back to a 20 mA constant-current regulator to GND. The two sides share only ground, so one side can't light the other.
-- **Headroom:** 0.7 V diode + about 3.6 V for a cold green LED (estimated) + about 1.8 V regulator is about 6.1 V, under the 9 V minimum. An amber LED needs less.
+- **Headroom:** 0.7 V diode + about 3.6 V for a cold green LED (estimated) + about 1.8 V regulator is about 6.1 V, under the 9 V minimum. The arrows are green (owner, 2026-12-03), so this is the case to design for.
 - **Heat:** at 16 V each regulator dissipates about 0.24 W while lit, about 0.12 W averaged over the flash. Check its derating at 105 °C, as for the panel LEDs.
 - **Draw:** about 20 mA per arrow, from its own turn-signal wire while that wire is on. Nothing when off, and nothing from +5V or the permanent 12 V, so the sleep budget (section 9) doesn't change.
 - **Night (open):** at a fixed 20 mA, an arrow bright enough for daylight may glare at night. Two choices:
@@ -318,7 +318,7 @@ All are other makers' parts, because Renesas makes none of them or only obsolete
 - the 2V7002LT1G (now also used for the buck MODE and lamp drivers)
 - the signal diode
 - the constant-current regulators (now also for the turn arrows)
-- the turn-arrow LEDs (colour open) and the cluster-internal 2-pin connectors J4 to J6
+- the turn-arrow LEDs (green, owner 2026-12-03) and the cluster-internal 2-pin connectors J4 to J6
 - the clicker relay
 - the CAN ESD diode
 - the USB-C receptacle
@@ -376,7 +376,7 @@ To measure on the bench at M3.
 - [ ] The MCP2200T-E/SS temperature range (PRD), and its 12 MHz clock part.
 - [ ] Dakota's speed input: type and levels (parts-list open item).
 - [ ] Panel lamp count and positions. BRIGHT LIGHTS LED and lens colour.
-- [ ] Turn arrows: LED colour and current, and night dimming or not, from a lighting mock-up of one arrow cell. The arrows' positions and the case material (mechanical, later).
+- [ ] Turn arrows: green (owner, 2026-12-03). The LED part and current, and night dimming or not, from a lighting mock-up of one arrow cell. Positions: the upper corners, beside Charge and Battery °C (owner, 2026-12-03). Whether they're cut through the plate or the case there, and the case material (mechanical, later).
 - [ ] Clicker relay, on the bench: volume inside the closed case, must-operate voltage when hot, mechanical life, 105 °C rating.
 - [ ] CAN bus layout: is the dash at an end?
 - [ ] Does the car keep an AM radio? The buck's 500 kHz harmonics fall in the AM band. If it does, plan the π filter and the layout for it.

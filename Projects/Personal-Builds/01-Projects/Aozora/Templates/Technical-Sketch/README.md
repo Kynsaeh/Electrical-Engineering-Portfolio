@@ -107,7 +107,7 @@ Worked examples, all in `Projects/Professional-Projects/`:
 |---|---|---|
 | `AZR-BMOON-TS-001` (3 sheets) | `Wingho-Concordia-II-Black-Moon-EV-Conversion/Dash-Design/Tools/make_dash_sketches.py` | Draws the AEM CD-7 dash design from its pixel geometry |
 | `AZR-BUICK-TS-001` (2 sheets) | `1937-Buick-Special-EV-Conversion/01-Dash/Docs/make_gear_indicator_sheets.py` | Lifts an existing drawing (`gear-indicator-options.svg`) onto the sheet and sets its scope text as sheet 2 |
-| `AZR-BUICK-TS-002` (2 sheets) | `1937-Buick-Special-EV-Conversion/01-Dash/Electrical/make_speedometer_drive_sheets.py` | Draws a mechanism side view, a block diagram and trade-study tables |
+| `AZR-BUICK-TS-003` (1 sheet) | `1937-Buick-Special-EV-Conversion/01-Dash/Mechanical/Faceplate/make_faceplate_sheet.py` | Draws a generator's layers (`gen_faceplate.py`) at 1:1 with clipped, enlarged details boxed and lettered on the main view |
 
 Regenerate the blank templates with `python Brand/Tools/make_sketch_sheet.py .` from the
 Aozora folder, then print the HTML wrappers to PDF (see the Brand Kit, section 6) and delete
