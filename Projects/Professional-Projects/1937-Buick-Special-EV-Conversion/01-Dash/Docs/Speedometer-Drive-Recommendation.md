@@ -1,6 +1,6 @@
 # Speedometer Drive Recommendation (Draft)
 
-> **Superseded (owner, 2026-11-11).** The owner chose a hybrid: a bought cable drive box (Dakota Digital ECD-200BT-1) turns the original speedometer head, and our own board drives the four small-gauge steppers. The chosen drive is in [`../Electrical/Speedometer-Drive-All-In-One-Parts-List.md`](../Electrical/Speedometer-Drive-All-In-One-Parts-List.md), and the requirements are in [`PRD.md`](PRD.md) v0.4. This recommendation and its drawing, `AZR-BUICK-TS-002`, are kept as the rejected alternative and aren't maintained.
+> **Superseded (owner, 2026-11-11).** The owner chose a hybrid: a bought cable drive box (Dakota Digital ECD-200BT-1) turns the original speedometer head, and our own board drives the four small-gauge steppers. The chosen drive is in [`../Electrical/Speedometer-Drive-All-In-One-Parts-List.md`](../Electrical/Speedometer-Drive-All-In-One-Parts-List.md), and the requirements are in [`PRD.md`](PRD.md) v0.4. This recommendation is kept as the rejected alternative and isn't maintained. Its drawing, `AZR-BUICK-TS-002`, was withdrawn and deleted on 2026-12-03 (owner); it is in the git history.
 
 Nov 6, 2026 · @Kynsaeh
 
