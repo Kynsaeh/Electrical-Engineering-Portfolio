@@ -239,9 +239,12 @@ float gaugeAngle(Gauge g, uint32_t now) {
       return (constrain((float)sig.hottestCellC, -20.0f, 60.0f) + 20) / 80 * SPAN_DEG;
     case GEAR: {
       const char *why;
-      switch (gearNeedle(now, &why)) {  // P N R D evenly from rest (P) to the top (D) (owner, 2026-11-19; placeholder angles)
-        case 'N': return SPAN_DEG / 3;
-        case 'R': return SPAN_DEG * 2 / 3;
+      // P R N D evenly from rest (P, at the top of the dash scale) to D (at the bottom), as a
+      // shift lever reads (owner, 2026-12-04; PRD FR-23; placeholder angles). Until then it
+      // was P N R D, with D at the top (owner, 2026-11-19).
+      switch (gearNeedle(now, &why)) {
+        case 'R': return SPAN_DEG / 3;
+        case 'N': return SPAN_DEG * 2 / 3;
         case 'D': return SPAN_DEG;
         default:  return 0;
       }
