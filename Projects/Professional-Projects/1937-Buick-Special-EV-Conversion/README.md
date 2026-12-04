@@ -5,8 +5,8 @@ and a custom board behind it, built around a Renesas RL78/D1A, drives the dash
 internals so it works as it did from the factory.
 
 **Status:** `01-Dash` is in design. The dash board isn't built yet; on the bench, two ESP32s stand in for the car and the dash, and the two-board CAN test passed on 2026-11-19.
-- Faceplate drafts v1–v8 and their generator are in `01-Dash/Mechanical/Faceplate/`.
-- A requirements draft (PRD v0.24) and the bench log of the original gauges are in `01-Dash/Docs/`. The processor is the Renesas RL78/D1A R5F10DMJCLFB#12, which also drives the four gauge motors (owner, 2026-11-26).
+- Faceplate drafts v1–v9 and their generator are in `01-Dash/Mechanical/Faceplate/`. v9 is the plate as chosen, drawn at full size with the green turn arrows on `AZR-BUICK-TS-003` (2026-12-03).
+- A requirements draft (PRD v0.24) and the bench log of the original gauges are in `01-Dash/Docs/`. The processor is the Renesas RL78/D1A R5F10DMJCLFB#12, which also drives the four gauge motors (owner, 2026-11-26). The dash board's circuit design, the basis for the Altium schematic, is at draft v0.5 in `01-Dash/Electrical/`.
 - Five gear-indicator options went to the customer on 2026-11-06 (`01-Dash/Docs/gear-indicator-options.*`), also issued as Aozora Technical Sketch `AZR-BUICK-TS-001`. The customer chose option 1 on 2026-11-11: a small gauge, in Regen kW's place, becomes the gear gauge.
 - Speedometer (owner, 2026-11-11): the original head stays, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on our board. Our board also drives the four small gauges. Parts and BOM are in `01-Dash/Electrical/`. The earlier stepper-on-the-head drive is superseded; its drawing, `AZR-BUICK-TS-002`, was withdrawn and deleted on 2026-12-03. Nothing ordered: gated on the coin torque test.
 - CAN bench (2026-11-12): a fake VCU, an ESP32 with a CAN transceiver, sends the Dynam VCU+ dash messages on the bench (`01-Dash/Firmware/Fake-VCU/`). A second ESP32, the dash brain (`01-Dash/Firmware/Dash-Brain/`), decodes them with 0 errors (2026-11-19) and moves one X27 gauge motor to follow the gear (2026-11-20).
