@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.9** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32; the same day the owner accepted TI's humidity sensor in place of a Renesas one; v0.9 picks the parts of sheet 1, power in (5.1), and names the 12 V nets and J1's nets (section 6) |
+| Status | **Draft v0.10** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32; the same day the owner accepted TI's humidity sensor in place of a Renesas one; v0.9 picks the parts of sheet 1, power in (5.1), and names the 12 V nets and J1's nets (section 6); v0.10 picks the parts of sheet 2, the buck (5.2), corrects its compensation resistor R3 from 20 kΩ to 2.0 kΩ and adds a fifth output capacitor, so the power circuit, sheets 1 and 2, is drafted in full |
 | Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port, board sensors and harness connector |
-| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.37. Requirement numbers (FR-n, NFR-n) are the PRD's |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.38. Requirement numbers (FR-n, NFR-n) are the PRD's |
 
 **Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
 
@@ -19,6 +19,8 @@ Documents read for this draft (2026-12-02):
 Read for v0.8 (2026-12-04): Vishay NTCS0603E3 datasheet 29056 and TI HDC302x-Q1 datasheet SNAS817E (5.9).
 
 Read for v0.9 (2026-12-04): Bourns SMBJ-Q datasheet REV. 10/20 and TI BZX84Cx-Q1 datasheet SLVSI70D (5.1).
+
+Read for v0.10 (2026-12-04): FN8615 pages 19 to 21 again, for the compensation equations and the PFM notes (5.2), and the Dynam VCU+ Quick Start Guide's CAN wiring notes (section 10).
 
 ## 1. Block diagram
 
@@ -145,26 +147,30 @@ Ports sit as inputs after any reset and in flash-programming mode (manual §29.3
 
 ### 5.2 Buck: +5V, always on (sheet 2)
 
-Renesas ISL78201AVEZ-T7A (decided in the PRD), synchronous buck at 500 kHz. Renesas' own design example in FN8615 is at our operating point: 12 V in, 5 V out, 500 kHz, L = 10 µH, about 60 µF of ceramic output capacitance, R1 = 105 kΩ, RBIAS = 20 kΩ. So its values are the starting point.
+Renesas ISL78201AVEZ-T7A (decided in the PRD), synchronous buck at 500 kHz. Renesas' own design example in FN8615 is at our operating point: 12 V in, 5 V out, 500 kHz, L = 10 µH, about 60 µF of ceramic output capacitance, R1 = 105 kΩ, RBIAS = 20 kΩ. So its values are the starting point, except R3 (FB and COMP row, v0.10).
+
+**Parts (proposed, v0.10):** resistors are Panasonic ERJ-3EKF, 0603, 1 %, AEC-Q200, as on sheet 1. Capacitors are Murata GCM or KEMET's AUTO range, both automotive lines (AEC-Q200); the compensation capacitors are C0G, so their value doesn't move with voltage or temperature. DigiKey stock is from search snippets (2026-12-04), to read when ordering.
 
 | Pin | Connection | Why |
 |---|---|---|
-| VIN (3, 4) | `V12F`, after the π filter (5.1); 1 µF and 0.1 µF ceramic at the pins | FN8615 |
-| EN (8) | 100 kΩ to VCC | Enabled high or floating, range 0 to 5.5 V; never tie it to 12 V |
+| PGND (1) | Power ground: the low-side FET's source, the input and output capacitors' grounds | FN8615 pin description |
+| SGND (5) | Quiet ground for FS, SS, the FB divider, ILIMIT, EXT_BOOST and VCC's capacitor; joined to PGND at the thermal pad | "The return path for the control and monitor portions of the IC" (FN8615) |
+| VIN (3, 4) | `V12F`, after the π filter (5.1); 1 µF 50 V X7R 0805, Murata GCM21BR71H105KA03L (DigiKey about 166,000), and 0.1 µF 50 V X7R 0603, Murata GCM188R71H104KA57D, at the pins | FN8615 |
+| EN (8) | 100 kΩ, ERJ-3EKF1003V, to VCC | Enabled high or floating, range 0 to 5.5 V; never tie it to 12 V |
 | FS (9) | SGND | Tied to GND, VCC or left open, it runs at 500 kHz. The minimum on-time (225 ns maximum) rules out 2.2 MHz at 16 V |
-| SS (10) | 10 nF | About 1.5 ms (EQ. 1: CSS in nF = 6.5 × tSS in ms). The rail then rises at about 3.3 V/ms, well under the RL78's 50 V/ms limit (§4.1) |
-| FB (11), COMP (12) | Upper 105 kΩ, lower 20.0 kΩ (1 %): VOUT = 0.8 V × (1 + 105/20) = **5.00 V**. Type III: 20 kΩ + 470 pF in series across the upper resistor; 15 kΩ + 150 pF in series from COMP to FB. FB filter: 1 kΩ + 470 pF to GND | Values from the FN8615 example. The example is at 2 A, and the compensation equations use the load resistance, so recheck at our 0.3 A with EQ. 28–36 and Renesas' ISL78200 iSim model (to check). With PFM, no capacitor goes straight from COMP to FB, and an FB filter of 499 Ω–1 kΩ with 470 pF is recommended (FN8615) |
-| ILIMIT (13) | 196 kΩ to SGND | About 1.5 A peak limit (EQ. 14), so the inductor can be small. The default 3.6 A needs a much larger inductor |
-| MODE (14) | Drain of a 2V7002LT1G; gate from P32 through 100 Ω, 100 kΩ gate pull-down | Low means forced PWM; floating means PFM. Awake, the MCU turns the FET on for quiet, fixed-frequency PWM. Asleep or in reset it's off, so PFM, which FR-29 needs: forced PWM alone draws 1.3 mA. The FET keeps the 5 V MCU pin off MODE, which is rated only to VCC + 0.3 V. **To check:** that MODE is read while running, not latched at start-up |
-| PGOOD (15) | 100 kΩ to VCC; test point | Open drain |
+| SS (10) | 10 nF 50 V X7R 0603, KEMET C0603C103K5RACAUTO, to SGND | About 1.5 ms (EQ. 1: CSS in nF = 6.5 × tSS in ms). The rail then rises at about 3.3 V/ms, well under the RL78's 50 V/ms limit (§4.1) |
+| FB (11), COMP (12) | Upper (R1) 105 kΩ, ERJ-3EKF1053V, from +5V; lower (RBIAS) 20.0 kΩ, ERJ-3EKF2002V, to SGND: VOUT = 0.8 V × (1 + 105/20) = **5.00 V**. Type III: **R3 2.00 kΩ**, ERJ-3EKF2001V, in series with C3 470 pF C0G, KEMET C0603C471J5GACAUTO (DigiKey 399-6892-1-ND, about 23,000 to 62,000), across the upper resistor; R2 15.0 kΩ, ERJ-3EKF1502V, in series with C1 150 pF C0G, KEMET C0603C151J5GACAUTO, from COMP to FB. FB filter, in series from FB to SGND: 1.00 kΩ, ERJ-3EKF1001V, and 470 pF C0G, C0603C471J5GACAUTO | **R3 is 2.0 kΩ, not the 20 kΩ of v0.9 and earlier.** FN8615's example text says "R3 to be 20k", but its own equations give 1.95 kΩ (EQ. 34: R3 = R1 / (0.73 RoCofSW − 1) with Ro = 2.5 Ω, Co = 60 µF), and only that value puts the pole 1/(2πR3C3) at 169 kHz, the 0.35 to 0.5 × fSW the datasheet asks for. With 20 kΩ the pole sits at 17 kHz, below crossover, and the phase margin is about 33°, short of the 45° target. C1 = 179 pF and R2 = 12.7 kΩ from EQ. 35–36 match the example's 150 pF (plus about 30 pF inside the IC) and 15 kΩ. **Checked at our load (calculated, v0.10):** with the datasheet's small-signal model (EQ. 20–29, Rt = 0.20 V/A), crossover is about 39 kHz, phase margin 78° and gain margin 12.6 dB at 0.28 A with 60 µF; 0.01 A and 2 A give the same within 4 kHz, because in peak current mode the loop above the output pole doesn't depend on the load. Across 50 to 110 µF of effective output capacitance the margins stay 75–80° and 10.8–18.7 dB, against FN8615's targets of 45° and 10 dB. Renesas' ISL78200 iSim model or a bench loop measurement can confirm. With PFM, no capacitor goes straight from COMP to FB, and an FB filter of 499 Ω–1 kΩ with 470 pF is recommended (FN8615) |
+| ILIMIT (13) | 196 kΩ, ERJ-3EKF1963V, to SGND | About 1.5 A peak limit (EQ. 14), so the inductor can be small. The default 3.6 A needs a much larger inductor |
+| MODE (14) | Drain of an onsemi 2V7002LT1G (AEC-Q101, SOT-23; DigiKey about 27,000 to 77,000); source to GND; gate from P32 (`BUCK_PWM`) through 100 Ω, ERJ-3EKF1000V, with a 100 kΩ gate pull-down, ERJ-3EKF1003V | Low means forced PWM; floating means PFM. Awake, the MCU turns the FET on for quiet, fixed-frequency PWM. Asleep or in reset it's off, so PFM, which FR-29 needs: forced PWM alone draws 1.3 mA. The FET keeps the 5 V MCU pin off MODE, which is rated only to VCC + 0.3 V. **Whether MODE is read while running isn't stated in FN8615** (EXT_BOOST is the pin it says latches). If it were read only at start-up, MODE would be floating then, with the MCU in reset, so the buck would stay in PFM: it still works, with a varying frequency and a little more ripple at light load. To confirm on the bench |
+| PGOOD (15) | 100 kΩ, ERJ-3EKF1003V, to VCC; test point | Open drain |
 | EXT_BOOST (18) | SGND | Below 200 mV at power-up latches buck mode |
-| SYNC (19) | Open | |
+| SYNC (19) | Open (no-connect marker on the schematic) | |
 | AUXVCC (7) | +5V | Cuts the no-load input current from 300 µA to 180 µA (12 V in, 5 V out) |
-| VCC (6) | 4.7 µF ceramic | The minimum FN8615 gives |
-| BOOT (2) – PHASE (16, 17) | 1 µF | |
-| LGATE (20) | Low-side N-MOSFET Diodes DMTH6016LFDFWQ-7R (proposed), with 5.1 kΩ LGATE to GND | Needs ≥ 60 V, fully on at the gate drive, Qg ≤ 10 nC, AEC-Q101. LGATE swings to VCC, 4.2 to 4.8 V (FN8615), and the part is specified at 4.5 V: 27.5 mΩ maximum, 7.5 nC. 60 V, AEC-Q101, 175 °C junction, U-DFN2020-6 with plated sides for solder inspection (DS40959). `-7R` is the tape orientation DigiKey stocks; `-7` is the same part. Renesas' logic-level 60 V automotive MOSFET, the NP16N06YLL, is obsolete |
-| Inductor | Bourns SRP4020TA-100M (proposed): 10 µH shielded, AEC-Q200 | Needs Isat ≥ 2 A and Irms ≥ 1 A: it has 2.3 A (20 % drop) and 1.8 A, 243 mΩ maximum, −55 to +150 °C with its own heating, 4.45 × 4.06 × 1.8 mm (2.0 maximum) (Bourns SRP4020TA, REV. 07/20). About 20 mW lost in its winding at 0.28 A. Stocked by DigiKey, which the owner requires (2026-12-04). Ripple 0.58 A peak to peak at 12 V and 0.69 A at 16 V. Peak about 0.65 A at 0.3 A load |
-| Output | About 60 µF effective ceramic, for example 4 × 22 µF 16 V X7R 1210 | Check each capacitor's DC-bias curve at 5 V |
+| VCC (6) | 4.7 µF 16 V X7R 0805, Murata GCM21BR71C475KA73L (DigiKey about 84,000), to SGND | The minimum FN8615 gives |
+| BOOT (2) – PHASE (16, 17) | 1 µF 25 V X7R 0603, Murata GCM188R71E105KA64D | FN8615 recommends 1 µF |
+| LGATE (20) | Low-side N-MOSFET Diodes DMTH6016LFDFWQ-7R (proposed): drain to PHASE, source to PGND, gate to LGATE, with 5.1 kΩ, ERJ-3EKF5101V, LGATE to GND | Needs ≥ 60 V, fully on at the gate drive, Qg ≤ 10 nC, AEC-Q101. LGATE swings to VCC, 4.2 to 4.8 V (FN8615), and the part is specified at 4.5 V: 27.5 mΩ maximum, 7.5 nC. 60 V, AEC-Q101, 175 °C junction, U-DFN2020-6 with plated sides for solder inspection (DS40959). `-7R` is the tape orientation DigiKey stocks; `-7` is the same part. Renesas' logic-level 60 V automotive MOSFET, the NP16N06YLL, is obsolete |
+| Inductor | Bourns SRP4020TA-100M (proposed), PHASE to +5V: 10 µH shielded, AEC-Q200 | Needs Isat ≥ 2 A and Irms ≥ 1 A: it has 2.3 A (20 % drop) and 1.8 A, 243 mΩ maximum, −55 to +150 °C with its own heating, 4.45 × 4.06 × 1.8 mm (2.0 maximum) (Bourns SRP4020TA, REV. 07/20). About 20 mW lost in its winding at 0.28 A. Stocked by DigiKey, which the owner requires (2026-12-04). Ripple 0.58 A peak to peak at 12 V and 0.69 A at 16 V. Peak about 0.65 A at 0.3 A load |
+| Output | 5 × 22 µF 16 V X7R 1210, Murata GCM32ER71C226KE19L (proposed; AEC-Q200, DigiKey 490-5242-1-ND; regional snippets range from 0 to about 145,000), +5V to PGND | Five rather than four (v0.10): a 16 V X7R part loses part of its value at 5 V of DC bias, and with that loss (taken as 40 %), the −10 % tolerance and X7R's ±15 % over temperature all at once, 110 µF nominal falls to about 50 µF, where the loop still has 75° of phase margin and 10.8 dB of gain margin (calculated, as in the FB and COMP row). Murata's datasheet has no DC-bias curve; read it in Murata's SimSurfing tool (to check). Output ripple about 2.4 mV at 60 µF and 0.58 A of inductor ripple (calculated) |
 | PAD (21) | GND plane, ≥ 20 vias | FN8615 layout notes |
 
 Load: at most about 280 mA (section 9), so the 2.5 A part runs cool. The minimum on-time still holds at a 40 V transient: 250 ns against the 225 ns maximum.
@@ -388,7 +394,7 @@ All are other makers' parts, because Renesas makes none of them or only obsolete
 - the board-temperature thermistor, Vishay NTCS0603E3103FLT (5.9; Renesas makes no thermistors)
 - the humidity sensor, TI HDC3021QDEHRQ1 (5.9; Renesas' humidity sensors are all obsolete)
 
-Still to choose from the PRD: the 12 MHz bridge clock and the passives of sheets 2 to 9 (sheet 1's are in 5.1).
+Still to choose from the PRD: the 12 MHz bridge clock and the passives of sheets 3 to 9 (sheets 1 and 2, the power circuit, are in 5.1 and 5.2).
 
 ## 8. Changes to the PRD, and the owner's decisions
 
@@ -439,14 +445,15 @@ To measure on the bench at M3.
 
 - [x] RL78/D1A User's Manual: Hardware, filed in the Library on 2026-12-02. It settled the motor pin roles and ZPD coil, the aFCAN clock, the CAN and UART pin selection, unused pins, the LVD option byte, the TOOL0 and RESET pull-ups, and programming over the UART.
 - [ ] The E2 emulator Lite 14-pin numbering for RL78 (R20UT1994).
-- [ ] Buck: recheck the compensation at 0.3 A (EQ. 28–36, iSim). Confirm that MODE can switch while running.
+- [x] Buck compensation at our load, on paper (5.2, v0.10): R3 corrected from 20 kΩ to 2.0 kΩ; phase margin 75–80° and gain margin 10.8–18.7 dB from 0.01 to 2 A and 50 to 110 µF.
+- [ ] Buck, on the bench (or Renesas' ISL78200 iSim model first): a load step or loop measurement to confirm the margins, and that MODE switches between PFM and forced PWM while running. The output capacitors' DC-bias loss at 5 V from Murata's SimSurfing.
 - [x] Buck low-side FET and inductor: DMTH6016LFDFWQ-7R and SRP4020TA-100M (5.2, 2026-12-04).
 - [ ] The MCP2200T-E/SS temperature range (PRD), and its 12 MHz clock part.
 - [x] Panel lamp count: three (owner, 2026-12-04). Their positions are for the layout.
 - [ ] BRIGHT LIGHTS LED and lens colour.
 - [ ] Turn arrows: green (owner, 2026-12-03). The LED part and current, and night dimming or not, from a lighting mock-up of one arrow cell. Positions: the upper corners, beside Charge and Battery °C (owner, 2026-12-03). Whether they're cut through the plate or the case there, and the case material (mechanical, later).
 - [ ] Clicker relay, on the bench: volume inside the closed case, must-operate voltage when hot, mechanical life, 105 °C rating.
-- [ ] CAN bus layout: is the dash at an end?
+- [ ] CAN bus layout: is the dash at an end? The VCU+ terminates each of its two buses itself (Dynam VCU+ Quick Start Guide, "each CAN bus is terminated at the VCU+"), so the VCU+ is one end of the dash's bus; the other end is still to find.
 - [ ] Part numbers and DigiKey stock for everything in section 7, Renesas first.
 - [ ] Sheet 1 (5.1): read DigiKey stock for each part when ordering (digikey.com refuses automated reads, so the counts in 5.1 are search snippets), and choose the bulk capacitor's -P or -V version.
 - [ ] Layout for heat (5.7, 5.9): the buck, the three panel-LED regulators and the two turn-arrow regulators away from the processor and from both sensors; the thermistor within a few millimetres of the D1A; the humidity sensor away from every heat source, with no copper planes under it, a slot or cut-out around it, and open to the cluster's air.
@@ -457,7 +464,9 @@ To measure on the bench at M3.
 
 - Renesas RL78/D1A datasheet R01DS0463EJ0120, Rev. 1.20 (Library excerpt, `Library/Parts/R5F10DMJCLFB_Renesas-RL78-D1A-MCU/`): §1.4.6 pin-out, §2.1 pin functions and supplies, §4.1 absolute maximum ratings, §4.2 supply current, §4.4.1 and §4.4.3 port DC characteristics, §4.5.2 stepper driver, §4.7 A/D, ZPD, POR and LVD, §4.9 REGC.
 - Renesas RL78/D1A User's Manual: Hardware R01UH0317EJ0120, Rev. 1.20 (March 2026; `Library/Parts/R5F10DMJCLFB_Renesas-RL78-D1A-MCU/`): Table 2-7 unused pins, Figures 4-75 and 4-76 (STSEL0, STSEL1), Table 14-1 and Figure 14-25 (CAN clock), chapter 15 (stepper controller: Table 15-1, §15.1.3), chapter 25 and Figure 28-2 (LVD option byte), §29.2 and §29.3 (programming and board connections), §30.1 (on-chip debug).
-- Renesas ISL78201 datasheet FN8615, Rev. 2.00 (2016-08-15; `Library/Parts/ISL78201_Renesas-Buck-Regulator/`): pin descriptions, electrical specifications, EQ. 1, 13 and 14, the compensation example (12 V to 5 V, 500 kHz) and the PFM notes.
+- Renesas ISL78201 datasheet FN8615, Rev. 2.00 (2016-08-15; `Library/Parts/ISL78201_Renesas-Buck-Regulator/`): pin descriptions, electrical specifications, EQ. 1, 13 and 14, the small-signal model and compensation design (Figures 35 and 36, EQ. 20–36), the compensation example (12 V to 5 V, 500 kHz) and the PFM notes.
+- Dynam Labs VCU+ Quick Start Guide (`../Docs/Vendor-Docs/`): connector pin-out (CAN1, CAN2, Ethernet) and the wiring notes on CAN termination and the Ethernet calibration port.
+- Murata GCM21BR71H105KA03L, GCM21BR71C475KA73L, GCM188R71E105KA64D and GCM32ER71C226KE19L, KEMET C0603C471J5GACAUTO, C0603C151J5GACAUTO and C0603C103K5RACAUTO, onsemi 2V7002LT1G: ratings and DigiKey numbers from distributor search snippets (2026-12-04); their datasheets aren't filed.
 - TI TCAN1042-Q1 datasheet SLLSES9D (revised October 2021): §6 pin functions, §7.7 supply current and STB levels, §9.3.5 floating terminals.
 - Microchip MCP2200 datasheet DS20002228E: §1.6 power (VUSB capacitor), the oscillator section (12 MHz, ±0.25 %), DC characteristics (D041 VIH, VOH).
 - Juken X27 specification SP-X27-e-C: coil pin-out (Figure 7), drive from a microcontroller at 5 V and 20 mA.
