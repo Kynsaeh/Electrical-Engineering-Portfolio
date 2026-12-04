@@ -88,6 +88,7 @@ Tracked in [Product-List.md](Product-List.md).
 | # | Product | Status |
 |---|---------|--------|
 | 01 | Digital Circuit Tester with Magnetic Grounding Lug | Idea |
+| 02 | Technician's Chair | Idea |
 
 ---
 
