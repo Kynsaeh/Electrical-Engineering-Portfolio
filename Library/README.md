@@ -20,6 +20,8 @@ One folder per purchased part, named `<part number>_<description>`.
 | [ISL78201 Renesas buck regulator](Parts/ISL78201_Renesas-Buck-Regulator) (datasheet FN8615, Rev. 2.00; the dash board's 5 V buck, ISL78201AVEZ-T7A) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 | [DMTH6016LFDFWQ Diodes 60 V N-channel MOSFET](Parts/DMTH6016LFDFWQ_Diodes-60V-N-Channel-MOSFET) (datasheet DS40959 Rev. 5-2, August 2026; the low-side switch of the dash board's buck, circuit design v0.7) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 | [SRP4020TA Bourns shielded power inductor](Parts/SRP4020TA_Bourns-Shielded-Power-Inductor) (datasheet REV. 07/20, whole SRP4020TA series; the dash board's buck uses the 10 µH SRP4020TA-100M, circuit design v0.7) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
+| [NTCS0603E3 Vishay NTC thermistor](Parts/NTCS0603E3_Vishay-NTC-Thermistor) (datasheet 29056, revision 29-Sep-2026, whole NTCS0603E3 series; the dash board's temperature sensor is the 10 kΩ ±1 % NTCS0603E3103FLT, circuit design v0.8) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
+| [HDC302x-Q1 TI humidity and temperature sensor](Parts/HDC302x-Q1_TI-Humidity-Temperature-Sensor) (datasheet SNAS817E, revised January 2026, covers the HDC3020-Q1, HDC3021-Q1 and HDC3022-Q1; the dash board uses the HDC3021QDEHRQ1, circuit design v0.8) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 
 ## Design Guides
 
