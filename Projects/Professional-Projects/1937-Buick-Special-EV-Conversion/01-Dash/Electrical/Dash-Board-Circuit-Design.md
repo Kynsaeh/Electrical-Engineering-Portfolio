@@ -1,0 +1,393 @@
+# 01-Dash: Dash Board Circuit Design
+
+| | |
+|---|---|
+| Status | **Draft v0.4** (2026-12-03). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03) |
+| Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port and harness connector |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.23. Requirement numbers (FR-n, NFR-n) are the PRD's |
+
+**Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
+
+Documents read for this draft (2026-12-02):
+- Renesas RL78/D1A datasheet R01DS0463EJ0120, Rev. 1.20 (the Library excerpt)
+- Renesas RL78/D1A User's Manual: Hardware R01UH0317EJ0120, Rev. 1.20 (in the Library since 2026-12-02; "the manual" below)
+- Renesas ISL78201 datasheet FN8615, Rev. 2.00
+- TI TCAN1042-Q1 datasheet SLLSES9D
+- Microchip MCP2200 datasheet DS20002228E
+- Juken X27 specification SP-X27-e-C
+
+## 1. Block diagram
+
+```
+ harness connector J1 (Amphenol ATM15-12PA-BM01, 12 pins)
+   │
+   ├─ 12 V permanent ─ TVS ─ reverse-polarity P-FET ─ V12P ─ π filter ─ ISL78201 buck ─ +5V (always on)
+   │                                                  └─ divider ─ ANI2 (12 V check, FR-35)
+   ├─ ignition ──────┐
+   ├─ charge wake ───┤ 4 × 12 V input stages (inverting, pre-biased NPN) ─ INTP pins (wake, FR-26)
+   ├─ high beam ─────┤
+   ├─ panel light ───┘── also feeds the panel LED strings directly (FR-32)
+   ├─ left turn ──── diode, TVS ─ left arrow LED (J5) ─ 20 mA regulator ─ GND (FR-37, no MCU)
+   ├─ right turn ─── the same, right arrow LED (J6)
+   │    both turn lines, each through a diode ─ clicker relay coil ─ GND (FR-38, no MCU)
+   ├─ CAN H/L ── ESD ─ TCAN1042HGV-Q1 ─ CTxD0/CRxD0
+   └─ speed pulse ◄── 2V7002 open drain, pulled up from ignition (FR-33)
+
+ +5V ── RL78/D1A R5F10DMJCLFB#12 (VDD = SMVDD0 = SMVDD1 = AVREFP)
+          ├─ SM1x–SM4x ── 4 × Juken X27.569: Charge, Motor °C, Battery °C, Gear
+          ├─ TO25 ── 2V7002 ── BRIGHT LIGHTS LED (in the speedometer head, J4)
+          ├─ P30  ── 2V7002 ── buck MODE (forced PWM awake, PFM asleep)
+          ├─ LTxD0/LRxD0 ── MCP2200 USB-to-serial (powered from the cable) ── USB-C J2
+          └─ TOOL0, RESET ── E2 emulator Lite header J3
+```
+
+## 2. The PRD's pre-schematic checks (section 3, items a–e)
+
+| Check | Result |
+|---|---|
+| (a) aFCAN clock from the crystal | **Settled; doesn't change the schematic.** PCKSEL.CANMCK0 feeds the aFCAN either fMAIN or fMP, the PLL clock (manual, Figure 14-25). The firmware selects the X1 crystal as fMAIN (or as the PLL's source), so the crystal times CAN. 8 MHz divides to 500 kbit/s at 16 time quanta, and 24 MHz from the PLL (8 MHz × 3) divides by 3 to the same. The manual's 1 Mbit/s maximum needs a CAN clock of at least 8 MHz (Table 14-1) |
+| (b) Motor-output drop at about 22 mA | **The 5 V rail stays.** For SMVDD from 4.0 to 5.5 V the stepper pins give VOH ≥ SMVDD − 0.5 V at −32 mA and VOL ≤ 0.5 V at 32 mA, up to 105 °C (datasheet §4.4.3). That is at most about 16 Ω per side. An X27 coil (about 260 Ω) then sees about 4.5 V of a 5.0 V rail, about 9 % less than an ideal 5 V source. Juken's own sheet assumes direct drive from a microcontroller "supplying 20 mA output current at Vdd of 5 volts" (SP-X27-e-C). The per-group limit is 96 mA at 105 °C at ≤ 70 % duty (§4.4.3), against at most 44 mA per motor. Confirm on the bench: no missed steps with the real needles, hot and cold |
+| (c) Stop current and wake | **FR-29 is met on paper:** about 0.23 mA typical and 0.46 mA worst (section 9). STOP mode is 0.4 µA typical and 120 µA maximum (§4.2.1, IDD3). Each wake input has its own INTP pin (section 4) |
+| (d) Pin assignment | **Done:** section 4. The 80-pin part has **no plain UART0**: the datasheet lists RxD0/TxD0 as "–" for 80 pins (§2.1.6), and the manual has UART0 on 128-pin parts only (Figure 4-75). So the USB bridge uses LIN-UART0 in UART mode. Each peripheral has its own pin-select bit (manual, Figures 4-75 and 4-76): STSEL1.SCAN0 = 1 moves aFCAN0 to P00/P01, and STSEL0.SUARTF0 = 0 keeps UARTF0 on P71/P70, so both pin choices hold together |
+| (e) Homing against the stop | **No hardware needed.** Zero-point detection uses each motor's SMk4 pin, the cosine − output, set as an input while it measures (manual §15.1.3 and Table 15-1). Homing by zero-point detection or by a fixed overdrive is a firmware choice |
+
+## 3. Schematic sheets
+
+| Sheet | Contents | Section |
+|---|---|---|
+| 1 Power in | J1 supply pins, TVS, reverse-polarity FET, π filter, 12 V divider | 5.1 |
+| 2 Buck | ISL78201 and its parts, MODE control | 5.2 |
+| 3 Processor | RL78/D1A, decoupling, crystal, reset, E2 header, status LED | 5.3 |
+| 4 Gauges | 4 × X27.569 | 5.4 |
+| 5 CAN | TCAN1042HGV-Q1, ESD, termination options | 5.5 |
+| 6 Inputs | 4 × 12 V input stage | 5.6 |
+| 7 Outputs | Speed pulse, BRIGHT LIGHTS LED, panel LEDs, turn arrows, clicker | 5.7 |
+| 8 USB | USB-C, ESD, MCP2200, VBUS sense | 5.8 |
+
+A four-layer board (signal, ground, power, signal) with one unbroken ground plane is proposed, for EMC and for the buck's thermal pad (FN8615 asks for 20 or more vias in it).
+
+## 4. Processor pin map (R5F10DMJCLFB, 80-pin LFQFP)
+
+Pin numbers are from the datasheet's 80-pin diagram (§1.4.6). Every port pin on this package runs from VDD/EVDD, except P80–P87 and P90–P97, which run from SMVDD0 and SMVDD1 (§2.1, Table 2-1). Every supply is the one 5 V rail.
+
+| Pin | Port / function | Net | Notes |
+|---|---|---|---|
+| 1–4 | P27–P24 / ANI7–ANI4 | spare | Test points. One could take a board-temperature NTC later |
+| 5 | P23 / ANI3 | VBUS_SENSE | USB cable present (5.8) |
+| 6 | P22 / ANI2 | V12_SENSE | 12 V check (FR-35 (4)) |
+| 7 | P21 / AVREFM | GND | Renesas recommends the AVREFP and AVREFM pins as the A/D reference (§4.7.1) |
+| 8 | P20 / AVREFP | AVREFP | From +5V through 10 Ω, with 1 µF and 0.1 µF |
+| 9 | P40 / TOOL0 | TOOL0 | E2 header. Pull-up to +5V |
+| 10 | P71 / LTxD0 (also TOOLTxD) | UART_TX | To the MCP2200 RX |
+| 11 | P70 / LRxD0 (also TOOLRxD) | UART_RX | From the MCP2200 TX. Schmitt1 input, VIH = 0.65 EVDD (§4.4.1) |
+| 12 | RESET | RESET_N | 10 kΩ pull-up; E2 header |
+| 13, 14 | P124 / XT2, P123 / XT1 | unused | No sub-clock. Each pin to VSS through its own 10 kΩ (manual Table 2-7: to VDD or VSS through a resistor) |
+| 15 | P137 / INTP5 | spare | Input only. To VSS through 10 kΩ (Table 2-7) |
+| 16, 17 | X2, X1 | XTAL | 8 MHz crystal (5.3) |
+| 18 | REGC | REGC | 0.68 µF to VSS (0.47 to 1.0 µF allowed, §4.9) |
+| 19 | VSS / EVSS | GND | |
+| 20 | VDD / EVDD | +5V | |
+| 21 | P60 / INTP1 | HIBEAM_N | Input stage; wake, for the BRIGHT LIGHTS lamp with the key off (FR-25, FR-26) |
+| 22 | P61 / INTP3 | CHGWAKE_N | Input stage; wake (FR-26) |
+| 23 | P65 / TO25 | LAMP_PWM | BRIGHT LIGHTS driver (5.7) |
+| 24–26 | P66, P10, P11 | spare | P10 is INTP4, P11 is INTPLR1 |
+| 27 | P12 / INTP2 | PANEL_N | Panel-lighting sense (5.6) |
+| 28 | P17 / INTP0 | IGN_N | Input stage; wake (FR-26) |
+| 34 | P16 / TO16 | SPEED_OUT | Speed-pulse driver (5.7, FR-33) |
+| 39 | P03 | STATUS_LED | Bring-up LED on the back of the board |
+| 40 | P02 | CAN_STB | TCAN1042 STB |
+| 41 | P01 / CRxD0 | CAN_RXD | Schmitt1 input available |
+| 42 | P00 / CTxD0 | CAN_TXD | CAN pins on P00/P01, so P70/P71 stay free for the UART |
+| 50 | P30 | BUCK_PWM | Gate of the MODE FET (5.2) |
+| 61–64 | P97–P94 / SM44–SM41 (ZPD44 on 61) | M4 | Gear gauge |
+| 65, 66 | SMVSS1, SMVDD1 | GND, +5V | Motors 3 and 4 |
+| 67–70 | P93–P90 / SM34–SM31 (ZPD34 on 67) | M3 | Battery °C |
+| 71–74 | P87–P84 / SM24–SM21 (ZPD24 on 71) | M2 | Motor °C |
+| 75, 76 | SMVSS0, SMVDD0 | GND, +5V | Motors 1 and 2 |
+| 77–80 | P83–P80 / SM14–SM11 (ZPD14 on 77) | M1 | Charge |
+| 29–33, 35–38, 43–49, 51–56 | other ports | spare | Brought to test points where layout allows. Firmware sets them as outputs, which Table 2-7 allows to be left open |
+| 57–60 | COM3–COM0 | unused | LCD common outputs. Leave open (Table 2-7) |
+
+Which gauge sits on which motor channel is for layout: the channels are interchangeable.
+
+Ports sit as inputs after any reset and in flash-programming mode (manual §29.3.3). So every driver FET in section 5 has a gate pull-down and stays off until the firmware drives it. The TCAN1042's STB pull-up and the buck's MODE also default safely, to standby and PFM.
+
+## 5. Circuits
+
+### 5.1 Power in (sheet 1)
+
+| Part | Value / part | Notes |
+|---|---|---|
+| TVS at J1 | 600 W SMB, 24 V stand-off, **bidirectional**, AEC-Q101 (for example Vishay TPSMB24CA; to confirm) | Bidirectional, so it also clamps negative pulses before they reach the P-FET. A typical 24 V SMB part clamps at about 39 V at full pulse current, inside the ISL78201's 40 V operating limit (FN8615, VIN pins). It doesn't conduct on a −14 V reverse battery |
+| Reverse-polarity FET | Renesas NP36P04SDG-E1-AY (decided in the PRD, −40 V) | Drain to the input, source to V12P, so the body diode conducts at power-up and blocks a reverse battery |
+| Gate resistor | 100 kΩ, gate to GND | |
+| Gate clamp | 15 V Zener, cathode to source, anode to gate (AEC-Q101, part to pick) | Keeps VGS inside ±20 V during transients. It draws nothing at 12–16 V |
+| π filter | 2.2 µH shielded inductor between two banks of 2 × 4.7 µF 50 V X7R 1210 (proposed) | For conducted EMI at 500 kHz. A 0 Ω link can replace the inductor until EMC testing asks for it |
+| Bulk | 47 µF 50 V hybrid polymer, AEC-Q200 | FN8615 says an aluminium capacitor is normally needed for a stable input and for EMC |
+| 12 V divider | 330 kΩ over 47 kΩ, 1 %, from V12P to ANI2, with 100 nF at the pin | Ratio 0.1247: 16 V gives 2.0 V; full scale is 40.1 V; 39 mV of 12 V per count; 38 µA drawn at 14.4 V. The 13.0 V threshold (FR-35) reads as count 332. Accuracy is about ±0.4 V worst case: ±1 % buck, two 1 % resistors, and the A/D's ±3.5 LSB total error (§4.7.1) |
+
+### 5.2 Buck: +5V, always on (sheet 2)
+
+Renesas ISL78201AVEZ-T7A (decided in the PRD), synchronous buck at 500 kHz. Renesas' own design example in FN8615 is at our operating point: 12 V in, 5 V out, 500 kHz, L = 10 µH, about 60 µF of ceramic output capacitance, R1 = 105 kΩ, RBIAS = 20 kΩ. So its values are the starting point.
+
+| Pin | Connection | Why |
+|---|---|---|
+| VIN (3, 4) | V12P; 1 µF and 0.1 µF ceramic at the pins | FN8615 |
+| EN (8) | 100 kΩ to VCC | Enabled high or floating, range 0 to 5.5 V; never tie it to 12 V |
+| FS (9) | SGND | Tied to GND, VCC or left open, it runs at 500 kHz. 2.2 MHz would clear the AM band, but the minimum on-time (225 ns maximum) rules it out at 16 V |
+| SS (10) | 10 nF | About 1.5 ms (EQ. 1: CSS in nF = 6.5 × tSS in ms). The rail then rises at about 3.3 V/ms, well under the RL78's 50 V/ms limit (§4.1) |
+| FB (11), COMP (12) | Upper 105 kΩ, lower 20.0 kΩ (1 %): VOUT = 0.8 V × (1 + 105/20) = **5.00 V**. Type III: 20 kΩ + 470 pF in series across the upper resistor; 15 kΩ + 150 pF in series from COMP to FB. FB filter: 1 kΩ + 470 pF to GND | Values from the FN8615 example. The example is at 2 A, and the compensation equations use the load resistance, so recheck at our 0.3 A with EQ. 28–36 and Renesas' ISL78200 iSim model (to check). With PFM, no capacitor goes straight from COMP to FB, and an FB filter of 499 Ω–1 kΩ with 470 pF is recommended (FN8615) |
+| ILIMIT (13) | 196 kΩ to SGND | About 1.5 A peak limit (EQ. 14), so the inductor can be small. The default 3.6 A needs a much larger inductor |
+| MODE (14) | Drain of a 2V7002LT1G; gate from P30 through 100 Ω, 100 kΩ gate pull-down | Low means forced PWM; floating means PFM. Awake, the MCU turns the FET on for quiet, fixed-frequency PWM. Asleep or in reset it's off, so PFM, which FR-29 needs: forced PWM alone draws 1.3 mA. The FET keeps the 5 V MCU pin off MODE, which is rated only to VCC + 0.3 V. **To check:** that MODE is read while running, not latched at start-up |
+| PGOOD (15) | 100 kΩ to VCC; test point | Open drain |
+| EXT_BOOST (18) | SGND | Below 200 mV at power-up latches buck mode |
+| SYNC (19) | Open | |
+| AUXVCC (7) | +5V | Cuts the no-load input current from 300 µA to 180 µA (12 V in, 5 V out) |
+| VCC (6) | 4.7 µF ceramic | The minimum FN8615 gives |
+| BOOT (2) – PHASE (16, 17) | 1 µF | |
+| LGATE (20) | Low-side N-MOSFET, with 5.1 kΩ LGATE to GND | Part not chosen: ≥ 60 V, fully on at 4.5 V gate drive, Qg ≤ 10 nC, AEC-Q101, Renesas first |
+| Inductor | 10 µH shielded, Isat ≥ 2 A, Irms ≥ 1 A, AEC-Q200 | Ripple 0.58 A peak to peak at 12 V and 0.69 A at 16 V. Peak about 0.65 A at 0.3 A load |
+| Output | About 60 µF effective ceramic, for example 4 × 22 µF 16 V X7R 1210 | Check each capacitor's DC-bias curve at 5 V |
+| PAD (21) | GND plane, ≥ 20 vias | FN8615 layout notes |
+
+Load: at most about 280 mA (section 9), so the 2.5 A part runs cool. The minimum on-time still holds at a 40 V transient: 250 ns against the 225 ns maximum.
+
+### 5.3 Processor (sheet 3)
+
+| Item | Value | Notes |
+|---|---|---|
+| VDD/EVDD (20) | 0.1 µF at the pin, 4.7 µF nearby | |
+| SMVDD0 (76), SMVDD1 (66) | 0.1 µF at each pin, 10 µF shared near the motors | They must equal VDD (§4.1) |
+| AVREFP (8) | 10 Ω from +5V, 1 µF and 0.1 µF | AVREFP may sit down to VDD − 0.5 V (§4.7.1); 10 Ω drops about 1 mV at its 100 µA maximum |
+| REGC (18) | 0.68 µF X7R ±10 % | Stays within 0.47–1.0 µF across tolerance |
+| Crystal | ECS-80-12-30Q-DS-TR, 8 MHz, 12 pF load (PRD) | Load capacitors 2 × 15 pF C0G to start: 2 × (12 pF − about 4.5 pF stray). Trim on the real board (PRD) |
+| RESET (12) | 10 kΩ to +5V, no capacitor, to J3 | The manual's emulator connection uses 10 kΩ on RESET (Figure 30-1). There's no reset IC, so nothing fights the emulator's reset (§29.3.2 warns about that). Reset at power-up comes from the LVD in reset mode, option byte 000C1H, at 4.06 V rising and 3.98 V falling (manual Figure 28-2 and chapter 25; datasheet §4.7.4). The datasheet requires LVD reset or an external reset while the supply rises to 2.7 V. A 4 V threshold also keeps the motor pins inside the 4.0–5.5 V range their specs are given for |
+| TOOL0 (9) | 1 kΩ to +5V, to J3 | "Connect this pin … via an external 1 kΩ pull-up resistor" (manual §29.3.1). As a port, it must not see a low longer than 1 ms after reset |
+| E2 header J3 | 14 pins, 2 × 7 at 2.54 mm: VDD, TOOL0, RESET, GND | The signals are from the manual (§30.1, Figure 30-1). The 14-pin numbering is in Renesas' emulator documents (R20UT1994; to check). Renesas says not to use the on-chip debug function in mass-production units (§30.1), so production boards are only programmed |
+| Status LED | P03, 1 kΩ, LED to GND, on the back of the board | About 3 mA; port limit 5 mA per pin. Out of sight (NFR-3) |
+
+### 5.4 Gauges (sheet 4)
+
+Four Juken X27.569 (decided). The X27's coil 1 is pin 1 (+) and pin 2 (−), coil 2 is pin 4 (+) and pin 3 (−) (SP-X27-e-C, Figure 7). Each motor wires straight to its four pins with no other parts:
+
+| RL78 pin (manual Table 15-1) | X27 pin |
+|---|---|
+| SMk1, sine + | 1 (coil 1 +) |
+| SMk2, sine − | 2 (coil 1 −) |
+| SMk3, cosine + | 4 (coil 2 +) |
+| SMk4, cosine − / ZPDk4 | 3 (coil 2 −) |
+
+Coil 1 is the sine coil and coil 2 the cosine coil. Zero-point detection senses the cosine coil through SMk4 (manual §15.1.3), which this wiring gives it. Reversing a coil only reverses direction, which firmware can undo. The controller must be shut down before STOP mode (manual, MCNTC0 "Power save mode preparation"); that is firmware.
+
+### 5.5 CAN (sheet 5)
+
+TI TCAN1042HGVDRQ1 (PRD), SOIC-8, AEC-Q100 Grade 1. "H" is ±70 V bus fault protection; "V" adds the VIO pin (SLLSES9D).
+
+| Pin | Connection |
+|---|---|
+| 1 TXD | P00 / CTxD0 (42) |
+| 2 GND | GND |
+| 3 VCC | +5V, 0.1 µF + 4.7 µF (40 to 70 mA dominant with a 60 Ω load) |
+| 4 RXD | P01 / CRxD0 (41) |
+| 5 VIO | +5V, 0.1 µF |
+| 6 CANL, 7 CANH | Bus, through the parts below |
+| 8 STB | P02 (40). The chip pulls STB up internally, so it sits in standby while the MCU is in reset (SLLSES9D §9.3.5) |
+
+Bus side, from the transceiver out to J1: a footprint for a common-mode choke, fitted with 0 Ω straps until EMC testing asks for the choke; a CAN ESD diode, TI ESD2CAN24-Q1, SOT-23 (to confirm part number); and split termination, 2 × 60.4 Ω with 4.7 nF to GND, **not fitted** unless the dash ends up at one end of the bus (decided, section 8; the bus layout is still to check, section 10). Standby draw is at most 5 µA on VCC and 17 µA on VIO.
+
+### 5.6 12 V inputs (sheet 6)
+
+Four identical stages: ignition, charge wake, high beam, and panel-lighting sense (decided, section 8).
+
+```
+ J1 pin ──┬── 33 kΩ ──┬── pre-biased NPN (10 k / 10 k), AEC-Q101 ── collector ──┬── 100 kΩ ── +5V
+       100 kΩ       10 nF                                                        └── INTPn (active low)
+          │           │
+         GND         GND
+```
+
+- **Threshold (calculated):** on above about 3 to 4 V; with 9 V in, base current is about 120 µA for a 50 µA collector load. Off is held by the 100 kΩ pull-down.
+- **Transients:** the base-emitter junction clamps the transistor end. 40 V puts about 1 mA through the 33 kΩ. A reverse battery puts about 0.2 mA reverse through B–E. No Zener is needed.
+- **Filter:** about 0.1 to 0.3 ms, against noise and ESD.
+- **Draw:** nothing with the input off. With it on, about 0.35 mA from the input line and 50 µA from +5V.
+- **Part:** a 10 kΩ / 10 kΩ pre-biased NPN in SOT-23 or SOT-323, AEC-Q101, for example the -Q version of Nexperia's PDTC114E (to confirm). Renesas no longer makes small-signal transistors.
+- **Pins:** IGN_N on INTP0 (P17), CHGWAKE_N on INTP3 (P61), HIBEAM_N on INTP1 (P60), PANEL_N on INTP2 (P12). A falling edge on IGN_N, CHGWAKE_N or HIBEAM_N wakes the MCU from STOP (FR-26). PANEL_N needn't wake it, because the panel LEDs don't depend on the MCU (proposed).
+
+### 5.7 Outputs (sheet 7)
+
+**Speed pulse (FR-33).** onsemi 2V7002LT1G (the AEC-Q101 version of the parts list's item B1).
+- Gate from P16 / TO16 through 100 Ω, with 100 kΩ gate to source. The drain goes to J1 SPEED.
+- The pull-up is 4.7 kΩ to the **ignition** input through a small AEC-Q101 signal diode, not to the permanent 12 V (decided, section 8). The Dakota box is powered only at key-on. A pull-up to the permanent 12 V would feed about 2.5 mA into its unpowered input with the key off: more than FR-29's whole 1 mA budget.
+- 1 nF C0G at J1. The rate is about 267 Hz at 120 MPH on the 8,000 pulses-per-mile preset (parts list, section B).
+- The input type is still inferred until Dakota confirms it.
+
+**BRIGHT LIGHTS LED (FR-25, FR-34).** A low-side 2V7002LT1G, gate from P65 / TO25 (100 Ω, 100 kΩ). The LED runs from +5V through a resistor on the board. It sits in the head's lamp tube, wired to a 2-pin connector J4 inside the cluster.
+- Resistor = (5.0 V − Vf) ÷ about 10 mA: 300 Ω for a red LED, 200 Ω for white. Set it once the LED and the lens colour are chosen.
+- PWM sets brightness; firmware flashes it at about 2 Hz.
+- With the key off, the high-beam input wakes the MCU, which lights the LED and sleeps again once the high beam is off (FR-25, decided, section 8).
+
+**Panel LEDs (FR-32).** These run straight from the panel-lighting feed, not through the MCU (PRD).
+- The feed enters through a series diode (AEC-Q101, 1 A) and a 24 V unidirectional TVS (SMA).
+- It then drives n strings, each two warm-white LEDs plus a 20 mA constant-current regulator, for example onsemi's NSV45020 (the AEC-Q101 version; to confirm).
+- **Headroom:** 0.7 V diode + 2 × about 2.9 V LEDs + about 1.8 V regulator is about 8.3 V, under the 9 V minimum. At −40 °C LED Vf rises and the lamps may dim near 9 V; one LED per string avoids that.
+- **Heat:** at 16 V the regulator dissipates about 0.19 W per string. Check its derating at 105 °C.
+- **Still open:** the string count and positions. The original lamps haven't been logged ([`../Docs/Original-Gauges.md`](../Docs/Original-Gauges.md), "Lamps: not started").
+
+**Turn arrows (FR-37).** Two arrows cut into the cluster case, each lit by one LED in its own light cell. They run straight from the car's front turn-signal wires, not through the MCU (proposed). They follow the car's flasher, flash for the hazards with the key off and while the board sleeps, and don't depend on the firmware. The stage copies the panel-LED stage above, part for part.
+
+```
+ J1-11 left front turn ──|>|──┬──► J5-1 ── LED in the left cell ── J5-2 ──► NSV45020 (20 mA) ── GND
+                    1 A diode │
+                           24 V TVS
+                              │
+                             GND
+ J1-12 right front turn: the same stage, to J6
+```
+
+- **Each input:** a series diode (AEC-Q101, 1 A) and a 24 V unidirectional TVS (SMA), as on the panel-lighting feed. Then out through a 2-pin connector (J5 left, J6 right) to the arrow's LED, and back to a 20 mA constant-current regulator to GND. The two sides share only ground, so one side can't light the other.
+- **Headroom:** 0.7 V diode + about 3.6 V for a cold green LED (estimated) + about 1.8 V regulator is about 6.1 V, under the 9 V minimum. An amber LED needs less.
+- **Heat:** at 16 V each regulator dissipates about 0.24 W while lit, about 0.12 W averaged over the flash. Check its derating at 105 °C, as for the panel LEDs.
+- **Draw:** about 20 mA per arrow, from its own turn-signal wire while that wire is on. Nothing when off, and nothing from +5V or the permanent 12 V, so the sleep budget (section 9) doesn't change.
+- **Night (open):** at a fixed 20 mA, an arrow bright enough for daylight may glare at night. Two choices:
+  - Accept it, or fit a lower-current regulator.
+  - Add a second regulator in parallel, switched by a 2V7002 whose gate a pre-biased NPN pulls low when the panel-lighting feed is on: dim at night, bright by day. That's about three parts per arrow, all types already on the board, and still no MCU.
+
+  Decide on a lighting mock-up of one arrow cell.
+- **Not fitted (option):** two more input stages (5.6) would let the MCU see the turn signals, on the spare INTP pins P10/INTP4 (pin 25) and P137/INTP5 (pin 15, input only). That's only useful for logging (NFR-8) or a "signal left on" warning, if the car's turn-signal switch doesn't cancel itself.
+- **Tap point in the car:** the front turn wires. Not the rear lamps, which may share the brake light, and not the parking-lamp filament (PRD FR-37).
+
+**Turn-signal clicker (FR-38).** A relay on the board clicks with each flash, the sound of a flasher relay. Its contacts aren't used. It runs from the two turn-arrow inputs, not through the MCU (decided by the owner, 2026-12-03). So it clicks for the hazards with the key off, and with any flasher, including a silent LED one. No new harness pin.
+
+```
+ left turn, after its diode and TVS  ──|>|──┐
+                                            ├──┬── relay coil ──┬── GND
+ right turn, after its diode and TVS ──|>|──┘  └──────|<|───────┘
+                                                  flyback diode
+```
+
+- **The two diodes keep the sides apart.** Without them, the left signal would also light the right arrow through the coil's shared node. They and the flyback diode are the AEC-Q101 signal diode already on the board (5.7, speed pulse).
+- **Coil voltage:** the supply less two diode drops, about 1.4 V. While the car runs, the DC-DC holds about 13.5–14.4 V, so the coil sees about 12–13 V. At the 9 V minimum it sees about 7.6 V, and a 12 V relay may not pull in there, especially hot. Then it doesn't click, but the arrows still light.
+- **Draw:** about 30–40 mA of coil current while a signal is on (a typical small relay coil; set by the chosen part), from the turn-signal wires. Nothing otherwise.
+- **The relay:** a small PCB relay with a 12 V coil, chosen on the bench:
+  - loud enough inside the closed cluster case (a larger relay is louder);
+  - a must-operate voltage that stays low when hot;
+  - its mechanical life, since it switches with every flash, contacts unloaded;
+  - rated to 105 °C (PRD NFR-2).
+
+### 5.8 USB service port (sheet 8)
+
+- **Connector:** USB-C receptacle, USB 2.0 only, with SMT contacts and through-hole shell tabs, for example GCT USB4105-GF-A (to confirm). CC1 and CC2 each have 5.1 kΩ to GND, so a C-to-C cable supplies VBUS.
+- **ESD:** TI TPD2E2U06QDBZRQ1 on D+ and D− (PRD). VBUS gets a 5 V TVS, AEC-Q101 (part to pick).
+- **Bridge:** Microchip MCP2200T-E/SS (PRD), powered from VBUS only.
+  - VDD: 0.1 µF + 1 µF. Total VBUS capacitance stays under the USB 2.0 inrush limit the datasheet cites.
+  - VUSB: 0.47 µF ceramic (0.22 to 0.47 µF, DS20002228E §1.6).
+  - RST: 10 kΩ to VDD.
+  - Clock: 12 MHz with ±0.25 % total tolerance (DS20002228E). Either a crystal with load capacitors, or the Murata CSTCE12M0G15L resonator Microchip shows (check its tolerance and temperature grade).
+- **UART levels.** The MCU's TX on P71 goes to the bridge's RX through 1 kΩ. The bridge input switches at 0.8 VDD, met by the MCU's 5 V output. The bridge's TX goes to P70 through 1 kΩ, with 100 kΩ to GND at the MCU side. Its VOH is at least VDD − 0.7 V at 3.5 mA. P70 in Schmitt1 mode switches at 3.25 V, so a cable sagging to 4.4 V still reads correctly.
+- **No back-powering.** With no cable, a high TX pin would power the bridge through its input clamp, at up to about 4 mA. So VBUS is sensed: 100 kΩ / 100 kΩ from VBUS to ANI3, with 10 nF. Firmware holds P71 low, or as an input, whenever no cable is present.
+- **Option: reflashing over the USB port (proposed, footprints only).** P70/P71 are also TOOLRxD/TOOLTxD. The manual documents programming the flash from an "external device" over exactly these pins, at 115.2 k to 1 Mbit/s. The external device also drives RESET and drives TOOL0 as the mode signal (§29.2, Table 29-3).
+  - Hardware: two MCP2200 GPIOs, each through a 2V7002LT1G, pull RESET and TOOL0 low. Both FETs have gate pull-downs, so they stay off without a cable. Fit them as unpopulated footprints.
+  - Use: the laptop software would have to speak Renesas' serial-programming protocol. Until it exists, the E2 Lite programs the board.
+
+## 6. Harness connector J1 (Amphenol ATM15-12PA-BM01, decided)
+
+| Pin | Signal | Notes |
+|---|---|---|
+| 1 | 12 V permanent | |
+| 2 | GND | |
+| 3 | Ignition / run | Wake; also feeds the speed-pulse pull-up |
+| 4 | Charge wake | VCU+ high-side output (FR-26) |
+| 5 | High beam | |
+| 6 | Panel lighting | Feeds the panel LEDs and the sense stage |
+| 7 | CAN H | Side by side with CAN L |
+| 8 | CAN L | |
+| 9 | Speed pulse | To the Dakota box |
+| 10 | Speed-pulse return (GND) | Decided (section 8): Dakota advises twisting the pulse wire with a ground |
+| 11 | Left front turn signal | Left arrow (5.7, FR-37) |
+| 12 | Right front turn signal | Right arrow (5.7, FR-37) |
+
+Pin numbers are logical. Place the pairs (CAN H with CAN L, the speed pulse with its return) on neighbouring cavities on the ATM15-12PA drawing.
+
+**Every pin is used** (the owner kept the speed-pulse return, 2026-12-03). The ATM range stops at 12 pins, so another wire would need a second connector, against the PRD's single-connector rule (NFR-5).
+
+## 7. Parts this draft adds to the PRD's list
+
+All are other makers' parts, because Renesas makes none of them or only obsolete ones; DigiKey stock is still to read:
+- the TVS diodes and the 15 V Zener
+- the pre-biased NPNs
+- the 2V7002LT1G (now also used for the buck MODE and lamp drivers)
+- the signal diode
+- the constant-current regulators (now also for the turn arrows)
+- the turn-arrow LEDs (colour open) and the cluster-internal 2-pin connectors J4 to J6
+- the clicker relay
+- the CAN ESD diode
+- the USB-C receptacle
+- the VBUS TVS
+
+Still to choose from the PRD: the buck's low-side MOSFET and inductor, the 12 MHz bridge clock, and the passives.
+
+## 8. Changes to the PRD, and the owner's decisions
+
+The owner decided items 1 to 7 on 2026-12-03, in review of draft v0.3, and the clicker (item 9) earlier that day. For item 8, the owner kept the arrows on pins 11 and 12 (with item 4); wiring them without the MCU stays proposed (PRD FR-37). The PRD records all of this in v0.23.
+
+1. **Speed-pulse pull-up from the ignition feed,** not the permanent 12 V. Parts-list item B4 is changed to match. Reason: about 2.5 mA key-off drain into the unpowered box.
+2. **Panel-lighting sense input** to the MCU (no new wire). It lets the firmware know it's night, for example to dim the BRIGHT LIGHTS LED.
+3. **BRIGHT LIGHTS with the key off.** The high-beam input wakes the board, which lights the lamp, as on the original, and sleeps again when the high beam goes off (PRD FR-25, FR-26). The input already sits on an interrupt pin, so this is firmware only.
+4. **The speed-pulse return wire** (J1 pin 10), a ground twisted with the pulse (Dakota's advice). With the turn arrows on pins 11 and 12, J1 is full (section 6).
+5. **Buck mode under MCU control:** forced PWM awake, PFM asleep.
+6. **USB-C** for the service port.
+7. **CAN termination** footprints fitted but not populated, until the bus layout says where the ends are.
+8. **Turn arrows wired straight from the front turn-signal wires** (FR-37, 5.7), not through the MCU, on harness pins 11 and 12. That uses the last two spare pins.
+9. **Turn-signal clicker** (FR-38, 5.7): a relay on the board clicks with each flash, run from the two turn inputs through a diode each, not through the MCU. No new harness pin. Decided by the owner, 2026-12-03.
+
+## 9. Power budget
+
+**Awake (+5V rail, worst case):**
+
+| Load | mA |
+|---|---|
+| X27 × 4, every coil on, 230 Ω minimum | 175 |
+| CAN transceiver, dominant (typical bus load, max) | 70 |
+| MCU at 24 MHz (IDD1 max) + A/D + 4 ZPD | 22 |
+| BRIGHT LIGHTS LED + status LED + input pull-ups | 13 |
+| **Total** | **about 280 mA**, about 0.14 A from 12 V |
+
+The dash only listens on CAN, so the transceiver's average draw is close to its 2.5 mA recessive figure. The panel LEDs (n × 20 mA), the speed-pulse pull-up (3 mA), the turn arrows (20 mA each) and the clicker coil (about 30–40 mA) run from their own feeds; the arrows and the clicker only while a signal is on.
+
+**Key off, high beam on (FR-25):** the board wakes only to light the lamp. With the needles parked and CAN in standby, that's the MCU, the lamp LED and the input stages, about 35 mA at most from +5V, under 20 mA from 12 V (calculated). That's small next to the headlamps the same switch has on, and it isn't sleep, so FR-29 doesn't apply.
+
+**Asleep (12 V permanent, key off, not charging), against FR-29's 1 mA:**
+
+| Load | Typical µA | Worst µA |
+|---|---|---|
+| Buck, PFM, no load, AUXVCC on +5V | 180 | 300 (no maximum published; assumed) |
+| 12 V divider at 14.4 V | 38 | 38 |
+| MCU STOP (0.4 / 120 µA) + CAN standby (12.5 / 22 µA) at 5 V, seen at 12 V through a buck about 50 % efficient at this load | 11 | 118 |
+| TVS, Zener and leakage | 1 | 5 |
+| **Total** | **about 0.23 mA** | **about 0.46 mA** |
+
+To measure on the bench at M3.
+
+## 10. To check before layout
+
+- [x] RL78/D1A User's Manual: Hardware, filed in the Library on 2026-12-02. It settled the motor pin roles and ZPD coil, the aFCAN clock, the CAN and UART pin selection, unused pins, the LVD option byte, the TOOL0 and RESET pull-ups, and programming over the UART.
+- [ ] The E2 emulator Lite 14-pin numbering for RL78 (R20UT1994).
+- [ ] Buck: recheck the compensation at 0.3 A (EQ. 28–36, iSim). Confirm that MODE can switch while running. Pick the low-side FET and inductor.
+- [ ] The MCP2200T-E/SS temperature range (PRD), and its 12 MHz clock part.
+- [ ] Dakota's speed input: type and levels (parts-list open item).
+- [ ] Panel lamp count and positions. BRIGHT LIGHTS LED and lens colour.
+- [ ] Turn arrows: LED colour and current, and night dimming or not, from a lighting mock-up of one arrow cell. The arrows' positions and the case material (mechanical, later).
+- [ ] Clicker relay, on the bench: volume inside the closed case, must-operate voltage when hot, mechanical life, 105 °C rating.
+- [ ] CAN bus layout: is the dash at an end?
+- [ ] Does the car keep an AM radio? The buck's 500 kHz harmonics fall in the AM band. If it does, plan the π filter and the layout for it.
+- [ ] Part numbers and DigiKey stock for everything in section 7, Renesas first.
+
+## Sources
+
+- Renesas RL78/D1A datasheet R01DS0463EJ0120, Rev. 1.20 (Library excerpt, `Library/Parts/R5F10DMJCLFB_Renesas-RL78-D1A-MCU/`): §1.4.6 pin-out, §2.1 pin functions and supplies, §4.1 absolute maximum ratings, §4.2 supply current, §4.4.1 and §4.4.3 port DC characteristics, §4.5.2 stepper driver, §4.7 A/D, ZPD, POR and LVD, §4.9 REGC.
+- Renesas RL78/D1A User's Manual: Hardware R01UH0317EJ0120, Rev. 1.20 (March 2026; `Library/Parts/R5F10DMJCLFB_Renesas-RL78-D1A-MCU/`): Table 2-7 unused pins, Figures 4-75 and 4-76 (STSEL0, STSEL1), Table 14-1 and Figure 14-25 (CAN clock), chapter 15 (stepper controller: Table 15-1, §15.1.3), chapter 25 and Figure 28-2 (LVD option byte), §29.2 and §29.3 (programming and board connections), §30.1 (on-chip debug).
+- Renesas ISL78201 datasheet FN8615, Rev. 2.00 (2016-08-15): pin descriptions, electrical specifications, EQ. 1, 13 and 14, the compensation example (12 V to 5 V, 500 kHz) and the PFM notes.
+- TI TCAN1042-Q1 datasheet SLLSES9D (revised October 2021): §6 pin functions, §7.7 supply current and STB levels, §9.3.5 floating terminals.
+- Microchip MCP2200 datasheet DS20002228E: §1.6 power (VUSB capacitor), the oscillator section (12 MHz, ±0.25 %), DC characteristics (D041 VIH, VOH).
+- Juken X27 specification SP-X27-e-C: coil pin-out (Figure 7), drive from a microcontroller at 5 V and 20 mA.
+- [`Speedometer-Drive-All-In-One-Parts-List.md`](Speedometer-Drive-All-In-One-Parts-List.md), section B: the speed-pulse stage and rates.
