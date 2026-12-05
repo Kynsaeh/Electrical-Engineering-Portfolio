@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.10** (2026-12-04). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32; the same day the owner accepted TI's humidity sensor in place of a Renesas one; v0.9 picks the parts of sheet 1, power in (5.1), and names the 12 V nets and J1's nets (section 6); v0.10 picks the parts of sheet 2, the buck (5.2), corrects its compensation resistor R3 from 20 kΩ to 2.0 kΩ and adds a fifth output capacitor, so the power circuit, sheets 1 and 2, is drafted in full |
+| Status | **Draft v0.11** (2026-12-05). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32; the same day the owner accepted TI's humidity sensor in place of a Renesas one; v0.9 picks the parts of sheet 1, power in (5.1), and names the 12 V nets and J1's nets (section 6); v0.10 picks the parts of sheet 2, the buck (5.2), corrects its compensation resistor R3 from 20 kΩ to 2.0 kΩ and adds a fifth output capacitor, so the power circuit, sheets 1 and 2, is drafted in full; v0.11 picks the parts of sheet 3, the processor (5.3), and takes the E2 header J3's pin numbering from Renesas R20UT1994 |
 | Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port, board sensors and harness connector |
-| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.38. Requirement numbers (FR-n, NFR-n) are the PRD's |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.41. Requirement numbers (FR-n, NFR-n) are the PRD's |
 
 **Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
 
@@ -21,6 +21,8 @@ Read for v0.8 (2026-12-04): Vishay NTCS0603E3 datasheet 29056 and TI HDC302x-Q1 
 Read for v0.9 (2026-12-04): Bourns SMBJ-Q datasheet REV. 10/20 and TI BZX84Cx-Q1 datasheet SLVSI70D (5.1).
 
 Read for v0.10 (2026-12-04): FN8615 pages 19 to 21 again, for the compensation equations and the PFM notes (5.2), and the Dynam VCU+ Quick Start Guide's CAN wiring notes (section 10).
+
+Read for v0.11 (2026-12-05): Renesas R20UT1994 Rev. 9.50, the E2 Lite's notes on connecting RL78 parts, sections 2.2 to 2.5; Rohm's CSL0901VT1(C) datasheet, Rev. 007; and the manual's chapter 27, the regulator (5.3).
 
 ## 1. Block diagram
 
@@ -177,17 +179,40 @@ Load: at most about 280 mA (section 9), so the 2.5 A part runs cool. The minimum
 
 ### 5.3 Processor (sheet 3)
 
-| Item | Value | Notes |
+The processor is Renesas R5F10DMJCLFB#12 (PRD), 80-pin LFQFP.
+
+**Parts (proposed, v0.11):** the same families as sheets 1 and 2. Resistors are Panasonic ERJ-3EKF, 0603, 1 %, AEC-Q200. Capacitors are Murata GCM X7R and KEMET's AUTO C0G, both AEC-Q200, plus one TDK CGA part, TDK's automotive line, where Murata has no X7R part (REGC row). DigiKey stock is from search snippets (2026-12-05), to read when ordering.
+
+| Item | Value / part | Notes |
 |---|---|---|
-| VDD/EVDD (20) | 0.1 µF at the pin, 4.7 µF nearby | |
-| SMVDD0 (76), SMVDD1 (66) | 0.1 µF at each pin, 10 µF shared near the motors | They must equal VDD (§4.1) |
-| AVREFP (8) | 10 Ω from +5V, 1 µF and 0.1 µF | AVREFP may sit down to VDD − 0.5 V (§4.7.1); 10 Ω drops about 1 mV at its 100 µA maximum |
-| REGC (18) | 0.68 µF X7R ±10 % | Stays within 0.47–1.0 µF across tolerance |
-| Crystal | ECS-80-12-30Q-DS-TR, 8 MHz, 12 pF load (PRD) | Load capacitors 2 × 15 pF C0G to start: 2 × (12 pF − about 4.5 pF stray). Trim on the real board (PRD) |
-| RESET (12) | 10 kΩ to +5V, no capacitor, to J3 | The manual's emulator connection uses 10 kΩ on RESET (Figure 30-1). There's no reset IC, so nothing fights the emulator's reset (§29.3.2 warns about that). Reset at power-up comes from the LVD in reset mode, option byte 000C1H, at 4.06 V rising and 3.98 V falling (manual Figure 28-2 and chapter 25; datasheet §4.7.4). The datasheet requires LVD reset or an external reset while the supply rises to 2.7 V. A 4 V threshold also keeps the motor pins inside the 4.0–5.5 V range their specs are given for |
-| TOOL0 (9) | 1 kΩ to +5V, to J3 | "Connect this pin … via an external 1 kΩ pull-up resistor" (manual §29.3.1). As a port, it must not see a low longer than 1 ms after reset |
-| E2 header J3 | 14 pins, 2 × 7 at 2.54 mm: VDD, TOOL0, RESET, GND | The signals are from the manual (§30.1, Figure 30-1). The 14-pin numbering is in Renesas' emulator documents (R20UT1994; to check). Renesas says not to use the on-chip debug function in mass-production units (§30.1), so production boards are only programmed |
-| Status LED | P03, 1 kΩ, LED to GND, on the back of the board | About 3 mA; port limit 5 mA per pin. Out of sight (NFR-3) |
+| VDD/EVDD (20) | 0.1 µF 50 V X7R 0603, GCM188R71H104KA57D, at the pin; 4.7 µF 16 V X7R 0805, GCM21BR71C475KA73L, nearby | Both already on sheets 1 and 2 |
+| SMVDD0 (76), SMVDD1 (66) | 0.1 µF, GCM188R71H104KA57D, at each pin; one 10 µF 16 V X7R 1206, **Murata GCM31CR71C106KA64L**, shared near the motors: AEC-Q200, −55 to +125 °C, DigiKey 490-4793-1-ND, about 304,000 (21-week factory lead time) | They must equal VDD (§4.1). A 16 V part loses less of its value at 5 V than a 10 V one |
+| AVREFP (8) | 10.0 Ω, **ERJ-3EKF10R0V**, from +5V; 1 µF 25 V X7R 0603, GCM188R71E105KA64D (sheet 2), and 0.1 µF, GCM188R71H104KA57D, at the pin | AVREFP may sit down to VDD − 0.5 V (§4.7.1); 10 Ω drops about 1 mV at its 100 µA maximum. DigiKey stock of ERJ-3EKF10R0V differs by regional page, from about 65,000 to backorder; DigiKey names Vishay CRCW060310R0FKEA as a direct substitute |
+| REGC (18) | 0.68 µF 16 V X7R ±10 % 0603, **TDK CGA3E1X7R1C684K080AC**: AEC-Q200, −55 to +125 °C, DigiKey 445-5673-1-ND, about 106,000 | Must stay within 0.47–1.0 µF (datasheet §4.9). Worst cases: 0.68 µF −10 % −15 % = 0.52 µF, and +10 % +15 % = 0.86 µF (calculated). REGC sits at only 1.8 or 2.1 V (manual Table 27-1), so the DC-bias loss is small. **Why TDK:** Murata's 0.68 µF 16 V automotive 0603, GCM188C71C684KA64D, is X7S (±22 % over temperature), which could fall to about 0.48 µF before any DC-bias loss, too close to 0.47 µF. No KEMET AUTO 0.68 µF 16 V X7R 0603 turned up at DigiKey |
+| Crystal | ECS-80-12-30Q-DS-TR, 8 MHz, 12 pF load (PRD). Load capacitors 2 × 15 pF 50 V C0G ±5 % 0603, **KEMET C0603C150J5GACAUTO** (DigiKey 399-6859-2-ND is the reel; about 1,650 in stock in an aggregator's June 2026 snapshot) | 2 × (12 pF − about 4.5 pF stray) to start. Trim on the real board (PRD) |
+| RESET (12) | 10.0 kΩ, **ERJ-3EKF1002V**, to +5V, no capacitor, to J3 pins 10 and 13 | This is Renesas' connection example for a board whose only reset is at power-up (R20UT1994 Rev. 9.50, Figure 2-11): the emulator's RESET_OUT (pins 10 and 13) goes straight to RESET, pulled up by 1 to 10 kΩ, and RESET_IN (pin 6) stays open. Renesas allows no capacitor, series resistor or filter on these lines (§2.5.1). Without a reset circuit the emulator can't be plugged into a running board ("hot plug-in"), so plug it in with the board off. There's no reset IC, so nothing fights the emulator's reset (manual §29.3.2 warns about that). Reset at power-up comes from the LVD in reset mode, option byte 000C1H, at 4.06 V rising and 3.98 V falling (manual Figure 28-2 and chapter 25; datasheet §4.7.4). The datasheet requires LVD reset or an external reset while the supply rises to 2.7 V. A 4 V threshold also keeps the motor pins inside the 4.0–5.5 V range their specs are given for |
+| TOOL0 (9) | 1.00 kΩ, ERJ-3EKF1001V (sheet 2), to +5V, to J3 pin 5 | "Connect this pin … via an external 1 kΩ pull-up resistor" (manual §29.3.1). As a port, it must not see a low longer than 1 ms after reset. R20UT1994 §2.5.2: no capacitor, series resistor or filter on TOOL0; a single resistor, not one of a resistor array; and the track not alongside or across fast signals |
+| Unused pins | XT2 (13), XT1 (14), P137 (15): 10.0 kΩ, ERJ-3EKF1002V, each to VSS | Section 4 (manual Table 2-7) |
+| E2 header J3 | **3M N2514-6002-RB**: 14 pins, 2 × 7 at 2.54 mm, straight, through-hole, a four-wall shrouded header, so the cable goes in one way only. DigiKey MHC14K-ND, about 11,600 | Renesas recommends 3M's 2514-6002 (R20UT1994 Table 2-1); the 2514-6002UB is obsolete at DigiKey, and the N2514-6002-RB is the same 3M 2500-series straight 14-pin header. **Pins** (Table 2-2, "RL78 family MCUs in general", which includes the D1A): 2, 12 and 14 GND; 5 TOOL0; 8 VDD (+5V); 9 EMVDD (+5V: TOOL0's drive supply, which is EVDD); 10 and 13 both to RESET; 6 RESET_IN open (Figure 2-11); 1, 3, 4, 7 and 11 reserved, left open. The emulator checks it's connected through pins 2, 12 and 14, so all three go to GND. Tracks from J3 to the processor within 50 mm, joined to nothing else (§2.5). **The E2 Lite can supply only 3.3 V** (§2.5.4), so the board runs from its own 12 V while it's programmed and the E2 Lite's power output stays off. Renesas says not to use on-chip debug in mass-production units (manual §30.1), so production boards are only programmed |
+| Status LED | P03 → 1.00 kΩ, ERJ-3EKF1001V → red LED, **Rohm CSL0901VT1C** → GND, on the back of the board | AEC-Q102, −40 to +110 °C, 0603 with a lens, 1.24 mm tall, 630 nm, VF 1.8–2.5 V at 20 mA (Rohm datasheet CSL0901VT1(C), Rev. 007). It takes about 3 mA: (5.0 V − about 2 V) ÷ 1 kΩ. The port limit is 5 mA per pin, and the LED's derating curve allows about 16 mA at 105 °C. Out of sight (NFR-3). **DigiKey stock is unclear** (0 on DigiKey's Canadian page, a 10-week lead time on its UK page; to check). Fallback: Rohm CSL0903UT1C, 620 nm, also AEC-Q102 and −40 to +110 °C (datasheet read). Rohm's well-stocked SML-D12V8WT86C is rated only to 100 °C, short of NFR-2's 105 °C |
+
+**Sheet 3 parts list (proposed):**
+
+| Qty | Part | Value | New on this sheet? |
+|---|---|---|---|
+| 1 | Renesas R5F10DMJCLFB#12 | RL78/D1A | PRD |
+| 1 | ECS-80-12-30Q-DS-TR | 8 MHz crystal | PRD |
+| 4 | Murata GCM188R71H104KA57D | 0.1 µF 50 V X7R 0603 | sheets 1 and 2 |
+| 1 | Murata GCM21BR71C475KA73L | 4.7 µF 16 V X7R 0805 | sheet 2 |
+| 1 | Murata GCM188R71E105KA64D | 1 µF 25 V X7R 0603 | sheet 2 |
+| 1 | Murata GCM31CR71C106KA64L | 10 µF 16 V X7R 1206 | new |
+| 1 | TDK CGA3E1X7R1C684K080AC | 0.68 µF 16 V X7R 0603 | new |
+| 2 | KEMET C0603C150J5GACAUTO | 15 pF 50 V C0G 0603 | new |
+| 1 | Panasonic ERJ-3EKF10R0V | 10.0 Ω | new |
+| 4 | Panasonic ERJ-3EKF1002V | 10.0 kΩ | new |
+| 2 | Panasonic ERJ-3EKF1001V | 1.00 kΩ | sheet 2 |
+| 1 | Rohm CSL0901VT1C | red LED | new |
+| 1 | 3M N2514-6002-RB | 14-pin header, J3 | new |
 
 ### 5.4 Gauges (sheet 4)
 
@@ -394,7 +419,7 @@ All are other makers' parts, because Renesas makes none of them or only obsolete
 - the board-temperature thermistor, Vishay NTCS0603E3103FLT (5.9; Renesas makes no thermistors)
 - the humidity sensor, TI HDC3021QDEHRQ1 (5.9; Renesas' humidity sensors are all obsolete)
 
-Still to choose from the PRD: the 12 MHz bridge clock and the passives of sheets 3 to 9 (sheets 1 and 2, the power circuit, are in 5.1 and 5.2).
+Still to choose from the PRD: the 12 MHz bridge clock and the passives of sheets 4 to 9 (sheets 1 to 3 are in 5.1 to 5.3).
 
 ## 8. Changes to the PRD, and the owner's decisions
 
@@ -444,7 +469,7 @@ To measure on the bench at M3.
 ## 10. To check before layout
 
 - [x] RL78/D1A User's Manual: Hardware, filed in the Library on 2026-12-02. It settled the motor pin roles and ZPD coil, the aFCAN clock, the CAN and UART pin selection, unused pins, the LVD option byte, the TOOL0 and RESET pull-ups, and programming over the UART.
-- [ ] The E2 emulator Lite 14-pin numbering for RL78 (R20UT1994).
+- [x] The E2 emulator Lite 14-pin numbering for RL78: from R20UT1994 Rev. 9.50, Table 2-2 (5.3, 2026-12-05).
 - [x] Buck compensation at our load, on paper (5.2, v0.10): R3 corrected from 20 kΩ to 2.0 kΩ; phase margin 75–80° and gain margin 10.8–18.7 dB from 0.01 to 2 A and 50 to 110 µF.
 - [ ] Buck, on the bench (or Renesas' ISL78200 iSim model first): a load step or loop measurement to confirm the margins, and that MODE switches between PFM and forced PWM while running. The output capacitors' DC-bias loss at 5 V from Murata's SimSurfing.
 - [x] Buck low-side FET and inductor: DMTH6016LFDFWQ-7R and SRP4020TA-100M (5.2, 2026-12-04).
@@ -477,6 +502,9 @@ To measure on the bench at M3.
 - Renesas end-of-life notice PLC250010 (15 April 2025) and the HS3001–HS3004, HS4001–HS4013 and HS4101–HS4113 product pages, each marked "Obsolete" (read 2026-12-04).
 - RL78/D1A datasheet §4.4.2 (pin group 2, ANI pins: 0.1 mA per pin) and §4.10 (data flash rewrites); manual Figure 11-15 (ADPC), chapter 8 (interval timer) and §2.2.4 (P30/P31 N-ch open drain, SCL11/SDA11).
 - [`Speedometer-Drive-All-In-One-Parts-List.md`](Speedometer-Drive-All-In-One-Parts-List.md), section B: the speed-pulse stage and rates.
+- Renesas R20UT1994EJ0950, E1/E20/E2 Emulator, E2 Emulator Lite Additional Document for User's Manual (Notes on Connection of RL78), Rev. 9.50 (28 October 2026; `Library/Parts/RTE0T0002LKCE00000R_Renesas-E2-Emulator-Lite/`): Table 2-1 recommended connectors, Table 2-2 14-pin assignments, Figures 2-5 and 2-11, §2.5.1 to §2.5.4 (RESET, TOOL0, GND, VDD).
+- Rohm CSL0901VT1(C) datasheet, Rev. 007 (March 2025; `Library/Parts/CSL0901VT1C_Rohm-Red-Chip-LED/`): ratings, characteristics, dimensions, derating. Rohm CSL0903UT1(C) Rev. 007 and SML-D12V8WT86(C) Rev. 006 datasheets read for their ratings only, not filed.
+- Murata GCM31CR71C106KA64L, TDK CGA3E1X7R1C684K080AC, KEMET C0603C150J5GACAUTO, Panasonic ERJ-3EKF10R0V, 3M N2514-6002-RB: ratings and DigiKey numbers from distributor search snippets (2026-12-05); their datasheets aren't filed.
 - Bourns SMBJ-Q datasheet, REV. 10/20 (`Library/Parts/SMBJ-Q_Bourns-Automotive-TVS-Diode/`): electrical characteristics, AEC-Q101 suffix, operating temperature.
 - TI BZX84Cx-Q1 datasheet SLVSI70D (revised March 2026; `Library/Parts/BZX84Cx-Q1_TI-Automotive-Zener-Diode/`): Table 5-1 pin functions, §6.1 to §6.4 ratings and electrical characteristics, packaging information.
 - Panasonic EEH-ZC1H470P, Murata GCM32ER71H475KA55L and GCM188R71H104KA57D, Panasonic ERJ-3EKF1003V: ratings from distributor and Panasonic product-page search snippets (2026-12-04); their datasheets aren't filed.
