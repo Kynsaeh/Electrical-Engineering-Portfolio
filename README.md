@@ -87,6 +87,7 @@ Stored in [`Certifications/`](Certifications). Coursera entries are individual c
 
 | Certification | Issuer | Completed |
 |---------------|--------|-----------|
+| [Basic Embedded Systems Design](Certifications/Altium/Basic%20Embedded%20Systems%20Design.pdf) | Altium Certification & Training | Dec 2026 |
 | [Snap-on 504 Multimeter Certification](Certifications/NC3/Snap-on%20504%20Multimeter.pdf) | NC3 (Snap-on program), via Salt Lake Community College | Dec 2026 |
 | [IPC-A-610J: Acceptability of Electronic Assemblies, Certified IPC Specialist](Certifications/IPC/IPC-A-610J.pdf) | IPC, via Salt Lake Community College | Dec 2026 |
 | [Basic Printed Circuit Board Design](Certifications/Altium/Basic%20Printed%20Circuit%20Board%20Design.pdf) | Altium Certification & Training | Nov 2026 |
