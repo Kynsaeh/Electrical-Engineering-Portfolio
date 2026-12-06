@@ -1,4 +1,8 @@
 #include "hal_data.h"
+#include "log_debug.h"
+
+#define ENABLE_LED1
+#define ENABLE_LED2
 
 #if (1 == BSP_MULTICORE_PROJECT) && BSP_TZ_SECURE_BUILD
 bsp_ipc_semaphore_handle_t g_core_start_semaphore =
@@ -18,10 +22,21 @@ void hal_entry(void)
     R_BSP_SoftwareDelay(1000, BSP_DELAY_UNITS_MILLISECONDS);
     while (1)
     {
+        #ifdef ENABLE_LED1
         R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, BSP_IO_LEVEL_LOW);
         R_BSP_SoftwareDelay(1000, BSP_DELAY_UNITS_MILLISECONDS);
         R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, BSP_IO_LEVEL_HIGH);
-         R_BSP_SoftwareDelay(1000, BSP_DELAY_UNITS_MILLISECONDS);
+        R_BSP_SoftwareDelay(1000, BSP_DELAY_UNITS_MILLISECONDS);
+        log_debug("LED1 toggled\r\n");
+        #endif
+        #ifdef ENABLE_LED2
+        R_IOPORT_PinWrite(&g_ioport_ctrl, LED2, BSP_IO_LEVEL_LOW);
+        R_BSP_SoftwareDelay(1000, BSP_DELAY_UNITS_MILLISECONDS);    
+        R_IOPORT_PinWrite(&g_ioport_ctrl, LED2, BSP_IO_LEVEL_HIGH);
+        R_BSP_SoftwareDelay(1000, BSP_DELAY_UNITS_MILLISECONDS);
+        log_debug("LED2 toggled\r\n");
+        #endif
+
     }
 
     /* Wake up 2nd core if this is first core and we are inside a multicore project. */
