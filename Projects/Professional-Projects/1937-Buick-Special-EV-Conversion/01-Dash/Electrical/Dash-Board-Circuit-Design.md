@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Status | **Draft v0.11** (2026-12-05). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32; the same day the owner accepted TI's humidity sensor in place of a Renesas one; v0.9 picks the parts of sheet 1, power in (5.1), and names the 12 V nets and J1's nets (section 6); v0.10 picks the parts of sheet 2, the buck (5.2), corrects its compensation resistor R3 from 20 kΩ to 2.0 kΩ and adds a fifth output capacitor, so the power circuit, sheets 1 and 2, is drafted in full; v0.11 picks the parts of sheet 3, the processor (5.3), and takes the E2 header J3's pin numbering from Renesas R20UT1994 |
+| Status | **Draft v0.12** (2026-12-05). The basis for the Altium schematic. v0.2 (2026-12-02) settled the hardware-manual checks; v0.3 added the turn-signal arrows and the clicker (5.7); v0.4 records the owner's decisions on section 8 (2026-12-03); v0.5 records the green turn arrows and their position (owner, 2026-12-03); v0.6 records three panel lamps and that the gear selector's electronics stay off this board (owner, 2026-12-04); v0.7 picks the buck's low-side MOSFET and inductor (5.2); v0.8 adds the board-temperature thermistor and the humidity sensor (5.9, owner, 2026-12-04) and moves the buck's MODE drive from P30 to P32; the same day the owner accepted TI's humidity sensor in place of a Renesas one; v0.9 picks the parts of sheet 1, power in (5.1), and names the 12 V nets and J1's nets (section 6); v0.10 picks the parts of sheet 2, the buck (5.2), corrects its compensation resistor R3 from 20 kΩ to 2.0 kΩ and adds a fifth output capacitor, so the power circuit, sheets 1 and 2, is drafted in full; v0.11 picks the parts of sheet 3, the processor (5.3), and takes the E2 header J3's pin numbering from Renesas R20UT1994; v0.12 picks the parts of sheet 5, CAN (5.5): TI's ESD2CAN24DBZRQ1 ESD diode, a footprint for TDK's ACT45B choke with 0 Ω straps fitted in its place, the split termination's parts (not fitted, in 1206 for bus faults), and a 10 kΩ pull-up on the transceiver's STB |
 | Scope | The circuit of the dash board behind the faceplate: power, processor, the four gauge motors, CAN, inputs, outputs, USB service port, board sensors and harness connector |
-| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.41. Requirement numbers (FR-n, NFR-n) are the PRD's |
+| Requirements | [`../Docs/PRD.md`](../Docs/PRD.md) v0.42. Requirement numbers (FR-n, NFR-n) are the PRD's |
 
 **Decided** means agreed with the owner (it comes from the PRD). **Proposed** means it's my default until the owner reviews it. Everything in this draft that the PRD doesn't already settle is proposed. **To check** marks a fact still to confirm in a document or on the bench before layout.
 
@@ -24,6 +24,8 @@ Read for v0.10 (2026-12-04): FN8615 pages 19 to 21 again, for the compensation e
 
 Read for v0.11 (2026-12-05): Renesas R20UT1994 Rev. 9.50, the E2 Lite's notes on connecting RL78 parts, sections 2.2 to 2.5; Rohm's CSL0901VT1(C) datasheet, Rev. 007; and the manual's chapter 27, the regulator (5.3).
 
+Read for v0.12 (2026-12-05): TI TCAN1042-Q1 datasheet SLLSES9D again, now filed, for its supply, STB and fault-current figures and the package addendum; TI ESD2CANxx24-Q1 datasheet SLVSFW5D; TDK's ACT45B choke datasheet (April 2025); and Vishay's D/CRCW e3 resistor datasheet 20035 for its derating (5.5).
+
 ## 1. Block diagram
 
 ```
@@ -38,7 +40,7 @@ Read for v0.11 (2026-12-05): Renesas R20UT1994 Rev. 9.50, the E2 Lite's notes on
    ├─ left turn ──── diode, TVS ─ left arrow LED (J5) ─ 20 mA regulator ─ GND (FR-37, no MCU)
    ├─ right turn ─── the same, right arrow LED (J6)
    │    both turn lines, each through a diode ─ clicker relay coil ─ GND (FR-38, no MCU)
-   ├─ CAN H/L ── ESD ─ TCAN1042HGV-Q1 ─ CTxD0/CRxD0
+   ├─ CAN H/L ── ESD ─ termination (not fitted) ─ choke (0 Ω straps) ─ TCAN1042HGV-Q1 ─ CTxD0/CRxD0
    └─ speed pulse ◄── 2V7002 open drain, pulled up from ignition (FR-33)
 
  +5V ── RL78/D1A R5F10DMJCLFB#12 (VDD = SMVDD0 = SMVDD1 = AVREFP)
@@ -69,7 +71,7 @@ Read for v0.11 (2026-12-05): Renesas R20UT1994 Rev. 9.50, the E2 Lite's notes on
 | 2 Buck | ISL78201 and its parts, MODE control | 5.2 |
 | 3 Processor | RL78/D1A, decoupling, crystal, reset, E2 header, status LED | 5.3 |
 | 4 Gauges | 4 × X27.569 | 5.4 |
-| 5 CAN | TCAN1042HGV-Q1, ESD, termination options | 5.5 |
+| 5 CAN | TCAN1042HGV-Q1, ESD, choke footprint with 0 Ω straps, termination options | 5.5 |
 | 6 Inputs | 4 × 12 V input stage | 5.6 |
 | 7 Outputs | Speed pulse, BRIGHT LIGHTS LED, panel LEDs, turn arrows, clicker | 5.7 |
 | 8 USB | USB-C, ESD, MCP2200, VBUS sense | 5.8 |
@@ -229,19 +231,41 @@ Coil 1 is the sine coil and coil 2 the cosine coil. Zero-point detection senses 
 
 ### 5.5 CAN (sheet 5)
 
-TI TCAN1042HGVDRQ1 (PRD), SOIC-8, AEC-Q100 Grade 1. "H" is ±70 V bus fault protection; "V" adds the VIO pin (SLLSES9D).
+TI TCAN1042HGVDRQ1 (PRD), SOIC-8, AEC-Q100 Grade 1. "H" is ±70 V bus fault protection; "V" adds the VIO pin (SLLSES9D). TI's package addendum (11 November 2026) lists the code as active, −55 to +125 °C, marked 1042V, 2,500 to a reel. DigiKey about 4,570 to 5,790 (regional search snippets, 2026-12-05).
 
-| Pin | Connection |
-|---|---|
-| 1 TXD | P00 / CTxD0 (42) |
-| 2 GND | GND |
-| 3 VCC | +5V, 0.1 µF + 4.7 µF (40 to 70 mA dominant with a 60 Ω load) |
-| 4 RXD | P01 / CRxD0 (41) |
-| 5 VIO | +5V, 0.1 µF |
-| 6 CANL, 7 CANH | Bus, through the parts below |
-| 8 STB | P02 (40). The chip pulls STB up internally, so it sits in standby while the MCU is in reset (SLLSES9D §9.3.5) |
+**Nets (proposed, v0.12):** `CAN_TXD`, `CAN_RXD` and `CAN_STB` go to the processor (section 4). `CANH_XCVR` and `CANL_XCVR` run from the transceiver to the choke. `CANH` and `CANL` run from the choke out to J1 pins 7 and 8 (section 6). `CAN_SPLIT` is the termination's midpoint.
 
-Bus side, from the transceiver out to J1: a footprint for a common-mode choke, fitted with 0 Ω straps until EMC testing asks for the choke; a CAN ESD diode, TI ESD2CAN24-Q1, SOT-23 (to confirm part number); and split termination, 2 × 60.4 Ω with 4.7 nF to GND, **not fitted** unless the dash ends up at one end of the bus (decided, section 8; the bus layout is still to check, section 10). Standby draw is at most 5 µA on VCC and 17 µA on VIO.
+**Parts (proposed, v0.12):** the same families as sheets 1 to 3, except Vishay for the termination resistors and TDK for its capacitor, where the usual makers' parts are short (termination row). DigiKey stock is from search snippets (2026-12-05), to read when ordering.
+
+| Item | Connection / part | Notes |
+|---|---|---|
+| 1 TXD | `CAN_TXD`: P00 / CTxD0 (42) | No series resistor: TI shows one only as an option (SLLSES9D §12.1). The chip pulls TXD up to VIO, so it reads recessive while the port is an input |
+| 2 GND | GND | |
+| 3 VCC | +5V; 0.1 µF 50 V X7R 0603, GCM188R71H104KA57D, at the pin; 4.7 µF 16 V X7R 0805, GCM21BR71C475KA73L, nearby | TI's values (§11). It draws 40 mA typical and 70 mA maximum while dominant into a typical bus load, 1.5 to 2.5 mA recessive, and at most 5 µA in standby (§7.7) |
+| 4 RXD | `CAN_RXD`: P01 / CRxD0 (41) | Driven to VIO, here 5 V |
+| 5 VIO | +5V; 0.1 µF, GCM188R71H104KA57D, at the pin | 12 µA typical and 17 µA maximum in standby (§7.7) |
+| 8 STB | `CAN_STB`: P02 (40); 10.0 kΩ, ERJ-3EKF1002V, to +5V | High is standby, low is normal (Table 9-3). **The pull-up is new in v0.12.** The chip's own pull-up is weak (at most 20 µA, IIL in §7.7), and TI says its internal pull-ups set a known state only when a pin floats, not against noise (§9.3.5, §9.3.7.1). With 10 kΩ the transceiver stays firmly in standby while the processor is in reset, being programmed or asleep. It draws 0.5 mA only while the board is awake and P02 holds STB low |
+| 7 CANH, 6 CANL | `CANH_XCVR`, `CANL_XCVR` | To the choke |
+| Choke | Footprint for **TDK ACT45B-510-2P-TL003**, **not fitted**: 51 µH, 200 mA, 50 V DC, DCR 1.0 Ω maximum, AEC-Q200, −40 to +150 °C, EIA 1812, 4.5 × 3.2 × 2.8 mm. The windings are pins 1 to 4 and 2 to 3, with no polarity. TDK's land pattern: four pads, 5.9 mm across the outside lengthwise with 3.2 mm between them, and 3.4 mm across the outside widthwise with 1.6 mm between them (TDK ACT45B datasheet, April 2025). DigiKey 445-3958-1-ND, about 60,000 to 82,000 | TDK's choke for automotive CAN. The TCAN1042-Q1 meets the CAN EMC standards SAE J2962-2 and IEC 62228-3 up to 500 kbit/s without a choke (SLLSES9D §1), so the board starts without one. If EMC testing asks for one, it goes on these pads; the 100 µH ACT45B-101-2P-TL003 fits them too |
+| Straps | 2 × 0 Ω 0603, **Panasonic ERJ-3GEY0R00V**, **fitted**: one across each choke winding, `CANH_XCVR` to `CANH` and `CANL_XCVR` to `CANL` | The straps sit beside the choke's footprint. Either the straps or the choke is fitted, never both. AEC-Q200. DigiKey P0.0GCT-ND, about 0.9 to 3.1 million |
+| Termination | 2 × 60.4 Ω 1 % 1206, **Vishay CRCW120660R4FKEA**, `CANH` to `CAN_SPLIT` and `CAN_SPLIT` to `CANL`; 4.7 nF 50 V X7R 0603, **TDK CGA3E2X7R1H472K080AA**, `CAN_SPLIT` to GND. **Not fitted** unless the dash ends up at one end of the bus (decided, section 8; the bus layout is still to check, section 10) | **Why 1206:** TI asks for the termination's power rating to cover bus faults (§9.3.6). If CANH shorts to the 14.4 V supply, a node driving dominant pulls up to 100 mA through CANL (IOS(SS_DOM), §7.7). That splits between the bus's two terminations, about 50 mA each, so about 0.15 W in each 60.4 Ω while dominant (calculated). A CRCW1206 is rated 0.25 W up to 70 °C, falling to zero at 155 °C, so about 0.15 W at 105 °C; an 0603 has 0.125 W at 70 °C (Vishay D/CRCW e3 datasheet 20035, 14 April 2026). In normal running each takes at most about 37 mW. **Why these makers:** DigiKey marks Panasonic's ERJ-8ENF60R4V not for new designs. Murata's GCM188R71H472KA37D showed 0 in stock and a 16-week lead time, and KEMET's C0603C472K5RACAUTO a 22-week lead time. DigiKey: the Vishay resistor is 541-60.4FCT-ND, about 46,800; the TDK capacitor about 82,000 to 159,000 (aggregator snippets) |
+| ESD diode | **TI ESD2CAN24DBZRQ1**, SOT-23: pins 1 and 2 to `CANH` and `CANL`, pin 3 to GND (SLVSFW5D Table 4-1) | ±24 V working voltage, breakdown 25.5 to 35.5 V, clamps at 37 V typical at 5.7 A (8/20 µs), leakage at most 50 nA at ±24 V, 3 pF typical per line; IEC 61000-4-2 ±30 kV contact, ISO 10605 ±27 kV (330 pF, 330 Ω); AEC-Q101, −55 to +150 °C (TI ESD2CANxx24-Q1 datasheet SLVSFW5D, March 2026). The 24 V working voltage lets it survive a short to a 24 V jump start (§7.2.2), the same case as the input TVS (5.1). It does cap the TCAN1042H's ±70 V rating: a CAN wire shorted to more than about 25 V conducts through the diode. Of TI's three versions it has the highest surge and ESD ratings; the FD and XL versions trade those for less capacitance, which only faster data rates need. DigiKey about 59,000 to 132,000 |
+
+**Order from J1 inward:** the ESD diode at J1, then the termination, then the choke, then the transceiver. That is TI's layout: protection as close to the connector as possible (SLLSES9D §12.1), and the termination on the transceiver side of the ESD diode (SLVSFW5D, typical application). The choke and the termination are drawn on the schematic and laid out, but left off the build (an Altium variant; from memory, unverified). Standby draw is at most 5 µA on VCC and 17 µA on VIO.
+
+**Sheet 5 parts list (proposed):**
+
+| Qty | Part | Value | Fitted | New on this sheet? |
+|---|---|---|---|---|
+| 1 | TI TCAN1042HGVDRQ1 | CAN transceiver | yes | PRD |
+| 2 | Murata GCM188R71H104KA57D | 0.1 µF 50 V X7R 0603 | yes | sheets 1 to 3 |
+| 1 | Murata GCM21BR71C475KA73L | 4.7 µF 16 V X7R 0805 | yes | sheets 2 and 3 |
+| 1 | Panasonic ERJ-3EKF1002V | 10.0 kΩ | yes | sheet 3 |
+| 1 | TI ESD2CAN24DBZRQ1 | CAN ESD diode | yes | new |
+| 2 | Panasonic ERJ-3GEY0R00V | 0 Ω 0603 strap | yes | new |
+| 1 | TDK ACT45B-510-2P-TL003 | 51 µH CAN choke | no | new |
+| 2 | Vishay CRCW120660R4FKEA | 60.4 Ω 1 % 1206 | no | new |
+| 1 | TDK CGA3E2X7R1H472K080AA | 4.7 nF 50 V X7R 0603 | no | new |
 
 ### 5.6 12 V inputs (sheet 6)
 
@@ -413,13 +437,13 @@ All are other makers' parts, because Renesas makes none of them or only obsolete
 - the constant-current regulators (now also for the turn arrows)
 - the turn-arrow LEDs (green, owner 2026-12-03) and the cluster-internal 2-pin connectors J4 to J6
 - the clicker relay
-- the CAN ESD diode
+- the CAN ESD diode, TI ESD2CAN24DBZRQ1, and the CAN choke's footprint, TDK ACT45B-510-2P-TL003, not fitted (5.5)
 - the USB-C receptacle
 - the VBUS TVS
 - the board-temperature thermistor, Vishay NTCS0603E3103FLT (5.9; Renesas makes no thermistors)
 - the humidity sensor, TI HDC3021QDEHRQ1 (5.9; Renesas' humidity sensors are all obsolete)
 
-Still to choose from the PRD: the 12 MHz bridge clock and the passives of sheets 4 to 9 (sheets 1 to 3 are in 5.1 to 5.3).
+Still to choose from the PRD: the 12 MHz bridge clock and the passives of sheets 6 to 9 (sheets 1 to 3 and 5 are in 5.1 to 5.3 and 5.5; sheet 4 has none).
 
 ## 8. Changes to the PRD, and the owner's decisions
 
@@ -445,7 +469,7 @@ The owner decided items 1 to 7 on 2026-12-03, in review of draft v0.3, and the c
 | X27 × 4, every coil on, 230 Ω minimum | 175 |
 | CAN transceiver, dominant (typical bus load, max) | 70 |
 | MCU at 24 MHz (IDD1 max) + A/D + 4 ZPD | 22 |
-| BRIGHT LIGHTS LED + status LED + input pull-ups | 13 |
+| BRIGHT LIGHTS LED + status LED + input pull-ups + CAN STB pull-up | 14 |
 | **Total** | **about 280 mA**, about 0.14 A from 12 V |
 
 The dash only listens on CAN, so the transceiver's average draw is close to its 2.5 mA recessive figure. The panel LEDs (3 × 20 mA), the speed-pulse pull-up (3 mA), the turn arrows (20 mA each) and the clicker coil (about 30–40 mA) run from their own feeds; the arrows and the clicker only while a signal is on.
@@ -478,7 +502,7 @@ To measure on the bench at M3.
 - [ ] BRIGHT LIGHTS LED and lens colour.
 - [ ] Turn arrows: green (owner, 2026-12-03). The LED part and current, and night dimming or not, from a lighting mock-up of one arrow cell. Positions: the upper corners, beside Charge and Battery °C (owner, 2026-12-03). Whether they're cut through the plate or the case there, and the case material (mechanical, later).
 - [ ] Clicker relay, on the bench: volume inside the closed case, must-operate voltage when hot, mechanical life, 105 °C rating.
-- [ ] CAN bus layout: is the dash at an end? The VCU+ terminates each of its two buses itself (Dynam VCU+ Quick Start Guide, "each CAN bus is terminated at the VCU+"), so the VCU+ is one end of the dash's bus; the other end is still to find.
+- [ ] CAN bus layout: is the dash at an end? The VCU+ terminates each of its two buses itself (Dynam VCU+ Quick Start Guide, "each CAN bus is terminated at the VCU+"), so the VCU+ is one end of the dash's bus; the other end is still to find. If the dash is the other end, fit the termination's three parts (5.5).
 - [ ] Part numbers and DigiKey stock for everything in section 7, Renesas first.
 - [ ] Sheet 1 (5.1): read DigiKey stock for each part when ordering (digikey.com refuses automated reads, so the counts in 5.1 are search snippets), and choose the bulk capacitor's -P or -V version.
 - [ ] Layout for heat (5.7, 5.9): the buck, the three panel-LED regulators and the two turn-arrow regulators away from the processor and from both sensors; the thermistor within a few millimetres of the D1A; the humidity sensor away from every heat source, with no copper planes under it, a slot or cut-out around it, and open to the cluster's air.
@@ -492,7 +516,11 @@ To measure on the bench at M3.
 - Renesas ISL78201 datasheet FN8615, Rev. 2.00 (2016-08-15; `Library/Parts/ISL78201_Renesas-Buck-Regulator/`): pin descriptions, electrical specifications, EQ. 1, 13 and 14, the small-signal model and compensation design (Figures 35 and 36, EQ. 20–36), the compensation example (12 V to 5 V, 500 kHz) and the PFM notes.
 - Dynam Labs VCU+ Quick Start Guide (`../Docs/Vendor-Docs/`): connector pin-out (CAN1, CAN2, Ethernet) and the wiring notes on CAN termination and the Ethernet calibration port.
 - Murata GCM21BR71H105KA03L, GCM21BR71C475KA73L, GCM188R71E105KA64D and GCM32ER71C226KE19L, KEMET C0603C471J5GACAUTO, C0603C151J5GACAUTO and C0603C103K5RACAUTO, onsemi 2V7002LT1G: ratings and DigiKey numbers from distributor search snippets (2026-12-04); their datasheets aren't filed.
-- TI TCAN1042-Q1 datasheet SLLSES9D (revised October 2021): §6 pin functions, §7.7 supply current and STB levels, §9.3.5 floating terminals.
+- TI TCAN1042-Q1 datasheet SLLSES9D (revised October 2021; package addendum dated 11 November 2026; `Library/Parts/TCAN1042HGVDRQ1_TI-CAN-Transceiver/`): §1 features (EMC without a choke), §6 pin functions, §7.7 supply current, STB and TXD levels, short-circuit currents, §9.3.5 floating terminals, §9.3.6 short-circuit current and termination ratings, §9.3.7 digital inputs, Table 9-3 operating modes, §11 power supply, §12.1 layout, the package addendum.
+- TI ESD2CANxx24-Q1 datasheet SLVSFW5D (revised March 2026; `Library/Parts/ESD2CAN24DBZRQ1_TI-CAN-ESD-Diode/`): Table 4-1 pin functions, §5.1 to §5.7 ratings and electrical characteristics, §7.2 typical application, the package addendum.
+- TDK ACT45B datasheet (April 2025, [tdk-electronics.tdk.com/inf/30/ds/act45b.pdf](https://www.tdk-electronics.tdk.com/inf/30/ds/act45b.pdf)): ratings, pin configuration, land pattern, ordering codes. Not filed: TDK's notice forbids reproducing it without consent.
+- Vishay D/CRCW e3 datasheet, document 20035 (revised 14 April 2026): technical specifications and the derating curve. Not filed.
+- TI TCAN1042HGVDRQ1 and ESD2CAN24DBZRQ1, TDK ACT45B-510-2P-TL003 and CGA3E2X7R1H472K080AA, Panasonic ERJ-3GEY0R00V and ERJ-8ENF60R4V, Vishay CRCW120660R4FKEA, Murata GCM188R71H472KA37D, KEMET C0603C472K5RACAUTO: DigiKey numbers, stock and lead times from distributor search snippets (2026-12-05).
 - Microchip MCP2200 datasheet DS20002228E: §1.6 power (VUSB capacitor), the oscillator section (12 MHz, ±0.25 %), DC characteristics (D041 VIH, VOH).
 - Juken X27 specification SP-X27-e-C: coil pin-out (Figure 7), drive from a microcontroller at 5 V and 20 mA.
 - Diodes DMTH6016LFDFWQ datasheet DS40959 Rev. 5-2 (August 2026; `Library/Parts/DMTH6016LFDFWQ_Diodes-60V-N-Channel-MOSFET/`): maximum ratings, electrical characteristics, ordering information.
