@@ -1,0 +1,36 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 516 ID204PCS_chgStatus: 8 Vector__XXX
+ SG_ PCS_chgMainState : 0|4@1+ (1,0) [0|9] "" Vector__XXX
+ SG_ PCS_hvChargeStatus : 4|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PCS_gridConfig : 6|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ PCS_chgPHAEnable : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PCS_chgPHBEnable : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PCS_chgPHCEnable : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PCS_chgInstantAcPowerAvailable : 16|8@1+ (0.1,0) [0|20] "kW" Vector__XXX
+ SG_ PCS_chgMaxAcPowerAvailable : 24|8@1+ (0.1,0) [0|20] "kW" Vector__XXX
+ SG_ PCS_chgPHALineCurrentRequest : 32|8@1+ (0.1,0) [0|20] "A" Vector__XXX
+ SG_ PCS_chgPHBLineCurrentRequest : 40|8@1+ (0.1,0) [0|20] "A" Vector__XXX
+ SG_ PCS_chgPHCLineCurrentRequest : 48|8@1+ (0.1,0) [0|20] "A" Vector__XXX
+ SG_ PCS_chgPwmEnableLine : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ PCS_chargeShutdownRequest : 57|2@1+ (1,0) [0|2] "" Vector__XXX
+ SG_ PCS_hwVariantType : 59|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 692 ID2B4PCS_dcdcRailStatus: 5 Vector__XXX
+ SG_ PCS_dcdcLvBusVolt : 0|10@1+ (0.0390625,0) [0|39.9609] "V" Vector__XXX
+ SG_ PCS_dcdcHvBusVolt : 10|12@1+ (0.146484,0) [0|599.854] "V" Vector__XXX
+ SG_ PCS_dcdcLvOutputCurrent : 24|12@1+ (0.1,0) [0|400] "A" Vector__XXX
+
+BO_ 612 ID264ChargeLineStatus: 8 Vector__XXX
+ SG_ ChargeLineVoltage264 : 0|14@1+ (0.0333,0) [0|545.554] "V" Vector__XXX
+ SG_ ChargeLineCurrent264 : 14|9@1+ (0.1,0) [0|51.1] "A" Vector__XXX
+ SG_ ChargeLinePower264 : 24|8@1+ (0.1,0) [0|25.5] "kW" Vector__XXX
+ SG_ ChargeLineCurrentLimit264 : 32|10@1+ (0.1,0) [0|102.3] "A" Vector__XXX
+
+CM_ "Vehicle: Model 3 PCS: charger and DC-DC";

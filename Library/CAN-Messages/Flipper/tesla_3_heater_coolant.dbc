@@ -1,0 +1,30 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 647 ID287PTCcabinHeatSensorStatus: 8 Vector__XXX
+ SG_ PTC_leftTempIGBT : 0|8@1+ (1,-40) [-40|200] "C" Vector__XXX
+ SG_ PTC_tempOCP : 8|8@1+ (1,-40) [-40|200] "C" Vector__XXX
+ SG_ PTC_rightTempIGBT : 16|8@1+ (1,-40) [-40|200] "C" Vector__XXX
+ SG_ PTC_tempPCB : 24|8@1+ (1,-40) [-40|200] "C" Vector__XXX
+ SG_ PTC_voltageHV : 32|10@1+ (0.5,0) [0|511.5] "V" Vector__XXX
+ SG_ PTC_leftCurrentHV : 48|8@1+ (0.2,0) [0|50] "A" Vector__XXX
+ SG_ PTC_rightCurrentHV : 56|8@1+ (0.2,0) [0|50] "A" Vector__XXX
+
+BO_ 577 ID241VCFRONT_coolant: 7 Vector__XXX
+ SG_ VCFRONT_coolantFlowBatActual : 0|9@1+ (0.1,0) [0|40] "LPM" Vector__XXX
+ SG_ VCFRONT_coolantFlowBatTarget : 9|9@1+ (0.1,0) [0|40] "LPM" Vector__XXX
+ SG_ VCFRONT_coolantFlowBatReason : 18|4@1+ (1,0) [0|14] "" Vector__XXX
+ SG_ VCFRONT_coolantFlowPTActual : 22|9@1+ (0.1,0) [0|40] "LPM" Vector__XXX
+ SG_ VCFRONT_coolantFlowPTTarget : 31|9@1+ (0.1,0) [0|40] "LPM" Vector__XXX
+ SG_ VCFRONT_coolantFlowPTReason : 40|4@1+ (1,0) [0|14] "" Vector__XXX
+ SG_ VCFRONT_wasteHeatRequestType : 44|2@1+ (1,0) [0|2] "" Vector__XXX
+ SG_ VCFRONT_coolantHasBeenFilled : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ VCFRONT_radiatorIneffective : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ VCFRONT_coolantAirPurgeBatState : 48|3@1+ (1,0) [0|4] "" Vector__XXX
+
+CM_ "Vehicle: Model 3 cabin heater, coolant";

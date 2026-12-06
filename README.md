@@ -17,7 +17,7 @@ board-level bring-up.
 
 ```
 ├── Certifications/                           # course and training certificates
-├── Library/                                  # shared parts, datasheets, and design guides
+├── Library/                                  # shared parts, datasheets, design guides, and CAN message files
 └── Projects/
     ├── Professional-Projects/
     │   ├── 1937-Buick-Special-EV-Conversion/ # EV conversion, original dash with our own electronics behind it; strut bracket, ECD mount
@@ -35,7 +35,7 @@ board-level bring-up.
 ```
 
 - **`Projects/`** is grouped by context (professional, personal, academic), then by project.
-- **`Library/`** holds a folder per purchased part (3D model + datasheet) and the design guides every build follows.
+- **`Library/`** holds a folder per purchased part (3D model + datasheet), the design guides every build follows, and the shared CAN message files (DBC).
 - **Numbered prefixes** set the reading order: subsystems `01`–`07`, personal folders `00-Sandbox` → `02-Archive`.
 
 ### Inside each project

@@ -1,0 +1,44 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 522 ID20AHVP_contactorState: 6 Vector__XXX
+ SG_ HVP_packContNegativeState : 0|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ HVP_packContPositiveState : 3|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ HVP_fcContPositiveAuxOpen : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_fcContNegativeAuxOpen : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_packContactorSetState : 8|4@1+ (1,0) [0|9] "" Vector__XXX
+ SG_ HVP_fcContNegativeState : 12|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ HVP_fcContPositiveState : 16|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ HVP_fcContactorSetState : 19|4@1+ (1,0) [0|9] "" Vector__XXX
+ SG_ HVP_fcCtrsRequestStatus : 24|2@1+ (1,0) [0|2] "" Vector__XXX
+ SG_ HVP_fcCtrsResetRequestRequired : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_fcCtrsOpenNowRequested : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_fcCtrsOpenRequested : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_fcCtrsClosingAllowed : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_packCtrsRequestStatus : 30|2@1+ (1,0) [0|2] "" Vector__XXX
+ SG_ HVP_packCtrsResetRequestRequired : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_packCtrsOpenNowRequested : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_packCtrsOpenRequested : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_packCtrsClosingAllowed : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_dcLinkAllowedToEnergize : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_pyroTestInProgress : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ HVP_hvilStatus : 40|4@1+ (1,0) [0|9] "" Vector__XXX
+ SG_ HVP_fcLinkAllowedToEnergize : 44|2@1+ (1,0) [0|2] "" Vector__XXX
+
+BO_ 786 ID312BMSthermal: 8 Vector__XXX
+ SG_ BMSdissipation312 : 0|10@1+ (0.02,0) [0|20] "kW" Vector__XXX
+ SG_ BMSflowRequest312 : 10|7@1+ (0.3,0) [0|30] "LPM" Vector__XXX
+ SG_ BMSinletActiveCoolTarget312 : 17|9@1+ (0.25,-25) [-25|100] "C" Vector__XXX
+ SG_ BMSinletPassiveTarget312 : 26|9@1+ (0.25,-25) [-25|100] "C" Vector__XXX
+ SG_ BMSinletActiveHeatTarget312 : 35|9@1+ (0.25,-25) [-25|100] "C" Vector__XXX
+ SG_ BMSminPackTemperature : 44|9@1+ (0.25,-25) [-25|100] "C" Vector__XXX
+ SG_ BMSmaxPackTemperature : 53|9@1+ (0.25,-25) [-25|100] "C" Vector__XXX
+ SG_ BMSpcsNoFlowRequest312 : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ BMSnoFlowRequest312 : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+CM_ "Vehicle: Model 3: HV contactors, battery cooling";

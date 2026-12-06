@@ -1,0 +1,26 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 598 DI_state: 8 Vector__XXX
+ SG_ DI_systemState : 0|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_vehicleHoldState : 3|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_proximity : 6|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_driveReady : 7|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_regenLight : 8|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_state : 9|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_cruiseState : 12|4@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_analogSpeed : 16|12@1+ (0.1,0) [0|150] "speed" Vector__XXX
+ SG_ DI_immobilizerState : 28|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_speedUnits : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DI_cruiseSet : 32|9@1+ (0.5,0) [0|255.5] "speed" Vector__XXX
+ SG_ DI_aebState : 41|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_stateCounter : 44|4@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_digitalSpeed : 48|8@1+ (1,0) [0|250] "" Vector__XXX
+ SG_ DI_stateChecksum : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+
+CM_ "Vehicle: Model S LDU: drive state";

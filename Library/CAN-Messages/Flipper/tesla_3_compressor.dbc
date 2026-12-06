@@ -1,0 +1,45 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 641 ID281VCFRONT_CMPRequest: 8 Vector__XXX
+ SG_ VCFRONT_CMPTargetDuty : 0|16@1+ (0.1,0) [0|100] "%" Vector__XXX
+ SG_ VCFRONT_CMPPowerLimit : 16|16@1+ (1,0) [0|65534] "W" Vector__XXX
+ SG_ VCFRONT_CMPReset : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ VCFRONT_CMPEnable : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 551 ID227CMP_state: 8 Vector__XXX
+ SG_ CMP_speedRPM : 0|16@1+ (1,0) [0|65534] "RPM" Vector__XXX
+ SG_ CMP_speedDuty : 16|16@1+ (0.1,0) [0|100] "%" Vector__XXX
+ SG_ CMP_inverterTemperature : 32|8@1+ (1,-40) [-40|200] "C" Vector__XXX
+ SG_ CMP_HVOverVoltage : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_HVUnderVoltage : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_overTemperature : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_underTemperature : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_VCFRONTCANTimeout : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_overCurrent : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_currentSensorCal : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_failedStart : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_motorVoltageSat : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_shortCircuit : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_repeatOverCurrent : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMP_state : 56|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ CMP_ready : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 680 ID2A8CMPD_state: 8 Vector__XXX
+ SG_ CMPD_speedRPM : 0|11@1+ (10,0) [0|20000] "RPM" Vector__XXX
+ SG_ CMPD_speedDuty : 11|10@1+ (0.1,0) [0|100] "%" Vector__XXX
+ SG_ CMPD_inputHVPower : 21|11@1+ (10,0) [0|20000] "W" Vector__XXX
+ SG_ CMPD_inputHVCurrent : 32|9@1+ (0.1,0) [0|50] "A" Vector__XXX
+ SG_ CMPD_inputHVVoltage : 41|11@1+ (0.5,0) [0|1000] "V" Vector__XXX
+ SG_ CMPD_powerLimitActive : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMPD_state : 56|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ CMPD_wasteHeatState : 60|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ CMPD_powerLimitTooLowToStart : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ CMPD_ready : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+CM_ "Vehicle: Model 3 A/C compressor";

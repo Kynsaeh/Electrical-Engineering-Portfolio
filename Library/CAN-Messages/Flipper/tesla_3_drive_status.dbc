@@ -1,0 +1,33 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 280 ID118DriveSystemStatus: 8 Vector__XXX
+ SG_ DI_systemStatusChecksum : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ DI_systemStatusCounter : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ DI_driveBlocked : 12|2@1+ (1,0) [0|2] "" Vector__XXX
+ SG_ DI_systemState : 16|3@1+ (1,0) [0|5] "" Vector__XXX
+ SG_ DI_brakePedalState : 19|2@1+ (1,0) [0|2] "" Vector__XXX
+ SG_ DI_gear : 21|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ DI_regenLight : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DI_immobilizerState : 27|3@1+ (1,0) [0|6] "" Vector__XXX
+ SG_ DI_accelPedalPos : 32|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ DI_tractionControlMode : 40|3@1+ (1,0) [0|6] "" Vector__XXX
+ SG_ DI_epbRequest : 44|2@1+ (1,0) [0|2] "" Vector__XXX
+ SG_ DI_proximity : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DI_keepDrivePowerStateRequest : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DI_trackModeState : 48|2@1+ (1,0) [0|2] "" Vector__XXX
+
+BO_ 599 ID257DIspeed: 8 Vector__XXX
+ SG_ DI_speedChecksum : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ DI_speedCounter : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ DI_vehicleSpeed : 12|12@1+ (0.08,-40) [-40|285] "kph" Vector__XXX
+ SG_ DI_uiSpeed : 24|9@1+ (1,0) [0|510] "" Vector__XXX
+ SG_ DI_uiSpeedUnits : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DI_uiSpeedHighSpeed : 34|9@1+ (1,0) [0|510] "" Vector__XXX
+
+CM_ "Vehicle: Model 3: drive status, speed";

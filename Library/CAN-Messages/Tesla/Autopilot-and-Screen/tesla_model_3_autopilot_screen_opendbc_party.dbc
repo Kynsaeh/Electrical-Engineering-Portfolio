@@ -1,0 +1,239 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CH DIPF DIPR ETH FC HVI HVS PARTY SDCV VEH VIRT
+
+
+BO_ 905 DAS_status2: 8 PARTY
+ SG_ DAS_accSpeedLimit : 0|10@1+ (0.4,0) [0|204.6] "mph"  aps
+ SG_ DAS_pmmObstacleSeverity : 10|3@1+ (1,0) [0|7] ""  aps
+ SG_ DAS_pmmLoggingRequest : 13|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_activationFailureStatus : 14|2@1+ (1,0) [0|2] ""  aps
+ SG_ DAS_pmmUltrasonicsFaultReason : 16|3@1+ (1,0) [0|4] ""  aps
+ SG_ DAS_pmmRadarFaultReason : 19|2@1+ (1,0) [0|2] ""  aps
+ SG_ DAS_pmmSysFaultReason : 21|3@1+ (1,0) [0|7] ""  aps
+ SG_ DAS_pmmCameraFaultReason : 24|2@1+ (1,0) [0|2] ""  aps
+ SG_ DAS_ACC_report : 26|5@1+ (1,0) [0|24] ""  aps
+ SG_ DAS_lssState : 31|3@1+ (1,0) [0|7] ""  aps
+ SG_ DAS_radarTelemetry : 34|2@1+ (1,0) [0|2] ""  aps
+ SG_ DAS_robState : 36|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_driverInteractionLevel : 38|2@1+ (1,0) [0|2] ""  aps
+ SG_ DAS_ppOffsetDesiredRamp : 40|8@1+ (0.01,-1.28) [-1.28|1.27] "m"  aps
+ SG_ DAS_longCollisionWarning : 48|4@1+ (1,0) [0|15] ""  aps
+ SG_ DAS_status2Counter : 52|4@1+ (1,0) [0|15] ""  aps
+ SG_ DAS_status2Checksum : 56|8@1+ (1,0) [0|255] ""  aps
+
+BO_ 697 DAS_control: 8 PARTY
+ SG_ DAS_setSpeed : 0|12@1+ (0.1,0) [0|409.4] "kph"  aps
+ SG_ DAS_accState : 12|4@1+ (1,0) [0|15] ""  aps
+ SG_ DAS_aebEvent : 16|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_jerkMin : 18|9@1+ (0.018,-9.1) [-9.1|0.097999999999999] "m/s^3"  aps
+ SG_ DAS_jerkMax : 27|8@1+ (0.034,0) [0|8.67] "m/s^3"  aps
+ SG_ DAS_accelMin : 35|9@1+ (0.04,-15) [-15|5.44] "m/s^2"  aps
+ SG_ DAS_accelMax : 44|9@1+ (0.04,-15) [-15|5.44] "m/s^2"  aps
+ SG_ DAS_controlCounter : 53|3@1+ (1,0) [0|7] ""  aps
+ SG_ DAS_controlChecksum : 56|8@1+ (1,0) [0|255] ""  aps
+
+BO_ 969 APS_status: 4 PARTY
+ SG_ APS_appStatusMonitorState : 0|3@1+ (1,0) [0|7] ""  gtw
+ SG_ APS_vehBehaviorState : 4|3@1+ (1,0) [0|7] ""  gtw
+ SG_ APS_canMaster : 8|2@1+ (1,0) [0|3] ""  gtw
+ SG_ APS_appGpioState : 10|2@1+ (1,0) [0|3] ""  gtw
+ SG_ APS_eacInternalState : 12|3@1+ (1,0) [0|7] ""  gtw
+ SG_ APS_switchState : 15|1@1+ (1,0) [0|1] ""  X
+ SG_ APS_apbStatusMonitorState : 16|3@1+ (1,0) [0|7] ""  gtw
+ SG_ APS_apbGpioState : 20|2@1+ (1,0) [0|3] ""  gtw
+ SG_ APS_statusCounter : 22|4@1+ (1,0) [0|15] ""  X
+
+BO_ 637 APS_eacMonitor: 3 PARTY
+ SG_ APS_eacAllow : 0|2@1+ (1,0) [0|0] ""  X
+ SG_ APS_eacMonitorCounter : 8|4@1+ (1,0) [0|0] ""  X
+ SG_ APS_eacMonitorChecksum : 16|8@1+ (1,0) [0|0] ""  X
+
+BO_ 605 DAS_road: 6 XXX
+ SG_ DAS_stopLineDist : 16|8@1+ (0.5,0) [0|127.5] "m"  XXX
+ SG_ DAS_trafficLightColor : 26|3@0+ (1,0) [0|7] ""  XXX
+
+BO_ 1160 DAS_steeringControl: 4 PARTY
+ SG_ DAS_steeringHapticRequest : 7|1@0+ (1,0) [0|1] ""  aps
+ SG_ DAS_steeringAngleRequest : 6|15@0+ (0.1,-1638.35) [-1638.35|1638.35] "deg"  aps
+ SG_ DAS_steeringControlCounter : 16|4@1+ (1,0) [0|15] ""  aps
+ SG_ DAS_steeringControlType : 23|3@0+ (1,0) [0|7] ""  aps
+ SG_ DAS_steeringControlChecksum : 24|8@1+ (1,0) [0|255] ""  aps
+
+BO_ 1161 DAS_redundantBrakingControl: 8 XXX
+ SG_ DAS_redundantBrakingControlChecksum : 0|8@1+ (1,0) [0|255] ""  XXX
+ SG_ DAS_redundantBrakingControlCounter : 8|4@1+ (1,0) [0|15] ""  XXX
+ SG_ DAS_useDasFallbackBrakeCommands : 12|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DAS_brakeTorqueCommand : 13|13@1+ (3,0) [0|24573] ""  XXX
+ SG_ DAS_brakeTorqueRequestActive : 26|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DAS_miaBrakeTorqueCommand : 27|13@1+ (3,0) [0|24573] ""  XXX
+ SG_ DAS_preAbbaBrakeTorqueDebug : 40|13@1+ (3,0) [0|24573] ""  XXX
+ SG_ DAS_abbaStateDebug : 56|4@1+ (1,0) [0|15] ""  XXX
+ SG_ DAS_abbaESPMiaBit : 60|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DAS_abbaLongStabilityIsUnavailableBit : 61|1@1+ (1,0) [0|1] ""  XXX
+
+BO_ 659 DAS_settings: 8 XXX
+ SG_ DAS_offRoadAssist : 3|2@1+ (1,0) [0|63] ""  XXX
+ SG_ DAS_slipStart : 2|1@0+ (1,0) [0|1] ""  XXX
+ SG_ DAS_driverSteeringWeight : 1|2@0+ (1,0) [0|255] ""  XXX
+ SG_ DAS_distanceUnits : 13|1@1+ (1,0) [0|255] ""  XXX
+ SG_ DAS_aebEnabled : 18|1@0+ (1,0) [0|255] ""  XXX
+ SG_ DAS_adaptiveHeadlights : 22|1@1+ (1,0) [0|31] ""  XXX
+ SG_ DAS_autosteerEnabled2 : 24|1@0+ (1,0) [0|1] ""  XXX
+ SG_ DAS_autosteerEnabled : 38|1@0+ (1,0) [0|1] ""  XXX
+ SG_ DAS_fcwSensitivity : 37|2@0+ (1,0) [0|63] ""  XXX
+ SG_ DAS_fcwEnabled : 34|1@0+ (1,0) [0|1] ""  XXX
+ SG_ DAS_driverAccelerationMode : 44|1@1+ (1,0) [0|127] ""  XXX
+ SG_ DAS_obstacleAwareAcceleration : 42|1@0+ (1,0) [0|1] ""  XXX
+ SG_ DAS_settingCounter : 52|4@1+ (1,0) [0|15] ""  XXX
+ SG_ DAS_settingChecksum : 56|8@1+ (1,0) [0|255] ""  XXX
+
+BO_ 785 UI_warning: 7 XXX
+ SG_ UI_warningChecksum : 0|8@1+ (1,0) [0|255] ""  XXX
+ SG_ UI_warningCounter : 8|4@1+ (1,0) [0|15] ""  XXX
+ SG_ buckleStatus : 13|1@0+ (1,0) [0|1] ""  XXX
+ SG_ rightBlinkerOn : 23|1@0+ (1,0) [0|1] ""  XXX
+ SG_ leftBlinkerOn : 22|1@0+ (1,0) [0|1] ""  XXX
+ SG_ scrollWheelPressed : 21|1@0+ (1,0) [0|1] ""  XXX
+ SG_ rightBlinkerBlinking : 26|2@1+ (1,0) [0|15] ""  XXX
+ SG_ anyDoorOpen : 28|1@0+ (1,0) [0|1] ""  XXX
+ SG_ leftBlinkerBlinking : 25|2@0+ (1,0) [0|3] ""  XXX
+ SG_ wiperSettings : 39|8@0+ (1,0) [0|255] ""  XXX
+ SG_ highBeam : 50|1@0+ (1,0) [0|1] ""  XXX
+
+BO_ 923 DAS_status: 8 PARTY
+ SG_ DAS_autopilotState : 0|4@1+ (1,0) [0|15] ""  aps
+ SG_ DAS_blindSpotRearLeft : 4|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_blindSpotRearRight : 6|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_fusedSpeedLimit : 8|5@1+ (5,0) [0|150] "kph/mph"  aps
+ SG_ DAS_suppressSpeedWarning : 13|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_summonObstacle : 14|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_summonClearedGate : 15|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_visionOnlySpeedLimit : 16|5@1+ (5,0) [0|150] "kph/mph"  aps
+ SG_ DAS_heaterState : 21|1@1+ (1,0) [0|1] ""  gtw
+ SG_ DAS_forwardCollisionWarning : 22|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_autoparkReady : 24|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_autoParked : 25|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_autoparkWaitingForBrake : 26|1@1+ (1,0) [0|1] ""  gtw
+ SG_ DAS_summonFwdLeashReached : 28|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_summonRvsLeashReached : 29|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_sideCollisionAvoid : 30|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_sideCollisionWarning : 32|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_sideCollisionInhibit : 34|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_csaState : 35|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_laneDepartureWarning : 37|3@1+ (1,0) [0|5] ""  aps
+ SG_ DAS_fleetSpeedState : 40|2@1+ (1,0) [0|3] ""  aps
+ SG_ DAS_autopilotHandsOnState : 42|4@1+ (1,0) [0|15] ""  aps
+ SG_ DAS_autoLaneChangeState : 46|5@1+ (1,0) [0|31] ""  aps
+ SG_ DAS_summonAvailable : 51|1@1+ (1,0) [0|1] ""  aps
+ SG_ DAS_statusCounter : 52|4@1+ (1,0) [0|15] ""  aps
+ SG_ DAS_statusChecksum : 56|8@1+ (1,0) [0|255] ""  aps
+
+
+
+
+CM_ BO_ 605 "Bytes change when toggling between FSD and AP, as well as Traffic Light and Stop Sign Control in TACC";
+CM_ SG_ 1160 DAS_steeringControlType "Older firmware only used the top 2 bits (bits 7:6), and is not supported";
+CM_ BO_ 1161 "Sent by HW3/HW4 Autopilot computers only on firmware with the 3-bit DAS_steeringControlType (not by HW2.5)";
+CM_ SG_ 659 DAS_autosteerEnabled "1 if Autosteer or FSD is enabled, 0 otherwise";
+CM_ SG_ 785 scrollWheelPressed "captures either scroll wheel left, right or down press";
+CM_ SG_ 785 leftBlinkerOn "only describes stalk position if half pressed without auto-cancel blinkers. otherwise acts as expected";
+CM_ SG_ 785 rightBlinkerOn "only describes stalk position if half pressed without auto-cancel blinkers. otherwise acts as expected";
+
+
+
+VAL_ 905 DAS_longCollisionWarning 7 "FCM_LONG_COLLISION_WARNING_VEHICLE_CUTIN" 0 "FCM_LONG_COLLISION_WARNING_NONE" 4 "FCM_LONG_COLLISION_WARNING_STOPSIGN_STOPLINE" 9 "FCM_LONG_COLLISION_WARNING_VEHICLE_MCVL2" 15 "FCM_LONG_COLLISION_WARNING_SNA" 8 "FCM_LONG_COLLISION_WARNING_VEHICLE_MCVL" 5 "FCM_LONG_COLLISION_WARNING_TFL_STOPLINE" 2 "FCM_LONG_COLLISION_WARNING_PEDESTRIAN" 12 "FCM_LONG_COLLISION_WARNING_VEHICLE_CIPV2" 6 "FCM_LONG_COLLISION_WARNING_VEHICLE_CIPV" 10 "FCM_LONG_COLLISION_WARNING_VEHICLE_MCVR" 3 "FCM_LONG_COLLISION_WARNING_IPSO" 1 "FCM_LONG_COLLISION_WARNING_VEHICLE_UNKNOWN" 11 "FCM_LONG_COLLISION_WARNING_VEHICLE_MCVR2" ;
+VAL_ 905 DAS_ppOffsetDesiredRamp 128 "PP_NO_OFFSET" ;
+VAL_ 905 DAS_driverInteractionLevel 0 "DRIVER_INTERACTING" 1 "DRIVER_NOT_INTERACTING" 2 "CONTINUED_DRIVER_NOT_INTERACTING" ;
+VAL_ 905 DAS_robState 0 "ROB_STATE_INHIBITED" 2 "ROB_STATE_ACTIVE" 3 "ROB_STATE_MAPLESS" 1 "ROB_STATE_MEASURE" ;
+VAL_ 905 DAS_radarTelemetry 0 "RADAR_TELEMETRY_IDLE" 1 "RADAR_TELEMETRY_NORMAL" 2 "RADAR_TELEMETRY_URGENT" ;
+VAL_ 905 DAS_lssState 7 "LSS_STATE_OFF" 1 "LSS_STATE_LDW" 4 "LSS_STATE_MONITOR" 2 "LSS_STATE_LKA" 3 "LSS_STATE_ELK" 0 "LSS_STATE_FAULT" 5 "LSS_STATE_BLINDSPOT" 6 "LSS_STATE_ABORT" ;
+VAL_ 905 DAS_ACC_report 12 "ACC_REPORT_LC_EXTERNAL_STATE_ABORTING" 17 "ACC_REPORT_TARGET_MCP" 11 "ACC_REPORT_LC_HANDS_ON_REQD_STRUCK_OUT" 19 "ACC_REPORT_MCVLR_DPP" 1 "ACC_REPORT_TARGET_CIPV" 15 "ACC_REPORT_RADAR_OBJ_ONE" 16 "ACC_REPORT_RADAR_OBJ_TWO" 14 "ACC_REPORT_LC_EXTERNAL_STATE_ACTIVE_RESTRICTED" 4 "ACC_REPORT_TARGET_MCVR" 20 "ACC_REPORT_MCVLR_IN_PATH" 10 "ACC_REPORT_CSA" 5 "ACC_REPORT_TARGET_CUTIN" 9 "ACC_REPORT_TARGET_TYPE_FAULT" 7 "ACC_REPORT_TARGET_TYPE_TRAFFIC_LIGHT" 6 "ACC_REPORT_TARGET_TYPE_STOP_SIGN" 24 "ACC_REPORT_BEHAVIOR_REPORT" 18 "ACC_REPORT_FLEET_SPEEDS" 2 "ACC_REPORT_TARGET_IN_FRONT_OF_CIPV" 23 "ACC_REPORT_CAMERA_ONLY" 3 "ACC_REPORT_TARGET_MCVL" 22 "ACC_REPORT_RADAR_OBJ_FIVE" 0 "ACC_REPORT_TARGET_NONE" 8 "ACC_REPORT_TARGET_TYPE_IPSO" 21 "ACC_REPORT_CIPV_CUTTING_OUT" 13 "ACC_REPORT_LC_EXTERNAL_STATE_ABORTED" ;
+VAL_ 905 DAS_pmmCameraFaultReason 1 "PMM_CAMERA_BLOCKED_FRONT" 2 "PMM_CAMERA_INVALID_MIA" 0 "PMM_CAMERA_NO_FAULT" ;
+VAL_ 905 DAS_pmmSysFaultReason 4 "PMM_FAULT_STEERING_ANGLE_RATE" 6 "PMM_FAULT_ROAD_TYPE" 5 "PMM_FAULT_DISABLED_BY_USER" 0 "PMM_FAULT_NONE" 1 "PMM_FAULT_DAS_DISABLED" 3 "PMM_FAULT_DI_FAULT" 2 "PMM_FAULT_SPEED" 7 "PMM_FAULT_BRAKE_PEDAL_INHIBIT" ;
+VAL_ 905 DAS_pmmRadarFaultReason 2 "PMM_RADAR_INVALID_MIA" 1 "PMM_RADAR_BLOCKED_FRONT" 0 "PMM_RADAR_NO_FAULT" ;
+VAL_ 905 DAS_pmmUltrasonicsFaultReason 2 "PMM_ULTRASONICS_BLOCKED_REAR" 0 "PMM_ULTRASONICS_NO_FAULT" 1 "PMM_ULTRASONICS_BLOCKED_FRONT" 3 "PMM_ULTRASONICS_BLOCKED_BOTH" 4 "PMM_ULTRASONICS_INVALID_MIA" ;
+VAL_ 905 DAS_activationFailureStatus 0 "LC_ACTIVATION_IDLE" 2 "LC_ACTIVATION_FAILED_2" 1 "LC_ACTIVATION_FAILED_1" ;
+VAL_ 905 DAS_pmmLoggingRequest 0 "FALSE" 1 "TRUE" ;
+VAL_ 905 DAS_pmmObstacleSeverity 5 "PMM_CRASH_FRONT" 0 "PMM_NONE" 2 "PMM_IMMINENT_FRONT" 4 "PMM_CRASH_REAR" 1 "PMM_IMMINENT_REAR" 6 "PMM_ACCEL_LIMIT" 7 "PMM_SNA" 3 "PMM_BRAKE_REQUEST" ;
+VAL_ 905 DAS_accSpeedLimit 1023 "SNA" 0 "NONE" ;
+VAL_ 697 DAS_accelMax 511 "SNA" ;
+VAL_ 697 DAS_accelMin 511 "SNA" ;
+VAL_ 697 DAS_jerkMax 255 "SNA" ;
+VAL_ 697 DAS_jerkMin 511 "SNA" ;
+VAL_ 697 DAS_aebEvent 2 "AEB_FAULT" 0 "AEB_NOT_ACTIVE" 3 "AEB_SNA" 1 "AEB_ACTIVE" ;
+VAL_ 697 DAS_accState 4 "ACC_ON" 9 "APC_PAUSE" 14 "ACC_CANCEL_OUT_OF_CALIBRATION" 10 "APC_UNPARK_COMPLETE" 6 "APC_FORWARD" 3 "ACC_HOLD" 2 "ACC_CANCEL_RADAR_BLIND" 7 "APC_COMPLETE" 1 "ACC_CANCEL_CAMERA_BLIND" 8 "APC_ABORT" 13 "ACC_CANCEL_GENERIC_SILENT" 5 "APC_BACKWARD" 11 "APC_SELFPARK_START" 0 "ACC_CANCEL_GENERIC" 12 "ACC_CANCEL_PATH_NOT_CLEAR" 15 "FAULT_SNA" ;
+VAL_ 697 DAS_setSpeed 4095 "SNA" ;
+VAL_ 969 APS_apbGpioState 0 "AP_GPIO_STATE_PWR_DOWN_REBOOT" 3 "AP_GPIO_STATE_HEALTHY" 1 "AP_GPIO_STATE_DISABLED" 2 "AP_GPIO_STATE_CRITICAL" ;
+VAL_ 969 APS_apbStatusMonitorState 1 "STATUS_MONITOR_STATE_PWR_OFF" 2 "STATUS_MONITOR_STATE_INIT" 7 "STATUS_MONITOR_NUM_STATES" 0 "STATUS_MONITOR_STATE_UNKNOWN" 4 "STATUS_MONITOR_STATE_CRITICAL" 6 "STATUS_MONITOR_STATE_RECOVERY" 5 "STATUS_MONITOR_STATE_SHUTTING_DOWN" 3 "STATUS_MONITOR_STATE_NOMINAL" ;
+VAL_ 969 APS_eacInternalState 1 "APS_EAC_STATE_MOMENTARY" 3 "APS_EAC_STATE_AUTOPARK" 5 "APS_EAC_STATE_OVERRIDE" 4 "APS_EAC_STATE_INHIBIT" 0 "APS_EAC_STATE_INIT" 2 "APS_EAC_STATE_CONTINUOUS" 7 "APS_EAC_NUM_STATES" 6 "APS_EAC_STATE_LSS" ;
+VAL_ 969 APS_appGpioState 0 "AP_GPIO_STATE_PWR_DOWN_REBOOT" 3 "AP_GPIO_STATE_HEALTHY" 1 "AP_GPIO_STATE_DISABLED" 2 "AP_GPIO_STATE_CRITICAL" ;
+VAL_ 969 APS_canMaster 0 "CAN_MASTER_APS" 2 "CAN_MASTER_APB" 3 "CAN_MASTER_SNA" 1 "CAN_MASTER_APP" ;
+VAL_ 969 APS_vehBehaviorState 0 "VEH_BEHAVIOR_STATE_UNKNOWN" 3 "VEH_BEHAVIOR_STATE_APS_BRIDGE_APP" 1 "VEH_BEHAVIOR_STATE_APS_AVAILABLE" 5 "VEH_BEHAVIOR_STATE_APS_FAIL_SAFE" 7 "VEH_BEHAVIOR_NUM_STATES" 2 "VEH_BEHAVIOR_STATE_APS_CONTROL" 6 "VEH_BEHAVIOR_STATE_APS_OVERRIDE" 4 "VEH_BEHAVIOR_STATE_APS_BRIDGE_APB" ;
+VAL_ 969 APS_appStatusMonitorState 1 "STATUS_MONITOR_STATE_PWR_OFF" 2 "STATUS_MONITOR_STATE_INIT" 7 "STATUS_MONITOR_NUM_STATES" 0 "STATUS_MONITOR_STATE_UNKNOWN" 4 "STATUS_MONITOR_STATE_CRITICAL" 6 "STATUS_MONITOR_STATE_RECOVERY" 5 "STATUS_MONITOR_STATE_SHUTTING_DOWN" 3 "STATUS_MONITOR_STATE_NOMINAL" ;
+VAL_ 637 APS_eacAllow 0 "INHIBIT" 1 "ALLOW" 2 "RESERVED" 3 "SNA" ;
+VAL_ 605 DAS_trafficLightColor 0 "NONE" 1 "RED" 2 "GREEN" 3 "YELLOW" ;
+VAL_ 1160 DAS_steeringControlType 2 "LANE_KEEP_ASSIST" 0 "NONE" 1 "ANGLE_CONTROL" 3 "EMERGENCY_LANE_KEEP" 4 "FSD" ;
+VAL_ 1160 DAS_steeringAngleRequest 16384 "ZERO_ANGLE" ;
+VAL_ 659 DAS_driverAccelerationMode 0 "chill" 1 "standard" ;
+VAL_ 659 DAS_fcwSensitivity 0 "early" 1 "medium" 2 "late" 3 "off" ;
+VAL_ 659 DAS_distanceUnits 1 "miles" 0 "kilometers" ;
+VAL_ 659 DAS_driverSteeringWeight 0 "light" 1 "standard" 2 "heavy" ;
+VAL_ 659 DAS_offRoadAssist 0 "disabled" 3 "enabled" ;
+VAL_ 785 leftBlinkerBlinking 0 "off" 1 "blinking, off" 2 "blinking, on" ;
+VAL_ 785 anyDoorOpen 1 "OPEN" 0 "CLOSED" ;
+VAL_ 785 rightBlinkerBlinking 0 "off" 1 "blinking, off" 2 "blinking, on" ;
+VAL_ 785 buckleStatus 1 "LATCHED" 0 "UNLATCHED" ;
+VAL_ 923 DAS_autoLaneChangeState 5 "ALC_UNAVAILABLE_VEHICLE_SPEED" 17 "ALC_ABORT_POOR_VIEW_RANGE" 23 "ALC_BLOCKED_VEH_TTC_AND_USS_L" 0 "ALC_UNAVAILABLE_DISABLED" 26 "ALC_BLOCKED_LANE_TYPE_L" 29 "ALC_ABORT_TIMEOUT" 9 "ALC_IN_PROGRESS_L" 4 "ALC_UNAVAILABLE_EXITING_HIGHWAY" 22 "ALC_BLOCKED_VEH_TTC_L" 12 "ALC_WAITING_FOR_SIDE_OBST_TO_PASS_R" 18 "ALC_ABORT_LC_HEALTH_BAD" 28 "ALC_WAITING_HANDS_ON" 8 "ALC_AVAILABLE_BOTH" 11 "ALC_WAITING_FOR_SIDE_OBST_TO_PASS_L" 3 "ALC_UNAVAILABLE_TP_FOLLOW" 2 "ALC_UNAVAILABLE_SONICS_INVALID" 21 "ALC_UNAVAILABLE_SOLID_LANE_LINE" 24 "ALC_BLOCKED_VEH_TTC_R" 1 "ALC_UNAVAILABLE_NO_LANES" 25 "ALC_BLOCKED_VEH_TTC_AND_USS_R" 30 "ALC_ABORT_MISSION_PLAN_INVALID" 27 "ALC_BLOCKED_LANE_TYPE_R" 19 "ALC_ABORT_BLINKER_TURNED_OFF" 31 "ALC_SNA" 13 "ALC_WAITING_FOR_FWD_OBST_TO_PASS_L" 16 "ALC_ABORT_SIDE_OBSTACLE_PRESENT_R" 6 "ALC_AVAILABLE_ONLY_L" 20 "ALC_ABORT_OTHER_REASON" 15 "ALC_ABORT_SIDE_OBSTACLE_PRESENT_L" 7 "ALC_AVAILABLE_ONLY_R" 14 "ALC_WAITING_FOR_FWD_OBST_TO_PASS_R" 10 "ALC_IN_PROGRESS_R" ;
+VAL_ 923 DAS_autopilotHandsOnState 8 "LC_HANDS_ON_SUSPENDED" 15 "LC_HANDS_ON_SNA" 7 "LC_HANDS_ON_REQD_STRUCK_OUT" 3 "LC_HANDS_ON_REQD_VISUAL" 4 "LC_HANDS_ON_REQD_CHIME_1" 6 "LC_HANDS_ON_REQD_SLOWING" 1 "LC_HANDS_ON_REQD_DETECTED" 2 "LC_HANDS_ON_REQD_NOT_DETECTED" 5 "LC_HANDS_ON_REQD_CHIME_2" 0 "LC_HANDS_ON_NOT_REQD" ;
+VAL_ 923 DAS_fleetSpeedState 0 "FLEETSPEED_UNAVAILABLE" 1 "FLEETSPEED_AVAILABLE" 2 "FLEETSPEED_ACTIVE" 3 "FLEETSPEED_HOLD" ;
+VAL_ 923 DAS_laneDepartureWarning 5 "SNA" 0 "NONE" 2 "RIGHT_WARNING" 4 "RIGHT_WARNING_SEVERE" 3 "LEFT_WARNING_SEVERE" 1 "LEFT_WARNING" ;
+VAL_ 923 DAS_csaState 1 "CSA_EXTERNAL_STATE_AVAILABLE" 3 "CSA_EXTERNAL_STATE_HOLD" 2 "CSA_EXTERNAL_STATE_ENABLE" 0 "CSA_EXTERNAL_STATE_UNAVAILABLE" ;
+VAL_ 923 DAS_sideCollisionInhibit 0 "NO_INHIBIT" 1 "INHIBIT" ;
+VAL_ 923 DAS_sideCollisionWarning 0 "NONE" 2 "WARN_RIGHT" 1 "WARN_LEFT" 3 "WARN_LEFT_RIGHT" ;
+VAL_ 923 DAS_sideCollisionAvoid 3 "SNA" 0 "NONE" 1 "AVOID_LEFT" 2 "AVOID_RIGHT" ;
+VAL_ 923 DAS_autoparkReady 0 "AUTOPARK_UNAVAILABLE" 1 "AUTOPARK_READY" ;
+VAL_ 923 DAS_forwardCollisionWarning 3 "SNA" 0 "NONE" 1 "FORWARD_COLLISION_WARNING" ;
+VAL_ 923 DAS_heaterState 0 "HEATER_OFF_SNA" 1 "HEATER_ON" ;
+VAL_ 923 DAS_visionOnlySpeedLimit 31 "NONE" 0 "UNKNOWN_SNA" ;
+VAL_ 923 DAS_suppressSpeedWarning 1 "Suppress_Speed_Warning" 0 "Do_Not_Suppress" ;
+VAL_ 923 DAS_fusedSpeedLimit 31 "NONE" 0 "UNKNOWN_SNA" ;
+VAL_ 923 DAS_blindSpotRearRight 3 "SNA" 0 "NO_WARNING" 1 "WARNING_LEVEL_1" 2 "WARNING_LEVEL_2" ;
+VAL_ 923 DAS_blindSpotRearLeft 3 "SNA" 0 "NO_WARNING" 1 "WARNING_LEVEL_1" 2 "WARNING_LEVEL_2" ;
+VAL_ 923 DAS_autopilotState 15 "SNA" 8 "ABORTING" 3 "ACTIVE_NOMINAL" 0 "DISABLED" 4 "ACTIVE_RESTRICTED" 5 "ACTIVE_NAV" 6 "ACTIVE_FSD" 14 "FAULT" 1 "UNAVAILABLE" 9 "ABORTED" 2 "AVAILABLE" ;
+
+
+

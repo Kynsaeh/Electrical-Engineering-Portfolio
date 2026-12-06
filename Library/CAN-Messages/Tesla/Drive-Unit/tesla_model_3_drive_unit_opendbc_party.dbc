@@ -1,0 +1,133 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CH DIPF DIPR ETH FC HVI HVS PARTY SDCV VEH VIRT
+
+
+BO_ 84 DI_autonomyHealth: 8 XXX
+ SG_ DI_ah_vehicleSpeedLimit : 0|9@1+ (1,0) [0|511] ""  XXX
+ SG_ DI_ah_vehicleReverseSpeedLimit : 9|5@1+ (1,0) [0|31] ""  XXX
+ SG_ DI_autonomyBehavior : 14|2@1+ (1,0) [0|3] ""  XXX
+ SG_ DI_ah_vehicleNoGradeAccelMax : 16|8@1+ (0.04,0) [0|10.2] ""  XXX
+ SG_ DI_ah_vehicleNoGradeDecelMax : 24|9@1+ (0.04,0) [0|20.44] ""  XXX
+ SG_ DI_ah_timeToNoPropulsion : 33|12@1+ (1,0) [0|4095] ""  XXX
+ SG_ DI_ah_dGearAvailable : 45|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DI_ah_rGearAvailable : 46|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DI_ah_pGearAvailable : 47|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DI_loncDegradedAvailable : 48|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DI_loncDegradedReason : 49|4@1+ (1,0) [0|15] ""  XXX
+ SG_ DI_epbUnavailable : 53|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DI_opdAvailableForPedalInterface : 54|1@1+ (1,0) [0|1] ""  XXX
+ SG_ DI_loncInPreFaultStopping : 55|1@1+ (1,0) [0|1] ""  XXX
+
+BO_ 264 DI_torque: 8 PARTY
+ SG_ DI_torqueChecksum : 0|8@1+ (1,0) [0|255] ""  epas3s
+ SG_ DI_torqueCounter : 8|4@1+ (1,0) [0|15] ""  epas3s
+ SG_ DI_torqueCommand : 12|13@1- (2,0) [-7500|7500] "Nm"  X
+ SG_ DI_torqueActual : 27|13@1- (2,0) [-7500|7500] "Nm"  X
+ SG_ DI_axleSpeed : 40|16@1- (0.1,0.0) [-2750|2750] "RPM"  epas3s
+
+BO_ 280 DI_systemStatus: 8 PARTY
+ SG_ DI_systemStatusChecksum : 0|8@1+ (1,0) [0|255] ""  X
+ SG_ DI_systemStatusCounter : 8|4@1+ (1,0) [0|15] ""  X
+ SG_ DI_systemState : 16|3@1+ (1,0) [0|5] ""  X
+ SG_ DI_brakePedalState : 19|2@1+ (1,0) [0|2] ""  X
+ SG_ DI_gear : 21|3@1+ (1,0) [0|7] ""  park
+ SG_ DI_regenLight : 26|1@1+ (1,0) [0|1] ""  X
+ SG_ DI_immobilizerState : 27|3@1+ (1,0) [0|6] ""  X
+ SG_ DI_accelPedalPos : 32|8@1+ (0.4,0) [0|100] "%"  X
+ SG_ DI_tractionControlMode : 40|3@1+ (1,0) [0|5] ""  X
+ SG_ DI_epbRequest : 44|2@1+ (1,0) [0|2] ""  X
+ SG_ DI_proximity : 46|1@1+ (1,0) [0|1] ""  X
+ SG_ DI_keepAliveRequest : 47|1@1+ (1,0) [0|1] ""  X
+ SG_ DI_trackModeState : 48|2@1+ (1,0) [0|2] ""  X
+
+BO_ 599 DI_speed: 8 PARTY
+ SG_ DI_speedChecksum : 0|8@1+ (1,0) [0|255] ""  park
+ SG_ DI_speedCounter : 8|4@1+ (1,0) [0|15] ""  park
+ SG_ DI_vehicleSpeed : 12|12@1+ (0.08,-40) [-40|285] "kph"  park
+ SG_ DI_uiSpeed : 24|8@1+ (1,0) [0|254] ""  das
+ SG_ DI_uiSpeedUnits : 32|1@1+ (1,0) [0|1] ""  das
+
+BO_ 646 DI_state: 8 ETH
+ SG_ DI_locStatusChecksum : 0|8@1+ (1,0) [0|0] ""  X
+ SG_ DI_locStatusCounter : 8|4@1+ (1,0) [0|0] ""  X
+ SG_ DI_cruiseState : 12|3@1+ (1,0) [0|0] ""  X
+ SG_ DI_digitalSpeed : 15|9@1+ (0.5,0) [0|0] "speed"  X
+ SG_ DI_speedUnits : 24|1@1+ (1,0) [0|0] ""  X
+ SG_ DI_autoparkState : 25|4@1+ (1,0) [0|0] ""  X
+ SG_ DI_parkBrakeState : 32|4@1+ (1,0) [0|0] ""  X
+ SG_ DI_autopilotRequest : 36|1@1+ (1,0) [0|0] ""  X
+ SG_ DI_aebState : 37|3@1+ (1,0) [0|0] ""  X
+ SG_ DI_pmmStatus : 40|2@1+ (1,0) [0|0] ""  X
+ SG_ DI_vehicleHoldState : 42|3@1+ (1,0) [0|0] ""  X
+ SG_ DI_rollPreventionState : 45|3@1+ (1,0) [0|0] ""  X
+ SG_ DI_summonInPanic : 48|1@1+ (1,0) [0|0] ""  X
+
+
+
+
+CM_ BO_ 84 "Appears with the 3-bit DAS_steeringControlType firmware on all Autopilot hardware, including HW2.5";
+
+
+
+VAL_ 84 DI_ah_vehicleSpeedLimit 511 "SNA" ;
+VAL_ 264 DI_axleSpeed -32768 "SNA" ;
+VAL_ 264 DI_torqueActual -4096 "SNA" ;
+VAL_ 264 DI_torqueCommand -4096 "SNA" ;
+VAL_ 280 DI_trackModeState 0 "TRACK_MODE_UNAVAILABLE" 1 "TRACK_MODE_AVAILABLE" 2 "TRACK_MODE_ON" ;
+VAL_ 280 DI_keepAliveRequest 1 "KEEP_ALIVE" 0 "NO_REQUEST" ;
+VAL_ 280 DI_epbRequest 0 "DI_EPBREQUEST_NO_REQUEST" 1 "DI_EPBREQUEST_PARK" 2 "DI_EPBREQUEST_UNPARK" ;
+VAL_ 280 DI_tractionControlMode 0 "TC_NORMAL" 1 "TC_SLIP_START" 4 "TC_ROLLS_MODE" 2 "TC_DEV_MODE_1" 5 "TC_DYNO_MODE" 3 "TC_DEV_MODE_2" ;
+VAL_ 280 DI_accelPedalPos 255 "SNA" ;
+VAL_ 280 DI_immobilizerState 2 "DI_IMM_STATE_AUTHENTICATING" 0 "DI_IMM_STATE_INIT_SNA" 3 "DI_IMM_STATE_DISARMED" 4 "DI_IMM_STATE_IDLE" 6 "DI_IMM_STATE_FAULT" 1 "DI_IMM_STATE_REQUEST" 5 "DI_IMM_STATE_RESET" ;
+VAL_ 280 DI_gear 1 "DI_GEAR_P" 0 "DI_GEAR_INVALID" 7 "DI_GEAR_SNA" 2 "DI_GEAR_R" 3 "DI_GEAR_N" 4 "DI_GEAR_D" ;
+VAL_ 280 DI_brakePedalState 2 "INVALID" 0 "OFF" 1 "ON" ;
+VAL_ 280 DI_systemState 5 "DI_SYS_ENABLE" 1 "DI_SYS_IDLE" 2 "DI_SYS_STANDBY" 0 "DI_SYS_UNAVAILABLE" 3 "DI_SYS_FAULT" 4 "DI_SYS_ABORT" ;
+VAL_ 599 DI_uiSpeedUnits 0 "DI_SPEED_MPH" 1 "DI_SPEED_KPH" ;
+VAL_ 599 DI_uiSpeed 255 "DI_UI_SPEED_SNA" ;
+VAL_ 599 DI_vehicleSpeed 4095 "SNA" ;
+VAL_ 646 DI_rollPreventionState 0 "UNAVAILABLE" 1 "STANDBY" 2 "READY" 3 "BUILD" 4 "HOLD" 5 "PARK" 6 "FAULT" 7 "INIT" ;
+VAL_ 646 DI_vehicleHoldState 0 "UNAVAILABLE" 1 "STANDBY" 2 "BLEND_IN" 3 "STANDSTILL" 4 "BLEND_OUT" 5 "PARK" 6 "FAULT" 7 "INIT" ;
+VAL_ 646 DI_pmmStatus 0 "INACTIVE" 1 "ACTIVE" 2 "LOGGING_ACTIVE" 3 "SNA" ;
+VAL_ 646 DI_aebState 0 "UNAVAILABLE" 1 "STANDBY" 2 "ENABLED" 3 "STANDSTILL" 4 "FAULT" 7 "SNA" ;
+VAL_ 646 DI_autopilotRequest 0 "IDLE" 1 "ACTIVATE" ;
+VAL_ 646 DI_parkBrakeState 0 "UNAVAILABLE" 1 "RELEASED" 2 "REQUESTED" 3 "APPLIED" 4 "FAULTED" 5 "PANIC_EPB" 6 "PANIC_SKID" 7 "RELEASING" 15 "SNA" ;
+VAL_ 646 DI_autoparkState 0 "UNAVAILABLE" 1 "STANDBY" 2 "STARTED" 3 "ACTIVE" 4 "COMPLETE" 5 "PAUSED" 6 "ABORTED" 7 "RESUMED" 8 "UNPARK_COMPLETE" 9 "SELFPARK_STARTED" 15 "SNA" ;
+VAL_ 646 DI_speedUnits 0 "MPH" 1 "KPH" ;
+VAL_ 646 DI_cruiseState 0 "UNAVAILABLE" 1 "STANDBY" 2 "ENABLED" 3 "STANDSTILL" 4 "OVERRIDE" 5 "FAULT" 6 "PRE_FAULT" 7 "PRE_CANCEL" ;
+
+
+

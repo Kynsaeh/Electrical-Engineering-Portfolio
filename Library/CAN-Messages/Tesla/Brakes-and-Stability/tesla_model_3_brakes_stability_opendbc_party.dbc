@@ -1,0 +1,140 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CH DIPF DIPR ETH FC HVI HVS PARTY SDCV VEH VIRT
+
+
+BO_ 341 ESP_B: 8 PARTY
+ SG_ ESP_wheelPulseCountFrL : 0|8@1+ (1,0) [0|254] "1"  app
+ SG_ ESP_wheelPulseCountFrR : 8|8@1+ (1,0) [0|254] "1"  app
+ SG_ ESP_wheelPulseCountReL : 16|8@1+ (1,0) [0|254] "1"  das
+ SG_ ESP_wheelPulseCountReR : 24|8@1+ (1,0) [0|254] "1"  das
+ SG_ ESP_WheelRotationReR : 32|2@1+ (1,0) [0|3] ""  aps
+ SG_ ESP_WheelRotationReL : 34|2@1+ (1,0) [0|3] ""  aps
+ SG_ ESP_WheelRotationFrR : 36|2@1+ (1,0) [0|3] ""  aps
+ SG_ ESP_WheelRotationFrL : 38|2@1+ (1,0) [0|3] ""  aps
+ SG_ ESP_wheelSpeedsQF : 40|1@1+ (1,0) [0|1] ""  epas3s
+ SG_ ESP_vehicleStandstillSts : 41|1@1+ (1,0) [0|1] ""  park
+ SG_ ESP_vehicleSpeed : 42|10@1+ (0.5,0) [0|511] "kph"  app
+ SG_ ESP_wheelRotationCounter : 52|4@1+ (1,0) [0|15] ""  app
+ SG_ ESP_wheelRotationChecksum : 56|8@1+ (1,0) [0|255] ""  app
+
+BO_ 373 ESP_wheelSpeeds: 8 CH
+ SG_ ESP_wheelSpeedFrL : 0|13@1+ (0.04,0) [0|327.64] "km/h"  das
+ SG_ ESP_wheelSpeedFrR : 13|13@1+ (0.04,0) [0|327.64] "km/h"  das
+ SG_ ESP_wheelSpeedReL : 26|13@1+ (0.04,0) [0|327.64] "km/h"  das
+ SG_ ESP_wheelSpeedReR : 39|13@1+ (0.04,0) [0|327.64] "km/h"  das
+ SG_ ESP_wheelSpeedsCounter : 52|4@1+ (1,0) [0|15] ""  das
+ SG_ ESP_wheelSpeedsChecksum : 56|8@1+ (1,0) [0|255] ""  das
+
+BO_ 925 IBST_status: 5 PARTY
+ SG_ IBST_statusChecksum : 0|8@1+ (1,0) [0|255] ""  X
+ SG_ IBST_statusCounter : 8|4@1+ (1,0) [0|15] ""  X
+ SG_ IBST_iBoosterStatus : 12|3@1+ (1,0) [0|6] ""  gtw
+ SG_ IBST_driverBrakeApply : 16|2@1+ (1,0) [0|3] ""  gtw
+ SG_ IBST_internalState : 18|3@1+ (1,0) [0|6] ""  gtw
+ SG_ IBST_sInputRodDriver : 21|12@1+ (0.015625,-5) [-5|47] "mm"  gtw
+
+BO_ 325 ESP_status: 8 PARTY
+ SG_ ESP_statusChecksum : 0|8@1+ (1,0) [0|0] ""  X
+ SG_ ESP_statusCounter : 8|4@1+ (1,0) [0|0] ""  X
+ SG_ ESP_espModeActive : 12|2@1+ (1,0) [0|0] ""  X
+ SG_ ESP_stabilityControlSts2 : 14|2@1+ (1,0) [0|0] ""  X
+ SG_ ESP_ebdFaultLamp : 16|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_absFaultLamp : 17|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_espFaultLamp : 18|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_hydraulicBoostEnabled : 19|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_espLampFlash : 20|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_brakeLamp : 21|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_absBrakeEvent2 : 22|2@1+ (1,0) [0|0] ""  X
+ SG_ ESP_longitudinalAccelQF : 24|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_lateralAccelQF : 25|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_yawRateQF : 26|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_steeringAngleQF : 27|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_brakeDiscWipingActive : 28|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_driverBrakeApply : 29|2@1+ (1,0) [0|0] ""  X
+ SG_ ESP_brakeApply : 31|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_cdpStatus : 34|2@1+ (1,0) [0|0] ""  X
+ SG_ ESP_ptcTargetState : 36|2@1+ (1,0) [0|0] ""  X
+ SG_ ESP_btcTargetState : 38|2@1+ (1,0) [0|0] ""  X
+ SG_ ESP_ebrStandstillSkid : 48|1@1+ (1,0) [0|0] ""  X
+ SG_ ESP_ebrStatus : 49|2@1+ (1,0) [0|0] ""  X
+ SG_ ESP_brakeTorqueTarget : 51|13@1+ (2,0) [0|0] "Nm"  X
+
+
+
+
+
+
+
+
+VAL_ 341 ESP_vehicleSpeed 1023 "ESP_VEHICLE_SPEED_SNA" ;
+VAL_ 341 ESP_vehicleStandstillSts 1 "STANDSTILL" 0 "NOT_STANDSTILL" ;
+VAL_ 341 ESP_wheelSpeedsQF 0 "ONE_OR_MORE_WSS_INVALID" 1 "ALL_WSS_VALID" ;
+VAL_ 341 ESP_WheelRotationFrL 1 "WR_BACKWARD" 0 "WR_FORWARD" 3 "WR_NOT_DEFINABLE" 2 "WR_STANDSTILL" ;
+VAL_ 341 ESP_WheelRotationFrR 1 "WR_BACKWARD" 0 "WR_FORWARD" 3 "WR_NOT_DEFINABLE" 2 "WR_STANDSTILL" ;
+VAL_ 341 ESP_WheelRotationReL 1 "WR_BACKWARD" 0 "WR_FORWARD" 3 "WR_NOT_DEFINABLE" 2 "WR_STANDSTILL" ;
+VAL_ 341 ESP_WheelRotationReR 1 "WR_BACKWARD" 0 "WR_FORWARD" 3 "WR_NOT_DEFINABLE" 2 "WR_STANDSTILL" ;
+VAL_ 341 ESP_wheelPulseCountReR 255 "SNA" ;
+VAL_ 341 ESP_wheelPulseCountReL 255 "SNA" ;
+VAL_ 341 ESP_wheelPulseCountFrR 255 "SNA" ;
+VAL_ 341 ESP_wheelPulseCountFrL 255 "SNA" ;
+VAL_ 925 IBST_internalState 5 "TRANSITION_TO_IDLE" 0 "NO_MODE_ACTIVE" 4 "DIAGNOSTIC" 6 "POST_DRIVE_CHECK" 1 "PRE_DRIVE_CHECK" 3 "EXTERNAL_BRAKE_REQUEST" 2 "LOCAL_BRAKE_REQUEST" ;
+VAL_ 925 IBST_driverBrakeApply 1 "BRAKES_NOT_APPLIED" 2 "DRIVER_APPLYING_BRAKES" 3 "FAULT" 0 "NOT_INIT_OR_OFF" ;
+VAL_ 925 IBST_iBoosterStatus 6 "IBOOSTER_ACTUATION" 4 "IBOOSTER_ACTIVE_GOOD_CHECK" 2 "IBOOSTER_FAILURE" 5 "IBOOSTER_READY" 3 "IBOOSTER_DIAGNOSTIC" 0 "IBOOSTER_OFF" 1 "IBOOSTER_INIT" ;
+VAL_ 325 ESP_brakeTorqueTarget 8191 "SNA" ;
+VAL_ 325 ESP_ebrStatus 0 "EBR_IS_NOT_AVAILABLE" 1 "EBR_IS_AVAILABLE" 2 "ACTUATING_DI_EBR" 3 "EBR_COMMAND_INVALID" ;
+VAL_ 325 ESP_ebrStandstillSkid 0 "NO_STANDSTILL_SKID" 1 "STANDSTILL_SKID_DETECTED" ;
+VAL_ 325 ESP_btcTargetState 0 "OFF" 1 "BACKUP" 2 "ON" 3 "SNA" ;
+VAL_ 325 ESP_ptcTargetState 0 "FAULT" 1 "BACKUP" 2 "ON" 3 "SNA" ;
+VAL_ 325 ESP_cdpStatus 0 "CDP_IS_NOT_AVAILABLE" 1 "CDP_IS_AVAILABLE" 2 "ACTUATING_EPB_CDP" 3 "CDP_COMMAND_INVALID" ;
+VAL_ 325 ESP_brakeApply 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 325 ESP_driverBrakeApply 0 "NotInit_orOff" 1 "Not_Applied" 2 "Driver_applying_brakes" 3 "Faulty_SNA" ;
+VAL_ 325 ESP_brakeDiscWipingActive 0 "INACTIVE" 1 "ACTIVE" ;
+VAL_ 325 ESP_steeringAngleQF 0 "UNDEFINABLE_ACCURACY" 1 "IN_SPEC" ;
+VAL_ 325 ESP_yawRateQF 0 "UNDEFINABLE_ACCURACY" 1 "IN_SPEC" ;
+VAL_ 325 ESP_lateralAccelQF 0 "UNDEFINABLE_ACCURACY" 1 "IN_SPEC" ;
+VAL_ 325 ESP_longitudinalAccelQF 0 "UNDEFINABLE_ACCURACY" 1 "IN_SPEC" ;
+VAL_ 325 ESP_absBrakeEvent2 0 "NOT_ACTIVE" 1 "ACTIVE_FRONT_REAR" 2 "ACTIVE_FRONT" 3 "ACTIVE_REAR" ;
+VAL_ 325 ESP_brakeLamp 0 "OFF" 1 "ON" ;
+VAL_ 325 ESP_espLampFlash 0 "OFF" 1 "FLASH" ;
+VAL_ 325 ESP_espFaultLamp 0 "OFF" 1 "ON" ;
+VAL_ 325 ESP_absFaultLamp 0 "OFF" 1 "ON" ;
+VAL_ 325 ESP_ebdFaultLamp 0 "OFF" 1 "ON" ;
+VAL_ 325 ESP_stabilityControlSts2 0 "INIT" 1 "ON" 2 "ENGAGED" 3 "FAULTED" ;
+VAL_ 325 ESP_espModeActive 0 "00_NORMAL" 1 "01" 2 "02" 3 "03" ;
+
+
+

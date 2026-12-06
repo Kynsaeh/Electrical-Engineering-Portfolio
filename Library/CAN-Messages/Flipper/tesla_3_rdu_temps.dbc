@@ -1,0 +1,44 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 789 ID315RearInverterTemps: 8 Vector__XXX
+ SG_ RearTempInvPCB315 : 0|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ RearTempInverter315 : 8|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ RearTempStator315 : 16|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ RearTempInvCapbank315 : 24|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ RearTempInvHeatsink315 : 32|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ RearTempPctInverter315 : 40|8@1+ (0.4,0) [0|102] "%" Vector__XXX
+ SG_ RearTempPctStator315 : 48|8@1+ (0.4,0) [0|102] "%" Vector__XXX
+ SG_ DIR_inverterTQF : 56|2@1+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 1493 ID5D5RearDItemps: 5 Vector__XXX
+ SG_ DI_ph1Temp : 0|8@1+ (1,-40) [-40|120] "C" Vector__XXX
+ SG_ DI_ph2Temp : 8|8@1+ (1,-40) [-40|120] "C" Vector__XXX
+ SG_ DI_ph3Temp : 16|8@1+ (1,-40) [-40|120] "C" Vector__XXX
+ SG_ DI_pcbTemp2 : 24|8@1+ (1,-40) [-40|150] "C" Vector__XXX
+ SG_ DI_IGBTJunctTemp : 32|8@1+ (1,-40) [-40|200] "C" Vector__XXX
+
+BO_ 1495 ID5D7RearThermalControl: 4 Vector__XXX
+ SG_ DI_passiveInletTempReq : 0|8@1+ (1,-40) [-40|120] "C" Vector__XXX
+ SG_ DI_activeInletTempReq : 8|8@1+ (1,-40) [-40|120] "C" Vector__XXX
+ SG_ DI_coolantFlowReq : 16|8@1+ (0.2,0) [0|50] "LPM" Vector__XXX
+ SG_ DI_oilFlowReq : 24|8@1+ (0.06,0) [0|15] "LPM" Vector__XXX
+
+BO_ 917 ID395DIR_oilPump: 8 Vector__XXX
+ SG_ DIR_oilPumpState : 0|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ DIR_oilPumpFluidTQF : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ DIR_oilPumpLeadAngle : 4|4@1+ (1.875,0) [0|28.125] "deg" Vector__XXX
+ SG_ DIR_oilPumpFlowTarget : 8|8@1+ (0.06,0) [0|15] "LPM" Vector__XXX
+ SG_ DIR_oilPumpFlowActual : 16|8@1+ (0.06,0) [0|15] "LPM" Vector__XXX
+ SG_ DIR_oilPumpFluidT : 24|8@1+ (1,-40) [-40|214] "C" Vector__XXX
+ SG_ DIR_oilPumpPhaseCurrent : 32|8@1+ (0.1,0) [0|25.4] "A" Vector__XXX
+ SG_ DIR_oilPumpPressureEstimate : 40|8@1+ (2,0) [0|500] "kPa" Vector__XXX
+ SG_ DIR_oilPumpPressureExpected : 48|8@1+ (2,0) [0|500] "kPa" Vector__XXX
+ SG_ DIR_oilPumpPressureResidual : 56|8@1+ (4,-500) [-500|500] "kPa" Vector__XXX
+
+CM_ "Vehicle: Model 3 rear DU: temps, oil pump";

@@ -1,0 +1,31 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 262 DI_torque1: 8 Vector__XXX
+ SG_ DI_torqueDriver : 0|13@1- (0.25,0) [-750|750] "Nm" Vector__XXX
+ SG_ DI_torque1Counter : 13|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_torqueMotor : 16|13@1- (0.25,0) [-750|750] "Nm" Vector__XXX
+ SG_ DI_soptState : 29|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_motorRPM : 32|16@1- (1,0) [-17000|17000] "RPM" Vector__XXX
+ SG_ DI_pedalPos : 48|8@1+ (0.4,0) [0|100] "%" Vector__XXX
+ SG_ DI_torque1Checksum : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 278 DI_torque2: 6 Vector__XXX
+ SG_ DI_torqueEstimate : 0|12@1- (0.5,0) [-750|750] "Nm" Vector__XXX
+ SG_ DI_gear : 12|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_brakePedal : 15|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_vehicleSpeed : 16|12@1+ (0.05,-25) [-25|179.75] "MPH" Vector__XXX
+ SG_ DI_gearRequest : 28|3@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_torqueInterfaceFailure : 31|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_torque2Counter : 32|4@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_brakePedalState : 36|2@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_epbParkRequest : 38|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_epbInterfaceReady : 39|1@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ DI_torque2Checksum : 40|8@1+ (1,0) [0|0] "" Vector__XXX
+
+CM_ "Vehicle: Model S LDU: torque, speed, gear";

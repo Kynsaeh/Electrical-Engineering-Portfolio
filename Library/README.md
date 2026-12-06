@@ -40,3 +40,4 @@ One folder per purchased part, named `<part number>_<description>`.
 
 | Item | Covers |
 |------|--------|
+| [CAN Messages](CAN-Messages) | DBC files for the Dynam VCU+ and Tesla parts (opendbc, model3dbc), sorted by part, plus small copies for the Flipper Zero's CAN Tools app |

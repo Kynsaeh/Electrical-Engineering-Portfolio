@@ -1,0 +1,55 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_:
+
+BO_ 100 VCU_torque: 3 Vector__XXX
+ SG_ Throttle : 0|16@1- (0.01,0) [-100|100] "%" Vector__XXX
+ SG_ Checksum : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 101 VCU_shift: 1 Vector__XXX
+ SG_ VCU_gearRequest : 0|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ VCU_driveMode : 3|3@1+ (1,0) [0|4] "" Vector__XXX
+
+BO_ 102 VCU_state: 2 Vector__XXX
+ SG_ VCU_pedal : 0|8@1+ (0.5,0) [0|100] "%" Vector__XXX
+ SG_ VCU_gearActual : 8|3@1+ (1,0) [0|7] "" Vector__XXX
+ SG_ VCU_vehicleState : 11|3@1+ (1,0) [0|7] "" Vector__XXX
+
+BO_ 200 DI_state: 6 Vector__XXX
+ SG_ DI_rpm : 0|16@1- (1,0) [-32768|32767] "RPM" Vector__XXX
+ SG_ DI_torque : 16|16@1- (0.1,0) [-3276.8|3276.7] "Nm" Vector__XXX
+ SG_ DI_voltage : 32|16@1+ (0.1,0) [0|6553.5] "V" Vector__XXX
+
+BO_ 201 DIS_state: 4 Vector__XXX
+ SG_ DIS_rpm : 0|16@1- (1,0) [-32768|32767] "RPM" Vector__XXX
+ SG_ DIS_torque : 16|16@1- (0.1,0) [-3276.8|3276.7] "Nm" Vector__XXX
+
+BO_ 202 DI_temperature: 4 Vector__XXX
+ SG_ DI_hsTemp : 0|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ DI_inletTemp : 8|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ DI_statorTemp : 16|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ DI_inverterTemp : 24|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+
+BO_ 203 DIS_temperatures: 4 Vector__XXX
+ SG_ DIS_hsTemp : 0|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ DIS_inletTemp : 8|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ DIS_statorTemp : 16|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+ SG_ DIS_inverterTemp : 24|8@1+ (1,-40) [-40|215] "C" Vector__XXX
+
+BO_ 300 BMS_info: 8 Vector__XXX
+ SG_ BMS_battV : 0|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+ SG_ BMS_cellMin : 16|16@1+ (0.001,0) [0|65.535] "V" Vector__XXX
+ SG_ BMS_cellMax : 32|16@1+ (0.001,0) [0|65.535] "V" Vector__XXX
+ SG_ BMS_precharge : 48|8@1+ (1,0) [0|3] "Status" Vector__XXX
+
+BO_ 400 VCU_gps: 8 Vector__XXX
+ SG_ VCU_gpsIndex : 0|8@1+ (1,0) [0|3] "Mux" Vector__XXX
+
+BO_ 500 VCU_error: 4 Vector__XXX
+ SG_ VCU_errorMatrix : 0|32@1+ (1,0) [0|4294967295] "ErrorBits" Vector__XXX
+
+CM_ "Vehicle: Dynam VCU+ (all but GPS position)";
