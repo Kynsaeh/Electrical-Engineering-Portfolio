@@ -1,0 +1,9 @@
+# Third-party findings the owner has reviewed and approved. inventory.py stops
+# reporting a finding when its path matches a glob here and its kind matches (or
+# the kind is *). Folder findings end in a slash: Library/Parts/91020A430_*/
+#
+#   <path glob>  <kind>   # who approved it, when, and the permission or license that allows it
+#
+# Kinds: nolicense, copyleft, noncommercial, proprietary, attribution, vendorcad,
+#        standard, licensed, or * for every kind.
+# Only add a line after the owner has looked at the finding.

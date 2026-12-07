@@ -1,0 +1,10 @@
+# Risk acceptance register: findings the owner has reviewed and decided to keep
+# public. scan.py stops reporting a finding when its path matches a glob here and
+# its kind matches (or the kind is *).
+#
+#   <path glob>  <kind>   # who accepted it, when, and why the risk is acceptable
+#
+# Kinds: secret, keyfile, riskyfile, personaldoc, email, phone, vin, gps, marker,
+#        history, or * for every kind.
+# Only add a line after the owner has looked at the finding. Never accept a real
+# secret here; rotate it and remove it instead.
