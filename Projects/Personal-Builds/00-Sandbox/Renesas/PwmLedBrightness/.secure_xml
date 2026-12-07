@@ -15,7 +15,7 @@
   </generalSettings>
   <raBspConfiguration/>
   <raClockConfiguration>
-    <node id="board.clock.xtal.freq" mul="20000000" option="_edit"/>
+    <node id="board.clock.xtal.freq" mul="24000000" option="_edit"/>
     <node id="board.clock.hoco.freq" option="board.clock.hoco.freq.20m"/>
     <node id="board.clock.loco.freq" option="board.clock.loco.freq.32768"/>
     <node id="board.clock.moco.freq" option="board.clock.moco.freq.8m"/>
@@ -61,6 +61,7 @@
       <configSetting altId="adc0.an004.p004" configurationId="adc0.an004" peripheral="ADC0"/>
       <configSetting altId="adc0.an007.p003" configurationId="adc0.an007" peripheral="ADC0"/>
       <configSetting altId="adc0.an011.p013" configurationId="adc0.an011" peripheral="ADC0"/>
+      <configSetting altId="gpt1.gtioc1b.p104" configurationId="gpt1.gtioc1b" isUsedByDriver="true" peripheral="GPT1"/>
       <configSetting altId="jtag_fslash_swd.swclk.p300" configurationId="jtag_fslash_swd.swclk" peripheral="JTAG/SWD"/>
       <configSetting altId="jtag_fslash_swd.swdio.p108" configurationId="jtag_fslash_swd.swdio" peripheral="JTAG/SWD"/>
       <configSetting altId="p000.gpio_mode.gpio_mode_an" configurationId="p000.gpio_mode"/>
@@ -83,8 +84,7 @@
       <configSetting altId="p100.gpio_otype.gpio_otype_n_ch_od" configurationId="p100.gpio_otype"/>
       <configSetting altId="p101.gpio_mode.gpio_mode_peripheral" configurationId="p101.gpio_mode"/>
       <configSetting altId="p101.gpio_otype.gpio_otype_n_ch_od" configurationId="p101.gpio_otype"/>
-      <configSetting altId="p104.output.low" configurationId="p104"/>
-      <configSetting altId="p104.gpio_mode.gpio_mode_out.low" configurationId="p104.gpio_mode"/>
+      <configSetting altId="p104.gpio_mode.gpio_mode_peripheral" configurationId="p104.gpio_mode"/>
       <configSetting altId="p105.input" configurationId="p105"/>
       <configSetting altId="p105.gpio_mode.gpio_mode_in" configurationId="p105.gpio_mode"/>
       <configSetting altId="p106.input" configurationId="p106"/>

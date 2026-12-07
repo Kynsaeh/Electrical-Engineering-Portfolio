@@ -51,5 +51,6 @@
         <peripheral name="PORT5.CM33" group="PORT">
             <slot name="P500.CM33" secure="true"/>
         </peripheral>
+        <peripheral name="GPT1.CM33" group="GPT" security="s"/>
     </partition>
 </azone>

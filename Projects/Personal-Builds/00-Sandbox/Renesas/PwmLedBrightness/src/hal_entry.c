@@ -16,12 +16,22 @@ void hal_entry(void)
 {
     /* TODO: add your own code here */
     log_debug("PwmLedBrightness started\r\n");
-
+    fsp_err_t err = R_GPT_Open(&g_timer_led1_ctrl, &g_timer_led1_cfg);
+    log_debug("R_GPT_Open: %d\r\n", err);
+    err = R_GPT_Start(&g_timer_led1_ctrl);
+    log_debug("R_GPT_Start: %d\r\n", err);
+    timer_info_t info;
+    err = R_GPT_InfoGet(&g_timer_led1_ctrl, &info);
+    log_debug("R_GPT_InfoGet: %d\r\n", err);
+    log_debug("clock_frequency: %u\r\n", info.clock_frequency);
+    log_debug("period_counts: %u\r\n", info.period_counts);
+     R_BSP_SoftwareDelay(3, BSP_DELAY_UNITS_SECONDS);
+    uint32_t counts = info.period_counts * 30 / 100;
+    err = R_GPT_DutyCycleSet(&g_timer_led1_ctrl, counts, GPT_IO_PIN_GTIOCB);
+    log_debug("R_GPT_DutyCycleSet: %d, counts: %u\r\n", err, counts);
     while (1)
     {
-
     }
-
     /* Wake up 2nd core if this is first core and we are inside a multicore project. */
 #if (0 == _RA_CORE) && (1 == BSP_MULTICORE_PROJECT) && !BSP_TZ_NONSECURE_BUILD
 
