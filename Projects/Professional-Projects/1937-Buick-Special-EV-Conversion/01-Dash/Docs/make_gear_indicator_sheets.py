@@ -61,7 +61,7 @@ def sheet_1():
                  "FIVE WAYS TO SHOW P R N D ON THE ORIGINAL DASH · FIRST ISSUED FOR CUSTOMER REVIEW 2026-11-06 · REDRAWN ON THE AOZORA SHEET 2026-11-08"),
          defs, f'<g transform="translate({tx:.3f} {ty:.3f}) scale({s})">{body}</g>',
          note(14, 285.5, "Source: gear-indicator-options.svg (REV A, first issue for customer review, 2026-11-06, drawn Bradley Lim). Sheet 2 sets out what each option entails.", 1.4, INK2)]
-    return sk.sheet(420, 297, False, "A3", "".join(o), fields(1), notice=sk.NOTICE_OPEN), "AZR-BUICK-TS-001-1_Gear-Indicator-Options_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), fields(1), notice=sk.NOTICE_PORTFOLIO), "AZR-BUICK-TS-001-1_Gear-Indicator-Options_A3"
 
 # ---- sheet 2: what each option is and entails (gear-indicator-options.docx) -----------------
 OPTIONS = [
@@ -130,7 +130,7 @@ def sheet_2():
                            "", "Option 1 is recommended: no new lights or light box, nothing behind the speedometer, and the needle is driven like the other new small gauges.",
                            "", "Still to decide: which small gauge gives way (option 1); the space behind the upper corners (option 3); the gear selector itself (option 4)."], T, LEAD, INK2, width=106))
     o.append(note(14, 285.5, "Concept scope only. Colours, lettering and positions are indicative; see sheet 1 for the views and details.", 1.4, INK2))
-    return sk.sheet(420, 297, False, "A3", "".join(o), fields(2), notice=sk.NOTICE_OPEN), "AZR-BUICK-TS-001-2_Gear-Indicator-Options-Scope_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), fields(2), notice=sk.NOTICE_PORTFOLIO), "AZR-BUICK-TS-001-2_Gear-Indicator-Options-Scope_A3"
 
 if __name__ == "__main__":
     for fn in (sheet_1, sheet_2):

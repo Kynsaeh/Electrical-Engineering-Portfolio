@@ -140,7 +140,7 @@ def sheet():
         o.append(notes(309, y, lines, 1.45, 2.55, INK2)); y += len(lines) * 2.55 + 1.6
     o.append(note(14, 285.5, "Source: gen_faceplate.py v10 (faceplate_v10.svg) and the PRD. Main view 1:1; details A to D 1.2:1, detail E 2.2:1. "
                   "Supersedes the option 1 view on AZR-BUICK-TS-001 for the plate's content.", 1.4, INK2))
-    return sk.sheet(420, 297, False, "A3", "".join(o), fields(), notice=sk.NOTICE_OPEN), "AZR-BUICK-TS-003_Dash-Face-As-Chosen_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), fields(), notice=sk.NOTICE_PORTFOLIO), "AZR-BUICK-TS-003_Dash-Face-As-Chosen_A3"
 
 if __name__ == "__main__":
     svg, base = sheet()

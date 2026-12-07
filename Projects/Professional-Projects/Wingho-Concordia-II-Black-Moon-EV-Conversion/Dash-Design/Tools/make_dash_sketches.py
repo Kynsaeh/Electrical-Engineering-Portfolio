@@ -209,7 +209,7 @@ def sheet_001():
     o.append(notes(gx, gy3 + 3.4, ["Vehicle speed, gear, motor kW (negative = regen), SOC %, HV ready,",
                                     "charging, pack V, highest cell °F, motor °F, 12 V battery."], 1.6, 2.9, INK2))
     f = common_fields(1, "DASH · MAIN EV PAGE", 1)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f, notice=sk.NOTICE_OPEN), "AZR-BMOON-TS-001-1_Dash-Main-EV-Page_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f, notice=sk.NOTICE_PORTFOLIO), "AZR-BMOON-TS-001-1_Dash-Main-EV-Page_A3"
 
 def caption(x, y, head, coords):
     return note(x, y, head, 2.0, NAVY, ls=0.3) + note(x, y + 3.2, coords, 1.5, INK2)
@@ -251,7 +251,7 @@ def sheet_002():
         o.append(tile(w_mode(m, v), x, 237, s3, BBOX["mode"]))
         o.append(note(x, 237 + 152 * s3 + 6.5, cap, 1.6, INK2))
     f = common_fields(2, "DASH · WINDOWS & MODES", 2)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f, notice=sk.NOTICE_OPEN), "AZR-BMOON-TS-001-2_Dash-Windows-and-Modes_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f, notice=sk.NOTICE_PORTFOLIO), "AZR-BMOON-TS-001-2_Dash-Windows-and-Modes_A3"
 
 def sheet_003():
     s = 0.5
@@ -287,7 +287,7 @@ def sheet_003():
                               "Speed stays visible below. Fill flashes at 2 Hz for 3 s, then holds.",
                               "MODE button acknowledges and returns to the main page."], 1.6, 3.0, INK2))
     f = common_fields(3, "DASH · STATES AND ALARM", 3)
-    return sk.sheet(420, 297, False, "A3", "".join(o), f, notice=sk.NOTICE_OPEN), "AZR-BMOON-TS-001-3_Dash-States-and-Alarm_A3"
+    return sk.sheet(420, 297, False, "A3", "".join(o), f, notice=sk.NOTICE_PORTFOLIO), "AZR-BMOON-TS-001-3_Dash-States-and-Alarm_A3"
 
 if __name__ == "__main__":
     for fn in (sheet_001, sheet_002, sheet_003):
