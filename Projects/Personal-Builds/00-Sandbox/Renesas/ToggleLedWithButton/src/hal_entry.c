@@ -15,13 +15,25 @@ bsp_ipc_semaphore_handle_t g_core_start_semaphore =
 void hal_entry(void)
 {
     log_debug("ToggleLedWithButton started\r\n");
-    R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, BSP_IO_LEVEL_HIGH);
-    
+    R_IOPORT_PinWrite(&g_ioport_ctrl, LED2, BSP_IO_LEVEL_LOW);
+    bsp_io_level_t led_level_low = BSP_IO_LEVEL_LOW;
+    bsp_io_level_t led_level_high = BSP_IO_LEVEL_HIGH;
     while (1)
     {
-
+        bsp_io_level_t switch1_level = BSP_IO_LEVEL_HIGH;
+        R_IOPORT_PinRead(&g_ioport_ctrl, BSP_IO_PORT_03_PIN_04, &switch1_level);
+        log_debug("S1 = %d\r\n", switch1_level);                  // temporary debug: print the reading
+        R_BSP_SoftwareDelay(200, BSP_DELAY_UNITS_MILLISECONDS);   // temporary debug: slow the loop to 5 prints/sec
+        if (switch1_level == BSP_IO_LEVEL_LOW){
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED2, led_level_high);
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, led_level_low);
+        } 
+        else 
+        {
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED2, BSP_IO_LEVEL_LOW);
+            R_IOPORT_PinWrite(&g_ioport_ctrl, LED1, BSP_IO_LEVEL_HIGH);
+        }
     }
-
     /* Wake up 2nd core if this is first core and we are inside a multicore project. */
 #if (0 == _RA_CORE) && (1 == BSP_MULTICORE_PROJECT) && !BSP_TZ_NONSECURE_BUILD
 
