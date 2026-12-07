@@ -1,6 +1,6 @@
 # High-Voltage Wiring Guide
 
-Applies to anything above 60 V DC or 30 V AC. The 12 V side, including the HVIL wire color, is in the [Low-Voltage Wiring Guide](Low-Voltage-Wiring-Guide.md).
+Applies to anything above 60 V DC or 30 V AC. The 12 V side, including the wire colour of the HVIL (high-voltage interlock loop), is in the [Low-Voltage Wiring Guide](Low-Voltage-Wiring-Guide.md).
 
 ## Voltage classes
 
@@ -9,7 +9,7 @@ Applies to anything above 60 V DC or 30 V AC. The 12 V side, including the HVIL 
 | A (low voltage) | ≤ 60 V | ≤ 30 V | ISO 6469-3 Table 1 |
 | B (high voltage) | 60–1500 V | 30–1000 V | ISO 6469-3 Table 1, UNECE R100, FMVSS 305 |
 
-## Color and marking
+## Colour and marking
 
 | Item | Rule | Basis |
 | --- | --- | --- |
@@ -17,13 +17,13 @@ Applies to anything above 60 V DC or 30 V AC. The 12 V side, including the HVIL 
 | HV cable inside an enclosure | Orange anyway | House rule |
 | HV+ | Red heat-shrink band at both ends + printed "HV+" legend | House rule |
 | HV− | Black heat-shrink band at both ends + printed "HV−" legend | House rule |
-| Motor phases U / V / W | Brown / Black / Gray bands at both ends + printed "U", "V", "W" legend | House rule, colors from IEC 60445 L1/L2/L3 |
+| Motor phases U / V / W | Brown / Black / Grey bands at both ends + printed "U", "V", "W" legend | House rule, colours from IEC 60445 L1/L2/L3 |
 | Each HV branch (pack, inverter, DC fast charge, charger, DC-DC, compressor, heater) | Printed legend at both ends naming the branch, e.g. "HV+ PACK→INV" | House rule |
 | Battery, and any cover or barrier that exposes live parts when removed | Warning symbol: yellow triangle, black border, black lightning bolt (ISO 7010 W012) | UNECE R100 §5.1.1.5.1–2, FMVSS 305 S5.4.1.1 |
 | HV connectors near each other | Different coding (keying) so they can't be swapped. Record each connector's code letter on the diagram | SAE J1673; TE and Rosenberger coding options |
 | Nothing else | Never use orange on non-HV wiring or covering | House rule |
 
-On OEM parts, don't assume a cable is safe because it isn't orange. Some hybrids used blue or yellow for HV.
+On OEM (original equipment manufacturer) parts, don't assume a cable is safe because it isn't orange. Some hybrids used blue or yellow for HV.
 
 ## Cable
 
@@ -54,7 +54,7 @@ Starting point for sizing, copper at 125 °C. Confirm against the cable maker's 
 
 ## High-voltage interlock loop (HVIL)
 
-- **The loop:** a 12 V loop through every HV connector and removable cover, supervised by the BMS/VCU. An open loop shuts off HV.
+- **The loop:** a 12 V loop through every HV connector and removable cover, supervised by the BMS (battery management system) or VCU (vehicle control unit). An open loop shuts off HV.
 - **Pin sequence:** HVIL pins are shorter than the power pins. On mating, power connects first. On unmating, HVIL breaks first.
 - **Manual service disconnect (MSD):** opens the HVIL before the HV contacts separate, and is touch-safe (IPXXB) when removed (UNECE R100 §5.1.1.4, FMVSS 305 S5.4.1.3).
 
@@ -74,7 +74,7 @@ At 400 V DC, the DC minimum is 40 kΩ.
 - **Thermistor leads:** fused where a short to a cell terminal is possible.
 - **Before changing pack wiring:** unplug the taps from the BMS first.
 - **Routing:** away from sharp edges and busbars. No splices.
-- **Colors:** per the BMS maker's tap harness. Tap wires sit at HV potential, so they stay inside the pack enclosure.
+- **Colours:** per the BMS maker's tap harness. Tap wires sit at HV potential, so they stay inside the pack enclosure.
 
 ## Routing
 
@@ -85,7 +85,7 @@ All routing figures are house rules. No OEM figures were found, so these are the
 | Separation from 12 V harness | ≥ 100 mm; cross at 90° only |
 | Separation from fuel lines | ≥ 100 mm |
 | HV+ and HV− pair | Run together, ≤ 20 mm apart |
-| Bend radius (shielded) | ≥ 6 × cable OD |
+| Bend radius (shielded) | ≥ 6 × cable outer diameter |
 | Clamp spacing | ≤ 300 mm, and ≤ 150 mm from each connector |
 | Clearance to fixed parts | ≥ 10 mm |
 | Clearance to moving parts | ≥ 25 mm |
@@ -110,6 +110,6 @@ Secondary (summaries of paywalled standards and vendor guidance):
 - [Bonnen on HV cables](https://www.bonnenbatteries.com/high-voltage-cables-for-electric-vehicles-evs-everything-you-need-to-know/)
 - [Guchen HV harness design factors](https://www.guchen-connector.com/blog/industry-blog/top-9-critical-factors-affecting-the-design-of-hv-wiring-harness.html)
 - [TE HVA 280 connector](https://www.dalroad.com/wp-content/uploads/2015/06/AMP_HVA_280.pdf) and [TE HVP 800 connector](https://www.dalroad.com/wp-content/uploads/2015/06/AMP-HVP-800.pdf)
-- [Rosenberger HV connector catalog](https://www.rosenberger.com/fileadmin/content/headquarter/Downloads/Power_Connectors/AUT_EMO_Catalog_2024.pdf)
+- [Rosenberger HV connector catalogue](https://www.rosenberger.com/fileadmin/content/headquarter/Downloads/Power_Connectors/AUT_EMO_Catalog_2024.pdf)
 - [Orion BMS wiring manual](https://www.orionbms.com/manuals/pdf/wiring.pdf)
-- [Firehouse on HV cable colors](https://www.firehouse.com/rescue/article/10494931/hybrid-vehicle-update-part-1-color-coding-high-voltage-cables-connectors)
+- [Firehouse on HV cable colours](https://www.firehouse.com/rescue/article/10494931/hybrid-vehicle-update-part-1-color-coding-high-voltage-cables-connectors)

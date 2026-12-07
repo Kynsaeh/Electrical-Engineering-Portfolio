@@ -10,7 +10,7 @@ One folder per purchased part, named `<part number>_<description>`.
 |------|---------|
 | [91920A046 hex standoff](Parts/91920A046_Female-Threaded-Hex-Standoff) | [06 — DC-DC Converter & Charger](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/06-DCDC-Converter-and-Charger) |
 | [91020A430 push-in rivet](Parts/91020A430_Click-Lock-Push-In-Rivet) | [02 — Thermal Management System](../Projects/Professional-Projects/2007-Porsche-997-EV-Conversion/02-Thermal-Management-System) |
-| [R7FA6E2BB3CFM Renesas RA6E2 microcontroller](Parts/R7FA6E2BB3CFM_Renesas-RA6E2-MCU) | datasheet only; not yet tied to a project |
+| [R7FA6E2BB3CFM Renesas RA6E2 microcontroller](Parts/R7FA6E2BB3CFM_Renesas-RA6E2-MCU) | [Renesas sandbox (RA6E2 board)](../Projects/Personal-Builds/00-Sandbox/Renesas) |
 | [X27 Juken gauge stepper motor](Parts/X27_Juken-Gauge-Stepper-Motor) (spec SP-X27-e-C, whole X27 series) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 | [DRV8908-Q1 TI half-bridge motor driver](Parts/DRV8908_TI-Half-Bridge-Motor-Driver) (datasheet SLVSEC9C, Rev. C, covers the DRV8904/06/08/10/12-Q1 family; bench only, as the DRV8908-Q1EVM: since PRD v0.16 the board's processor drives the X27s itself) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 | [R-78E RECOM switching regulator](Parts/R78E_RECOM-Switching-Regulator) (datasheet REV. 9/2025, whole R-78E-0.5 series; the bench test uses the R-78E5.0-0.5) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
@@ -29,11 +29,11 @@ One folder per purchased part, named `<part number>_<description>`.
 | [TCAN1042-Q1 TI CAN transceiver](Parts/TCAN1042HGVDRQ1_TI-CAN-Transceiver) (datasheet SLLSES9D, revised October 2021, package addendum November 2026, whole TCAN1042-Q1 family; the dash board's CAN transceiver is the TCAN1042HGVDRQ1, circuit design v0.12) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 | [ESD2CAN24-Q1 TI CAN ESD diode](Parts/ESD2CAN24DBZRQ1_TI-CAN-ESD-Diode) (datasheet SLVSFW5D, revised March 2026, covers the ESD2CAN24, ESD2CANFD24 and ESD2CANXL24-Q1, AEC-Q101; the dash board's CAN ESD diode is the ESD2CAN24DBZRQ1, circuit design v0.12) | [01 — Dash (1937 Buick)](../Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash) |
 
-## Design Guides
+## Design guides
 
 | Guide | Covers |
 |-------|--------|
-| [Low-Voltage Wiring Guide](Design-Guides/Low-Voltage-Wiring-Guide.md) | EV 12 V wire colors, CAN, labeling |
+| [Low-Voltage Wiring Guide](Design-Guides/Low-Voltage-Wiring-Guide.md) | EV 12 V wire colours, CAN, labelling |
 | [High-Voltage Wiring Guide](Design-Guides/High-Voltage-Wiring-Guide.md) | EV high-voltage marking, cable, safety |
 
 ## Reference

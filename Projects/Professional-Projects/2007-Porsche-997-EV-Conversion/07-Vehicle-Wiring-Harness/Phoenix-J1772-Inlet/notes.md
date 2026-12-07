@@ -3,7 +3,7 @@
 ## Sources
 
 - `Phoenix-CHARX-T1HCI12-1AC48-Pinout.xlsx`, from the Phoenix Contact
-  datasheet for item 1271960 (manufacturer document, 08/23/2021).
+  datasheet for item 1271960 (manufacturer document, 2021-08-23).
 - `Charge Port J1772.png`: inlet face.
 - Wire schedule Rev AC: H-40 (AC), S-26 (PP), S-27 (CP).
 

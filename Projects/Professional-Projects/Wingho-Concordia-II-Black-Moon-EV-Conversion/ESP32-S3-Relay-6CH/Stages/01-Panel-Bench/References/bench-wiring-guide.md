@@ -92,7 +92,7 @@ Every row of `Shared/Hardware/led-behavior.md` should now have been seen by eye.
 
 ## 6. Testing from a phone (stage 1 v0.6 onward)
 
-Join WiFi `BlackMoon-Shifter` (password `blackmoon`) and open `http://192.168.4.1`. The page is the faceplate: P on the left, R / N / D stacked, with an LED dot on each key that mirrors the real LED (solid, blink, all four blink, all four pulse). Fit the board's external antenna first; the module has no PCB antenna.
+Join Wi-Fi `BlackMoon-Shifter` (password `blackmoon`) and open `http://192.168.4.1`. The page is the faceplate: P on the left, R / N / D stacked, with an LED dot on each key that mirrors the real LED (solid, blink, all four blink, all four pulse). Fit the board's external antenna first; the module has no PCB antenna.
 
 - **Hold 300 ms** (default): tapping a key presses that gear through the real button path. Expect the same chirp, blink and log line as the physical switch, with `web button` as the source.
 - **Tap 80 ms**: must send nothing and log `released ... before the 150 ms hold`.

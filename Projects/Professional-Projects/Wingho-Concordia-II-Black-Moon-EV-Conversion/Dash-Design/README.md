@@ -1,10 +1,10 @@
-# Black Moon Dash Design
+# Black Moon dash design
 
 Concept design for the Black Moon's instrument cluster: the car's original 1986 panel
-recreated on an **AEM CD-7 / CD-7L** (7-inch, 800 × 480) for the electric drivetrain. The
+recreated on an **AEM CD-7 / CD-7L** (7-inch, 178 mm diagonal, 800 × 480) for the electric drivetrain. The
 panel keeps its look (matte black face, yellow outlined windows, red-orange legends, amber
 segment readouts) but every window now shows what an EV driver needs: speed and gear, power
-and regen, state of charge, HV ready, and range.
+and regen, state of charge (SOC), high-voltage (HV) ready, and range.
 
 **Status:** concept, REV A, not for manufacture. CHECKED and APPROVED are blank on every
 sheet. Nothing has been built in DashDesign yet. Front and back plate CAD, with test-print

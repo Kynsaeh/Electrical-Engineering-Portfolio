@@ -5,13 +5,14 @@ compressor is gone. The electric compressor needs its own mount in the
 converted car, and that bracket is the first piece of this subsystem to be
 designed.
 
-**Status:** Compressor bracket modeled, 3D-printed for test fit, and flat
-pattern exported for laser cutting. Compressor selection and refrigerant
-circuit not yet documented.
+**Status:** Compressor bracket modelled, 3D-printed for test fit, and flat
+pattern exported for laser cutting. The compressor, a Benling DM34A1-G2901X, is
+documented for the harness in [07](../07-Vehicle-Wiring-Harness/Benling-AC-Compressor/notes.md);
+the refrigerant circuit is not yet documented.
 
 ---
 
-## Directory Layout
+## Directory layout
 
 ```
 ├── Docs/          # (empty) compressor datasheet, refrigerant loop notes
@@ -36,10 +37,10 @@ holds xTool Studio projects for the laser-cut sheet-metal part. The folder
 name keeps the brand's own lowercase `x`, the same way `src` keeps the spelling
 its tool dictates.
 
-## Build Log
+## Build log
 
 | Date | Notes |
 |------|-------|
-| 2026-09-15 | Compressor bracket first modeled and sliced for a test print |
+| 2026-09-15 | Compressor bracket first modelled and sliced for a test print |
 | 2026-09-16 | Test print revised; slice updated |
 | 2026-09-17 | Bracket reworked as sheet metal; flat pattern DXF and xTool project created |

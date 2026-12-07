@@ -1,11 +1,11 @@
 # Harness Formboard Kit
 
-A set of 3D-printed pegboard fixtures for building wiring harnesses: bundle clips, connector cradles, branch posts, label flags and a spool holder, modeled in SolidWorks and printed in-house.
+A set of 3D-printed pegboard fixtures for building wiring harnesses: bundle clips, connector cradles, branch posts, label flags and a spool holder, modelled in SolidWorks and printed in-house.
 
 <!-- HERO PHOTO: the formboard with a harness laid out across the printed fixtures.
 Replace with: ![Harness Formboard Kit](Media/hero.jpg) -->
 
-**Status:** Planned. Module 00 (fit coupon) is first; no parts modeled yet.
+**Status:** Planned. Module 00 (fit coupon) is first; no parts modelled yet.
 
 ---
 
@@ -15,7 +15,7 @@ A harness is built flat on a formboard: a board with the drawing pinned to it an
 
 The project doubles as a structured SolidWorks course. Each module is a real part the bench needs, chosen so that together they cover the features a CSWP candidate is expected to know: configurations and design tables, imported vendor models, in-context assembly design, drawings with BOMs, and the fit tolerances that make a printed part work the first time. [`Docs/SolidWorks-Skill-Map.md`](Docs/SolidWorks-Skill-Map.md) lists which features each module teaches.
 
-**Skills demonstrated:** SolidWorks part and assembly modeling, configurations and design tables, 2D drawings with BOM, design for FDM printing, fit and tolerance testing, harness build fixturing.
+**Skills demonstrated:** SolidWorks part and assembly modelling, configurations and design tables, 2D drawings with BOM, design for FDM printing, fit and tolerance testing, harness build fixturing.
 
 ## Design
 
@@ -37,13 +37,13 @@ The project doubles as a structured SolidWorks course. Each module is a real par
 
 **Deliverables per module.** A `.SLDPRT` or `.SLDASM` with a STEP export beside it in `Mechanical/`, a dimensioned drawing PDF, and the STL or 3MF in `Manufacturing/`. The full plan, including what counts as done for each module, is in [`Docs/Build-Plan.md`](Docs/Build-Plan.md).
 
-## Build and Test
+## Build and test
 
 Nothing printed yet. Each module is accepted when the printed part passes its check in the build plan: the coupon's clearances are measured and recorded, a clip holds its bundle size without the peg loosening, a cradle accepts and releases its connector by hand, and so on.
 
 **Printer and filament:** record the printer model, nozzle size, filament type and layer height here after the first coupon print. Every later fit number depends on them.
 
-## What's Next
+## What's next
 
 - Model the fit coupon (Module 00), print it, and record the measured clearances in `Docs/FDM-Design-Rules.md`.
 - Pull the Deutsch DT housing STEP models from TE Connectivity into `Library/Parts/` for Module 02.

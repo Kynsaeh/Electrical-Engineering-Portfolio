@@ -14,7 +14,7 @@ Eight connector positions plus four battery studs, as drawn:
 
 - Six sockets: Connector 1 (Grey), 2 (Red), 4 (Orange), 9 (Blue),
   11 (Green), 12 (Brown). Each takes only its colour of 32006 plug.
-- Two positions molded **BLANK**: one on the left side (below C9), one on
+- Two positions moulded **BLANK**: one on the left side (below C9), one on
   the right (below C4). No cavities.
 - Four M8 studs under the BAT covers, labelled `8S`, `7S`, `6S`, `5S`.
   Stud 8 → F1–F4 → R1–R4, 7 → R5–R8, 6 → R9–R12, 5 → R13–R16.
@@ -42,7 +42,7 @@ placeholders, one per colour (one shared part can't show which plug fits).
 
 Tanged (`x22`) takes Delphi Metri-Pack 280 female terminals. TPA
 32006-TP2, CPA 32006-CP. Cavity letters follow the drawing (top row D C B A,
-bottom row E F G H); check against the letters molded on the housing
+bottom row E F G H); check against the letters moulded on the housing
 before crimping.
 
 ## Pins

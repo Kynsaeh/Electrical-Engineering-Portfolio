@@ -1,4 +1,4 @@
-# LED and buzzer behavior
+# LED and buzzer behaviour
 
 Solid means confirmed, and nothing else ever looks solid. The faceplate has **four LEDs and no separate fault LED** (changed 2026-09-22 on the bench; the handoff documents still describe a fifth LED on GPIO 13). A fault is all four flashing together like hazards. A driver glancing sideways can tell one solid LED from one blinking LED from all four moving, and a hard flash from a dim pulse, but cannot reliably tell 2 Hz from 4 Hz, so no two patterns differ only by rate.
 

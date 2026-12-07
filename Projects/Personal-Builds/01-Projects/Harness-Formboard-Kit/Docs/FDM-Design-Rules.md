@@ -20,7 +20,7 @@ Rules for designing parts in this kit so they print cleanly and fit the first ti
 
 ## Pegboard
 
-Standard pegboard in North America uses holes nominally 1/4 inch (6.35 mm) on a 1 inch (25.4 mm) grid, in 1/8 inch or 1/4 inch thick board. Measure the actual board before trusting these: hole size varies between makers and with coating. Record the measurement below.
+Standard pegboard in North America uses holes nominally 1/4 inch (6.35 mm) on a 1 inch (25.4 mm) grid, in 1/8 inch (3.2 mm) or 1/4 inch (6.35 mm) thick board. Measure the actual board before trusting these: hole size varies between makers and with coating. Record the measurement below.
 
 | Board property | Measured |
 |----------------|----------|

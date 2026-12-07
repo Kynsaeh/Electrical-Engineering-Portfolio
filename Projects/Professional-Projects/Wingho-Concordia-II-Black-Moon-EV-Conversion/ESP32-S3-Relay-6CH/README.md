@@ -1,8 +1,8 @@
-# Black Moon — PRND Shifter Node (ESP32-S3-Relay-6CH)
+# Black Moon — PRND shifter node (ESP32-S3-Relay-6CH)
 
 Electric Supercar · Wingho Concordia II EV conversion · AEM VCU275
 
-A gear selector for a direct-drive EV. Four buttons request P/R/N/D, relays hold +12 V onto the VCU's gear inputs, and the ESP32 lights the LED for whatever gear the VCU *confirms* over CAN3. **The shifter requests, the VCU decides.**
+A gear selector for a direct-drive EV. Four buttons request P/R/N/D (Park, Reverse, Neutral, Drive), relays hold +12 V onto the gear inputs of the vehicle control unit (VCU), and the ESP32 lights the LED for whatever gear the VCU *confirms* over CAN3, one of its Controller Area Network (CAN) buses. **The shifter requests, the VCU decides.**
 
 **Status:** on the bench; no stage is signed off yet. Stage 1 (panel) is at v0.7, flashed and banner-confirmed 2026-09-23; the stage 0 sniffer listened on an idle bus; stage 3 (relays live) waits on bench test 2. Since 2026-09-25 the board holds the relay exerciser v0.7 (silent, terminals empty), and the car harness is at Rev B (`Shared/Hardware/Harness/`). `CONTEXT.md` has the details and the gates.
 
@@ -19,7 +19,7 @@ A gear selector for a direct-drive EV. Four buttons request P/R/N/D, relays hold
 | Wire the board, buttons, LEDs, relays | `Shared/Hardware/pin-map.md` |
 | Find a header pin on the physical board | `Shared/Hardware/board-header-pinout.md` and the three `ESP32-S3-Relay-6CH-*.png` images beside it |
 | Build the car harness in RapidHarness | `Shared/Hardware/Harness/README.md`, one ICD CSV per Device plus the wire list |
-| Test the panel from a phone without the switches | stage 1 sketch, `web_page.h`; join WiFi `BlackMoon-Shifter`, open `http://192.168.4.1` (see `Setup/firmware-build.md`) |
+| Test the panel from a phone without the switches | stage 1 sketch, `web_page.h`; join Wi-Fi `BlackMoon-Shifter`, open `http://192.168.4.1` (see `Setup/firmware-build.md`) |
 | Build the stage 1 bench (faceplate on a breadboard) | `Stages/01-Panel-Bench/References/bench-wiring-guide.md`, then `bench-breadboard-v2.md` beside it for the rebuilt layout |
 | Pick up where the last session stopped | `Handoffs/` (one dated file per session, newest wins) |
 | Click the relays on the bench with nothing on the terminals | `Tools/Relay-Exerciser/PRD.md` (spec) and `Tools/Relay-Exerciser/Output/blackmoon_relay_exerciser_v0_7/` (sketch; v0.1 ran 2026-09-23, bench test 7; v0.2 fires on the press edge; v0.3 adds switch diagnostics; v0.4 Park closes CH1+CH2, bench demo only; v0.5 diagnostics fix; v0.6 Park closes CH1+CH3, the Neutral relay, bench demo only; v0.7 silent, no buzzer), governed by `Shared/Decisions/2026-09-23-relay-exerciser-bench-only.md` |
@@ -60,7 +60,7 @@ ESP32-S3-Relay-6CH/
     verify-all.ps1          <- compiles every stage sketch, stops on first error
 ```
 
-Arduino sketches live in `Stages/<stage>/Output/<sketch_name>/<sketch_name>.ino`. The folder name must match the file name or the Arduino IDE will not open it. A sketch folder may carry a header beside the `.ino` (stage 1 has `web_page.h` for the WiFi test page); arduino-cli compiles it in.
+Arduino sketches live in `Stages/<stage>/Output/<sketch_name>/<sketch_name>.ino`. The folder name must match the file name or the Arduino IDE will not open it. A sketch folder may carry a header beside the `.ino` (stage 1 has `web_page.h` for the Wi-Fi test page); arduino-cli compiles it in.
 
 ## Working on the code
 

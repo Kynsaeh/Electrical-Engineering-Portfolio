@@ -16,7 +16,7 @@ the motor-speed reading to the GPS reading rather than jumping.
 
 Under FR-36 the speed needle reads 0 while the car moves without a fix: after key-on until
 the receiver finds satellites, pulling out of a garage and in tunnels
-(FR-36, "Known limits"). Every modern car always shows speed, and a needle on 0 at 30 MPH
+(FR-36, "Known limits"). Every modern car always shows speed, and a needle on 0 at 30 MPH (48 km/h)
 looks like a fault. The odometer now works (FR-5), and it also stops counting while the
 speed reads 0.
 

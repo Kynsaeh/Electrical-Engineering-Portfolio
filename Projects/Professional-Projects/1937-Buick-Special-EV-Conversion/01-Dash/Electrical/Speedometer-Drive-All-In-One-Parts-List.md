@@ -1,4 +1,4 @@
-# 01-Dash: Speedometer Drive, All-In-One Parts List
+# 01-Dash: Speedometer drive, all-in-one parts list
 
 | | |
 |---|---|
@@ -28,7 +28,7 @@ The bought parts come to **$379.76**: $361.00 for the box (a listing) and $18.76
 
 | # | Part | Part number | Maker / seller | Qty | Unit price | Price status | Notes |
 |---|---|---|---|---|---|---|---|
-| A1 | Electronic cable drive kit, GM thread-on, Bluetooth | ECD-200BT-1 | Dakota Digital / Speedway Motors | 1 | $361 | Listing (Speedway, in stock). $380 confirmed at Firebird Central (DAS-566) and BJ's Offroad on 2026-11-06; $380 listing at Summit Racing and Walmart; $389.61 listing at Lion Parts | Kit: sealed drive unit, about 140 × 89 × 51 mm; 914 mm cable, box end 7/8-18 (22.2 mm), head end 5/8-18 UNF thread-on nut (15.9 mm, 1.41 mm pitch); setup push-button switch. Wires: red 12 V key-on, black ground, brown speed signal, orange setup switch (ground to activate). Reversible rotation direction in its setup menu. Pulse presets 4,000–128,000 pulses per mile, or AutoCal. Detects a stuck cable. 24-month warranty. Dakota says not to reuse the car's original cable |
+| A1 | Electronic cable drive kit, GM thread-on, Bluetooth | ECD-200BT-1 | Dakota Digital / Speedway Motors | 1 | $361 | Listing (Speedway, in stock). $380 confirmed at Firebird Central (DAS-566) and BJ's Offroad on 2026-11-06; $380 listing at Summit Racing and Walmart; $389.61 listing at Lion Parts | Kit: sealed drive unit, about 140 × 89 × 51 mm; 914 mm cable, box end 7/8-18 (22.2 mm), head end 5/8-18 UNF thread-on nut (15.9 mm, 1.41 mm pitch); setup push-button switch. Wires: red 12 V key-on, black ground, brown speed signal, orange setup switch (ground to activate). Reversible rotation direction in its setup menu. Pulse presets 4,000–128,000 pulses per mile (about 2,500–80,000 per km), or AutoCal. Detects a stuck cable. 24-month warranty. Dakota says not to reuse the car's original cable |
 | A2 | Thread adapter, boss to 5/8-18 | Not chosen | — | 0 or 1 | — | Not priced | Only if the boss isn't a 5/8-18 male thread. The boss thread isn't measured yet. Isspro says pre-1964 gauges often use 3/4-20 (19.05 mm), which isn't Buick-specific. The head's square socket measured about 2.65 mm, close to the 2.64 mm standard tip, so the cable core should fit (inferred) |
 
 ## B. Pulse output on the dash board
@@ -45,7 +45,7 @@ The ESP32 makes a square wave whose rate follows CAN speed. A small MOSFET switc
 
 **ESP32 pins used:** one output (LEDC or RMT peripheral). That's fewer than the make-our-own path, which needs UART TX/RX, enable and optional DIAG.
 
-**Pulse rate (inferred):** set the box to the 8,000 pulses per mile preset. At 120 MPH that's about 267 Hz. Firmware scales the pulse rate to suit the head, so the head's unknown turns per mile is trimmed in code, not with the box's ±25 % adjustment. When CAN goes stale, the firmware ramps the pulses down to zero, which meets FR-28.
+**Pulse rate (inferred):** set the box to the 8,000 pulses per mile preset (about 4,971 per km). At 120 MPH (193 km/h) that's about 267 Hz. Firmware scales the pulse rate to suit the head, so the head's unknown turns per mile is trimmed in code, not with the box's ±25 % adjustment. When CAN goes stale, the firmware ramps the pulses down to zero, which meets FR-28.
 
 ## C. Install in the car
 
@@ -99,7 +99,7 @@ The owner chose this list on 2026-11-11; the comparison is kept as the record of
 | Box | Part number | Price | Price status | Notes |
 |---|---|---|---|---|
 | SpeedHut SpeedBox, no cable | A-299 | $355.49 | Listing (Summit Racing) | Box end 7/8-18 (22.2 mm), so a cable is extra |
-| SpeedHut SpeedBox, 5/8-18 thread-on cable | A-368 | About $437 | Listing (JEGS) | The SpeedBox manual lists a GPS antenna, harness and inline fuse in the box. Can run from GPS alone, with no wire from the dash board. The GPS antenna is required for the first pulse calibration. 100–1,650 turns per mile (default 1,000). Pulse input 1–100 V, 500–250,000 pulses per mile. 0.2–1 A. Not waterproof. Rotation direction not documented |
+| SpeedHut SpeedBox, 5/8-18 thread-on cable | A-368 | About $437 | Listing (JEGS) | The SpeedBox manual lists a GPS antenna, harness and inline fuse in the box. Can run from GPS alone, with no wire from the dash board. The GPS antenna is required for the first pulse calibration. 100–1,650 turns per mile (about 62–1,025 per km; default 1,000, about 621 per km). Pulse input 1–100 V, 500–250,000 pulses per mile (about 311–155,000 per km). 0.2–1 A. Not waterproof. Rotation direction not documented |
 | Classic Instruments CI Drive, no cable | SN85-NC | $484 | Listing (Classic Instruments store) | Cable about $100 extra, so about $585. Manual text matches the SpeedBox, so it's probably the same unit (inferred) |
 | Abbott Cable-X | — | — | Not priced | Pulse input, DIP switches. Maker pages dated 2015–18, so possibly discontinued |
 
@@ -110,7 +110,7 @@ The Dakota is the recommended box: it's the cheapest one with a cable included, 
 - [ ] Coin torque test (the gate above)
 - [ ] Boss thread: outside diameter and pitch (decides A2)
 - [ ] Box on the cluster, or in the car (NFR-5; unanswered since 2026-11-06)
-- [ ] Dakota's speed input: input type and voltage levels (B1–B4), current draw (C2), maximum output rpm against about 1,650 rpm at 120 MPH, power-up and signal-loss behaviour. Found on the bench (PRD M3)
+- [ ] Dakota's speed input: input type and voltage levels (B1–B4), current draw (C2), maximum output rpm against about 1,650 rpm at 120 MPH (193 km/h), power-up and signal-loss behaviour. Found on the bench (PRD M3)
 - [ ] Box mounting holes (C4)
 - [ ] Confirm the price on Speedway's page before ordering (A1 is a listing)
 - [ ] Re-quote the DigiKey parts if they're ordered after 2026-12-11, when the quote expires

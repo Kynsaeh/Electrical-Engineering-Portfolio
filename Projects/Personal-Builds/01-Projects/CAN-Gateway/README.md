@@ -15,7 +15,7 @@ CAN is the backbone bus in every modern vehicle. In EV conversions, components f
 
 **Skills demonstrated:** embedded C/C++ (ESP32 TWAI/CAN peripheral), real-time bus handling, CAN/DBC message decoding, protocol reverse-engineering, Python tooling (`python-can`, `cantools`), VIN decoding via the NHTSA vPIC API.
 
-## Architecture — Profile Library
+## Architecture — profile library
 
 The device is plug-and-play for the **user**, because the decoding work happens **beforehand**, once per vehicle, and is stored as a reusable profile.
 
@@ -31,14 +31,14 @@ VIN entered / scanned
 
 **The profile library is the value.** The hardware is commodity; the accumulated decode profiles are not. Each new vehicle supported is a new profile file, not a firmware rewrite.
 
-## Design Principles
+## Design principles
 
 - **Decode lives in config, not code.** Adding a vehicle is a profile drop. Hardcoding message definitions in firmware is what makes gateways unmaintainable.
 - **Deterministic translation only.** A device transmitting onto a live vehicle bus commands real actuators. Every emitted frame comes from a defined mapping — never a guess or an inference.
 - **Public sources first.** OpenDBC and vendor-published DBC files (e.g. Dynam Labs) cover some vehicles already. Hand reverse-engineering is for what isn't published.
 - **One vehicle proves the architecture.** Support starts at one target pair and grows.
 
-## Build Stages
+## Build stages
 
 ### Stage 1 — Listen
 - [ ] ESP32 + CAN transceiver reads live bus traffic
@@ -74,12 +74,12 @@ VIN entered / scanned
 |------|------|-------|
 | MCU | ESP32 dev board | Built-in CAN controller (Espressif TWAI peripheral) |
 | Transceiver | SN65HVD230 breakout ×1–2 | One per bus; two for source-in / target-out |
-| Termination | 120Ω resistors | CAN requires proper bus termination |
+| Termination | 120 Ω resistors | CAN requires proper bus termination |
 | CAN source | Shop vehicles or bench drive unit | Something real to listen to |
 
-Approx. hardware cost: ~$10 plus the ESP32 already in hand. Custom PCB at Stage 6.
+Approx. hardware cost: $10 plus the ESP32 already in hand. Custom PCB at Stage 6.
 
-## Repository Layout
+## Repository layout
 
 ```
 ├── Docs/           # Reverse-engineering notes, per message
@@ -92,16 +92,16 @@ Approx. hardware cost: ~$10 plus the ESP32 already in hand. Custom PCB at Stage 
 └── Tools/          # Python decode/analysis, VIN lookup, profile generation
 ```
 
-## Why This Project Matters
+## Why this project matters
 
 CAN is the most frequently listed bus skill in automotive and EV engineering postings. This project demonstrates the full stack: real-time embedded firmware, protocol reverse-engineering, Python tooling, and a maintainable architecture that separates data from code. It addresses a real problem in professional EV conversion work — making salvaged OEM components talk to aftermarket controllers.
 
-## Build Log
+## Build log
 
 | Date | Stage | Notes |
 |------|-------|-------|
 | 2026-08 | 0 | Scoped. Profile-library architecture defined. Awaiting ESP32 fundamentals |
 
-## Lessons & Revisions
+## Lessons & revisions
 
 *Recorded as the work happens.*

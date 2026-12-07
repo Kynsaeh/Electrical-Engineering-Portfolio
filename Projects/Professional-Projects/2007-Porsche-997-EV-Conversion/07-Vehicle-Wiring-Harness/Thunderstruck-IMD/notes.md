@@ -3,7 +3,7 @@
 ## Sources
 
 - `ThunderStruck-GFMv2-Pinout.xlsx`, from the Thunderstruck GFM V2 Manual
-  v1.0 (1 February 2024). Not measured.
+  v1.0 (2024-02-01). Not measured.
 
 ## What it is
 

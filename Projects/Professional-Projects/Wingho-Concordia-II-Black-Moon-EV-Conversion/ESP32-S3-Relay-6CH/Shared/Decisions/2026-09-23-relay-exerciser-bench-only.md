@@ -13,7 +13,7 @@ and not under any stage, may drive the four gear relays CH1 to CH4 from the
 faceplate buttons on the bench, **with every relay screw terminal empty**. It
 proves the relay pins, the active-high polarity, break-before-make, USB supply
 behaviour, and the button-to-click feel. It has no CAN, no VCU (real or
-simulated), no WiFi, no grace or confirm logic, and never touches CH5 or CH6.
+simulated), no Wi-Fi, no grace or confirm logic, and never touches CH5 or CH6.
 
 ## What rule 6 still means
 

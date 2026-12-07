@@ -11,7 +11,7 @@ Things a human has to answer before the firmware can. Mark answers with a date a
 
 - [ ] Which VCU pins are assigned to `PrkSw` / `RevSw` / `NtrlSw` / `DrvSw` via `*_InputSelect`, and what polarity? **?** Manual defaults (2026-09-24, VCU275 manual p.13-17, p.79): DrvSw B-19 digital 12 V = on, RevSw A-38 (DG7) digital polarity-selectable, NtrlSw B-43 analog 470k PD (switch 5 V sensor power to it), PrkSw B-45 analog 220k PU (switch sensor ground to it). 12 V on B-43 or B-45 is forbidden by the manual. Harness Rev B is drawn to these defaults; ask for all four on digital inputs (DG2 B-20, DG5 A-71, DG6 A-51, DG8 A-53 are free by default) so every relay switches the same fused 12 V. See `Shared/Hardware/Harness/README.md`.
 - [ ] Is `IgnSwSource` set to discrete switch, not keypad? **?**
-- [ ] Drive tire diameter and gear ratio values (they set vehicle speed and the shift gates `SpdLoThr` / `SpdZeroThr`). **?**
+- [ ] Drive tyre diameter and gear ratio values (they set vehicle speed and the shift gates `SpdLoThr` / `SpdZeroThr`). **?**
 - [ ] If keypad fallback is needed: K1–K4 function mapping in the VCU config. **?**
 
 ## Park brake
@@ -32,7 +32,7 @@ Things a human has to answer before the firmware can. Mark answers with a date a
 
 ## Stage 2 and 3
 
-- [ ] Should a read-only version of the stage 1 WiFi state page (physical inputs, truth, panel, log, no presses) carry into stage 2 and 3 for in-car diagnosis? Stage 3 adds WiFi for OTA anyway. The press endpoints must never reach relay-driving firmware (rule 5). **?**
+- [ ] Should a read-only version of the stage 1 Wi-Fi state page (physical inputs, truth, panel, log, no presses) carry into stage 2 and 3 for in-car diagnosis? Stage 3 adds Wi-Fi for OTA anyway. The press endpoints must never reach relay-driving firmware (rule 5). **?**
 
 ## Dash (separate project, same bus)
 

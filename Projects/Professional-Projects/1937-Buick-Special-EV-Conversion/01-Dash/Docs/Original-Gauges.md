@@ -1,4 +1,4 @@
-# 01-Dash: Original 1937 Gauges, Characterisation Log
+# 01-Dash: Original 1937 gauges, characterization log
 
 | | |
 |---|---|
@@ -17,7 +17,7 @@
 | Water | Not started |
 | Oil | Not started |
 | Battery (ammeter) | Not started |
-| Speedometer / odometer | AC head; forward direction found; spun to 120 MPH with a drill; odometer and trip meter repaired by the owner and working (2026-12-04); turns per mile and torque next |
+| Speedometer / odometer | AC head; forward direction found; spun to 120 MPH (193 km/h) with a drill; odometer and trip meter repaired by the owner and working (2026-12-04); turns per mile and torque next |
 | Lamps | Not started |
 
 ## Gas
@@ -115,8 +115,8 @@ Room behind the cluster in the car: plenty, no issues for a motor behind the hea
 ### Identification and layout (measured, 2026-11-06)
 
 - **Maker:** stamped "AC Spark Plug Co., Flint, Mich., Made in U.S.A." on the back of the can. A number stamped above "MADE IN U.S.A." is only partly legible; not recorded.
-- **Odometer:** 71,313 miles, read after the drill test below. **Trip meter:** reset to 0 on 2026-11-06.
-- **Odometer and trip meter: both didn't work** (owner, found while experimenting with them, 2026-11-06; **repaired by the owner, both working, 2026-12-04**). The owner's test shows they were **already broken before the car came to the shop**, not damaged by the bench work. **The drums don't move at all** when the input turns (owner, 2026-11-06).
+- **Odometer:** 71,313 miles (114,767 km), read after the drill test below. **Trip meter:** reset to 0 on 2026-11-06.
+- **Odometer and trip meter: neither worked** (owner, found while experimenting with them, 2026-11-06; **repaired by the owner, both working, 2026-12-04**). The owner's test shows they were **already broken before the car came to the shop**, not damaged by the bench work. **The drums don't move at all** when the input turns (owner, 2026-11-06).
 - **Inferred:** 71,313 is where the odometer stopped, so it is probably not the car's true mileage.
 - **Inferred (before the repair):** the input still turned while the drums stayed still, so the drive between the input and the drums was broken or disengaged somewhere. With the counters repaired, the drums load the input again, so the torque test now measures the needle and both counters together. What the fault was isn't recorded.
 - **Input:** a threaded boss pointing straight back from near the centre of the can, with a brass bushing at its tip. The original cable's nut screws onto the outside of this boss; the cable runs in a metal outer sleeve.
@@ -134,16 +134,16 @@ Room behind the cluster in the car: plenty, no issues for a motor behind the hea
 
 - Drill: DeWalt **DCD793** Type 1, 20 V brushless, 4 Ah battery, speed 2 (high), clutch setting 15. Label rating: no-load 0–450 rpm (speed 1) and 0–1,650 rpm (speed 2) (read from the drill's label, owner photo, 2026-11-06).
 - Bit: T25 Torx, jammed into the boss and only partway in; not a proper fit (owner, 2026-11-06). The owner measured the bit at 5 mm across.
-- Result: the needle reached 120 MPH (full scale). The clutch did not slip. Trigger position not known.
+- Result: the needle reached 120 MPH (193 km/h, full scale). The clutch did not slip. Trigger position not known.
 - Odometer and trip readings before and after: not recorded.
 
 ### What the drill test shows (inferred)
 
-- **Speed bound:** the drill's top speed in speed 2 is the most the input needed for 120 MPH; less trigger only means fewer rpm. This drill is rated 1,650 rpm no-load in speed 2. So 120 MPH needs at most about 1,650 rpm at the input, which means the needle is calibrated for at most about 825 turns per mile (60 × rpm ÷ MPH). The trigger position wasn't known, so the real figures may be lower.
+- **Speed bound:** the drill's top speed in speed 2 is the most the input needed for 120 MPH (193 km/h); less trigger only means fewer rpm. This drill is rated 1,650 rpm no-load in speed 2. So 120 MPH needs at most about 1,650 rpm at the input, which means the needle is calibrated for at most about 825 turns per mile (60 × rpm ÷ MPH), about 513 turns per km. The trigger position wasn't known, so the real figures may be lower.
 - This bounds the needle only. The odometer's own ratio still needs the turns-per-mile count.
 - **No torque figure:** a drill clutch slips far above the input torque that matters here (tens of mNm).
 - **How the bit engaged:** jammed into the boss (owner, see above). A T25 is about 4.4 mm across its points, too big to seat in the 2.65 mm square measured on the original cable (below), so it drove the input by wedging near the entrance (inferred).
-- The odometer and trip meter gain about 2 miles per minute at 120 MPH. Both work since the owner's repair (2026-12-04).
+- The odometer and trip meter gain about 2 miles (3.2 km) per minute at 120 MPH (193 km/h). Both have worked since the owner's repair (2026-12-04).
 
 ### Original cable tip (measured, 2026-11-06)
 
@@ -153,7 +153,7 @@ Room behind the cluster in the car: plenty, no issues for a motor behind the hea
 
 ### Open items
 
-- Turns per mile: count the input turns for one tenth on the trip meter, then multiply by 10. Do it at least twice. Unblocked: the trip meter works since 2026-12-04.
+- Turns per mile: count the input turns for one tenth on the trip meter, then multiply by 10. Do it at least twice. Unblocked: the trip meter has worked since 2026-12-04.
 - Input torque: tape a ruler, balanced at its midpoint, to the T25 bit in the input; add coins 100 mm out until the input starts to turn forward. Grams at 100 mm ≈ mNm. Repeat once cold. The counters are repaired (2026-12-04), so the drums are part of the load; test with them engaged, as they run in the car.
 - Head diameter and depth, for the fit in the cluster housing (PRD NFR-4). First asked for the message ring, which was removed on 2026-11-06.
 - Square drive: clean the head end of the cable tip and re-measure across the flats, plus the length of the square part.

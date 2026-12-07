@@ -14,7 +14,7 @@
 2. Request flow: button press, one chirp, close that relay and open the others (break-before-make), fast-blink the requested LED, solid when `Drive_Mode_State` confirms. After the 1.5 s grace with no confirmation: fault fast-blink and two chirps.
 3. Park brake on CH5 NC: gated on speed, and does nothing when speed is unknown.
 4. Blink timing is already on a FreeRTOS task. Add ElegantOTA at `/update` per house rules and confirm the render task is unaffected by `handleClient()` stalls.
-5. Wheels-up: request every gear, confirm the VCU follows, confirm refusals show correctly, pull the node's power mid-Drive and confirm behavior matches bench test 2.
+5. Wheels-up: request every gear, confirm the VCU follows, confirm refusals show correctly, pull the node's power mid-Drive and confirm behaviour matches bench test 2.
 
 ## Outputs
 - `Output/blackmoon_shifter_stage3_v0_1/blackmoon_shifter_stage3_v0_1.ino` (not yet written: blocked on bench test 2)

@@ -6,7 +6,7 @@ Electric conversion of a 1993 Land Rover Defender.
 
 ---
 
-## Directory Layout
+## Directory layout
 
 ```
 ├── Docs/
@@ -19,7 +19,7 @@ Electric conversion of a 1993 Land Rover Defender.
 
 The project uses the repository's standard folders.
 
-## Build Log
+## Build log
 
 | Date | Notes |
 |------|-------|

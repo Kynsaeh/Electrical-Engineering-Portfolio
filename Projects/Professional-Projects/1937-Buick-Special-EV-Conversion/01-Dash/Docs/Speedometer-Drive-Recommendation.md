@@ -1,14 +1,14 @@
-# Speedometer Drive Recommendation (Draft)
+# Speedometer drive recommendation (draft)
 
 > **Superseded (owner, 2026-11-11).** The owner chose a hybrid: a bought cable drive box (Dakota Digital ECD-200BT-1) turns the original speedometer head, and our own board drives the four small-gauge steppers. The chosen drive is in [`../Electrical/Speedometer-Drive-All-In-One-Parts-List.md`](../Electrical/Speedometer-Drive-All-In-One-Parts-List.md), and the requirements are in [`PRD.md`](PRD.md) v0.4. This recommendation is kept as the rejected alternative and isn't maintained. Its drawing, `AZR-BUICK-TS-002`, was withdrawn and deleted on 2026-12-03 (owner); it is in the git history.
 
-Nov 6, 2026 · @Kynsaeh
+2026-11-06 · @Kynsaeh
 
 ## Recommendation
 
 Spin the original AC speedometer head with a **[Nanotec SC2818M1504-A](https://www.nanotec.com/eu/en/products/2454-sc2818m1504-a)** NEMA 11 stepper (€44.30), driven by a Trinamic stepper driver chip on our dash board and mounted on the head's input boss.
 
-- **Enough speed and torque:** about 52 mNm at 1,650 rpm on 12 V. That is the most the head needs for 120 MPH (drill test).
+- **Enough speed and torque:** about 52 mNm at 1,650 rpm on 12 V. That is the most the head needs for 120 MPH (193 km/h; drill test).
 - **No extra box:** our board reads speed from CAN in every option anyway. This adds only a motor, a driver chip and a coupling.
 - **Calibration lives in our firmware:** one turns-per-mile number, plus an optional needle-correction table.
 - **One plug stays one plug (NFR-5):** the motor rides on the head, inside the cluster.
@@ -32,13 +32,13 @@ The TMC2240 driver chip (about $6.60 in listings) is the step up if the head nee
 
 ## Torque and speed check
 
-At 1,650 rpm (120 MPH) the motor gives about 52 mNm on 12 V. We don't know yet how much torque the head needs, so the coin test decides.
+At 1,650 rpm (120 MPH, 193 km/h) the motor gives about 52 mNm on 12 V. We don't know yet how much torque the head needs, so the coin test decides.
 
-| Input speed (rpm) | Speed at 825 turns per mile (MPH) | Motor torque, 12 V, 1.5 A (mNm) |
+| Input speed (rpm) | Speed at 825 turns per mile, MPH (km/h) | Motor torque, 12 V, 1.5 A (mNm) |
 | --- | --- | --- |
-| 500 | 36 | 125 |
-| 1,000 | 73 | 82 |
-| 1,650 | 120 | 52 |
+| 500 | 36 (59) | 125 |
+| 1,000 | 73 (117) | 82 |
+| 1,650 | 120 (193) | 52 |
 
 Torque figures are read off Nanotec's published curve for this motor, measured on Nanotec's own drive. On 24 V the same motor gives about 101 mNm at 1,650 rpm. The MPH column assumes the upper bound of 825 turns per mile; the real head may need fewer rpm.
 
@@ -59,7 +59,7 @@ Calibration is one number in our firmware, the head's turns per mile. The steppe
 ```
 
 1. **Bench:** the step rate sets the input rpm exactly (200 full steps per turn). Command a known rpm and read the needle.
-2. **Several points:** repeat at about 20, 40, 60, 80, 100 and 120 MPH. Each gives turns per mile = 60 × rpm ÷ MPH.
+2. **Several points:** repeat at about 20, 40, 60, 80, 100 and 120 MPH (32, 64, 97, 129, 161 and 193 km/h). Each gives turns per mile = 60 × rpm ÷ MPH.
 3. **If the points agree:** store one turns-per-mile number.
 4. **If the needle is off at some speeds:** store the MPH-vs-rpm points as a table, and the firmware interpolates between them.
 5. **In the car:** CAN speed → rpm from the number or the table → step rate.
@@ -94,7 +94,7 @@ Control needs one new chip, a TMC2209 driver, between the dash board's ESP32 and
 1. At power-up, with the motor off, sets the current, StealthChop and direction.
 2. Converts CAN speed to input rpm with the turns-per-mile number, then to the driver's speed value.
 3. Ramps that value in small steps. The chip has no ramp of its own, and a jump to high speed can stall the motor.
-4. Turns the motor off at 0 MPH.
+4. Turns the motor off at 0 MPH (0 km/h).
 5. Follows the PRD's rule when CAN data goes stale.
 6. Optional: reads the stall flag and reports a jammed head.
 
@@ -106,9 +106,9 @@ Run the TMC2209 in its quiet StealthChop mode at about 1.0–1.2 A RMS. Switch t
 
 - **Current:** the TMC2209 is rated 2 A RMS, 2.8 A peak. Trinamic warns that PCB heat becomes critical at 1.4 A RMS or more, so stay below that.
 - **Mode:** StealthChop is the silent mode. The datasheet says SpreadCycle "may bring more stable operation in the upper velocity range". A speed threshold (TPWMTHRS) sets the switch point, so town speeds can stay silent.
-- **Speeds that matter most:** at 825 turns per mile, 30 MPH is about 410 rpm and 60 MPH about 825 rpm. Listen for stepping noise there on the bench, against the PRD's no-audible-stepping requirement.
+- **Speeds that matter most:** at 825 turns per mile (about 513 per km), 30 MPH (48 km/h) is about 410 rpm and 60 MPH (97 km/h) about 825 rpm. Listen for stepping noise there on the bench, against the PRD's no-audible-stepping requirement.
 - **Why torque falls at speed:** at 1,650 rpm the motor makes about 7.8 V RMS of back EMF per coil (datasheet formula: holding torque ÷ 2 × rated current). That is close to the 12 V supply, which is why 24 V roughly doubles the top-end torque.
-- **Parked (0 MPH):** turn the motor current off, so there's no heat or hum. This relies on the needle falling back to 0 by itself, which hasn't been checked yet.
+- **Parked (0 MPH, 0 km/h):** turn the motor current off, so there's no heat or hum. This relies on the needle falling back to 0 by itself, which hasn't been checked yet.
 
 ## Mounting and coupling
 
@@ -131,7 +131,7 @@ The Dakota box costs about four times the stepper parts, and it adds a box outsi
 | Option | Price | Calibration | One plug (NFR-5)? | When it wins |
 | --- | --- | --- | --- | --- |
 | **A. Nanotec stepper (recommended)** | Under $100 bought parts, plus 2 custom parts | Firmware: one number or a table | Yes | Coin test 20 g or less |
-| B. Dakota Digital ECD-200BT-1 | $380 ([Firebird Central](https://firebirdcentral.com/Electronic_Signal_to_Mechanical_Speedometer_Cable_p/das-566.htm), [BJ's Offroad](https://bjsoffroad.com/electronic-signal-to-mechanical-speedometer-cable-drive-adapter)) | Presets of 4,000–128,000 pulses per mile, or AutoCal. The only box with a documented direction setting | Only if the 140 × 89 × 51 mm box mounts on the cluster; it comes with a 914 mm cable | Head over 40 g, or we want a proven unit |
+| B. Dakota Digital ECD-200BT-1 | $380 ([Firebird Central](https://firebirdcentral.com/Electronic_Signal_to_Mechanical_Speedometer_Cable_p/das-566.htm), [BJ's Offroad](https://bjsoffroad.com/electronic-signal-to-mechanical-speedometer-cable-drive-adapter)) | Presets of 4,000–128,000 pulses per mile (about 2,500–80,000 per km), or AutoCal. The only box with a documented direction setting | Only if the 140 × 89 × 51 mm box mounts on the cluster; it comes with a 914 mm cable | Head over 40 g, or we want a proven unit |
 | C. Faulhaber 2232S012BX4 SC brushless motor with built-in speed controller | Not confirmed: RS's page blocked automated reading; search listings show £133–304, and one marks it discontinued | Firmware, same as A | Yes | The stepper fails the noise test on the bench |
 | SpeedHut SpeedBox / Classic Instruments CI Drive | $355–395 / $484–487 (dealer listings from the earlier session, not reopened) | Pulse input; a GPS antenna for the first calibration | Same issue as B | Direction not documented, so B comes first |
 
@@ -153,5 +153,5 @@ Our board reads speed from CAN in every option. None of these boxes accepts a CA
 - TMC2209 datasheet, Rev. 1.09 (2023-02-16): current rating, heat note, StealthChop/SpreadCycle, back-EMF formula
 - [Dakota ECD-200BT at Firebird Central](https://firebirdcentral.com/Electronic_Signal_to_Mechanical_Speedometer_Cable_p/das-566.htm) and [at BJ's Offroad](https://bjsoffroad.com/electronic-signal-to-mechanical-speedometer-cable-drive-adapter): $380
 - [Pioneer CA-4001 kit at Lord Co.](https://lordco.com/Product/Speedometer-Cable-Make-Up-Kit-120-114CA-4001) and [Eckler's core kit](https://www.ecklers.com/speedometer-cable-core-replacement-kit-70-long-42-49686-1.html): kit contents, 2.64 mm square end
-- Head figures (1,650 rpm for 120 MPH, 28.02 mm knob): our bench log, `01-Dash/Docs/Original-Gauges.md`
+- Head figures (1,650 rpm for 120 MPH or 193 km/h, 28.02 mm knob): our bench log, `01-Dash/Docs/Original-Gauges.md`
 - Prices marked "search listing" come from search results, not from seller pages.

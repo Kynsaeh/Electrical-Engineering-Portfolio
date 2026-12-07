@@ -72,15 +72,15 @@ With the channel built and the top + rail jumpered to header 36:
 ## Mechanical
 
 - Solder each stranded LED lead to a short piece of male header, or fit breadboard-pitch (2.54 mm) two-pin screw terminals at the anode row and the GND rail. Screw terminals carry straight over to the car harness.
-- Short solid-core 22 AWG jumpers on the breadboard. Male-to-male Dupont leads only for the ten runs from the 40-pin socket (eight signals, two grounds).
+- Short solid-core 22 AWG (0.33 mm²) jumpers on the breadboard. Male-to-male Dupont leads only for the ten runs from the 40-pin socket (eight signals, two grounds).
 - Label the two ground jumpers at both ends. Swapping them is the classic phantom-press generator once PWM is running.
 
 ## Parts
 
-Half-size breadboard, 2 x 47 Ω (car build only, for N and D), 4 x 6 mm tact switches, 8 x two-pin screw terminals (or a strip of male header), solid-core 22 AWG jumper kit, 10 x male-to-male Dupont leads. The 150 Ω and 1 kΩ values are only needed if a future LED batch or the car harness calls for them; the switches themselves need nothing. Walk-in source in Salt Lake City: Standard Supply Electronics, 3424 S Main St, (801) 486-3371, Mon to Fri 8 to 5; call ahead with the list.
+Half-size breadboard, 2 x 47 Ω (car build only, for N and D), 4 x 6 mm tact switches, 8 x two-pin screw terminals (or a strip of male header), solid-core 22 AWG (0.33 mm²) jumper kit, 10 x male-to-male Dupont leads. The 150 Ω and 1 kΩ values are only needed if a future LED batch or the car harness calls for them; the switches themselves need nothing. Walk-in source in Salt Lake City: Standard Supply Electronics, 3424 S Main St, (801) 486-3371, Mon to Fri 8 to 5; call ahead with the list.
 
 ## After the rebuild
 
 - Re-run the button rows of `bench-wiring-guide.md` section 5 and tick them in the panel checklist.
 - If white or green still look dim next to red and yellow with all four under the current limit, set the per-gear duty in the current stage 1 sketch rather than reducing a resistor.
-- The WiFi gear selector page (stage 1 v0.6 onward) shows the live state of each physical input and can press each gear itself. A press from the page that works while the physical button does not points at the bench wiring, not the firmware.
+- The Wi-Fi gear selector page (stage 1 v0.6 onward) shows the live state of each physical input and can press each gear itself. A press from the page that works while the physical button does not points at the bench wiring, not the firmware.

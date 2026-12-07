@@ -29,6 +29,6 @@
 Bench test 2 answers "VCU holds gear". The calibration lead has assigned the VCU `PrkSw/RevSw/NtrlSw/DrvSw` pins. Human sign-off below.
 
 ## Status
-- Sketch: `blackmoon_shifter_stage2_v0_5.ino` (four-LED hazard scheme, RGB order fix, arm-on-press buttons with 150 ms hold for every gear including R, confirmed LED dark while another gear is armed or requested per the 2026-09-23 decision; same panel code as stage 1 v0.7) compiles clean with arduino-cli (2026-09-22, `Setup/verify-all.ps1`). Written ahead of Stage 0 and 1 sign-off, so it must be re-checked against their results before use.
+- Sketch: `blackmoon_shifter_stage2_v0_5.ino` (four-LED hazard scheme, RGB order fix, arm-on-press buttons with 150 ms hold for every gear including R, confirmed LED dark while another gear is armed or requested per the 2026-09-23 decision; same panel code as stage 1 v0.7) compiles clean with arduino-cli (2026-09-23, `Setup/verify-all.ps1`). Written ahead of Stage 0 and 1 sign-off, so it must be re-checked against their results before use.
 - Bench test 2: **?**
 - Signed off by / date: —

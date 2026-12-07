@@ -1,4 +1,4 @@
-# 01-Dash: Speedometer Drive, Parts List
+# 01-Dash: Speedometer drive, parts list
 
 > **Superseded (owner, 2026-11-11). Don't order from this list.** The owner chose a hybrid: a bought cable drive box (Dakota Digital ECD-200BT-1) turns the original speedometer head, and our own board drives the four small-gauge steppers. The chosen speedometer drive is in [`Speedometer-Drive-All-In-One-Parts-List.md`](Speedometer-Drive-All-In-One-Parts-List.md), and the requirements are in [`../Docs/PRD.md`](../Docs/PRD.md) v0.4. This list and [`Speedometer-Drive-DigiKey-BOM.xlsx`](Speedometer-Drive-DigiKey-BOM.xlsx) are kept as the rejected alternative and aren't maintained.
 >
@@ -32,7 +32,7 @@ The 2026-11-06 draft used the Nanotec SC2818M1504-A, which DigiKey doesn't sell.
 |---|---|---|---|---|---|---|---|
 | A1 | Stepper motor, NEMA 11 | WO-211-20-02-RO | Lin Engineering / 2090-WO-211-20-02-RO-ND | 1 | €76.91 | Confirmed 2026-11-11 | 28.2 mm square, body 51.1 mm, Ø5 mm round shaft 20.1 mm long, Ø22 mm pilot, 0.20 kg. 1.3 A per phase (the datasheet doesn't say RMS or peak), 1.9 Ω, 117 mNm holding. No inductance given. The only torque curve is at 24 V (1.3 A, half step): about 90–95 mNm at 1,650 rpm and 75–80 mNm at 2,000 rpm, read off the graph. No 12 V curve is published. It has the same torque per amp as the Nanotec (90 mNm/A), so on 12 V it should come close to the Nanotec's 52 mNm at 1,650 rpm (inferred). Four flying leads, 622 mm long: red A+, blue A−, green B+, black B−. Ambient −20 to 50 °C, case 60 °C max. **Out of stock: 16-week backorder, and DigiKey estimates 32 in stock by 2027-03-03** |
 | A2 | Motor lead housing, 4-way | 51065-0400 | Molex / WM19011-ND | 1 | €0.10 | Confirmed 2026-11-11 | Micro-Latch, 2.00 mm pitch. Crimped onto the motor's leads; mates B11 |
-| A3 | Crimp contacts | 50212-8000 | Molex / WM4561CT-ND | 4, plus spares | About €0.02 | Listing | For 24–30 AWG wire. Sold on cut tape; the lowest price break DigiKey showed was 100. The Lin datasheet doesn't give the lead wire size |
+| A3 | Crimp contacts | 50212-8000 | Molex / WM4561CT-ND | 4, plus spares | About €0.02 | Listing | For 24–30 AWG (0.05–0.2 mm²) wire. Sold on cut tape; the lowest price break DigiKey showed was 100. The Lin datasheet doesn't give the lead wire size |
 | A4 | Extra motor wire | — | — | — | — | Not needed (inferred) | The 622 mm leads should reach the board behind the cluster. Only if they don't: 4 conductors, the same size as the leads |
 | A5 | Speedometer cable make-up kit: 3.30 mm core, 3,048 mm long, tip, washer, staking tool | Pioneer CA-4001 (Lord Co. 114CA-4001) | Lord Co. / **Not on DigiKey** | 1 | CAD 16.09 | Confirmed 2026-11-06 | Gives the 2.64 mm square tip for the head's socket. The Lord Co. page doesn't state the tip size; a similar Eckler's kit states a 2.64 mm square end. An auto-parts store item, so it needs the owner's OK as an exception |
 | A6 | Shaft adapter, 5 mm bore to the 3.30 mm core | Custom | Machined | 1 | — | Not costed | A short core stub between the adapter and the tip takes up misalignment |
@@ -182,7 +182,7 @@ Already in the PRD: the ESP32, the CAN transceiver, the 12 V input protection, t
 - [ ] Lin motor torque on 12 V at 1,650–2,000 rpm (A1): no 12 V curve is published, so measure it on the bench
 - [ ] Lin motor stock (A1): backorder, DigiKey estimates 2027-03-03
 - [ ] Lin rated current (A1): 1.3 A, but RMS or peak isn't stated. Keep the TMC2209 run current at or below 1.3 A until it's known
-- [ ] Lin lead wire size: must suit the 24–30 AWG contacts (A3)
+- [ ] Lin lead wire size: must suit the 24–30 AWG (0.05–0.2 mm²) contacts (A3)
 - [ ] Do the 622 mm leads reach the board (A4)?
 - [ ] Boss thread: outside diameter and pitch (A7, A8)
 - [ ] Bracket thickness, which sets the screw length (A9)

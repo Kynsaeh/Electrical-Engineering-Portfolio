@@ -2,7 +2,7 @@
 
 Notes for building the VCU+ in RapidHarness and the harnesses that plug into it.
 Source of truth for pins: `Dynam-Labs-VCUplus-Pinout.xlsx`, transcribed from the
-Dynam Labs VCU+ Quick Start Guide (Apr 16, 2026), pages 2–6:
+Dynam Labs VCU+ Quick Start Guide (2026-04-16), pages 2–6:
 `03-VCU-and-Control-Electronics/Docs/Vendor-Docs/Dynam_Labs_VCU_Quick_Start_Guide.pdf`.
 
 ## Parts for the harness side

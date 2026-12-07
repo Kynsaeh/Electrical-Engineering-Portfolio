@@ -35,9 +35,9 @@ The owner's stated intent: **press a gear switch on the bench, hear the relay cl
 
 ## 3. Non-goals
 
-- NG1. No CAN. TWAI is not initialised. The transceiver may stay wired; the sketch never talks to it.
+- NG1. No CAN. TWAI is not initialized. The transceiver may stay wired; the sketch never talks to it.
 - NG2. No VCU, real or simulated. There is no request/grace/confirm state machine, no stale handling, no refusal, no hazard flash. Rule 5 (fixtures never reach relay-driving firmware) is satisfied by having no fixture at all.
-- NG3. No WiFi, no web page, no OTA.
+- NG3. No Wi-Fi, no web page, no OTA.
 - NG4. CH5 (park brake, GPIO 45) and CH6 (spare, GPIO 46) are never driven. Their pins are not configured as outputs. Both are strapping pins and CH5 is the park brake's NC contact in the car.
 - NG5. Not a stage. It has no `CONTEXT.md`, no sign-off, and is never referenced from a stage's Status block as proof of anything except the four unknowns in section 1.
 - NG6. Not a starting point for stage 3. Stage 3 is written fresh from its own `CONTEXT.md` when its gate opens. This sketch may be read for the measured pin and polarity facts, nothing else.
@@ -53,7 +53,7 @@ One user: the owner at the bench, board on USB-C on COM7, serial monitor at 1152
 | H1 | Nothing connected to any relay screw terminal (COM, NO, NC, all six channels) | The whole safety case. A closed contact with nothing on it does nothing. |
 | H2 | Board powered from USB-C only, no 7 to 36 V on the DC terminal | Keeps the bench to one supply. The isolated B0505S module feeds the coils from the 5 V rail; the exerciser closes at most one gear relay at a time, which is inside that module's budget. |
 | H3 | Faceplate breadboard as for stage 1: buttons IO4/5/6/7 to GND, LEDs IO9/10/11/12 anodes with cathodes to GND | Same harness, no rewiring between stage 1 and this tool. |
-| H4 | The stage 1 web page is not needed; the WROOM-1U antenna may stay off | No WiFi in this sketch. |
+| H4 | The stage 1 web page is not needed; the WROOM-1U antenna may stay off | No Wi-Fi in this sketch. |
 | H5 | Read the boot banner before pressing anything | The board holds one sketch at a time. It currently runs the sniffer. |
 
 ## 6. Functional requirements
@@ -108,7 +108,7 @@ One user: the owner at the bench, board on USB-C on COM7, serial monitor at 1152
 - N1. Compiles clean with `--warnings more` on arduino-esp32 3.3.10, FQBN `esp32:esp32:esp32s3:CDCOnBoot=cdc`, alongside the three stage sketches in `Setup/verify-all.ps1`.
 - N2. Follows the house code rules: types and globals above the first function body; helper functions below all structs (auto-prototype trap); `ledcAttachChannel` and `rgbLedWrite` APIs as in stage 1 v0.7; version in filename and banner together; complete file, never a diff.
 - N3. No `delay()` in the logic path. The 25 ms BBM gap and the 150 ms hold are timestamp compares.
-- N4. Fits in the default partition with room to spare (no WiFi, so far smaller than stage 1).
+- N4. Fits in the default partition with room to spare (no Wi-Fi, so far smaller than stage 1).
 
 ## 8. Acceptance tests
 

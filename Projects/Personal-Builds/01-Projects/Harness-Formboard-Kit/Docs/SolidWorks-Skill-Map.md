@@ -4,7 +4,7 @@ Which SolidWorks skill each module teaches, and how it lines up with the CSWP ex
 
 CSWP segments, for reference:
 
-- **Segment 1:** part modeling from a drawing, global variables and equations, mass properties, changing dimensions and rebuilding without errors.
+- **Segment 1:** part modelling from a drawing, global variables and equations, mass properties, changing dimensions and rebuilding without errors.
 - **Segment 2:** configurations, design tables, editing existing features, mass properties per configuration.
 - **Segment 3:** assemblies, mates, interference detection, collision detection, replacing components, mass properties of the assembly.
 

@@ -8,12 +8,12 @@ board-level bring-up.
 |------------|-------|
 | ECAD | Altium Designer |
 | MCAD | SolidWorks |
-| Firmware | ESP32 · PlatformIO (C/C++) |
+| Firmware | ESP32 · Renesas RA · Arduino · PlatformIO (C/C++) |
 | Scripting | Python (schematic generation) |
 
 ---
 
-## Repository Layout
+## Repository layout
 
 ```
 ├── Certifications/                           # course and training certificates
@@ -35,7 +35,7 @@ board-level bring-up.
 ```
 
 - **`Projects/`** is grouped by context (professional, personal, academic), then by project.
-- **`Library/`** holds a folder per purchased part (3D model + datasheet), the design guides every build follows, and the shared CAN message files (DBC).
+- **`Library/`** holds a folder per purchased part (its datasheet, plus a 3D model where there is one), the design guides every build follows, and the shared CAN message files (DBC).
 - **Numbered prefixes** set the reading order: subsystems `01`–`07`, personal folders `00-Sandbox` → `02-Archive`.
 
 ### Inside each project

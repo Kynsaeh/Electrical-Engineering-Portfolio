@@ -6,7 +6,7 @@ Electric conversion of a 1966 Chevrolet C10 pickup truck.
 
 ---
 
-## Directory Layout
+## Directory layout
 
 ```
 ├── Docs/
@@ -26,7 +26,7 @@ Electric conversion of a 1966 Chevrolet C10 pickup truck.
 
 The project uses the repository's standard folders. `Mechanical/` holds the bed mounting bracket and cowl vent CAD, with the original file names kept.
 
-## Build Log
+## Build log
 
 | Date | Notes |
 |------|-------|

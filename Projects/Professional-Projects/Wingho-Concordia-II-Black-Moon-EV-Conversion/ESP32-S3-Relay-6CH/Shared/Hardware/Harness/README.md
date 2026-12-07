@@ -39,7 +39,7 @@ All VERIFIED from the manual. The calibration lead can move any of them with `Pr
 
 ### BM-DTM12, the console link (Rev B)
 
-Deutsch DTM 12-way, chosen by the owner 2026-09-25. `P1` = `DTM06-12S` plug with size 20 socket contacts and wedge `WM-12S`, on the pigtail from the board (the side that sources voltage). `J1` = `DTM04-12P` receptacle with size 20 pin contacts and wedge `WM-12P`, on the car harness. Contacts take 16 to 22 AWG; confirm contact part numbers against the TE catalogue before buying (INFERRED until then). Cavity layout by block: buttons 1 to 5, CAN3 pair 6 and 7, LEDs 8 to 12, so the two returns sit on 5 and 12 and the twisted pair is adjacent. No spares remain.
+Deutsch DTM 12-way, chosen by the owner 2026-09-25. `P1` = `DTM06-12S` plug with size 20 socket contacts and wedge `WM-12S`, on the pigtail from the board (the side that sources voltage). `J1` = `DTM04-12P` receptacle with size 20 pin contacts and wedge `WM-12P`, on the car harness. Contacts take 16 to 22 AWG (1.31 to 0.33 mm²); confirm contact part numbers against the TE catalogue before buying (INFERRED until then). Cavity layout by block: buttons 1 to 5, CAN3 pair 6 and 7, LEDs 8 to 12, so the two returns sit on 5 and 12 and the twisted pair is adjacent. No spares remain.
 
 RapidHarness has no native inline connector in the Free tier as far as I know, so `BM-DTM12` is modelled as a Device with two connectors, P1 and J1, importing the same CSV; cavity n on P1 is cavity n on J1 and nothing is drawn between them. The node pigtail wires end on P1, the car wires start on J1.
 

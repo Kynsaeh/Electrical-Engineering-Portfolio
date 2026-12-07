@@ -4,7 +4,7 @@ Seven modules, built in order. Each one is a part the bench needs and a set of S
 
 Conventions for every module:
 
-- Model in millimeters. Pegboard is specified in inches, so convert once into global variables and never type an inch value into a sketch.
+- Model in millimetres. Pegboard is specified in inches, so convert once into global variables and never type an inch value into a sketch.
 - Every part gets a STEP export beside it (File > Save As > STEP AP214) so reviewers without SolidWorks can open it.
 - Every part gets a drawing: three views, overall dimensions, the critical fit dimensions with tolerances, title block with revision.
 - Print files go in `Manufacturing/` named `<Part>-rev<N>.3mf` so a reprint always matches a known revision.
@@ -12,7 +12,7 @@ Conventions for every module:
 
 ---
 
-## 00. Fit Coupon
+## 00. Fit coupon
 
 A small test plate that measures how this printer actually prints the features every later module depends on.
 
@@ -34,7 +34,7 @@ A small test plate that measures how this printer actually prints the features e
 
 ---
 
-## 01. Bundle Clip
+## 01. Bundle clip
 
 A pegboard-mounted clip that holds a wire bundle at a fixed height above the board. One part, many sizes.
 
@@ -54,7 +54,7 @@ A pegboard-mounted clip that holds a wire bundle at a fixed height above the boa
 
 ---
 
-## 02. Connector Cradle
+## 02. Connector cradle
 
 A pegboard-mounted pocket that holds a Deutsch DT housing with the wire-entry face up and the mating face clear, so terminals can be pushed in while the housing is held.
 
@@ -74,7 +74,7 @@ A pegboard-mounted pocket that holds a Deutsch DT housing with the wire-entry fa
 
 ---
 
-## 03. Branch Post
+## 03. Branch post
 
 A post that marks where a branch leaves the trunk. Radial slots in the top hold the branch at a chosen angle while it is taped.
 
@@ -93,7 +93,7 @@ A post that marks where a branch leaves the trunk. Radial slots in the top hold 
 
 ---
 
-## 04. Label Flag
+## 04. Label flag
 
 A small clip-on holder for a printed wire label, so the label sits beside the bundle while the harness is built and can be moved to the finished wire afterwards.
 
@@ -112,13 +112,13 @@ A small clip-on holder for a printed wire label, so the label sits beside the bu
 
 ---
 
-## 05. Spool Holder
+## 05. Spool holder
 
 A desktop rack that holds several wire spools on a shared axle, so wire pulls off cleanly during a build.
 
 **Design**
 - Two printed end frames, a printed or purchased axle, and purchased hardware from `Library/Parts/`.
-- Sized for the spool diameters and widths in stock. Measure the spools before modeling.
+- Sized for the spool diameters and widths in stock. Measure the spools before modelling.
 
 **SolidWorks practice**
 - Sweep for the axle, loft for the end-frame profile.
@@ -131,7 +131,7 @@ A desktop rack that holds several wire spools on a shared axle, so wire pulls of
 
 ---
 
-## 06. Formboard Assembly
+## 06. Formboard assembly
 
 The whole kit placed on a pegboard for one real harness, so the layout can be checked in CAD before pegs go into the board.
 
@@ -152,7 +152,7 @@ The whole kit placed on a pegboard for one real harness, so the layout can be ch
 
 ---
 
-## Print Log
+## Print log
 
 | Date | Module | Part and revision | Printer and filament | Result |
 |------|--------|-------------------|----------------------|--------|

@@ -1,7 +1,8 @@
 # 07 — Vehicle Wiring Harness
 
-The low-voltage harness tying the 997's new EV parts and spliced OEM circuits to the
-Dynam Labs VCU+, drawn as one main harness in RapidHarness.
+The low-voltage harness tying the 997's new EV parts and spliced original equipment
+manufacturer (OEM) circuits to the Dynam Labs VCU+, drawn as one main harness in
+RapidHarness.
 
 **Status:** Rough draft in progress: 54 connections drawn as of 2026-09-30. VCU J1 is
 fully wired, J2 has every group that has no open question, and J3 is mostly done (19 of

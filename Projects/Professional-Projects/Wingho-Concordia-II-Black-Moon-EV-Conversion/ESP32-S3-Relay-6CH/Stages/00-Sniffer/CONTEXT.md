@@ -21,7 +21,7 @@
 - Bench tests 1 and 4 recorded in `Shared/Hardware/bench-tests.md`
 
 ## Rules that bite here
-- TWAI `LISTEN_ONLY`. Relay GPIOs stay high-impedance. No WiFi, no OTA. Serial only, so nothing can stall the receive loop.
+- TWAI `LISTEN_ONLY`. Relay GPIOs stay high-impedance. No Wi-Fi, no OTA. Serial only, so nothing can stall the receive loop.
 - Gear numbering is VCU native 0=P 1=R 2=N 3=D.
 
 ## Gate to Stage 2
@@ -29,7 +29,7 @@ Bench test 1 answered. Bench test 4 recorded. Human sign-off below.
 
 ## Status
 - Sketch: `blackmoon_sniffer_v0_2.ino` compiles clean with arduino-cli (2026-09-22, `Setup/verify-all.ps1`).
-- 2026-09-23: SN65HVD230 wired to the board by the owner (3V3, GND, TX->IO15, RX->IO16, per `References/transceiver-wiring.md`). Sniffer flashed to COM7, banner confirmed (`CAN3 500000 bps on TX=15 RX=16, mode LISTEN_ONLY`). With nothing else on CANH/CANL: `b` shows `TWAI: state 1  rx_missed 0  rx_overrun 0  bus_err 0  rx_err_cnt 0` over 45 s, 0 frames. The controller is running and the RX line sits recessive with no errors, which is what a powered transceiver on an idle bus looks like. **Not yet proven:** that the transceiver passes frames. Needs a second node (PEAK CAN or CANdapter, not plugged into the PC at the time) sending at 500 kbps with two terminators, then `b` should list its ID. Bus tests 1 and 4 still need the car.
+- 2026-09-23: SN65HVD230 wired to the board by the owner (3V3, GND, TX->IO15, RX->IO16, per `References/transceiver-wiring.md`). Sniffer flashed to COM7, banner confirmed (`CAN3 500000 bps on TX=15 RX=16, mode LISTEN_ONLY`). With nothing else on CANH/CANL: `b` shows `TWAI: state 1  rx_missed 0  rx_overrun 0  bus_err 0  rx_err_cnt 0` over 45 s, 0 frames. The controller is running and the RX line sits recessive with no errors, which is what a powered transceiver on an idle bus looks like. **Not yet proven:** that the transceiver passes frames. Needs a second node (PEAK CAN or CANdapter, not plugged into the PC at the time) sending at 500 kbps with two terminators, then `b` should list its ID. Bench tests 1 and 4 still need the car.
 - Bench test 1: **?**
 - Bench test 4: **?**
 - Signed off by / date: —

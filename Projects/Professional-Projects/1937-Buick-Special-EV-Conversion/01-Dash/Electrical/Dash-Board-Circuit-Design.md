@@ -1,4 +1,4 @@
-# 01-Dash: Dash Board Circuit Design
+# 01-Dash: Dash board circuit design
 
 | | |
 |---|---|
@@ -140,7 +140,7 @@ Ports sit as inputs after any reset and in flash-programming mode (manual §29.3
 | Part | Value / part | Notes |
 |---|---|---|
 | Harness connector J1 | Amphenol ATM15-12PA-BM01 (decided), footprint from Amphenol's drawing | Pin 1 is `V12_IN`, pin 2 is `GND`; the other pins reach their sheets by net name (section 6). DigiKey 889-3336-ND (PRD NFR-5) |
-| TVS at J1 | **Bourns SMBJ24CA-Q** (proposed), `V12_IN` to `GND`: 600 W, **bidirectional**, AEC-Q101, VRWM 24 V, VBR 26.7–29.5 V, clamps at 38.9 V at 15.5 A (10/1000 µs), leakage ≤ 1 µA at 24 V, TJ −55 to +150 °C, DO-214AA (SMB) (Bourns SMBJ-Q datasheet, REV. 10/20). DigiKey about 9,500 (regional search snippets, 2026-12-04) | Bidirectional, so it also clamps negative pulses before they reach the P-FET. Its 38.9 V clamp is inside the ISL78201's 40 V operating limit (FN8615, VIN pins). It doesn't conduct on a −14 V reverse battery or a 24 V jump start. `-Q` is the 13-inch reel, `-QH` the 7-inch |
+| TVS at J1 | **Bourns SMBJ24CA-Q** (proposed), `V12_IN` to `GND`: 600 W, **bidirectional**, AEC-Q101, VRWM 24 V, VBR 26.7–29.5 V, clamps at 38.9 V at 15.5 A (10/1000 µs), leakage ≤ 1 µA at 24 V, TJ −55 to +150 °C, DO-214AA (SMB) (Bourns SMBJ-Q datasheet, REV. 10/20). DigiKey about 9,500 (regional search snippets, 2026-12-04) | Bidirectional, so it also clamps negative pulses before they reach the P-FET. Its 38.9 V clamp is inside the ISL78201's 40 V operating limit (FN8615, VIN pins). It doesn't conduct on a −14 V reverse battery or a 24 V jump start. `-Q` is the 13-inch (330 mm) reel, `-QH` the 7-inch (178 mm) |
 | Reverse-polarity FET | Renesas NP36P04SDG-E1-AY (decided in the PRD, −40 V), TO-252 (DPAK) | Drain to `V12_IN`, source to `V12P`, so the body diode conducts at power-up and blocks a reverse battery |
 | Gate resistor | 100 kΩ, ERJ-3EKF1003V, gate to `GND` | |
 | Gate clamp | **TI BZX84C15VDBZRQ1** (proposed), cathode to source (`V12P`), anode to gate: 15 V ±5 % (14.25–15.75 V at 5 mA), AEC-Q101, −55 to +150 °C, SOT-23, pin 1 anode, pin 2 not connected, pin 3 cathode (TI SLVSI70D). DigiKey stock unclear: regional snippets show 0 to about 2,990 (2026-12-04, to check). Diodes' BZX84C15Q-7-F (AEC-Q101, datasheet not read) is the fallback | Keeps VGS inside ±20 V during transients. Leakage is at most 0.03 µA at 10.5 V. The datasheet gives no figure between there and 14.25 V, so at 14.4 V a part at the low end of its tolerance could pass a few µA through the 100 kΩ (inside section 9's 5 µA); at 16 V, up to about 18 µA |
@@ -290,7 +290,7 @@ Four identical stages: ignition, charge wake, high beam, and panel-lighting sens
 **Speed pulse (FR-33).** onsemi 2V7002LT1G (the AEC-Q101 version of the parts list's item B1).
 - Gate from P16 / TO16 through 100 Ω, with 100 kΩ gate to source. The drain goes to J1 SPEED.
 - The pull-up is 4.7 kΩ to the **ignition** input through a small AEC-Q101 signal diode, not to the permanent 12 V (decided, section 8). The Dakota box is powered only at key-on. A pull-up to the permanent 12 V would feed about 2.5 mA into its unpowered input with the key off: more than FR-29's whole 1 mA budget.
-- 1 nF C0G at J1. The rate is about 267 Hz at 120 MPH on the 8,000 pulses-per-mile preset (parts list, section B).
+- 1 nF C0G at J1. The rate is about 267 Hz at 120 MPH (193 km/h) on the 8,000 pulses-per-mile preset, about 4,971 per km (parts list, section B).
 - The input type is inferred; the bench test at M3 proves it (PRD).
 
 **BRIGHT LIGHTS LED (FR-25, FR-34).** A low-side 2V7002LT1G, gate from P65 / TO25 (100 Ω, 100 kΩ). The LED runs from +5V through a resistor on the board. It sits in the head's lamp tube, wired to a 2-pin connector J4 inside the cluster.

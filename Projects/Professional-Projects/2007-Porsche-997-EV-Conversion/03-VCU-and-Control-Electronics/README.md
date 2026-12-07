@@ -4,12 +4,12 @@ The vehicle control unit (VCU) and the low-voltage electronics around it: the
 Dynam Labs VCU+, its connector pinouts, and the plate it mounts on.
 
 **Status:** VCU+ interface control document at Rev A and pinout at Rev B.
-Mounting plate modeled, test-fit piece printed, and flat pattern exported for
+Mounting plate modelled, test-fit piece printed, and flat pattern exported for
 laser cutting. Firmware and schematics not started.
 
 ---
 
-## Directory Layout
+## Directory layout
 
 ```
 ├── Docs/
@@ -36,10 +36,11 @@ holds xTool Studio projects for the laser-cut plate. The folder name keeps the
 brand's own lowercase `x`, the same way `src` keeps the spelling its tool
 dictates.
 
-## Build Log
+## Build log
 
 | Date | Notes |
 |------|-------|
-| 2026-09-16 | VCU plate modeled and sliced for a test print |
+| 2026-09-16 | VCU plate modelled and sliced for a test print |
 | 2026-09-17 | Plate revised; DXF flat pattern and xTool project created |
 | 2026-09-18 | VCU+ pinout Rev B completed |
+| 2026-09-30 | Pinout Rev B updated: radiator and condenser fan relay coils (K10, K11) moved to low-side outputs J3.22 and J3.23 |

@@ -28,7 +28,7 @@ In the board product photo (`../ESP32-S3-Relay-6CH-board-callouts.png`, header r
 | Harness from the board | **DTM06-12S plug** (the smaller block, flexible latches on its sides) | size 20 **sockets** | WM-12S | The board end sources the voltage (3.3 V pull-ups, LED drive), so it gets the recessed socket contacts. The plug is the free cable end. |
 | Car harness (faceplate branch and CAN3 stub) | **DTM04-12P receptacle** (the bigger open shroud the plug slides into) | size 20 **pins** | WM-12P | Far side of the node. The receptacle is the panel part; panel-mount it near the console or use a short pigtail. |
 
-- Size 20 contacts take 16 to 22 AWG; the wire list says 22 AWG. Confirm contact part numbers against the TE catalogue before buying.
+- Size 20 contacts take 16 to 22 AWG (1.31 to 0.33 mm²); the wire list says 22 AWG (0.33 mm²). Confirm contact part numbers against the TE catalogue before buying.
 - Cavity numbers are moulded on the wire-entry face of both parts. Read them there when inserting contacts; cavity 1 mates with cavity 1.
 - Cavities 6 and 7 carry the CAN3 pair (owner decision 2026-09-25; LEDs moved to 8 to 12 so the pair sits together). Yellow/Green = CAN3_H, Green/Yellow = CAN3_L, twisted right up to the connector, untwisted only for the last few cm into the cavities. No spares remain.
 - The CAN pair does not come from the 40-pin header. It comes from the SN65HVD230 CANH/CANL terminal (J2) at the board end; the four board-local transceiver wires (W11 to W14) are unchanged. The 120 ohm on the breakout still comes off, and the whole stub from the CAN3 bus to the transceiver, connector included, stays under 30 cm.

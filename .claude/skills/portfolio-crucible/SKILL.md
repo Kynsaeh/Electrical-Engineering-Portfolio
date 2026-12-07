@@ -1,5 +1,5 @@
 ---
-name: crucible
+name: portfolio-crucible
 description: Stress-test an idea, plan or design. Look for a simpler version, trace how it fails and what it breaks, then question the user in rounds until every decision is settled. Use when the user asks to put an idea through the crucible, stress-test an idea, or have an idea challenged hard.
 argument-hint: "The idea, plan or design to challenge"
 disable-model-invocation: true

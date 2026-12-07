@@ -1,4 +1,6 @@
-Graphics for the dash of the Black Moon car **converted to an electric drivetrain**, recreating its original instrument panel on an **AEM CD-7 / CD-7L** (7-inch, 800 × 480). The panel keeps its 1986 look — matte black face, **yellow outlined windows**, **red-orange legends**, amber segment readouts — but every window now shows what an EV driver needs: speed and gear, power and regen, state of charge, HV ready, and range. The strip is letterboxed on black.
+# Black Moon dash design system
+
+Graphics for the dash of the Black Moon car **converted to an electric drivetrain**, recreating its original instrument panel on an **AEM CD-7 / CD-7L** (7-inch, 178 mm diagonal, 800 × 480). The panel keeps its 1986 look — matte black face, **yellow outlined windows**, **red-orange legends**, amber segment readouts — but every window now shows what an EV driver needs: speed and gear, power and regen, state of charge, HV ready, and range. The strip is letterboxed on black.
 
 ## The panel, left to right
 
@@ -62,7 +64,7 @@ Contrast on `void`: `trim-yellow` 11.0:1, `legend-red` 6.8:1, `amber` 11.5:1, `c
 **Fonts.** DashDesign can't use custom fonts, so **all lettering is baked into PNG images** with the exporter file `black-moon-dash-art.html`, opened in Chrome or Edge on the Windows PC. It draws with fonts already installed there:
 
 - Labels (`display`): **Bahnschrift** — built into Windows 10/11, a squared DIN-style face close to the panel's print. Michroma is the wider web alternative.
-- Numbers (`mono`): **Consolas** — on every Windows PC, fixed-width digits so ghosts line up. **OCR A Extended** (ships with Microsoft Office) gives a stronger 80s look.
+- Numbers (`mono`): **Consolas** — on every Windows PC, fixed-width digits so ghosts line up. **OCR A Extended** (ships with Microsoft Office) gives a stronger 1980s look.
 
 The exporter checks the chosen fonts are installed and won't export with substitutes. Image sets it produces:
 
