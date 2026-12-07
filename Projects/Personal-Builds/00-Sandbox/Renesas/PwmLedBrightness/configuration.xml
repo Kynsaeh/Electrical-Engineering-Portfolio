@@ -114,7 +114,7 @@
     </config>
   </raBspConfiguration>
   <raClockConfiguration>
-    <node id="board.clock.xtal.freq" mul="20000000" option="_edit"/>
+    <node id="board.clock.xtal.freq" mul="24000000" option="_edit"/>
     <node id="board.clock.hoco.freq" option="board.clock.hoco.freq.20m"/>
     <node id="board.clock.loco.freq" option="board.clock.loco.freq.32768"/>
     <node id="board.clock.moco.freq" option="board.clock.moco.freq.8m"/>
