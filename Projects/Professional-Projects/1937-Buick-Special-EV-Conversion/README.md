@@ -16,7 +16,7 @@ internals so it works as it did from the factory.
 
 Drawings follow the Aozora numbering (`AZR-BUICK-TS-<NNN>`, one number per concept, sheets
 `n OF m`); `01-Dash/README.md` lists them and the Aozora Brand Kit, in the company's
-private repo, keeps the register.
+private `Aozora-EE/Aozora-Internal` repo, keeps the register.
 
 ---
 

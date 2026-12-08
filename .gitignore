@@ -64,6 +64,6 @@ Desktop.ini
 Resume/
 
 # --- Aozora company material (brand kit, templates, references, company docs): the private
-# Aozora-Internal repo is checked out here, inside the tree, so it can be worked on with the
+# Aozora-EE/Aozora-Internal repo is checked out here, inside the tree, so it can be worked on with the
 # rest of the portfolio. Ignored since 2026-12-07 so none of it ever reaches this public repo ---
 Projects/Personal-Builds/01-Projects/Aozora/

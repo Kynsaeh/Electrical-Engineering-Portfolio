@@ -127,7 +127,7 @@ PERSONAL_NAME = re.compile(r"(?i)(?<![a-z])(resume|résumé|curriculum[ _-]?vita
                            r"|ssn|social[ _-]?security|w-?2|w-?9|1099|tax[ _-]?return|bank[ _-]?statement|pay[ _-]?stub|payslip"
                            r"|offer[ _-]?letter|nda|non[ _-]?disclosure|invoice|receipts?|signed|signature)(?![a-z])")
 # Aozora company material (brand kit, templates, references, company docs) is the private
-# Aozora-Internal repo, checked out inside this tree at the path below and git-ignored there
+# Aozora-EE/Aozora-Internal repo, checked out inside this tree at the path below and git-ignored there
 # since 2026-12-07, when it was purged from this repo's history. None of it may be tracked
 # here or sit in history, and no document should link to the path: the folder is not on
 # GitHub, so the link is dead for a reader and tells them what is there. Scripts may name

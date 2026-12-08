@@ -132,15 +132,15 @@ Inlet pigtail colours vary by maker. Map each pigtail wire to the colours below 
 | Cabin | Black fleece or cloth tape | Stops rattles |
 | Near motor, inverter or brakes | Heat sleeve over the loom | |
 
-Reading conduit colours on a donor car, which do not always match these rules: the Aozora Conduit Colour Reference, in the company's private repo.
+Reading conduit colours on a donor car, which do not always match these rules: the Aozora Conduit Colour Reference, in the company's private `Aozora-EE/Aozora-Internal` repo.
 
 ## Tracers, wire spec and gauge
 
 - **Naming:** base colour first, then tracer, e.g. VIO/RED. Abbreviations: BLK, BRN, RED, PNK, YEL, GRN, LT GRN, DK GRN, LT BLU, DK BLU, VIO, GRY, TAN, WHT.
 - **Tracers:** use contrasting tracers (no YEL/WHT). Never reuse a colour combination for a different circuit.
 - **Wire type:** SAE J1128 TXL by default; GXL where abrasion is a concern. No PVC hookup wire (GPT).
-- **Gauge:** voltage drop ≤ 3% on power circuits and < 0.1 V on sensor grounds. No wire smaller than 20 AWG (0.5 mm²), except 22 AWG where a sealed connector requires it. First-pass sizing by current and run length: the Aozora Wire Gauge Reference, in the company's private repo.
-- **Fusing:** fuse rating at or below the wire's ampacity. Colours, families and the fuse-to-wire pairing: the Aozora Fuse Reference, in the company's private repo.
+- **Gauge:** voltage drop ≤ 3% on power circuits and < 0.1 V on sensor grounds. No wire smaller than 20 AWG (0.5 mm²), except 22 AWG where a sealed connector requires it. First-pass sizing by current and run length: the Aozora Wire Gauge Reference, in the company's private `Aozora-EE/Aozora-Internal` repo.
+- **Fusing:** fuse rating at or below the wire's ampacity. Colours, families and the fuse-to-wire pairing: the Aozora Fuse Reference, in the company's private `Aozora-EE/Aozora-Internal` repo.
 
 ## Labelling and documentation
 

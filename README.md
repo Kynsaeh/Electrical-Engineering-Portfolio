@@ -59,7 +59,7 @@ Sketch** sheet (ISO A3). Each concept gets one drawing number, `AZR-<PROJECT>-TS
 with several sheets as `SHEET n OF m`; the sheets live beside their source files in the
 subsystem folder, with the script that draws them next to them. The template, the
 numbering rules and the register of issued numbers are in the Aozora Brand Kit, which
-lives in the company's private repo.
+lives in the company's private `Aozora-EE/Aozora-Internal` repo.
 
 > **Exception:** Black Moon's shifter firmware is organized as workflow stages
 > (`Stages/00-Sniffer` → `Stages/03-Relays-Live`), each with its own `CONTEXT.md`.

@@ -11,7 +11,7 @@ P at the top, then R, N and D, as a shift lever reads (owner, PRD v0.29, FR-23),
 the odometer and trip meter work again (FR-5).
 
 The sheet, strip and fonts come from the Aozora brand kit, which lives in the company's
-private Aozora-Internal repo, checked out inside this portfolio at
+private Aozora-EE/Aozora-Internal repo, checked out inside this portfolio at
 Projects/Personal-Builds/01-Projects/Aozora and git-ignored there; this script imports
 Brand/Tools/make_sketch_sheet.py from that folder (override with the AOZORA_DIR environment
 variable) and gen_faceplate.py beside it. Outputs land beside this script.

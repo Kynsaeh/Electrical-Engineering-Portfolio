@@ -9,7 +9,7 @@ Drawing AZR-BUICK-TS-001, two sheets:
   sheet 2  What each option is and what it entails, set from gear-indicator-options.docx.
 
 The sheet, strip and fonts come from the Aozora brand kit, which lives in the company's
-private Aozora-Internal repo, checked out inside this portfolio at
+private Aozora-EE/Aozora-Internal repo, checked out inside this portfolio at
 Projects/Personal-Builds/01-Projects/Aozora and git-ignored there; this script imports
 Brand/Tools/make_sketch_sheet.py from that folder (override with the AOZORA_DIR environment
 variable). Outputs land beside this script.
