@@ -9,6 +9,8 @@ the LLVM toolchain, and flashed through the board's on-board J-Link.
 (P304) is pressed, using the External IRQ driver (r_icu) on IRQ9 instead of
 polling. It started as a copy of `MyFirstProject/` with the blink code removed.
 
-`PwmLedBrightness/` (in progress) sets LED brightness with PWM from the General
-PWM Timer (r_gpt): LED1 (P104) on GPT1 output GTIOC1B and LED2 (P112) on GPT3
-output GTIOC3B. It also started as a copy of `MyFirstProject/`.
+`PwmLedBrightness/` sets the brightness of LED1 (P104) with 1 kHz PWM from the
+General PWM Timer (r_gpt), on GPT1 output GTIOC1B. Each press of user switch S1
+(P304) steps LED1 to the next of four levels (25%, 50%, 75% and 100%), and the
+press after 100% turns it off. S1 is polled. Verified on the board. It also
+started as a copy of `MyFirstProject/`.

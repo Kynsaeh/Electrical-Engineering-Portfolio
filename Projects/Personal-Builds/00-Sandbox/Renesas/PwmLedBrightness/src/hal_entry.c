@@ -25,12 +25,26 @@ void hal_entry(void)
     log_debug("R_GPT_InfoGet: %d\r\n", err);
     log_debug("clock_frequency: %u\r\n", info.clock_frequency);
     log_debug("period_counts: %u\r\n", info.period_counts);
-     R_BSP_SoftwareDelay(3, BSP_DELAY_UNITS_SECONDS);
-    uint32_t counts = info.period_counts * 30 / 100;
-    err = R_GPT_DutyCycleSet(&g_timer_led1_ctrl, counts, GPT_IO_PIN_GTIOCB);
-    log_debug("R_GPT_DutyCycleSet: %d, counts: %u\r\n", err, counts);
+
+    uint32_t stage = 0;
+    R_GPT_DutyCycleSet(&g_timer_led1_ctrl, 0, GPT_IO_PIN_GTIOCB);
+    bsp_io_level_t last_level = BSP_IO_LEVEL_HIGH;
     while (1)
     {
+        bsp_io_level_t switch1_level = BSP_IO_LEVEL_HIGH;
+        R_IOPORT_PinRead(&g_ioport_ctrl, BSP_IO_PORT_03_PIN_04, &switch1_level);
+        if ((switch1_level == BSP_IO_LEVEL_LOW) && (last_level == BSP_IO_LEVEL_HIGH))
+        {
+            stage++;
+            if (stage > 4)
+            {
+                stage = 0;
+            }
+            uint32_t counts = (info.period_counts * stage) / 4;
+            R_GPT_DutyCycleSet(&g_timer_led1_ctrl, counts, GPT_IO_PIN_GTIOCB);
+            log_debug("S1 pressed, stage: %u\r\n", stage);
+        }
+        last_level = switch1_level;
     }
     /* Wake up 2nd core if this is first core and we are inside a multicore project. */
 #if (0 == _RA_CORE) && (1 == BSP_MULTICORE_PROJECT) && !BSP_TZ_NONSECURE_BUILD
