@@ -8,8 +8,10 @@ Drawing AZR-BUICK-TS-001, two sheets:
            scale captions are reworded and the sheet is NTS.
   sheet 2  What each option is and what it entails, set from gear-indicator-options.docx.
 
-The sheet, strip and fonts come from the Aozora brand kit; this script imports
-Brand/Tools/make_sketch_sheet.py. Outputs land beside this script.
+The sheet, strip and fonts come from the Aozora brand kit, which lives in the company's
+private Aozora-Internal repo; this script imports Brand/Tools/make_sketch_sheet.py from
+there (the AOZORA_DIR environment variable, default ~/Aozora-Internal). Outputs land
+beside this script.
 
 Run from anywhere:
   python "Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash/Docs/make_gear_indicator_sheets.py"
@@ -19,7 +21,7 @@ import os, re, importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORTFOLIO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
-AOZORA = os.path.join(PORTFOLIO, "Projects", "Personal-Builds", "01-Projects", "Aozora")
+AOZORA = os.environ.get("AOZORA_DIR", os.path.join(os.path.expanduser("~"), "Aozora-Internal"))   # the private brand-kit repo
 SRC = os.path.join(HERE, "gear-indicator-options.svg")
 
 spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "Tools", "make_sketch_sheet.py"))

@@ -15,8 +15,8 @@ internals so it works as it did from the factory.
 - **Next:** pull the CAN wires on the bench and check the needles fall back; validate the speed-pulse stage, then one small-gauge stepper (simulation first); run the coin torque test; settle the open questions in the PRD (section 9).
 
 Drawings follow the Aozora numbering (`AZR-BUICK-TS-<NNN>`, one number per concept, sheets
-`n OF m`); `01-Dash/README.md` lists them and the
-[Aozora Brand Kit](../../Personal-Builds/01-Projects/Aozora/Brand/Brand-Kit.md) keeps the register.
+`n OF m`); `01-Dash/README.md` lists them and the Aozora Brand Kit, in the company's
+private repo, keeps the register.
 
 ---
 

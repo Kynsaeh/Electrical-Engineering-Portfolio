@@ -28,6 +28,7 @@ Exit code 1 when there is a HIGH finding. HIGH is almost certainly sensitive; CH
 - **Photo GPS:** JPEG and PNG files with latitude or longitude in their EXIF data (the metadata a camera writes into the photo).
 - **Confidential material:** `CONFIDENTIAL`/`PROPRIETARY` and phrases like "internal use only", "under NDA" or "trade secret" in text, Office files and PDFs.
 - **History:** deleted files that matched any of the above, deleted files that are now gitignored, and the key formats in every past commit.
+- **Aozora material:** the company's brand kit, templates, references and company docs moved to the private `Aozora-Internal` repo on 2026-12-07 and were purged from this repo's history. Any file under `Projects/Personal-Builds/01-Projects/Aozora/` is HIGH, any such file still in git history is HIGH (the purge did not hold), and text that still points at that path is CHECK (a dead link that tells a reader what was there).
 
 Renesas FSP and SEGGER sources are scanned for secrets only; their vendor emails and license text are not the owner's data. `accepted-risks.txt` in this folder is the risk acceptance register: findings the owner reviewed and chose to keep, as `<path glob> <kind>` with who, when and why.
 
@@ -36,7 +37,8 @@ Give every line a verdict: **real** or **false positive** (say why). Open the fi
 Then do the checks the scanner cannot, and give each a verdict:
 - **Photos and renders:** faces of other people, license plates, VIN plates, house numbers, screens or whiteboards in the background. GPS is read from JPEG and PNG only, not HEIC or video.
 - **Firmware and config:** Wi-Fi network names and passwords, device keys and server addresses in sketches and headers, even when the value is not quoted.
-- **Client and employer material** (`Projects/Professional-Projects/`, Aozora): client and employee names and contact details, VINs, plates, addresses, supplier quotes and pricing, anything marked confidential. Confirm the client or employer agreed to publication.
+- **Client and employer material** (`Projects/Professional-Projects/`): client and employee names and contact details, VINs, plates, addresses, supplier quotes and pricing, anything marked confidential. Confirm the client or employer agreed to publication.
+- **Aozora content the scanner cannot see by path:** the company name, the LICENSE, the `AZR-` drawing numbers and the generated sketch sheets are public on purpose. Anything else from the company is not: copied text from its brand kit or references, internal document names (company outline, product list, future ideas, design principles), pricing or plans, the email signature's details. Read the files that mention Aozora (`git grep -il aozora`) and give each a verdict.
 - **Binary design files**, which are not scanned: SolidWorks custom properties, Altium title blocks and variants, STEP file headers (they record an author and organization), spreadsheets other than `.xlsx`.
 
 Done when every scan line and every item above has a verdict.

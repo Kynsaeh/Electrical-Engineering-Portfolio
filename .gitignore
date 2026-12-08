@@ -63,5 +63,6 @@ Desktop.ini
 # --- Resume (kept out of the repo by choice; contains contact details) ---
 Resume/
 
-# --- Purchased standards (single-user licensed; keep local only) ---
-Projects/Personal-Builds/01-Projects/Aozora/Low Voltage Primary Cable.pdf
+# --- Aozora company material (brand kit, templates, references, company docs) lives in
+# the private Aozora-Internal repo since 2026-12-07. Never back in here, even by accident ---
+Projects/Personal-Builds/01-Projects/Aozora/

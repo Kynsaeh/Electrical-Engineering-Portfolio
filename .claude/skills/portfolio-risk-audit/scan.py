@@ -126,6 +126,13 @@ DOC_EXT = (".pdf", ".doc", ".docx", ".odt", ".rtf", ".xls", ".xlsx", ".csv", ".p
 PERSONAL_NAME = re.compile(r"(?i)(?<![a-z])(resume|résumé|curriculum[ _-]?vitae|cv|transcripts?|passport|driver'?s?[ _-]?licen[cs]e"
                            r"|ssn|social[ _-]?security|w-?2|w-?9|1099|tax[ _-]?return|bank[ _-]?statement|pay[ _-]?stub|payslip"
                            r"|offer[ _-]?letter|nda|non[ _-]?disclosure|invoice|receipts?|signed|signature)(?![a-z])")
+# Aozora company material (brand kit, templates, references, company docs) moved to the
+# private Aozora-Internal repo on 2026-12-07 and was purged from this repo's history.
+# Nothing from it belongs here, in the tree or in history, and no text should still point
+# at its old path: a dead link that tells a reader what used to be there.
+AOZORA_DIR = "Projects/Personal-Builds/01-Projects/Aozora/"
+AOZORA_PATH = re.compile(r"01-Projects[/\\]Aozora")
+AOZORA_PATH_OK = {".gitignore"}  # the ignore rule that keeps the folder out has to name it
 
 
 def vin_valid(v):
@@ -163,6 +170,8 @@ def text_checks(f, text, line_offset=0, personal=True):
             m = ASSIGNED.search(line)
             if m and not PLACEHOLDER.search(m.group(2)):
                 flag("CHECK", f, "secret", f"quoted value assigned to `{m.group(1)}` ({mask(m.group(2))})", i)
+        if AOZORA_PATH.search(line) and f not in AOZORA_PATH_OK:
+            flag("CHECK", f, "aozora", "points at the old Aozora folder, now in the private repo; fix the link", i)
         if not personal:
             continue
         for m in EMAIL.finditer(line):
@@ -244,6 +253,11 @@ def exif_gps(path):
     return bool(gps_offset) and bool({2, 4} & set(ifd(gps_offset)))
 
 
+aozora_here = [f for f in sorted(set(FILES) | UNTRACKED) if f.startswith(AOZORA_DIR)]
+if aozora_here:
+    flag("HIGH", AOZORA_DIR, "aozora", f"{len(aozora_here)} file(s) of company material; it belongs in the private Aozora-Internal repo"
+         + (" [untracked]" if all(f in UNTRACKED for f in aozora_here) else ""))
+
 for f in sorted(set(FILES) | UNTRACKED):
     name_checks(f)
     if f.startswith(SELF) or not os.path.isfile(f):
@@ -283,7 +297,10 @@ for f in sorted(set(FILES) | UNTRACKED):
 
 # History: a file deleted from the working tree is still in every clone.
 EVER = set(_git_lines("log", "--all", "--format=", "--name-only", "--diff-filter=A"))
-GONE = sorted(EVER - set(FILES) - UNTRACKED)
+aozora_hist = [f for f in EVER if f.startswith(AOZORA_DIR)]
+if aozora_hist:
+    flag("HIGH", AOZORA_DIR, "aozora", f"{len(aozora_hist)} company file(s) still in git history; the 2026-12-07 purge did not hold, history rewrite needed")
+GONE = sorted(EVER - set(FILES) - UNTRACKED - set(aozora_hist))
 for f in GONE:
     name_checks(f, " (deleted, still in git history)")
 if GONE:
