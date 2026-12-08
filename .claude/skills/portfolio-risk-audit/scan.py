@@ -126,10 +126,12 @@ DOC_EXT = (".pdf", ".doc", ".docx", ".odt", ".rtf", ".xls", ".xlsx", ".csv", ".p
 PERSONAL_NAME = re.compile(r"(?i)(?<![a-z])(resume|résumé|curriculum[ _-]?vitae|cv|transcripts?|passport|driver'?s?[ _-]?licen[cs]e"
                            r"|ssn|social[ _-]?security|w-?2|w-?9|1099|tax[ _-]?return|bank[ _-]?statement|pay[ _-]?stub|payslip"
                            r"|offer[ _-]?letter|nda|non[ _-]?disclosure|invoice|receipts?|signed|signature)(?![a-z])")
-# Aozora company material (brand kit, templates, references, company docs) moved to the
-# private Aozora-Internal repo on 2026-12-07 and was purged from this repo's history.
-# Nothing from it belongs here, in the tree or in history, and no text should still point
-# at its old path: a dead link that tells a reader what used to be there.
+# Aozora company material (brand kit, templates, references, company docs) is the private
+# Aozora-Internal repo, checked out inside this tree at the path below and git-ignored there
+# since 2026-12-07, when it was purged from this repo's history. None of it may be tracked
+# here or sit in history, and no document should link to the path: the folder is not on
+# GitHub, so the link is dead for a reader and tells them what is there. Scripts may name
+# the path; it is how the sketch-sheet generators find the kit.
 AOZORA_DIR = "Projects/Personal-Builds/01-Projects/Aozora/"
 AOZORA_PATH = re.compile(r"01-Projects[/\\]Aozora")
 AOZORA_PATH_OK = {".gitignore"}  # the ignore rule that keeps the folder out has to name it
@@ -170,8 +172,8 @@ def text_checks(f, text, line_offset=0, personal=True):
             m = ASSIGNED.search(line)
             if m and not PLACEHOLDER.search(m.group(2)):
                 flag("CHECK", f, "secret", f"quoted value assigned to `{m.group(1)}` ({mask(m.group(2))})", i)
-        if AOZORA_PATH.search(line) and f not in AOZORA_PATH_OK:
-            flag("CHECK", f, "aozora", "points at the old Aozora folder, now in the private repo; fix the link", i)
+        if AOZORA_PATH.search(line) and f not in AOZORA_PATH_OK and not f.endswith(".py"):
+            flag("CHECK", f, "aozora", "links to the git-ignored Aozora folder, which is not on GitHub; name the document instead", i)
         if not personal:
             continue
         for m in EMAIL.finditer(line):
@@ -255,7 +257,7 @@ def exif_gps(path):
 
 aozora_here = [f for f in sorted(set(FILES) | UNTRACKED) if f.startswith(AOZORA_DIR)]
 if aozora_here:
-    flag("HIGH", AOZORA_DIR, "aozora", f"{len(aozora_here)} file(s) of company material; it belongs in the private Aozora-Internal repo"
+    flag("HIGH", AOZORA_DIR, "aozora", f"{len(aozora_here)} company file(s) visible to git; the Aozora folder must stay ignored, check the .gitignore rule"
          + (" [untracked]" if all(f in UNTRACKED for f in aozora_here) else ""))
 
 for f in sorted(set(FILES) | UNTRACKED):

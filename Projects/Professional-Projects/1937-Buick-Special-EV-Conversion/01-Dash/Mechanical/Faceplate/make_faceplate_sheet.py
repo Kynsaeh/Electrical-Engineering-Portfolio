@@ -11,9 +11,10 @@ P at the top, then R, N and D, as a shift lever reads (owner, PRD v0.29, FR-23),
 the odometer and trip meter work again (FR-5).
 
 The sheet, strip and fonts come from the Aozora brand kit, which lives in the company's
-private Aozora-Internal repo; this script imports Brand/Tools/make_sketch_sheet.py from
-there (the AOZORA_DIR environment variable, default ~/Aozora-Internal) and
-gen_faceplate.py beside it. Outputs land beside this script.
+private Aozora-Internal repo, checked out inside this portfolio at
+Projects/Personal-Builds/01-Projects/Aozora and git-ignored there; this script imports
+Brand/Tools/make_sketch_sheet.py from that folder (override with the AOZORA_DIR environment
+variable) and gen_faceplate.py beside it. Outputs land beside this script.
 
 Run from anywhere:
   python "Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash/Mechanical/Faceplate/make_faceplate_sheet.py"
@@ -23,7 +24,7 @@ import os, importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORTFOLIO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "..", ".."))
-AOZORA = os.environ.get("AOZORA_DIR", os.path.join(os.path.expanduser("~"), "Aozora-Internal"))   # the private brand-kit repo
+AOZORA = os.environ.get("AOZORA_DIR", os.path.join(PORTFOLIO, "Projects", "Personal-Builds", "01-Projects", "Aozora"))   # the private brand-kit repo, checked out in the tree and git-ignored
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)

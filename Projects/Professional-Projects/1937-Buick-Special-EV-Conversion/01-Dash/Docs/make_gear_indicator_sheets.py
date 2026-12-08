@@ -9,9 +9,10 @@ Drawing AZR-BUICK-TS-001, two sheets:
   sheet 2  What each option is and what it entails, set from gear-indicator-options.docx.
 
 The sheet, strip and fonts come from the Aozora brand kit, which lives in the company's
-private Aozora-Internal repo; this script imports Brand/Tools/make_sketch_sheet.py from
-there (the AOZORA_DIR environment variable, default ~/Aozora-Internal). Outputs land
-beside this script.
+private Aozora-Internal repo, checked out inside this portfolio at
+Projects/Personal-Builds/01-Projects/Aozora and git-ignored there; this script imports
+Brand/Tools/make_sketch_sheet.py from that folder (override with the AOZORA_DIR environment
+variable). Outputs land beside this script.
 
 Run from anywhere:
   python "Projects/Professional-Projects/1937-Buick-Special-EV-Conversion/01-Dash/Docs/make_gear_indicator_sheets.py"
@@ -21,7 +22,7 @@ import os, re, importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORTFOLIO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
-AOZORA = os.environ.get("AOZORA_DIR", os.path.join(os.path.expanduser("~"), "Aozora-Internal"))   # the private brand-kit repo
+AOZORA = os.environ.get("AOZORA_DIR", os.path.join(PORTFOLIO, "Projects", "Personal-Builds", "01-Projects", "Aozora"))   # the private brand-kit repo, checked out in the tree and git-ignored
 SRC = os.path.join(HERE, "gear-indicator-options.svg")
 
 spec = importlib.util.spec_from_file_location("sketch", os.path.join(AOZORA, "Brand", "Tools", "make_sketch_sheet.py"))
