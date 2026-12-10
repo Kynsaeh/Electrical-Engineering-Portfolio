@@ -15,6 +15,7 @@
 # --- Altium Designer cache, backups & history ---
 History/
 __History/
+__Previews/
 Project Logs*/
 *.SchDocPreview
 *.PcbDocPreview

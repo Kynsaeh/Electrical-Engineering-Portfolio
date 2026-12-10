@@ -6,7 +6,7 @@ internals so it works as it did from the factory.
 
 **Status:** `01-Dash` is in design. The dash board isn't built yet; on the bench, two ESP32s stand in for the car and the dash, and the two-board CAN (Controller Area Network) test passed on 2026-11-19.
 - Faceplate drafts v1–v10 and their generator are in `01-Dash/Mechanical/Faceplate/`. v10 is the plate as chosen, with the gear scale reading P, R, N, D from the top, drawn at full size with the green turn arrows on `AZR-BUICK-TS-003` Rev B (2026-12-04).
-- The product requirements document (PRD, draft v0.42) and the bench log of the original gauges are in `01-Dash/Docs/`. The processor is the Renesas RL78/D1A R5F10DMJCLFB#12, which also drives the four gauge motors (owner, 2026-11-26). The dash board's circuit design, the basis for the Altium schematic, is at draft v0.12 in `01-Dash/Electrical/`.
+- The product requirements document (PRD, draft v0.42) and the bench log of the original gauges are in `01-Dash/Docs/`. The processor is the Renesas RL78/D1A R5F10DMJCLFB#12, which also drives the four gauge motors (owner, 2026-11-26). The dash board's circuit design, the basis for the Altium schematic, is at draft v0.13 in `01-Dash/Electrical/`; the schematic itself, `AZR-E02-261210-001` (four sheets), was started in Altium Designer 26 on 2026-12-10 in `01-Dash/Electrical/1937-Buick-Instrument-Cluster/`.
 - Five gear-indicator options went to the customer on 2026-11-06 (`01-Dash/Docs/gear-indicator-options.*`), also issued as Aozora Technical Sketch `AZR-BUICK-TS-001`. The customer chose option 1 on 2026-11-11: a small gauge, in Regen kW's place, becomes the gear gauge.
 - Speedometer (owner, 2026-11-11): the original head stays, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on our board. Our board also drives the four small gauges. Parts and BOM (bill of materials) are in `01-Dash/Electrical/`. The earlier stepper-on-the-head drive is superseded; its drawing, `AZR-BUICK-TS-002`, was withdrawn and deleted on 2026-12-03. Nothing ordered: gated on the coin torque test.
 - CAN bench (2026-11-12): a fake vehicle control unit (VCU), an ESP32 with a CAN transceiver, sends the Dynam VCU+ dash messages on the bench (`01-Dash/Firmware/Fake-VCU/`). A second ESP32, the Dash Brain (`01-Dash/Firmware/Dash-Brain/`), decodes them with 0 errors (2026-11-19) and moves one X27 gauge motor to follow the gear (2026-11-20).
@@ -14,9 +14,11 @@ internals so it works as it did from the factory.
 - `03-ECD-Mount` (2026-12-02): a printed mount for the Dakota ECD-200BT-1 drive box. SolidWorks part, STEP exports, and a Bambu Studio slice of the test version.
 - **Next:** pull the CAN wires on the bench and check the needles fall back; validate the speed-pulse stage, then one small-gauge stepper (simulation first); run the coin torque test; settle the open questions in the PRD (section 9).
 
-Drawings follow the Aozora numbering (`AZR-BUICK-TS-<NNN>`, one number per concept, sheets
-`n OF m`); `01-Dash/README.md` lists them and the Aozora Brand Kit, in the company's
-private `Aozora-EE/Aozora-Internal` repo, keeps the register.
+Documents carry Aozora numbers: since 2026-12-10, `AZR-<department><stage>-<yymmdd>-<serial>`
+(the schematic is `AZR-E02-261210-001`); the three earlier sketches keep their `AZR-BUICK-TS-<nnn>`
+numbers as issued. One number per concept, sheets `n OF m`. `01-Dash/README.md` lists them and
+the Aozora Brand Kit, in the company's private `Aozora-EE/Aozora-Internal` repo, keeps the rules
+and the register.
 
 ---
 
@@ -73,3 +75,4 @@ Each subproject is numbered and uses the repository's standard folders: `Docs/`,
 | 2026-12-04 | PRD v0.40: the hazard switch is a push button that looks like it belongs in the original car, instead of the toggle (owner, OQ-24). The car's own knobs all stay in use (owner). Proposed: a reproduction 1937 Buick knob under the dash lip, with a hidden step relay so one push turns the hazards on and the next turns them off |
 | 2026-12-05 | Circuit design v0.11, PRD v0.41: part numbers for the Altium schematic's sheet 3, the processor: its decoupling, REGC and crystal capacitors, pull-ups, a red status LED (Rohm CSL0901VT1C, rated to 110 °C) and the E2 Lite header J3 (3M N2514-6002-RB), whose pins now come from Renesas' RL78 connection notes, R20UT1994 |
 | 2026-12-05 | Circuit design v0.12, PRD v0.42: part numbers for sheet 5, CAN: TI's ESD2CAN24DBZRQ1 ESD diode, a footprint for TDK's ACT45B choke with 0 Ω straps fitted in its place, the split termination in 1206 for bus faults (still not fitted), and a 10 kΩ pull-up holding the transceiver in standby. Transceiver and ESD diode datasheets filed in the Library |
+| 2026-12-10 | Altium Designer 26 project set up in `01-Dash/Electrical/1937-Buick-Instrument-Cluster/` (metric, 2.54 mm grid). The schematic takes Aozora number `AZR-E02-261210-001`, the first under the firm's numbering of that day, and is laid over four A3 sheets instead of the nine planned (circuit design v0.13): Power and Harness Connector; Processor, CAN and Gauges; Inputs and Outputs; USB Service Port and Sensors. Sheet 1 named and empty; sheets 2 to 4 still to add |
