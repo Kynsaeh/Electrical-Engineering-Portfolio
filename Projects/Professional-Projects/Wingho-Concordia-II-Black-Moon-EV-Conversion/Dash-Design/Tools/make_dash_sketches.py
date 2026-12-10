@@ -8,8 +8,8 @@ Drawing AZR-BMOON-TS-001, three sheets:
 
 Geometry, colours and type come from the Black Moon dash design (tokens and component notes,
 October 2026). The sheet, strip and fonts come from the Aozora brand kit, which lives in the
-company's private Aozora-EE/Aozora-Internal repo, checked out inside this portfolio at
-Projects/Personal-Builds/01-Projects/Aozora and git-ignored there; this script imports
+company's private Aozora-EE/Aozora-Internal repo, checked out at
+~/Aozora-Internal, beside the user's other repos; this script imports
 Brand/Tools/make_sketch_sheet.py from that folder (override with the AOZORA_DIR environment
 variable) and only draws the content.
 
@@ -21,7 +21,7 @@ import os, sys, importlib.util
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORTFOLIO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
-AOZORA = os.environ.get("AOZORA_DIR", os.path.join(PORTFOLIO, "Projects", "Personal-Builds", "01-Projects", "Aozora"))   # the private brand-kit repo, checked out in the tree and git-ignored
+AOZORA = os.environ.get("AOZORA_DIR", os.path.expanduser(os.path.join("~", "Aozora-Internal")))   # the private brand-kit repo, checked out beside the user's other repos
 OUT = os.path.abspath(os.path.join(HERE, "..", "Sketches"))
 os.makedirs(OUT, exist_ok=True)
 

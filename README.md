@@ -27,7 +27,7 @@ board-level bring-up.
     │   └── Wingho-Concordia-II-Black-Moon-EV-Conversion/  # EV supercar conversion: ESP32 PRND shifter node, AEM CD-7 dash design
     ├── Personal-Builds/
     │   ├── 00-Sandbox/                       # tool setup and practice: Altium, ESP32-Blink, Qt, Renesas, SolidWorks
-    │   ├── 01-Projects/                      # personal builds: Aozora, CAN-Gateway, Harness-Formboard-Kit, Tesla-Seat-Gaming-Chair, Rubiks-Cube
+    │   ├── 01-Projects/                      # personal builds: CAN-Gateway, Harness-Formboard-Kit, Tesla-Seat-Gaming-Chair, Rubiks-Cube
     │   └── 02-Archive/                       # retired work
     └── Academic-Work/
         ├── CSWP-Practice/                    # SolidWorks CSWP practice parts

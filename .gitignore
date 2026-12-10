@@ -63,7 +63,8 @@ Desktop.ini
 # --- Resume (kept out of the repo by choice; contains contact details) ---
 Resume/
 
-# --- Aozora company material (brand kit, templates, references, company docs): the private
-# Aozora-EE/Aozora-Internal repo is checked out here, inside the tree, so it can be worked on with the
-# rest of the portfolio. Ignored since 2026-12-07 so none of it ever reaches this public repo ---
+# --- Aozora company material (brand kit, templates, references, company docs) is the private
+# Aozora-EE/Aozora-Internal repo, checked out at ~/Aozora-Internal since 2026-12-08 (before that,
+# inside this tree at the path below, ignored since 2026-12-07). The rule stays as a guard so a
+# stray checkout at the old path never reaches this public repo ---
 Projects/Personal-Builds/01-Projects/Aozora/
