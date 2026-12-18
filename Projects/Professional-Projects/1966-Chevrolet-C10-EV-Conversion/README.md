@@ -2,7 +2,7 @@
 
 Electric conversion of a 1966 Chevrolet C10 pickup truck.
 
-**Status:** Project folder set up. The bed mounting bracket and cowl vent CAD files have been added.
+**Status:** Scoping the electrical integration with the Tesla donor: LED lighting and power mirrors, each with its own handoff in [`Docs/Handoffs/`](Docs/Handoffs/). The bed mounting bracket and cowl vent CAD files are in `Mechanical/`.
 
 ---
 
@@ -34,6 +34,9 @@ What that fixes for the electrical work:
 
 ```
 ├── Docs/
+│   └── Handoffs/
+│       ├── Lighting/
+│       └── Power-Mirrors/
 ├── Electrical/
 ├── Firmware/
 ├── Manufacturing/
@@ -48,7 +51,7 @@ What that fixes for the electrical work:
 └── Media/
 ```
 
-The project uses the repository's standard folders. `Mechanical/` holds the bed mounting bracket and cowl vent CAD, with the original file names kept.
+The project uses the repository's standard folders. `Mechanical/` holds the bed mounting bracket and cowl vent CAD, with the original file names kept. `Docs/Handoffs/` holds session notes, one folder per workstream; the newest file in each folder is current.
 
 ## Build log
 
@@ -57,3 +60,4 @@ The project uses the repository's standard folders. `Mechanical/` holds the bed 
 | 2026-11-26 | Project folder set up, bed mounting bracket and cowl vent files added |
 | 2026-11-26 | Refreshed: cowl top vent model added (`Cowel-Top-Vents.SLDPRT`, STEP export and print slice of the mid section) |
 | 2026-12-16 | Donor vehicle recorded: 2023 Model Y (Fremont), VIN decoded, 16 V low-voltage system, headlamp ECU part number |
+| 2026-12-17 | Handoffs added for LED lighting integration and power mirror integration |
