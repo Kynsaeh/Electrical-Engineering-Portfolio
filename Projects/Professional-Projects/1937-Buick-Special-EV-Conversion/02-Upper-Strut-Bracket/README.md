@@ -8,3 +8,4 @@ GitHub's 100 MB file limit; the 2026-12-04 save is 14 MB, so it is now in the re
 
 - `Mechanical/Strut-Bracket.SLDPRT` is the SolidWorks part.
 - `Mechanical/Strut-Bracket-RH.SLDPRT` is the right-hand bracket.
+- `Mechanical/3D-Scans/Strut-Scan.ply` is a 3D scan of the strut (2026-12-02).
