@@ -3,9 +3,8 @@
 The upper strut bracket for the Buick, modelled in SolidWorks. The bracket is a
 separate part from the dash, so it is a separate subproject.
 
-**Status:** CAD. The SolidWorks part, `Strut-Bracket.SLDPRT` (saved 2026-12-02), is 192 MB,
-over GitHub's 100 MB file limit, so it is kept outside the repository.
-The repository keeps its STEP export instead.
+**Status:** CAD (saved 2026-12-04). The SolidWorks part was 192 MB on 2026-12-02, over
+GitHub's 100 MB file limit; the 2026-12-04 save is 14 MB, so it is now in the repository.
 
-- `Mechanical/` is for the bracket's STEP export (not yet exported).
-- **Next:** export the STEP from `Strut-Bracket.SLDPRT` and add it to `Mechanical/`.
+- `Mechanical/Strut-Bracket.SLDPRT` is the SolidWorks part.
+- `Mechanical/Strut-Bracket-RH.SLDPRT` is the right-hand bracket.

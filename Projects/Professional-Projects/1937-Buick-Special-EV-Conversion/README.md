@@ -10,8 +10,9 @@ internals so it works as it did from the factory.
 - Five gear-indicator options went to the customer on 2026-11-06 (`01-Dash/Docs/gear-indicator-options.*`), also issued as Aozora Technical Sketch `AZR-BUICK-TS-001`. The customer chose option 1 on 2026-11-11: a small gauge, in Regen kW's place, becomes the gear gauge.
 - Speedometer (owner, 2026-11-11): the original head stays, turned by a bought cable drive box (Dakota Digital ECD-200BT-1) from a speed pulse on our board. Our board also drives the four small gauges. Parts and BOM (bill of materials) are in `01-Dash/Electrical/`. The earlier stepper-on-the-head drive is superseded; its drawing, `AZR-BUICK-TS-002`, was withdrawn and deleted on 2026-12-03. Nothing ordered: gated on the coin torque test.
 - CAN bench (2026-11-12): a fake vehicle control unit (VCU), an ESP32 with a CAN transceiver, sends the Dynam VCU+ dash messages on the bench (`01-Dash/Firmware/Fake-VCU/`). A second ESP32, the Dash Brain (`01-Dash/Firmware/Dash-Brain/`), decodes them with 0 errors (2026-11-19) and moves one X27 gauge motor to follow the gear (2026-11-20).
-- `02-Upper-Strut-Bracket` (2026-12-02): the upper strut bracket, a SolidWorks part. At 192 MB it is over GitHub's file limit, so it is kept outside the repository, which will keep its STEP export (not exported yet).
+- `02-Upper-Strut-Bracket` (2026-12-04): the upper strut bracket and a right-hand one, as SolidWorks parts. The part is down to 14 MB from 192 MB, so it is now in the repository.
 - `03-ECD-Mount` (2026-12-02): a printed mount for the Dakota ECD-200BT-1 drive box. SolidWorks part, STEP exports, and a Bambu Studio slice of the test version.
+- `04-Pedal-Mount` (2026-12-22): a pedal mount, as SolidWorks parts.
 - **Next:** pull the CAN wires on the bench and check the needles fall back; validate the speed-pulse stage, then one small-gauge stepper (simulation first); run the coin torque test; settle the open questions in the PRD (section 9).
 
 Documents carry Aozora numbers: since 2026-12-10, `AZR-<department><stage>-<yymmdd>-<serial>`
@@ -26,8 +27,9 @@ and the register.
 
 ```
 ├── 01-Dash/                 # original dash with our own electronics behind it
-├── 02-Upper-Strut-Bracket/  # upper strut bracket (SolidWorks part kept outside the repository, STEP here)
-└── 03-ECD-Mount/            # printed mount for the Dakota ECD-200BT-1 speedometer drive box
+├── 02-Upper-Strut-Bracket/  # upper strut bracket and its right-hand version
+├── 03-ECD-Mount/            # printed mount for the Dakota ECD-200BT-1 speedometer drive box
+└── 04-Pedal-Mount/          # pedal mount
 ```
 
 Each subproject is numbered and uses the repository's standard folders: `Docs/`,
@@ -76,3 +78,4 @@ Each subproject is numbered and uses the repository's standard folders: `Docs/`,
 | 2026-12-05 | Circuit design v0.11, PRD v0.41: part numbers for the Altium schematic's sheet 3, the processor: its decoupling, REGC and crystal capacitors, pull-ups, a red status LED (Rohm CSL0901VT1C, rated to 110 °C) and the E2 Lite header J3 (3M N2514-6002-RB), whose pins now come from Renesas' RL78 connection notes, R20UT1994 |
 | 2026-12-05 | Circuit design v0.12, PRD v0.42: part numbers for sheet 5, CAN: TI's ESD2CAN24DBZRQ1 ESD diode, a footprint for TDK's ACT45B choke with 0 Ω straps fitted in its place, the split termination in 1206 for bus faults (still not fitted), and a 10 kΩ pull-up holding the transceiver in standby. Transceiver and ESD diode datasheets filed in the Library |
 | 2026-12-10 | Altium Designer 26 project set up in `01-Dash/Electrical/1937-Buick-Instrument-Cluster/` (metric, 2.54 mm grid). The schematic takes Aozora number `AZR-E02-261210-001`, the first under the firm's numbering of that day, and is laid over four A3 sheets instead of the nine planned (circuit design v0.13): Power and Harness Connector; Processor, CAN and Gauges; Inputs and Outputs; USB Service Port and Sensors. Sheet 1 named and empty; sheets 2 to 4 still to add |
+| 2026-12-23 | CAD sync, SolidWorks files only. `01-Dash/Mechanical/SolidWorks/`: cluster case, speedometer and dash assembly updated to the 2026-12-10 and 12-11 saves; PCB plate part `PCB-Plate.SLDPRT` added. `02-Upper-Strut-Bracket/`: the SolidWorks part (now 14 MB) and a right-hand bracket. `04-Pedal-Mount/` set up with its two SolidWorks parts |
