@@ -64,3 +64,4 @@ The project uses the repository's standard folders. `Mechanical/` holds the bed 
 | 2026-12-16 | Donor vehicle recorded: 2023 Model Y (Fremont), VIN decoded, 16 V low-voltage system, headlamp ECU part number |
 | 2026-12-17 | Handoffs added for LED lighting integration and power mirror integration |
 | 2026-12-23 | CAD sync, SolidWorks files only. Cowl front vent models updated (2026-11-27 and 12-16 saves), with the front vent drawing (`.SLDDRW`); cowl top vent model updated (2026-12-11). `Mechanical/Head-Light-Integration/Solidworks/` added: models of the C10 headlamp housing and the Model Y high and low beam mount, the integration assembly and the integrated parts (saved 2026-12-23) |
+| 2026-12-23 | STEP exports and 3MF print slices removed (owner): SolidWorks files only. The front intermediate mount assembly and the rear bed mount adapter (V2, V3) were only STEP and 3MF files, so they are no longer in the repository |

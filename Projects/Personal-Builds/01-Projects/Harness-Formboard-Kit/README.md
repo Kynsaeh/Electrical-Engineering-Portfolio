@@ -35,7 +35,7 @@ The project doubles as a structured SolidWorks course. Each module is a real par
 
 **Print rules.** Wall thickness, overhang limits, hole compensation and layer orientation follow [`Docs/FDM-Design-Rules.md`](Docs/FDM-Design-Rules.md). The starting values there are generic and are replaced by measured values from the fit coupon.
 
-**Deliverables per module.** A `.SLDPRT` or `.SLDASM` with a STEP export beside it in `Mechanical/`, a dimensioned drawing PDF, and the STL or 3MF in `Manufacturing/`. The full plan, including what counts as done for each module, is in [`Docs/Build-Plan.md`](Docs/Build-Plan.md).
+**Deliverables per module.** A `.SLDPRT` or `.SLDASM` in `Mechanical/` and a dimensioned drawing PDF. STEP exports and 3MF print files are not kept in the repository. The full plan, including what counts as done for each module, is in [`Docs/Build-Plan.md`](Docs/Build-Plan.md).
 
 ## Build and test
 
@@ -55,7 +55,7 @@ Nothing printed yet. Each module is accepted when the printed part passes its ch
 |--------|----------|
 | [`Docs/`](Docs) | Build plan, SolidWorks skill map, FDM design rules, measured fit data |
 | [`Electrical/`](Electrical) | Not used; fixtures only |
-| [`Mechanical/`](Mechanical) | One subfolder per module: SolidWorks parts, assemblies, drawings and STEP exports |
+| [`Mechanical/`](Mechanical) | One subfolder per module: SolidWorks parts, assemblies and drawings |
 | [`Firmware/`](Firmware) | Not used |
-| [`Manufacturing/`](Manufacturing) | STL and 3MF print files, one per released part revision |
+| [`Manufacturing/`](Manufacturing) | STL print files, one per released part revision |
 | [`Media/`](Media) | Photos of printed parts and the loaded formboard |

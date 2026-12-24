@@ -10,7 +10,7 @@ replacing what would otherwise be two separate boxes.
 **Status:** Scoping — vehicle-side measurements in progress. The harness in
 [07](../07-Vehicle-Wiring-Harness/TC-Charger-CD-LWK02/notes.md) is drawn around a TC Charger
 CD-LWK02 2-in-1 unit, and its enclosure top and bottom plates are modelled in `Mechanical/`
-(with a hole-test version of the bottom plate, sliced for printing in `Manufacturing/`). The
+(with a hole-test version of the bottom plate). The
 specification table and work stages below are not filled in yet.
 
 ---
@@ -120,7 +120,7 @@ sourced from a datasheet.*
 ### Stage 5 — Mechanical integration
 - [ ] Mounting bracket modelled against measured envelope
 - [ ] Coolant routing resolved with [02](../02-Thermal-Management-System)
-- [ ] CAD and STEP exports in `Mechanical/`
+- [ ] CAD in `Mechanical/`
 
 ### Stage 6 — Commissioning
 - [ ] Isolation and continuity verified before energizing
@@ -133,9 +133,9 @@ sourced from a datasheet.*
 ```
 ├── Docs/           # Field measurements, datasheets, photos, calculations
 ├── Electrical/     # HV, LV control, and AC input schematics
-├── Mechanical/     # Charger enclosure, mounting brackets, STEP exports
+├── Mechanical/     # Charger enclosure and mounting brackets (SolidWorks)
 ├── Firmware/       # (empty)
-├── Manufacturing/  # Print files for the enclosure
+├── Manufacturing/  # (empty)
 └── Media/          # (empty)
 ```
 
@@ -144,6 +144,7 @@ sourced from a datasheet.*
 | Date | Stage | Notes |
 |------|-------|-------|
 | 2026-08-25 | 1 | Subsystem scoped. On-site at La Casa Hotelworks taking front-bay measurements |
+| 2026-12-23 | 5 | STEP exports and the bottom plate's print slice removed (owner): SolidWorks files only |
 
 ## Lessons & revisions
 

@@ -53,7 +53,7 @@ Ask the user first for:
 - **Renames or moves, including renumbering.** SolidWorks assemblies resolve parts by absolute path, so a folder rename can break them; list the affected `.SLDASM` files when proposing one. A gap in a numbered sequence can be deliberate (a retired subsystem kept out of the sequence on purpose).
 - **Writing a project description.** Draft from the files present and ask the user to confirm it; never invent results, specs, or dates.
 - **Rewording or restructuring a page** beyond a correction: a new opening sentence, reordered sections, cut content. Show the before and after.
-- **Adding files the conventions call for** (a STEP export, a datasheet, a 3D model) **or pictures** (a photo, a render, a GIF of the hardware working). The user has to produce these; list what is missing and where, and what in the project folder could go there.
+- **Adding files the conventions call for** (a datasheet, a 3D model) **or pictures** (a photo, a render, a GIF of the hardware working). The user has to produce these; list what is missing and where, and what in the project folder could go there.
 - **Changing a convention**, in the root README or the house style.
 - **Anything touching git history** or requiring a push.
 

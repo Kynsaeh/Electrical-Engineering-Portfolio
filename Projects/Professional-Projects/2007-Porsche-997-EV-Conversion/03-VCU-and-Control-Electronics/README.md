@@ -19,20 +19,16 @@ laser cutting. Firmware and schematics not started.
 ├── Electrical/    # (empty)
 ├── Mechanical/
 │   └── VCU-Bracket/
-│       ├── VCU Plate.SLDPRT                 # mounting plate (2026-09-17)
-│       ├── VCU Plate.STEP                   # neutral export of the plate
-│       └── Final Test Piece.STEP            # test-fit piece as printed
+│       └── VCU Plate.SLDPRT                 # mounting plate (2026-09-17)
 ├── Firmware/      # (empty)
 ├── Manufacturing/
 │   └── VCU-Bracket/
 │       ├── VCU Plate.DXF                    # flat profile for laser cutting
-│       ├── Bambu-Files/Vacuum Pump Piece.3mf  # Bambu Studio slice of VCU Plate.STEP
 │       └── xTool-Files/VCU-xTool.xs         # xTool Studio laser-cut project
 └── Media/         # (empty)
 ```
 
-`Bambu-Files/` holds slicer projects for 3D-printed test fits. `xTool-Files/`
-holds xTool Studio projects for the laser-cut plate. The folder name keeps the
+`xTool-Files/` holds xTool Studio projects for the laser-cut plate. The folder name keeps the
 brand's own lowercase `x`, the same way `src` keeps the spelling its tool
 dictates.
 
@@ -44,3 +40,4 @@ dictates.
 | 2026-09-17 | Plate revised; DXF flat pattern and xTool project created |
 | 2026-09-18 | VCU+ pinout Rev B completed |
 | 2026-09-30 | Pinout Rev B updated: radiator and condenser fan relay coils (K10, K11) moved to low-side outputs J3.22 and J3.23 |
+| 2026-12-23 | STEP exports and the Bambu slice removed (owner): SolidWorks, DXF and xTool files only. `Final Test Piece.STEP` had no SolidWorks part, so the test piece is no longer in the repository |

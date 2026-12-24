@@ -244,19 +244,10 @@ for d in sorted(DIRS):
     if seq[0] not in (0, 1) or seq != list(range(seq[0], seq[0] + len(seq))):
         report("WARN", d + "/", "numbered folders do not run in order: " + ", ".join(k for _, k in numbered))
 
-# 8. Root README: "Mechanical/ SolidWorks models, with a STEP export beside each part"
-no_step = defaultdict(lambda: [0, 0])
+# 8. Root README: STEP exports and 3MF print files are not kept in the repository (owner, 2026-12-23)
 for f in FILES:
-    if not f.lower().endswith(".sldprt") or "/Mechanical/" not in f:
-        continue
-    d = os.path.dirname(f)
-    no_step[d][1] += 1
-    stem = f[:-len(".sldprt")].lower()
-    if stem + ".step" not in LOWER and stem + ".stp" not in LOWER:
-        no_step[d][0] += 1
-for d, (missing, total) in sorted(no_step.items()):
-    if missing:
-        report("WARN", d + "/", f"{missing} of {total} SolidWorks parts have no STEP export beside them")
+    if f.lower().endswith((".step", ".stp", ".3mf")):
+        report("ERROR", f, "STEP and 3MF files are not kept in the repository; keep the SolidWorks file only")
 
 # 9. Library: a folder per part with its datasheet, and everything listed in Library/README.md.
 #    A 3D model is not required: electronic parts such as the Renesas MCU are datasheet-only.

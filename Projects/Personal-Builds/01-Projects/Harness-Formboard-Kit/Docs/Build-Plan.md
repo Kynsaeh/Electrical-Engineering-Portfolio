@@ -5,9 +5,8 @@ Seven modules, built in order. Each one is a part the bench needs and a set of S
 Conventions for every module:
 
 - Model in millimetres. Pegboard is specified in inches, so convert once into global variables and never type an inch value into a sketch.
-- Every part gets a STEP export beside it (File > Save As > STEP AP214) so reviewers without SolidWorks can open it.
 - Every part gets a drawing: three views, overall dimensions, the critical fit dimensions with tolerances, title block with revision.
-- Print files go in `Manufacturing/` named `<Part>-rev<N>.3mf` so a reprint always matches a known revision.
+- STEP exports and 3MF print files are not kept in the repository (owner, 2026-12-23); the SolidWorks files are the record.
 - Record each print in the log at the bottom of this file.
 
 ---

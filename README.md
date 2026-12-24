@@ -47,9 +47,9 @@ Folders are created ahead of the work, so the README is the source of truth for 
 |--------|----------|
 | `Docs/` | Notes, calculations, decisions, BOMs, test results |
 | `Electrical/` | Schematics, harnesses, PCBs (Altium) |
-| `Mechanical/` | SolidWorks models, with a STEP export beside each part |
+| `Mechanical/` | SolidWorks parts, assemblies and drawings; STEP exports and 3MF print files are not kept |
 | `Firmware/` | Microcontroller code |
-| `Manufacturing/` | Print slices, laser/flat-pattern files, Gerbers |
+| `Manufacturing/` | Laser and flat-pattern files, Gerbers |
 | `Media/` | Photos, renders, screenshots |
 
 Each board, harness, or part gets its own subfolder, such as `Mechanical/Hose-Clips/`.

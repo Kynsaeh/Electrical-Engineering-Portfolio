@@ -69,3 +69,12 @@ Resume/
 # inside this tree at the path below, ignored since 2026-12-07). The rule stays as a guard so a
 # stray checkout at the old path never reaches this public repo ---
 Projects/Personal-Builds/01-Projects/Aozora/
+
+# --- STEP exports and Bambu Studio 3MF print files are not kept in the repository; the SolidWorks
+# files are the record (owner, 2026-12-23) ---
+*.step
+*.STEP
+*.stp
+*.STP
+*.3mf
+*.3MF
