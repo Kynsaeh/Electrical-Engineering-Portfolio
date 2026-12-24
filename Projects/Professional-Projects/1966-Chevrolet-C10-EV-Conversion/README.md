@@ -2,7 +2,7 @@
 
 Electric conversion of a 1966 Chevrolet C10 pickup truck.
 
-**Status:** Scoping the electrical integration with the Tesla donor: LED lighting and power mirrors, each with its own handoff in [`Docs/Handoffs/`](Docs/Handoffs/). The bed mounting bracket, cowl vent and headlight integration CAD files are in `Mechanical/`.
+**Status:** Scoping the electrical integration with the Tesla donor: LED lighting and power mirrors. The bed mounting bracket, cowl vent and headlight integration CAD files are in `Mechanical/`.
 
 ---
 
@@ -34,9 +34,6 @@ What that fixes for the electrical work:
 
 ```
 ├── Docs/
-│   └── Handoffs/
-│       ├── Lighting/
-│       └── Power-Mirrors/
 ├── Electrical/
 ├── Firmware/
 ├── Manufacturing/
@@ -54,7 +51,7 @@ What that fixes for the electrical work:
 └── Media/
 ```
 
-The project uses the repository's standard folders. `Mechanical/` holds the bed mounting bracket, cowl vent and headlight integration CAD, with the original file names kept. `Mechanical/Head-Light-Integration/` has 3D scans of the C10 headlamp housing and the Model Y high and low beam mount in `3D-Scans/`, and in `Solidworks/` SolidWorks models of both, the assembly `Headlight-Integration-Assembly.SLDASM`, and the parts `Integrated-Part` and `Integrated-Part-Modified`. Three of these files are 62 to 81 MB (the headlamp housing, the Model Y mount and the assembly), near GitHub's 100 MB file limit. `Docs/Handoffs/` holds session notes, one folder per workstream; the newest file in each folder is current.
+The project uses the repository's standard folders. `Mechanical/` holds the bed mounting bracket, cowl vent and headlight integration CAD, with the original file names kept. `Mechanical/Head-Light-Integration/` has 3D scans of the C10 headlamp housing and the Model Y high and low beam mount in `3D-Scans/`, and in `Solidworks/` SolidWorks models of both, the assembly `Headlight-Integration-Assembly.SLDASM`, and the parts `Integrated-Part` and `Integrated-Part-Modified`. Three of these files are 62 to 81 MB (the headlamp housing, the Model Y mount and the assembly), near GitHub's 100 MB file limit.
 
 ## Build log
 
@@ -63,7 +60,6 @@ The project uses the repository's standard folders. `Mechanical/` holds the bed 
 | 2026-11-26 | Project folder set up, bed mounting bracket and cowl vent files added |
 | 2026-11-26 | Refreshed: cowl top vent model added (`Cowel-Top-Vents.SLDPRT`, STEP export and print slice of the mid section) |
 | 2026-12-16 | Donor vehicle recorded: 2023 Model Y (Fremont), VIN decoded, 16 V low-voltage system, headlamp ECU part number |
-| 2026-12-17 | Handoffs added for LED lighting integration and power mirror integration |
 | 2026-12-23 | CAD sync, SolidWorks files only. Cowl front vent models updated (2026-11-27 and 12-16 saves), with the front vent drawing (`.SLDDRW`); cowl top vent model updated (2026-12-11). `Mechanical/Head-Light-Integration/Solidworks/` added: models of the C10 headlamp housing and the Model Y high and low beam mount, the integration assembly and the integrated parts (saved 2026-12-23) |
 | 2026-12-23 | STEP exports and 3MF print slices removed (owner): SolidWorks files only. The front intermediate mount assembly and the rear bed mount adapter (V2, V3) were only STEP and 3MF files, so they are no longer in the repository |
 | 2026-12-23 | 3D scans of the C10 headlamp housing and the Model Y high and low beam mount added in `Mechanical/Head-Light-Integration/3D-Scans/` (owner: scans are kept) |
