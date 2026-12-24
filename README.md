@@ -47,9 +47,9 @@ Folders are created ahead of the work, so the README is the source of truth for 
 |--------|----------|
 | `Docs/` | Notes, calculations, decisions, BOMs, test results |
 | `Electrical/` | Schematics, harnesses, PCBs (Altium) |
-| `Mechanical/` | SolidWorks parts, assemblies and drawings; STEP exports and 3MF print files are not kept |
+| `Mechanical/` | SolidWorks parts, assemblies and drawings, and 3D scans (STL, PLY); STEP, 3MF, DXF and other CAD exports are not kept |
 | `Firmware/` | Microcontroller code |
-| `Manufacturing/` | Laser and flat-pattern files, Gerbers |
+| `Manufacturing/` | Gerbers and other board fabrication files |
 | `Media/` | Photos, renders, screenshots |
 
 Each board, harness, or part gets its own subfolder, such as `Mechanical/Hose-Clips/`.
@@ -68,7 +68,7 @@ lives in the company's private `Aozora-EE/Aozora-Internal` repo.
 
 - Hyphens between words, no spaces or underscores: `Personal-Builds`, `Hose-Clips`
 - Capitalized words (`Docs`, not `DOCS`); short joining words stay lowercase: `04-Powertrain-and-Subframes`
-- Acronyms and brand names keep their spelling: `CAN-Gateway`, `SolidWorks`, `xTool-Files`
+- Acronyms and brand names keep their spelling: `CAN-Gateway`, `SolidWorks`
 - Tool-dictated names are exempt: `src` (PlatformIO), Arduino sketch folders like `blackmoon_sniffer_v0_2`,
   the Qt Creator project under `00-Sandbox/Qt/`, the Renesas FSP projects under `00-Sandbox/Renesas/`,
   and the IEEE workshop's `Component_Library/Altium/NFC_Luggage_Tag/`, which the Altium project resolves by name

@@ -70,11 +70,16 @@ Resume/
 # stray checkout at the old path never reaches this public repo ---
 Projects/Personal-Builds/01-Projects/Aozora/
 
-# --- STEP exports and Bambu Studio 3MF print files are not kept in the repository; the SolidWorks
-# files are the record (owner, 2026-12-23) ---
+# --- Mechanical CAD is SolidWorks files plus 3D scans (STL, PLY) only. STEP exports, Bambu Studio 3MF
+# print files, DXF flat patterns, xTool projects and Parasolid exports are not kept (owner, 2026-12-23) ---
 *.step
 *.STEP
 *.stp
 *.STP
 *.3mf
 *.3MF
+*.dxf
+*.DXF
+*.xs
+*.x_t
+*.x_b

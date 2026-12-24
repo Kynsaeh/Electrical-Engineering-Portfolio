@@ -23,16 +23,9 @@ the refrigerant circuit is not yet documented.
 │       ├── Compressor Bracket rev1 3d print.SLDPRT    # rev1 as prepared for the test print
 │       └── OG Compressor Bracket rev1 3d print.SLDPRT # original rev1 before print edits
 ├── Firmware/      # (empty)
-├── Manufacturing/
-│   └── Compressor-Bracket/
-│       ├── Flat pattern - Compressor Bracket.DXF      # unfolded profile for laser cutting
-│       └── xTool-Files/AC Compressor.xs               # xTool Studio laser-cut project
+├── Manufacturing/ # (empty)
 └── Media/         # (empty)
 ```
-
-`xTool-Files/` holds xTool Studio projects for the laser-cut sheet-metal part. The folder
-name keeps the brand's own lowercase `x`, the same way `src` keeps the spelling
-its tool dictates.
 
 ## Build log
 
@@ -42,3 +35,4 @@ its tool dictates.
 | 2026-09-16 | Test print revised; slice updated |
 | 2026-09-17 | Bracket reworked as sheet metal; flat pattern DXF and xTool project created |
 | 2026-12-23 | STEP export and Bambu slice removed (owner): SolidWorks, DXF and xTool files only |
+| 2026-12-23 | DXF flat pattern and xTool project removed (owner): SolidWorks files and 3D scans only |

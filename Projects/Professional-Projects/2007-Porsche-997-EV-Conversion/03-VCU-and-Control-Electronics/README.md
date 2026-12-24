@@ -21,16 +21,9 @@ laser cutting. Firmware and schematics not started.
 │   └── VCU-Bracket/
 │       └── VCU Plate.SLDPRT                 # mounting plate (2026-09-17)
 ├── Firmware/      # (empty)
-├── Manufacturing/
-│   └── VCU-Bracket/
-│       ├── VCU Plate.DXF                    # flat profile for laser cutting
-│       └── xTool-Files/VCU-xTool.xs         # xTool Studio laser-cut project
+├── Manufacturing/ # (empty)
 └── Media/         # (empty)
 ```
-
-`xTool-Files/` holds xTool Studio projects for the laser-cut plate. The folder name keeps the
-brand's own lowercase `x`, the same way `src` keeps the spelling its tool
-dictates.
 
 ## Build log
 
@@ -41,3 +34,4 @@ dictates.
 | 2026-09-18 | VCU+ pinout Rev B completed |
 | 2026-09-30 | Pinout Rev B updated: radiator and condenser fan relay coils (K10, K11) moved to low-side outputs J3.22 and J3.23 |
 | 2026-12-23 | STEP exports and the Bambu slice removed (owner): SolidWorks, DXF and xTool files only. `Final Test Piece.STEP` had no SolidWorks part, so the test piece is no longer in the repository |
+| 2026-12-23 | DXF flat pattern and xTool project removed (owner): SolidWorks files and 3D scans only |
