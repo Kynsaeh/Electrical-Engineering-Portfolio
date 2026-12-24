@@ -1,6 +1,6 @@
 # Bracket
 
-A bracket modelled in SolidWorks. What it is for is not written down yet.
+A bracket that holds the mirrors, modelled in SolidWorks.
 
 **Status:** CAD. `Mechanical/Bracket.SLDPRT` is the SolidWorks part (saved 2026-12-19).
 
